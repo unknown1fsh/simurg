@@ -66,7 +66,42 @@ public enum QuarantineRestoreStatus
     Restored,
     OriginalPathOccupied,
     ItemMissing,
+    OriginalLocationMissing,
     VolumeUnavailable,
     IntegrityMismatch,
     Failed,
+}
+
+/// <summary>
+/// Korunan konumların anlık görünümü (çağıran kullanıcıya göre). Platform katmanı üretir, yol politikası tüketir.
+/// Tüm yollar tam nitelikli ve sonunda ayırıcı olmadan verilir.
+/// </summary>
+/// <param name="DeniedSubtrees">İstisnasız yasak alt ağaçlar (System32, Program Files, kullanıcı belgeleri, OneDrive…).</param>
+/// <param name="DeniedExact">Yalnızca kendisi yasak olan yollar (profil kökü, Users klasörü…).</param>
+/// <param name="RestrictedRoot">Yalnızca <paramref name="RestrictedRootExceptions"/> altına izin verilen kök (%SystemRoot%).</param>
+/// <param name="RestrictedRootExceptions">Kısıtlı kök altında izinli alt ağaçlar.</param>
+/// <param name="VolumeRootProtectedNames">Her birim kökünde yasak girdi adları.</param>
+public sealed record ProtectedLocations(
+    IReadOnlyList<string> DeniedSubtrees,
+    IReadOnlyList<string> DeniedExact,
+    string RestrictedRoot,
+    IReadOnlyList<string> RestrictedRootExceptions,
+    IReadOnlyList<string> VolumeRootProtectedNames);
+
+public interface IProtectedLocationsProvider
+{
+    ProtectedLocations GetFor(Actions.CallerIdentity caller);
+}
+
+public sealed record QuarantineResult(Ports.FileOpResult Operation, QuarantineManifest? Manifest);
+
+/// <summary>Silinmek yerine taşınan dosyaların deposu (ADR-0008).</summary>
+public interface IQuarantine
+{
+    Task<QuarantineResult> QuarantineAsync(ChangesetId changeset, string path, Ports.PathAuthorization authorization, CancellationToken ct);
+
+    Task<QuarantineRestoreStatus> RestoreAsync(QuarantineManifest manifest, Ports.PathAuthorization destinationAuthorization, CancellationToken ct);
+
+    /// <summary>Süresi dolan öğeleri kalıcı siler; silinenleri döner (journal kaydı için).</summary>
+    Task<IReadOnlyList<QuarantineManifest>> PurgeExpiredAsync(CancellationToken ct);
 }

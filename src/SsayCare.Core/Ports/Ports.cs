@@ -111,6 +111,13 @@ public interface ISecureFileOps
     /// <summary>Aynı birim içinde taşır (rename). Hedef varsa üzerine yazmaz.</summary>
     FileOpResult MoveFile(string sourcePath, string destinationPath, PathAuthorization sourceAuthorization);
 
+    /// <summary>
+    /// Engine'in kendi deposundaki bir dosyayı (karantina) doğrulanmış hedef dizine taşır. Hedef dizin handle olarak açılır,
+    /// reparse point değilse ve gerçek yolu politikadan geçerse dosya bu handle'a göre göreli adla taşınır.
+    /// Kaynak politika denetiminden geçmez: yalnızca Engine'in kendi oluşturduğu yollar verilmelidir.
+    /// </summary>
+    FileOpResult MoveOwnedFileInto(string ownedSourcePath, string destinationDirectory, string fileName, PathAuthorization destinationAuthorization);
+
     /// <summary>Boş dizini siler.</summary>
     FileOpResult DeleteEmptyDirectory(string path, PathAuthorization authorization);
 }
