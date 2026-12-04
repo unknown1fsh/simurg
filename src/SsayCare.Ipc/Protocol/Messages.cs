@@ -1,0 +1,92 @@
+using System.Text.Json.Serialization;
+using SsayCare.Core.Actions;
+using SsayCare.Core.Changes;
+using SsayCare.Core.Primitives;
+using SsayCare.Core.Safety;
+
+namespace SsayCare.Ipc.Protocol;
+
+/// <summary>Pipe üzerindeki tek zarf tipi. Kapalı tip listesi: listede olmayan tür deserileştirmede reddedilir.</summary>
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(RequestMessage), "request")]
+[JsonDerivedType(typeof(ResponseMessage), "response")]
+[JsonDerivedType(typeof(EventMessage), "event")]
+public abstract record IpcMessage(Guid CorrelationId);
+
+public sealed record RequestMessage(Guid CorrelationId, IpcCommand Command) : IpcMessage(CorrelationId);
+
+public sealed record ResponseMessage(Guid CorrelationId, IpcResult? Result, IpcError? Error) : IpcMessage(CorrelationId);
+
+public sealed record EventMessage(Guid CorrelationId, IpcEvent Event) : IpcMessage(CorrelationId);
+
+/// <summary>
+/// Engine'in kabul ettiği komutların tamamı (ADR-0005). Hiçbir komut yol, registry anahtarı, servis adı ya da
+/// komut satırı taşımaz; yalnızca kimlikler ve kapalı tipli seçenekler.
+/// </summary>
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$command")]
+[JsonDerivedType(typeof(HelloCommand), "hello")]
+[JsonDerivedType(typeof(GetEngineStatusCommand), "engine.status")]
+[JsonDerivedType(typeof(GetRestorePointStatusCommand), "restore-point.status")]
+[JsonDerivedType(typeof(ListChangesetsCommand), "changesets.list")]
+[JsonDerivedType(typeof(ListInterruptedCommand), "changesets.interrupted")]
+[JsonDerivedType(typeof(AnalyzeCommand), "action.analyze")]
+[JsonDerivedType(typeof(PreviewCommand), "action.preview")]
+[JsonDerivedType(typeof(ApplyCommand), "action.apply")]
+[JsonDerivedType(typeof(RollbackCommand), "changeset.rollback")]
+public abstract record IpcCommand;
+
+public sealed record HelloCommand(int ProtocolVersion, string ClientVersion) : IpcCommand;
+
+public sealed record GetEngineStatusCommand : IpcCommand;
+
+public sealed record GetRestorePointStatusCommand : IpcCommand;
+
+public sealed record ListChangesetsCommand(int Limit) : IpcCommand;
+
+public sealed record ListInterruptedCommand : IpcCommand;
+
+public sealed record AnalyzeOptions(bool IncludeModerateAndAbove = false);
+
+public sealed record AnalyzeCommand(ActionId Action, AnalyzeOptions Options) : IpcCommand;
+
+public sealed record PreviewCommand(AnalysisId Analysis, IReadOnlyList<FindingId> Selection) : IpcCommand;
+
+public sealed record ApplyCommand(AnalysisId Analysis, IReadOnlyList<FindingId> Selection, ApplyOptions Options) : IpcCommand;
+
+public sealed record RollbackCommand(ChangesetId Changeset) : IpcCommand;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$result")]
+[JsonDerivedType(typeof(HelloResult), "hello")]
+[JsonDerivedType(typeof(EngineStatusResult), "engine.status")]
+[JsonDerivedType(typeof(RestorePointStatusResult), "restore-point.status")]
+[JsonDerivedType(typeof(ChangesetListResult), "changesets")]
+[JsonDerivedType(typeof(AnalyzeResult), "action.analysis")]
+[JsonDerivedType(typeof(PreviewCommandResult), "action.preview")]
+[JsonDerivedType(typeof(ApplyCommandResult), "action.apply")]
+[JsonDerivedType(typeof(RollbackCommandResult), "changeset.rollback")]
+public abstract record IpcResult;
+
+public sealed record HelloResult(int ProtocolVersion, string EngineVersion, string UserName, bool IsAdministrator) : IpcResult;
+
+public sealed record EngineStatusResult(string EngineVersion, int RegisteredActions, int InterruptedChangesets) : IpcResult;
+
+public sealed record RestorePointStatusResult(RestorePointStatus Status) : IpcResult;
+
+public sealed record ChangesetListResult(IReadOnlyList<ChangesetSummary> Changesets) : IpcResult;
+
+public sealed record AnalyzeResult(AnalysisResult Analysis) : IpcResult;
+
+public sealed record PreviewCommandResult(PreviewResult Preview) : IpcResult;
+
+public sealed record ApplyCommandResult(ApplyResult Result, RestorePointResult? RestorePoint) : IpcResult;
+
+public sealed record RollbackCommandResult(RollbackResult Result) : IpcResult;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$event")]
+[JsonDerivedType(typeof(ProgressEvent), "progress")]
+public abstract record IpcEvent;
+
+public sealed record ProgressEvent(ActionProgress Progress) : IpcEvent;
+
+/// <summary>Hata; stack trace içermez. <see cref="Code"/> kararlıdır ve UI'da kaynak anahtarına eşlenir.</summary>
+public sealed record IpcError(string Code, string Message);

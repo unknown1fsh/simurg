@@ -1,0 +1,167 @@
+using System.Reflection;
+using SsayCare.Core;
+using SsayCare.Core.Actions;
+using SsayCare.Core.Changes;
+using SsayCare.Core.Compatibility;
+using SsayCare.Core.Exceptions;
+using SsayCare.Core.Ports;
+using SsayCare.Core.Primitives;
+using SsayCare.Core.Safety;
+using SsayCare.Engine.Execution;
+using SsayCare.Engine.Ipc;
+using SsayCare.Ipc.Protocol;
+
+namespace SsayCare.Engine.Commands;
+
+/// <summary>
+/// Komut whitelist'inin tek uygulayıcısı. Karar, yetkilendirme ve risk değerlendirmesi burada (Engine'de) yapılır.
+/// </summary>
+internal sealed class CommandDispatcher(
+    IActionCatalog catalog,
+    AnalysisCache analyses,
+    IChangeJournal journal,
+    IRestorePointService restorePoints,
+    IOsInfoProvider os,
+    ICallerScopedFactory scoped)
+{
+    private static readonly string EngineVersion = typeof(CommandDispatcher).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
+
+    public async Task<IpcResult> DispatchAsync(CallerContext caller, IpcCommand command, IProgress<ActionProgress> progress, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(caller);
+        ArgumentNullException.ThrowIfNull(command);
+        return command switch
+        {
+            HelloCommand => new HelloResult(AppInfo.IpcProtocolVersion, EngineVersion, caller.Identity.UserName, caller.Identity.IsAdministrator),
+            GetEngineStatusCommand => new EngineStatusResult(EngineVersion, catalog.Actions.Count, (await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)).Count),
+            GetRestorePointStatusCommand => new RestorePointStatusResult(await restorePoints.GetStatusAsync(ct).ConfigureAwait(false)),
+            ListChangesetsCommand list => new ChangesetListResult(await VisibleAsync(caller, journal.ListChangesetsAsync(Math.Clamp(list.Limit, 1, 500), ct)).ConfigureAwait(false)),
+            ListInterruptedCommand => new ChangesetListResult(await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)),
+            AnalyzeCommand analyze => await AnalyzeAsync(caller, analyze, progress, ct).ConfigureAwait(false),
+            PreviewCommand preview => await PreviewAsync(caller, preview, ct).ConfigureAwait(false),
+            ApplyCommand apply => await ApplyAsync(caller, apply, progress, ct).ConfigureAwait(false),
+            RollbackCommand rollback => await RollbackAsync(caller, rollback, progress, ct).ConfigureAwait(false),
+            _ => throw new ActionNotFoundException(command.GetType().Name),
+        };
+    }
+
+    private async Task<IpcResult> AnalyzeAsync(CallerContext caller, AnalyzeCommand command, IProgress<ActionProgress> progress, CancellationToken ct)
+    {
+        var action = catalog.Find(command.Action) ?? throw new ActionNotFoundException(command.Action.ToString());
+        Authorize(action.Descriptor, caller);
+
+        var compatibility = action.Descriptor.Compatibility.Evaluate(os.GetOsInfo());
+        if (compatibility != CompatibilityStatus.Supported)
+        {
+            throw new UnauthorizedActionException(action.Descriptor.Id.ToString(), $"not supported on this system ({compatibility})");
+        }
+
+        var context = scoped.CreateAnalysisContext(caller);
+        var result = await ScopeExecutor.RunAsync(action.Descriptor.Scope, caller, () => action.AnalyzeAsync(context, progress, ct)).ConfigureAwait(false);
+        if (result.Action != action.Descriptor.Id)
+        {
+            throw new InvalidOperationException($"Action '{action.Descriptor.Id}' returned an analysis for '{result.Action}'.");
+        }
+
+        analyses.Store(caller.Identity.Sid, action, result);
+        return new AnalyzeResult(result);
+    }
+
+    private async Task<IpcResult> PreviewAsync(CallerContext caller, PreviewCommand command, CancellationToken ct)
+    {
+        var entry = analyses.Get(command.Analysis, caller.Identity.Sid) ?? throw new AnalysisExpiredException(command.Analysis.ToString());
+        var plan = ApplyPlan.Create(entry.Action.Descriptor, entry.Result, command.Selection.ToList(), default, new ApplyOptions(AcknowledgeIrreversible: true));
+        return new PreviewCommandResult(await entry.Action.PreviewAsync(entry.Result, plan.Selection, ct).ConfigureAwait(false));
+    }
+
+    private async Task<IpcResult> ApplyAsync(CallerContext caller, ApplyCommand command, IProgress<ActionProgress> progress, CancellationToken ct)
+    {
+        var entry = analyses.Get(command.Analysis, caller.Identity.Sid) ?? throw new AnalysisExpiredException(command.Analysis.ToString());
+        var descriptor = entry.Action.Descriptor;
+        Authorize(descriptor, caller);
+
+        // Plan, changeset açılmadan önce doğrulanır: geçersiz istek journal'da boş changeset bırakmaz.
+        _ = ApplyPlan.Create(descriptor, entry.Result, command.Selection.ToList(), default, command.Options);
+        if (analyses.Take(command.Analysis, caller.Identity.Sid) is null)
+        {
+            throw new AnalysisExpiredException(command.Analysis.ToString());
+        }
+
+        RestorePointResult? restorePoint = null;
+        if (descriptor.RequiresRestorePoint)
+        {
+            restorePoint = await restorePoints.CreateAsync($"{AppInfo.ProductName}: {descriptor.Id}", ct).ConfigureAwait(false);
+            switch (restorePoint.Outcome)
+            {
+                case RestorePointOutcome.Created:
+                    break;
+                case RestorePointOutcome.SkippedFrequencyLimit when command.Options.ProceedWithoutNewRestorePoint:
+                    break;
+                case RestorePointOutcome.SkippedFrequencyLimit:
+                    throw new RestorePointRequiredException(restorePoint.Point?.CreatedAt);
+                default:
+                    throw new RestorePointException($"Restore point could not be created: {restorePoint.Outcome} {restorePoint.Error}");
+            }
+        }
+
+        var changeset = await journal.BeginChangesetAsync(
+            new ChangesetInfo(descriptor.Id, entry.Result.Id, descriptor.Scope, caller.Identity.Sid), ct).ConfigureAwait(false);
+
+        if (restorePoint is { Outcome: RestorePointOutcome.Created, Point: { } point })
+        {
+            await using var info = await journal.PrepareAsync(changeset, new RestorePointCreated(point.SequenceNumber, point.Description), ct).ConfigureAwait(false);
+            await info.CommitAsync(ct).ConfigureAwait(false);
+        }
+
+        var plan = ApplyPlan.Create(descriptor, entry.Result, command.Selection.ToList(), changeset, command.Options);
+        try
+        {
+            var result = await ScopeExecutor.RunAsync(descriptor.Scope, caller, () => entry.Action.ApplyAsync(plan, journal, progress, ct)).ConfigureAwait(false);
+            var outcome = result.Items.Any(static i => i.Status == ItemStatus.Failed) ? ChangesetOutcome.CompletedWithErrors : ChangesetOutcome.Completed;
+            await journal.CompleteChangesetAsync(changeset, outcome, CancellationToken.None).ConfigureAwait(false);
+            return new ApplyCommandResult(result, restorePoint);
+        }
+        catch (OperationCanceledException)
+        {
+            await journal.CompleteChangesetAsync(changeset, ChangesetOutcome.Cancelled, CancellationToken.None).ConfigureAwait(false);
+            throw;
+        }
+        catch
+        {
+            await journal.CompleteChangesetAsync(changeset, ChangesetOutcome.Failed, CancellationToken.None).ConfigureAwait(false);
+            throw;
+        }
+    }
+
+    private async Task<IpcResult> RollbackAsync(CallerContext caller, RollbackCommand command, IProgress<ActionProgress> progress, CancellationToken ct)
+    {
+        var summary = await journal.GetChangesetAsync(command.Changeset, ct).ConfigureAwait(false)
+                      ?? throw new JournalException($"Changeset {command.Changeset} does not exist.");
+
+        var isOwner = string.Equals(summary.InitiatedBySid, caller.Identity.Sid, StringComparison.OrdinalIgnoreCase);
+        if ((!isOwner || summary.Scope == ActionScope.Machine) && !caller.Identity.IsAdministrator)
+        {
+            throw new UnauthorizedActionException(summary.Action.ToString(), "rollback requires the owner (or an administrator for machine-wide changes)");
+        }
+
+        var service = scoped.CreateRollbackService(caller);
+        var result = await ScopeExecutor.RunAsync(summary.Scope, caller, () => service.RollbackAsync(command.Changeset, progress, ct)).ConfigureAwait(false);
+        return new RollbackCommandResult(result);
+    }
+
+    private static void Authorize(ActionDescriptor descriptor, CallerContext caller)
+    {
+        if (descriptor.Scope == ActionScope.Machine && !caller.Identity.IsAdministrator)
+        {
+            throw new UnauthorizedActionException(descriptor.Id.ToString(), "machine-wide actions require an administrator account");
+        }
+    }
+
+    private static async Task<IReadOnlyList<ChangesetSummary>> VisibleAsync(CallerContext caller, Task<IReadOnlyList<ChangesetSummary>> query)
+    {
+        var all = await query.ConfigureAwait(false);
+        return caller.Identity.IsAdministrator
+            ? all
+            : all.Where(s => string.Equals(s.InitiatedBySid, caller.Identity.Sid, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+}

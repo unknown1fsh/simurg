@@ -8,7 +8,6 @@
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
     <PackageReference Include="Serilog.Extensions.Hosting" />
     <PackageReference Include="Serilog.Sinks.File" />
-    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
     <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
     <ProjectReference Include="../SsayCare.Platform/SsayCare.Platform.csproj" />
     <ProjectReference Include="../SsayCare.Safety/SsayCare.Safety.csproj" />

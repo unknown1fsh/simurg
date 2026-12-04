@@ -56,5 +56,11 @@ public sealed class AnalysisExpiredException(string analysisId)
 public sealed class QuarantineException(string message, Exception? inner = null)
     : SsayCareException("quarantine.error", message, inner);
 
+public sealed class RestorePointRequiredException(DateTimeOffset? latestRestorePoint)
+    : SsayCareException("restore-point.skipped", $"Windows did not create a new restore point (frequency limit). Latest: {latestRestorePoint:O}.")
+{
+    public DateTimeOffset? LatestRestorePoint { get; } = latestRestorePoint;
+}
+
 public sealed class RestorePointException(string message, Exception? inner = null)
     : SsayCareException("restore-point.error", message, inner);

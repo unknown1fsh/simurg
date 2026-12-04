@@ -1,6 +1,91 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Hosting.WindowsServices;
+using Serilog;
+using SsayCare.Core;
+using SsayCare.Core.Actions;
+using SsayCare.Core.Changes;
+using SsayCare.Core.Ports;
+using SsayCare.Core.Safety;
+using SsayCare.Engine.Commands;
+using SsayCare.Engine.Hosting;
+using SsayCare.Engine.Ipc;
+using SsayCare.Platform;
+using SsayCare.Platform.FileSystem;
+using SsayCare.Platform.Os;
+using SsayCare.Platform.Registry;
+using SsayCare.Platform.RestorePoints;
+using SsayCare.Platform.Security;
+using SsayCare.Safety.Journal;
+using SsayCare.Safety.Quarantine;
+
 namespace SsayCare.Engine;
 
 internal static class Program
 {
-    private static int Main() => 0;
+    public const string ServiceName = "SsayCareEngine";
+
+    private static async Task<int> Main(string[] args)
+    {
+        var builder = Host.CreateApplicationBuilder(args);
+        var runningAsService = WindowsServiceHelpers.IsWindowsService();
+
+        builder.Services.AddWindowsService(o => o.ServiceName = ServiceName);
+        builder.Services.AddSerilog(lc => lc
+            .MinimumLevel.Information()
+            .WriteTo.File(
+                Path.Combine(runningAsService ? KnownPaths.EngineLogs : Path.Combine(AppContext.BaseDirectory, "logs"), "engine-.log"),
+                rollingInterval: RollingInterval.Day,
+                retainedFileCountLimit: 14,
+                formatProvider: System.Globalization.CultureInfo.InvariantCulture));
+
+        var dataRoot = runningAsService ? KnownPaths.EngineDataRoot : Path.Combine(AppContext.BaseDirectory, "dev-data");
+
+        builder.Services.AddSingleton<IClock, SystemClock>();
+        builder.Services.AddSingleton<IOsInfoProvider>(_ => new OsInfoProvider(new WindowsRegistry()));
+        builder.Services.AddSingleton<IRestorePointService>(_ => new RestorePointService(new WindowsRegistry()));
+        builder.Services.AddSingleton<ISecureFileOps, SecureFileOps>();
+        builder.Services.AddSingleton<IChangeJournal>(sp =>
+            SqliteChangeJournal.OpenAsync(Path.Combine(dataRoot, "journal.db"), sp.GetRequiredService<IClock>(), CancellationToken.None).GetAwaiter().GetResult());
+        builder.Services.AddSingleton(sp => new QuarantineStore(
+            sp.GetRequiredService<ISecureFileOps>(),
+            new QuarantineOptions(Path.Combine(dataRoot, "Quarantine"), KnownPaths.VolumeQuarantineFolderName, TimeSpan.FromDays(7), ApplyAccessControl: runningAsService),
+            sp.GetRequiredService<IClock>()));
+        builder.Services.AddSingleton<IQuarantine>(sp => sp.GetRequiredService<QuarantineStore>());
+
+        // Faz 0: eylem kataloğu boş. Modüller Faz 1'den itibaren IMaintenanceAction olarak kaydedilir.
+        builder.Services.AddSingleton<IActionCatalog>(sp => new ActionCatalog(sp.GetServices<IMaintenanceAction>()));
+        builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
+        builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
+        builder.Services.AddSingleton<CommandDispatcher>();
+        builder.Services.AddSingleton<IAuthenticodeVerifier, AuthenticodeVerifier>();
+        builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
+#if DEBUG
+            new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),
+#else
+            new ClientSignaturePolicy(RequireSignedClient: true, new HashSet<string>(StringComparer.OrdinalIgnoreCase)), // Faz 5: yayıncı parmak izi
+#endif
+            sp.GetRequiredService<IAuthenticodeVerifier>()));
+        builder.Services.AddSingleton(new PipeServerOptions(
+            AppInfo.EnginePipeName,
+            runningAsService ? PipeSecurityFactory.CreateEngineSecurity : PipeSecurityFactory.CreateCurrentUserSecurity));
+        builder.Services.AddSingleton<PipeServer>();
+        builder.Services.AddHostedService<EngineHostedService>();
+
+        try
+        {
+            await builder.Build().RunAsync().ConfigureAwait(false);
+            return 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Pipe adı başka bir süreç tarafından tutuluyorsa (squatting) Engine bilinçli olarak başlamaz.
+            Log.Fatal(ex, "Engine failed to start");
+            return 1;
+        }
+        finally
+        {
+            await Log.CloseAndFlushAsync().ConfigureAwait(false);
+        }
+    }
 }
