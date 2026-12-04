@@ -406,7 +406,7 @@
     <value>Quick clean</value>
   </data>
   <data name="fab.game-mode" xml:space="preserve">
-    <value>Game mode (coming soon)</value>
+    <value>Game mode</value>
   </data>
   <data name="fab.status" xml:space="preserve">
     <value>Status</value>
@@ -822,5 +822,26 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   </data>
   <data name="service-start.Disabled" xml:space="preserve">
     <value>Disabled</value>
+  </data>
+  <data name="fab.game-mode-on" xml:space="preserve">
+    <value>Game mode: on</value>
+  </data>
+  <data name="tray.game-mode" xml:space="preserve">
+    <value>Game mode</value>
+  </data>
+  <data name="gamemode.enabled" xml:space="preserve">
+    <value>Game mode is on: the high-performance power plan is active. Your previous plan comes back when you turn it off.</value>
+  </data>
+  <data name="gamemode.enabled-battery" xml:space="preserve">
+    <value>Game mode is on, but this PC is on battery: the high-performance plan drains the battery faster.</value>
+  </data>
+  <data name="gamemode.disabled" xml:space="preserve">
+    <value>Game mode is off: your previous power plan is active again.</value>
+  </data>
+  <data name="gamemode.unavailable" xml:space="preserve">
+    <value>Game mode is not available: Windows offers no high-performance power plan on this PC.</value>
+  </data>
+  <data name="gamemode.restore-failed" xml:space="preserve">
+    <value>Game mode is off, but your previous power plan could not be restored. Choose a plan in Windows Settings &gt; Power.</value>
   </data>
 </root>

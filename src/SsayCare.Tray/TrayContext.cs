@@ -1,4 +1,5 @@
 using SsayCare.Client;
+using SsayCare.Client.GameMode;
 using SsayCare.Client.Settings;
 using SsayCare.Localization;
 using SsayCare.Tray.FloatingButton;
@@ -15,6 +16,7 @@ internal sealed class TrayContext : ApplicationContext
     private readonly EngineGateway _engine;
     private readonly TrayIcon _tray;
     private readonly FabWindow _fab;
+    private readonly GameModeService _gameMode;
     private string _language;
     private bool _exiting;
 
@@ -24,9 +26,11 @@ internal sealed class TrayContext : ApplicationContext
         _language = settings.Current.Language;
         _engine = new EngineGateway();
         QuickCleanService? quickClean = null;
-        _tray = new TrayIcon(settings, new TrayActions(OpenMain, () => quickClean!.RunAsync(), Exit));
+        _tray = new TrayIcon(settings, new TrayActions(OpenMain, () => quickClean!.RunAsync(), () => _gameMode, Exit));
         quickClean = new QuickCleanService(_engine, _tray);
-        _fab = new FabWindow(settings, _engine, quickClean, new SystemSnapshot(), _tray, new FabActions(OpenMain, OpenSettings));
+        _gameMode = new GameModeService(settings, new WindowsPowerSchemes(), _tray);
+        _gameMode.RecoverAfterUnexpectedExit();
+        _fab = new FabWindow(settings, _engine, quickClean, _gameMode, new SystemSnapshot(), _tray, new FabActions(OpenMain, OpenSettings));
 
         settings.WatchForExternalChanges();
         settings.Changed += OnSettingsChanged;
@@ -65,6 +69,7 @@ internal sealed class TrayContext : ApplicationContext
         }
 
         _exiting = true;
+        _gameMode.Deactivate();
         UiProcesses.TrySignal(UiProcesses.ExitSignal);
         _fab.Close();
         _tray.Dispose();

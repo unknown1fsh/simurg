@@ -406,7 +406,7 @@
     <value>Hızlı temizlik</value>
   </data>
   <data name="fab.game-mode" xml:space="preserve">
-    <value>Oyun modu (yakında)</value>
+    <value>Oyun modu</value>
   </data>
   <data name="fab.status" xml:space="preserve">
     <value>Durum</value>
@@ -822,5 +822,26 @@ Komutlar:
   </data>
   <data name="service-start.Disabled" xml:space="preserve">
     <value>Devre dışı</value>
+  </data>
+  <data name="fab.game-mode-on" xml:space="preserve">
+    <value>Oyun modu: açık</value>
+  </data>
+  <data name="tray.game-mode" xml:space="preserve">
+    <value>Oyun modu</value>
+  </data>
+  <data name="gamemode.enabled" xml:space="preserve">
+    <value>Oyun modu açık: yüksek performans güç planı etkin. Kapattığınızda önceki planınız geri gelir.</value>
+  </data>
+  <data name="gamemode.enabled-battery" xml:space="preserve">
+    <value>Oyun modu açık, ancak bilgisayar pilde: yüksek performans planı pili daha hızlı tüketir.</value>
+  </data>
+  <data name="gamemode.disabled" xml:space="preserve">
+    <value>Oyun modu kapalı: önceki güç planınız yeniden etkin.</value>
+  </data>
+  <data name="gamemode.unavailable" xml:space="preserve">
+    <value>Oyun modu kullanılamıyor: Windows bu bilgisayarda yüksek performans güç planı sunmuyor.</value>
+  </data>
+  <data name="gamemode.restore-failed" xml:space="preserve">
+    <value>Oyun modu kapalı, ancak önceki güç planınız geri yüklenemedi. Windows Ayarları &gt; Güç bölümünden bir plan seçin.</value>
   </data>
 </root>

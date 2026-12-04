@@ -130,7 +130,7 @@ settings.fab.hotkey	Show/hide shortcut: Ctrl+Alt+S	Göster/gizle kısayolu: Ctrl
 settings.startup	Start with Windows	Windows ile başlat
 fab.name	SSAY Care quick actions	SSAY Care hızlı işlemler
 fab.quick-clean	Quick clean	Hızlı temizlik
-fab.game-mode	Game mode (coming soon)	Oyun modu (yakında)
+fab.game-mode	Game mode	Oyun modu
 fab.status	Status	Durum
 fab.open	Open SSAY Care	SSAY Care'i aç
 fab.hide	Hide for this session	Bu oturum için gizle
@@ -265,3 +265,10 @@ service-start.Automatic	Automatic	Otomatik
 service-start.AutomaticDelayed	Automatic (delayed)	Otomatik (gecikmeli)
 service-start.Manual	Manual	El ile
 service-start.Disabled	Disabled	Devre dışı
+fab.game-mode-on	Game mode: on	Oyun modu: açık
+tray.game-mode	Game mode	Oyun modu
+gamemode.enabled	Game mode is on: the high-performance power plan is active. Your previous plan comes back when you turn it off.	Oyun modu açık: yüksek performans güç planı etkin. Kapattığınızda önceki planınız geri gelir.
+gamemode.enabled-battery	Game mode is on, but this PC is on battery: the high-performance plan drains the battery faster.	Oyun modu açık, ancak bilgisayar pilde: yüksek performans planı pili daha hızlı tüketir.
+gamemode.disabled	Game mode is off: your previous power plan is active again.	Oyun modu kapalı: önceki güç planınız yeniden etkin.
+gamemode.unavailable	Game mode is not available: Windows offers no high-performance power plan on this PC.	Oyun modu kullanılamıyor: Windows bu bilgisayarda yüksek performans güç planı sunmuyor.
+gamemode.restore-failed	Game mode is off, but your previous power plan could not be restored. Choose a plan in Windows Settings > Power.	Oyun modu kapalı, ancak önceki güç planınız geri yüklenemedi. Windows Ayarları > Güç bölümünden bir plan seçin.

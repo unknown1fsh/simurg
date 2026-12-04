@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using SsayCare.Client;
+using SsayCare.Client.GameMode;
 using SsayCare.Client.Settings;
 using SsayCare.Localization;
 using SsayCare.Tray.Interop;
@@ -8,7 +9,7 @@ using SsayCare.Tray.Interop;
 namespace SsayCare.Tray;
 
 /// <summary>Tray menüsünün dışarıya açtığı eylemler.</summary>
-internal sealed record TrayActions(Action OpenMain, Func<Task> QuickClean, Action Exit);
+internal sealed record TrayActions(Action OpenMain, Func<Task> QuickClean, Func<GameModeService?> GameMode, Action Exit);
 
 /// <summary>
 /// Bildirim alanı simgesi: ana pencere, hızlı temizlik, yüzen buton aç/kapa, çıkış. Yüzen butonun tüm eylemleri burada da
@@ -83,9 +84,15 @@ internal sealed class TrayIcon : IUserNotifier, IDisposable
         };
         _fabItem = fabItem;
 
+        // Oyun Modu durumu her menü açılışında servisten okunur; tıklama yalnızca servisi tetikler.
+        var gameModeItem = new ToolStripMenuItem(Loc.Get("tray.game-mode"));
+        gameModeItem.Click += (_, _) => _actions.GameMode()?.Toggle();
+
         var menu = new ContextMenuStrip();
+        menu.Opening += (_, _) => gameModeItem.Checked = _actions.GameMode()?.IsActive == true;
         menu.Items.Add(Loc.Get("tray.open"), null, (_, _) => _actions.OpenMain());
         menu.Items.Add(Loc.Get("tray.quick-clean"), null, async (_, _) => await _actions.QuickClean());
+        menu.Items.Add(gameModeItem);
         menu.Items.Add(fabItem);
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(Loc.Get("tray.exit"), null, (_, _) => _actions.Exit());

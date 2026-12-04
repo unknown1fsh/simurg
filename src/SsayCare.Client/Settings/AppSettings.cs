@@ -23,6 +23,16 @@ public sealed record AppSettings
     public bool StartWithWindows { get; init; }
 
     public FloatingButtonSettings FloatingButton { get; init; } = new();
+
+    public GameModeSettings GameMode { get; init; } = new();
+}
+
+/// <summary>Oyun Modu çökme kurtarma durumu: açıkken önceki güç planı burada tutulur.</summary>
+public sealed record GameModeSettings
+{
+    public bool Active { get; init; }
+
+    public Guid? PreviousScheme { get; init; }
 }
 
 public sealed record FloatingButtonSettings

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Drawing;
 using SsayCare.Client;
+using SsayCare.Client.GameMode;
 using SsayCare.Localization;
 using SsayCare.Tray.Interop;
 using UiTimer = System.Windows.Forms.Timer;
@@ -8,7 +9,7 @@ using UiTimer = System.Windows.Forms.Timer;
 namespace SsayCare.Tray.FloatingButton;
 
 /// <summary>
-/// Yüzen butonun hızlı eylem menüsü: Hızlı Temizlik, Oyun Modu (Faz 2), anlık durum kartı, ana pencereyi aç.
+/// Yüzen butonun hızlı eylem menüsü: Hızlı Temizlik, Oyun Modu (güç planı), anlık durum kartı, ana pencereyi aç.
 /// Standart WinForms denetimleri kullanılır: klavye (Tab/Enter/Esc) ve Ekran Okuyucu desteği hazır gelir. Bunun için menü
 /// açılınca odak alır, odak kaybında kapanır (ADR-0017). Durum kartı yalnızca menü açıkken 2 sn'de bir örneklenir.
 /// </summary>
@@ -17,19 +18,22 @@ internal sealed class QuickMenuForm : Form
     private const int ContentWidth = 224;
 
     private readonly QuickCleanService _quickClean;
+    private readonly GameModeService _gameMode;
     private readonly SystemSnapshot _snapshot;
     private readonly FabPalette _palette;
     private readonly UiTimer _statusTimer = new() { Interval = 2000 };
     private readonly Button _quickCleanButton;
+    private readonly Button _gameModeButton;
     private readonly Label _result;
     private readonly Label _cpu;
     private readonly Label _memory;
     private readonly Label _disk;
 
-    public QuickMenuForm(FabPalette palette, QuickCleanService quickClean, SystemSnapshot snapshot, Action openMain)
+    public QuickMenuForm(FabPalette palette, QuickCleanService quickClean, GameModeService gameMode, SystemSnapshot snapshot, Action openMain)
     {
         _palette = palette;
         _quickClean = quickClean;
+        _gameMode = gameMode;
         _snapshot = snapshot;
 
         AutoScaleDimensions = new SizeF(96F, 96F);
@@ -50,8 +54,8 @@ internal sealed class QuickMenuForm : Form
 
         _quickCleanButton = CreateButton(Loc.Get("fab.quick-clean"), primary: true);
         _quickCleanButton.Click += async (_, _) => await _quickClean.RunAsync();
-        var gameMode = CreateButton(Loc.Get("fab.game-mode"), primary: false);
-        gameMode.Enabled = false;
+        _gameModeButton = CreateButton(string.Empty, primary: false);
+        _gameModeButton.Click += (_, _) => _gameMode.Toggle();
         _result = CreateLabel(palette.OpaqueSecondaryForeground);
         var open = CreateButton(Loc.Get("fab.open"), primary: false);
         open.Click += (_, _) => openMain();
@@ -75,12 +79,14 @@ internal sealed class QuickMenuForm : Form
         }
 
         var stack = CreateStack();
-        stack.Controls.AddRange([_quickCleanButton, gameMode, _result, card, open]);
+        stack.Controls.AddRange([_quickCleanButton, _gameModeButton, _result, card, open]);
         Controls.Add(stack);
 
         _statusTimer.Tick += (_, _) => SampleStatus();
         _quickClean.PropertyChanged += OnQuickCleanChanged;
+        _gameMode.PropertyChanged += OnGameModeChanged;
         UpdateQuickClean();
+        UpdateGameMode();
         SampleStatus();
     }
 
@@ -129,6 +135,7 @@ internal sealed class QuickMenuForm : Form
         if (disposing)
         {
             _quickClean.PropertyChanged -= OnQuickCleanChanged;
+            _gameMode.PropertyChanged -= OnGameModeChanged;
             _statusTimer.Dispose();
         }
 
@@ -136,6 +143,14 @@ internal sealed class QuickMenuForm : Form
     }
 
     private void OnQuickCleanChanged(object? sender, PropertyChangedEventArgs e) => UpdateQuickClean();
+
+    private void OnGameModeChanged(object? sender, PropertyChangedEventArgs e) => UpdateGameMode();
+
+    private void UpdateGameMode()
+    {
+        _gameModeButton.Text = Loc.Get(_gameMode.IsActive ? "fab.game-mode-on" : "fab.game-mode");
+        _gameModeButton.AccessibleName = _gameModeButton.Text;
+    }
 
     private void UpdateQuickClean()
     {

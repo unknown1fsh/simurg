@@ -3,6 +3,7 @@ using System.Drawing;
 using Microsoft.Win32;
 using SsayCare.Client;
 using SsayCare.Client.FloatingButton;
+using SsayCare.Client.GameMode;
 using SsayCare.Client.Settings;
 using SsayCare.Localization;
 using SsayCare.Tray.Interop;
@@ -31,6 +32,7 @@ internal sealed class FabWindow : Form
     private readonly ISettingsStore _settings;
     private readonly IEngineGateway _engine;
     private readonly QuickCleanService _quickClean;
+    private readonly GameModeService _gameMode;
     private readonly SystemSnapshot _snapshot;
     private readonly IUserNotifier _notifier;
     private readonly FabActions _actions;
@@ -58,11 +60,12 @@ internal sealed class FabWindow : Form
     private QuickMenuForm? _menu;
     private DateTime _menuClosedAt;
 
-    public FabWindow(ISettingsStore settings, IEngineGateway engine, QuickCleanService quickClean, SystemSnapshot snapshot, IUserNotifier notifier, FabActions actions)
+    public FabWindow(ISettingsStore settings, IEngineGateway engine, QuickCleanService quickClean, GameModeService gameMode, SystemSnapshot snapshot, IUserNotifier notifier, FabActions actions)
     {
         _settings = settings;
         _engine = engine;
         _quickClean = quickClean;
+        _gameMode = gameMode;
         _snapshot = snapshot;
         _notifier = notifier;
         _actions = actions;
@@ -430,7 +433,7 @@ internal sealed class FabWindow : Form
             return;
         }
 
-        var menu = new QuickMenuForm(_palette, _quickClean, _snapshot, () =>
+        var menu = new QuickMenuForm(_palette, _quickClean, _gameMode, _snapshot, () =>
         {
             CloseMenu();
             _actions.OpenMain();
