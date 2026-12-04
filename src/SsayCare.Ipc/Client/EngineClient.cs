@@ -23,8 +23,12 @@ public sealed class EngineClient : IAsyncDisposable
     private readonly ConcurrentDictionary<Guid, PendingCall> _pending = new();
     private readonly CancellationTokenSource _shutdown = new();
     private Task? _readLoop;
+    private volatile bool _closed;
 
     private EngineClient(NamedPipeClientStream pipe) => _pipe = pipe;
+
+    /// <summary>Okuma döngüsü bittiyse false; uzun ömürlü istemciler (UI) bu durumda yeniden bağlanır.</summary>
+    public bool IsConnected => !_closed;
 
     /// <summary>Sunucu süreci doğrulayıcısı (PID → beklenen servis). Testlerde gevşetilebilir.</summary>
     public delegate bool ServerVerifier(NamedPipeClientStream pipe);
@@ -73,6 +77,14 @@ public sealed class EngineClient : IAsyncDisposable
         var id = Guid.NewGuid();
         var call = new PendingCall(progress);
         _pending[id] = call;
+
+        // Okuma döngüsü bitmişse finally bloğu bu çağrıyı görmemiş olabilir; askıda kalmasın.
+        if (_closed)
+        {
+            _pending.TryRemove(id, out _);
+            throw Disconnected();
+        }
+
         try
         {
             var bytes = IpcJsonContext.Serialize(new RequestMessage(id, command));
@@ -114,9 +126,9 @@ public sealed class EngineClient : IAsyncDisposable
             {
                 await _readLoop.ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is OperationCanceledException or IOException or ObjectDisposedException)
+            catch (Exception ex) when (ex is OperationCanceledException or IOException or ObjectDisposedException or IpcProtocolException)
             {
-                // Kapanış sırasında beklenen.
+                // Kapanış sırasında beklenen; protokol ihlali çağrılara zaten ipc.disconnected olarak iletildi.
             }
         }
 
@@ -149,12 +161,15 @@ public sealed class EngineClient : IAsyncDisposable
         }
         finally
         {
+            _closed = true;
             foreach (var call in _pending.Values)
             {
-                call.Completion.TrySetException(new EngineCommandException("ipc.disconnected", "Engine connection closed."));
+                call.Completion.TrySetException(Disconnected());
             }
         }
     }
+
+    private static EngineCommandException Disconnected() => new("ipc.disconnected", "Engine connection closed.");
 
     private sealed class PendingCall(IProgress<ActionProgress>? progress)
     {
