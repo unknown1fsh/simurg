@@ -33,7 +33,7 @@ internal sealed class CommandDispatcher(
         return command switch
         {
             HelloCommand => new HelloResult(AppInfo.IpcProtocolVersion, EngineVersion, caller.Identity.UserName, caller.Identity.IsAdministrator),
-            GetEngineStatusCommand => new EngineStatusResult(EngineVersion, catalog.Actions.Count, (await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)).Count),
+            GetEngineStatusCommand => new EngineStatusResult(EngineVersion, catalog.Providers.Count, (await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)).Count),
             GetRestorePointStatusCommand => new RestorePointStatusResult(await restorePoints.GetStatusAsync(ct).ConfigureAwait(false)),
             ListChangesetsCommand list => new ChangesetListResult(await VisibleAsync(caller, journal.ListChangesetsAsync(Math.Clamp(list.Limit, 1, 500), ct)).ConfigureAwait(false)),
             ListInterruptedCommand => new ChangesetListResult(await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)),
@@ -41,23 +41,27 @@ internal sealed class CommandDispatcher(
             PreviewCommand preview => await PreviewAsync(caller, preview, ct).ConfigureAwait(false),
             ApplyCommand apply => await ApplyAsync(caller, apply, progress, ct).ConfigureAwait(false),
             RollbackCommand rollback => await RollbackAsync(caller, rollback, progress, ct).ConfigureAwait(false),
+            GetCatalogCommand => Catalog(),
             _ => throw new ActionNotFoundException(command.GetType().Name),
         };
     }
 
     private async Task<IpcResult> AnalyzeAsync(CallerContext caller, AnalyzeCommand command, IProgress<ActionProgress> progress, CancellationToken ct)
     {
-        var action = catalog.Find(command.Action) ?? throw new ActionNotFoundException(command.Action.ToString());
-        Authorize(action.Descriptor, caller);
+        var provider = catalog.Find(command.Action) ?? throw new ActionNotFoundException(command.Action.ToString());
+        var descriptor = provider.Descriptor;
+        Authorize(descriptor, caller);
 
-        var compatibility = action.Descriptor.Compatibility.Evaluate(os.GetOsInfo());
+        var compatibility = descriptor.Compatibility.Evaluate(os.GetOsInfo());
         if (compatibility != CompatibilityStatus.Supported)
         {
-            throw new UnauthorizedActionException(action.Descriptor.Id.ToString(), $"not supported on this system ({compatibility})");
+            throw new UnauthorizedActionException(descriptor.Id.ToString(), $"not supported on this system ({compatibility})");
         }
 
+        // Her analiz kendi eylem örneğini alır; aynı örnek (ve topladığı dosya listesi) yalnızca bu analizin Apply'ında kullanılır.
+        var action = provider.Create(scoped.CreateEnvironment(caller, descriptor.Scope));
         var context = scoped.CreateAnalysisContext(caller);
-        var result = await ScopeExecutor.RunAsync(action.Descriptor.Scope, caller, () => action.AnalyzeAsync(context, progress, ct)).ConfigureAwait(false);
+        var result = await ScopeExecutor.RunAnalysisAsync(descriptor.Scope, caller, () => action.AnalyzeAsync(context, progress, ct)).ConfigureAwait(false);
         if (result.Action != action.Descriptor.Id)
         {
             throw new InvalidOperationException($"Action '{action.Descriptor.Id}' returned an analysis for '{result.Action}'.");
@@ -116,7 +120,7 @@ internal sealed class CommandDispatcher(
         var plan = ApplyPlan.Create(descriptor, entry.Result, command.Selection.ToList(), changeset, command.Options);
         try
         {
-            var result = await ScopeExecutor.RunAsync(descriptor.Scope, caller, () => entry.Action.ApplyAsync(plan, journal, progress, ct)).ConfigureAwait(false);
+            var result = await entry.Action.ApplyAsync(plan, journal, progress, ct).ConfigureAwait(false);
             var outcome = result.Items.Any(static i => i.Status == ItemStatus.Failed) ? ChangesetOutcome.CompletedWithErrors : ChangesetOutcome.Completed;
             await journal.CompleteChangesetAsync(changeset, outcome, CancellationToken.None).ConfigureAwait(false);
             return new ApplyCommandResult(result, restorePoint);
@@ -145,8 +149,19 @@ internal sealed class CommandDispatcher(
         }
 
         var service = scoped.CreateRollbackService(caller);
-        var result = await ScopeExecutor.RunAsync(summary.Scope, caller, () => service.RollbackAsync(command.Changeset, progress, ct)).ConfigureAwait(false);
+        var result = await service.RollbackAsync(command.Changeset, progress, ct).ConfigureAwait(false);
         return new RollbackCommandResult(result);
+    }
+
+    private CatalogResult Catalog()
+    {
+        var current = os.GetOsInfo();
+        return new CatalogResult(catalog.Providers
+            .Select(static p => p.Descriptor)
+            .Where(d => d.Compatibility.Evaluate(current) == CompatibilityStatus.Supported)
+            .OrderBy(static d => d.Category)
+            .ThenBy(static d => d.Id.Value, StringComparer.Ordinal)
+            .ToList());
     }
 
     private static void Authorize(ActionDescriptor descriptor, CallerContext caller)

@@ -4,10 +4,12 @@ using SsayCare.Safety.Rollback;
 
 namespace SsayCare.Engine.Commands;
 
-/// <summary>Çağırana özgü bağlam üretir (registry HKU\{SID}, kullanıcının korunan klasörleri).</summary>
+/// <summary>Çağırana özgü bağlam üretir (registry HKU\{SID}, kullanıcının klasörleri ve korunan konumları).</summary>
 internal interface ICallerScopedFactory
 {
     AnalysisContext CreateAnalysisContext(CallerContext caller);
+
+    ActionEnvironment CreateEnvironment(CallerContext caller, ActionScope scope);
 
     RollbackService CreateRollbackService(CallerContext caller);
 }

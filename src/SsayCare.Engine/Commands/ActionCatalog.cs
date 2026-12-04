@@ -5,29 +5,29 @@ namespace SsayCare.Engine.Commands;
 
 internal interface IActionCatalog
 {
-    IReadOnlyCollection<IMaintenanceAction> Actions { get; }
+    IReadOnlyCollection<IActionProvider> Providers { get; }
 
-    IMaintenanceAction? Find(ActionId id);
+    IActionProvider? Find(ActionId id);
 }
 
-/// <summary>Kayıtlı eylemlerin kapalı listesi (whitelist). Faz 0'da boştur; modüller Faz 1'den itibaren eklenir.</summary>
+/// <summary>Kayıtlı eylemlerin kapalı listesi (whitelist). İstemci yalnızca buradaki kimlikleri çağırabilir.</summary>
 internal sealed class ActionCatalog : IActionCatalog
 {
-    private readonly Dictionary<ActionId, IMaintenanceAction> _actions;
+    private readonly Dictionary<ActionId, IActionProvider> _providers;
 
-    public ActionCatalog(IEnumerable<IMaintenanceAction> actions)
+    public ActionCatalog(IEnumerable<IActionProvider> providers)
     {
-        _actions = [];
-        foreach (var action in actions)
+        _providers = [];
+        foreach (var provider in providers)
         {
-            if (!_actions.TryAdd(action.Descriptor.Id, action))
+            if (!_providers.TryAdd(provider.Descriptor.Id, provider))
             {
-                throw new InvalidOperationException($"Duplicate action id '{action.Descriptor.Id}'.");
+                throw new InvalidOperationException($"Duplicate action id '{provider.Descriptor.Id}'.");
             }
         }
     }
 
-    public IReadOnlyCollection<IMaintenanceAction> Actions => _actions.Values;
+    public IReadOnlyCollection<IActionProvider> Providers => _providers.Values;
 
-    public IMaintenanceAction? Find(ActionId id) => _actions.GetValueOrDefault(id);
+    public IActionProvider? Find(ActionId id) => _providers.GetValueOrDefault(id);
 }

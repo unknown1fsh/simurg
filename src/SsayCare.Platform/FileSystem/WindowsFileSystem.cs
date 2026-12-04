@@ -41,6 +41,24 @@ public sealed class WindowsFileSystem : IReadOnlyFileSystem
         return Enumerate(directory);
     }
 
+    public string? ReadSmallTextFile(string path, int maxBytes)
+    {
+        var entry = GetEntry(path);
+        if (entry is null || entry.IsDirectory || entry.IsReparsePoint || entry.IsCloudPlaceholder || entry.Length > maxBytes)
+        {
+            return null;
+        }
+
+        try
+        {
+            return File.ReadAllText(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     private static IEnumerable<FileSystemEntry> Enumerate(string directory)
     {
         IEnumerable<FileSystemInfo> infos;

@@ -6,6 +6,7 @@ namespace SsayCare.Testing;
 public sealed class InMemoryFileSystem : IReadOnlyFileSystem
 {
     private readonly Dictionary<string, FileSystemEntry> _entries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _contents = new(StringComparer.OrdinalIgnoreCase);
 
     public InMemoryFileSystem AddFile(string path, long length, FileAttributes attributes = FileAttributes.Normal, DateTimeOffset? lastWrite = null)
     {
@@ -23,7 +24,24 @@ public sealed class InMemoryFileSystem : IReadOnlyFileSystem
         return this;
     }
 
+    public InMemoryFileSystem AddTextFile(string path, string content)
+    {
+        AddFile(path, content.Length);
+        _contents[path] = content;
+        return this;
+    }
+
+    public InMemoryFileSystem Remove(string path)
+    {
+        _entries.Remove(path);
+        _contents.Remove(path);
+        return this;
+    }
+
     public FileSystemEntry? GetEntry(string path) => _entries.GetValueOrDefault(path.TrimEnd('\\'));
+
+    public string? ReadSmallTextFile(string path, int maxBytes) =>
+        _contents.TryGetValue(path, out var content) && content.Length <= maxBytes ? content : null;
 
     public IEnumerable<FileSystemEntry> EnumerateEntries(string directory)
     {

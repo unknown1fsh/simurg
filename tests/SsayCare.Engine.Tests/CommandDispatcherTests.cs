@@ -226,7 +226,7 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
 
     private CommandDispatcher Dispatcher(params IMaintenanceAction[] actions) =>
         new(
-            new ActionCatalog(actions),
+            new ActionCatalog(actions.Select(static a => new SingletonProvider(a))),
             new AnalysisCache(_clock, TimeSpan.FromMinutes(15)),
             _journal,
             _restorePoints,

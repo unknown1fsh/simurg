@@ -62,6 +62,7 @@ internal sealed class RegistryTweakAction(ActionDescriptor descriptor, InMemoryR
         Task.FromResult(new PreviewResult(
             analysis.Id,
             selection.Select(s => new PreviewItem(s, PreviewOperation.SetRegistryValue, Key + "\\" + s, RiskLevel.Safe)).ToList(),
+            selection.Count,
             Descriptor.RequiresRestorePoint,
             false));
 
@@ -91,13 +92,36 @@ internal sealed class FakeScopedFactory(IChangeJournal journal, InMemoryRegistry
     public AnalysisContext CreateAnalysisContext(CallerContext caller) =>
         new(new InMemoryFileSystem(), registry, TestOs.Win11Pro24H2, clock, caller.Identity);
 
+    public ActionEnvironment CreateEnvironment(CallerContext caller, ActionScope scope) =>
+        new(
+            caller.Identity,
+            new UserFolders(Path.Combine(tempRoot, "profile"), Path.Combine(tempRoot, "profile", "local"), Path.Combine(tempRoot, "profile", "roaming")),
+            new SystemFolders(@"C:\Windows", @"C:\ProgramData"),
+            new InMemoryFileSystem(),
+            Policy(),
+            new RecordingFileOps(),
+            Quarantine(),
+            new FakeProcessQuery(),
+            clock);
+
     public RollbackService CreateRollbackService(CallerContext caller)
     {
-        var policy = new PathPolicy(new ProtectedLocations([], [], @"C:\Windows", [@"C:\Windows\Temp"], []));
-        var quarantine = new QuarantineStore(new SecureFileOps(), new QuarantineOptions(Path.Combine(tempRoot, "q"), ".q", TimeSpan.FromDays(7), false), clock);
-        var reverter = new ChangeReverter(registry, new RegistryWritePolicy(), new RegistryBackupStore(Path.Combine(tempRoot, "cs")), quarantine, policy, new FakeServiceManager(), new FakeScheduledTaskManager());
+        var reverter = new ChangeReverter(registry, new RegistryWritePolicy(), new RegistryBackupStore(Path.Combine(tempRoot, "cs")), Quarantine(), Policy(), new FakeServiceManager(), new FakeScheduledTaskManager());
         return new RollbackService(journal, reverter, NullLogger<RollbackService>.Instance);
     }
+
+    private static PathPolicy Policy() => new(new ProtectedLocations([], [], @"C:\Windows", [@"C:\Windows\Temp"], []));
+
+    private QuarantineStore Quarantine() =>
+        new(new SecureFileOps(), new QuarantineOptions(Path.Combine(tempRoot, "q"), ".q", TimeSpan.FromDays(7), false), clock);
+}
+
+/// <summary>Testlerde hazır bir eylem örneğini katalog sağlayıcısına sarar.</summary>
+internal sealed class SingletonProvider(IMaintenanceAction action) : IActionProvider
+{
+    public ActionDescriptor Descriptor => action.Descriptor;
+
+    public IMaintenanceAction Create(ActionEnvironment environment) => action;
 }
 
 internal static class Callers

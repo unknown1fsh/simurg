@@ -12,7 +12,9 @@ using SsayCare.Engine.Hosting;
 using SsayCare.Engine.Ipc;
 using SsayCare.Platform;
 using SsayCare.Platform.FileSystem;
+using SsayCare.Modules.Cleaning;
 using SsayCare.Platform.Os;
+using SsayCare.Platform.Processes;
 using SsayCare.Platform.Registry;
 using SsayCare.Platform.RestorePoints;
 using SsayCare.Platform.Security;
@@ -45,16 +47,18 @@ internal static class Program
         builder.Services.AddSingleton<IOsInfoProvider>(_ => new OsInfoProvider(new WindowsRegistry()));
         builder.Services.AddSingleton<IRestorePointService>(_ => new RestorePointService(new WindowsRegistry()));
         builder.Services.AddSingleton<ISecureFileOps, SecureFileOps>();
+        builder.Services.AddSingleton(new EngineDataPaths(dataRoot));
+        builder.Services.AddSingleton<IProcessQuery, ProcessQuery>();
         builder.Services.AddSingleton<IChangeJournal>(sp =>
-            SqliteChangeJournal.OpenAsync(Path.Combine(dataRoot, "journal.db"), sp.GetRequiredService<IClock>(), CancellationToken.None).GetAwaiter().GetResult());
+            SqliteChangeJournal.OpenAsync(sp.GetRequiredService<EngineDataPaths>().Journal, sp.GetRequiredService<IClock>(), CancellationToken.None).GetAwaiter().GetResult());
         builder.Services.AddSingleton(sp => new QuarantineStore(
             sp.GetRequiredService<ISecureFileOps>(),
             new QuarantineOptions(Path.Combine(dataRoot, "Quarantine"), KnownPaths.VolumeQuarantineFolderName, TimeSpan.FromDays(7), ApplyAccessControl: runningAsService),
             sp.GetRequiredService<IClock>()));
         builder.Services.AddSingleton<IQuarantine>(sp => sp.GetRequiredService<QuarantineStore>());
 
-        // Faz 0: eylem kataloğu boş. Modüller Faz 1'den itibaren IMaintenanceAction olarak kaydedilir.
-        builder.Services.AddSingleton<IActionCatalog>(sp => new ActionCatalog(sp.GetServices<IMaintenanceAction>()));
+        // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
+        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog(CleaningModule.Providers));
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
         builder.Services.AddSingleton<CommandDispatcher>();

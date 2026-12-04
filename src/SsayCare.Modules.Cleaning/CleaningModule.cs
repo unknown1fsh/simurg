@@ -1,0 +1,36 @@
+using SsayCare.Core.Actions;
+using SsayCare.Modules.Cleaning.Browsers;
+
+namespace SsayCare.Modules.Cleaning;
+
+/// <summary>Temizlik modülünün Engine kataloğuna kaydettiği eylemler.</summary>
+public static class CleaningModule
+{
+    public const string UserTemp = "cleaning.system.user-temp";
+    public const string WindowsTemp = "cleaning.system.windows-temp";
+    public const string ThumbnailCache = "cleaning.system.thumbnail-cache";
+    public const string ShaderCache = "cleaning.system.shader-cache";
+    public const string UserErrorReports = "cleaning.system.user-error-reports";
+    public const string SystemErrorReports = "cleaning.system.error-reports";
+    public const string MemoryDumps = "cleaning.system.memory-dumps";
+    public const string BrowserCache = "cleaning.browser.cache";
+    public const string BrowserHistory = "cleaning.browser.history";
+    public const string BrowserCookies = "cleaning.browser.cookies";
+
+    /// <summary>Hızlı Temizlik (yüzen buton, zamanlayıcı) yalnızca bu Safe ve kullanıcı kapsamlı eylemleri çalıştırır.</summary>
+    public static IReadOnlyList<string> QuickClean { get; } = [UserTemp, ThumbnailCache, ShaderCache, UserErrorReports, BrowserCache];
+
+    public static IReadOnlyList<IActionProvider> Providers { get; } =
+    [
+        new FileCleaningProvider(UserTemp, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.UserTemp(e)),
+        new FileCleaningProvider(WindowsTemp, ActionScope.Machine, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.WindowsTemp(e)),
+        new FileCleaningProvider(ThumbnailCache, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.ThumbnailCache(e)),
+        new FileCleaningProvider(ShaderCache, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.ShaderCache(e)),
+        new FileCleaningProvider(UserErrorReports, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.UserErrorReports(e)),
+        new FileCleaningProvider(SystemErrorReports, ActionScope.Machine, RiskLevel.Safe, CleanupMode.Delete, (e, _) => SystemTargets.SystemErrorReports(e)),
+        new FileCleaningProvider(MemoryDumps, ActionScope.Machine, RiskLevel.Low, CleanupMode.Quarantine, (e, _) => SystemTargets.MemoryDumps(e)),
+        new FileCleaningProvider(BrowserCache, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, BrowserTargets.Cache),
+        new FileCleaningProvider(BrowserHistory, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, BrowserTargets.History),
+        new FileCleaningProvider(BrowserCookies, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, BrowserTargets.Cookies),
+    ];
+}

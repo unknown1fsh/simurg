@@ -37,6 +37,9 @@ public interface IReadOnlyFileSystem
 
     /// <summary>Tek seviye listeler. Erişilemeyen girdiler atlanır.</summary>
     IEnumerable<FileSystemEntry> EnumerateEntries(string directory);
+
+    /// <summary>Küçük bir yapılandırma dosyasını (ör. profiles.ini) okur. Reparse point, bulut yer tutucusu veya sınırı aşan dosya için <c>null</c>.</summary>
+    string? ReadSmallTextFile(string path, int maxBytes);
 }
 
 public interface IReadOnlyRegistry

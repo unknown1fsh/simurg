@@ -46,6 +46,8 @@ public sealed class AnalysisContext
         public FileSystemEntry? GetEntry(string path) => inner.GetEntry(path);
 
         public IEnumerable<FileSystemEntry> EnumerateEntries(string directory) => inner.EnumerateEntries(directory);
+
+        public string? ReadSmallTextFile(string path, int maxBytes) => inner.ReadSmallTextFile(path, maxBytes);
     }
 
     private sealed class ReadOnlyRegistryView(IReadOnlyRegistry inner) : IReadOnlyRegistry
@@ -83,7 +85,13 @@ public enum PreviewOperation
 
 public sealed record PreviewItem(FindingId Finding, PreviewOperation Operation, string Target, RiskLevel Risk);
 
-public sealed record PreviewResult(AnalysisId Analysis, IReadOnlyList<PreviewItem> Items, bool RequiresRestorePoint, bool RequiresReboot);
+/// <param name="TotalItems">Toplam değişiklik sayısı. <paramref name="Items"/> IPC çerçeve sınırı nedeniyle kırpılmış olabilir.</param>
+public sealed record PreviewResult(AnalysisId Analysis, IReadOnlyList<PreviewItem> Items, int TotalItems, bool RequiresRestorePoint, bool RequiresReboot)
+{
+    public const int MaxListedItems = 2000;
+
+    public bool IsTruncated => TotalItems > Items.Count;
+}
 
 public sealed record ApplyOptions(bool AcknowledgeIrreversible = false, bool ProceedWithoutNewRestorePoint = false);
 
