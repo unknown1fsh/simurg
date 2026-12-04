@@ -13,7 +13,7 @@ public sealed class SerializationTests
         ChangeRecord[] records =
         [
             new FileDeleted("C:\\t\\a.tmp", 10),
-            new FileQuarantined("C:\\a", "C:\\q\\a", 5, "AB"),
+            new FileQuarantined("C:\\a", "C:\\q\\a", 5),
             new RegistryValueSet(
                 new RegistryValuePath(new RegistryKeyPath(RegistryRoot.CurrentUser, "Software\\X"), "V"),
                 null,

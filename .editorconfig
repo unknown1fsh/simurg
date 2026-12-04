@@ -30,3 +30,9 @@ dotnet_diagnostic.CA2007.severity = warning
 [tests/**.cs]
 dotnet_diagnostic.CA2007.severity = none
 dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1859.severity = none
+
+# Bu derlemeler yalnızca Engine servis sürecinde yüklenir (SynchronizationContext yok); UI'ın bunlara
+# referans vermesi mimari testiyle engellenir. CA2007, UI sürecine de yüklenen Core ve Ipc'de zorunlu kalır.
+[src/{SsayCare.Safety,SsayCare.Platform,SsayCare.Engine}/**.cs]
+dotnet_diagnostic.CA2007.severity = none

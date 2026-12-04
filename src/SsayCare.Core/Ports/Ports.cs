@@ -121,3 +121,19 @@ public interface ISecureFileOps
     /// <summary>Boş dizini siler.</summary>
     FileOpResult DeleteEmptyDirectory(string path, PathAuthorization authorization);
 }
+
+/// <summary>Servis başlangıç tipi. Değişiklikler yalnızca SCM API ile yapılır (registry ile değil). Windows implementasyonu: Faz 2.</summary>
+public interface IServiceManager
+{
+    Registry.ServiceStartType? GetStartType(string serviceName);
+
+    void SetStartType(string serviceName, Registry.ServiceStartType startType);
+}
+
+/// <summary>Zamanlanmış görev durumu. Windows implementasyonu: Faz 2.</summary>
+public interface IScheduledTaskManager
+{
+    bool? IsEnabled(string taskPath);
+
+    void SetEnabled(string taskPath, bool enabled);
+}

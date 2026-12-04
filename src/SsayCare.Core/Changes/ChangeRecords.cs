@@ -39,7 +39,8 @@ public sealed record FileDeleted(string Path, long Size) : ChangeRecord
     public override string Target => Path;
 }
 
-public sealed record FileQuarantined(string OriginalPath, string QuarantinePath, long Size, string Sha256) : ChangeRecord
+/// <summary>Bütünlük verisi (SHA-256, öznitelikler) taşıma sonrasında karantina manifestine yazılır.</summary>
+public sealed record FileQuarantined(string OriginalPath, string QuarantinePath, long Size) : ChangeRecord
 {
     public override Reversibility Reversibility => Reversibility.ReversibleViaQuarantine;
 

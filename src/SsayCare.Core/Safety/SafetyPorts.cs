@@ -93,15 +93,31 @@ public interface IProtectedLocationsProvider
     ProtectedLocations GetFor(Actions.CallerIdentity caller);
 }
 
+/// <summary>Karantina planı: journal'a önce bu yazılır (write-ahead), sonra yürütülür.</summary>
+public sealed record QuarantinePlan(ChangesetId Changeset, string OriginalPath, string QuarantinePath, long Size);
+
+public sealed record QuarantinePlanResult(QuarantinePlan? Plan, Ports.FileOpResult? Failure);
+
 public sealed record QuarantineResult(Ports.FileOpResult Operation, QuarantineManifest? Manifest);
 
 /// <summary>Silinmek yerine taşınan dosyaların deposu (ADR-0008).</summary>
 public interface IQuarantine
 {
-    Task<QuarantineResult> QuarantineAsync(ChangesetId changeset, string path, Ports.PathAuthorization authorization, CancellationToken ct);
+    QuarantinePlanResult Plan(ChangesetId changeset, string path, Ports.PathAuthorization authorization);
+
+    Task<QuarantineResult> ExecuteAsync(QuarantinePlan plan, Ports.PathAuthorization authorization, CancellationToken ct);
+
+    Task<QuarantineManifest?> FindManifestAsync(string quarantinePath, CancellationToken ct);
 
     Task<QuarantineRestoreStatus> RestoreAsync(QuarantineManifest manifest, Ports.PathAuthorization destinationAuthorization, CancellationToken ct);
 
     /// <summary>Süresi dolan öğeleri kalıcı siler; silinenleri döner (journal kaydı için).</summary>
     Task<IReadOnlyList<QuarantineManifest>> PurgeExpiredAsync(CancellationToken ct);
+}
+
+/// <summary>Registry yazma politikası: COM anahtarları ve güvenliği zayıflatabilecek konumlar yazmaya kapalıdır.</summary>
+public interface IRegistryWritePolicy
+{
+    /// <returns><c>null</c> izinliyse; aksi hâlde ret gerekçesi.</returns>
+    string? Evaluate(Registry.RegistryKeyPath key, string? valueName);
 }
