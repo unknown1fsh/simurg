@@ -11,7 +11,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 - Lokalizasyon: TR/EN kaynak projesi (184 metin).
 - IPC: bağlantı kopunca istemci asılmaz/çökmez (`ipc.disconnected`); `LocalizedText` serileştirme düzeltmesi; restore point listesi okunamazsa durum "bilinmiyor".
 - App (WPF + WPF-UI): kabuk, Kontrol Paneli, Temizlik, Geçmiş (Undo), Ayarlar; tray; yüzen buton (kenara yapışma, peek, çoklu monitör/DPI, tam ekranda gizlenme, kısayol, hızlı menü); "Windows ile başlat" arka plan modu.
-- Testler: `SsayCare.App.Tests` (geometri, ayarlar, temizlik akışı, simge adları); toplam 301 test (1 Sandbox-only atlanır).
+- UI iki sürece ayrıldı (ADR-0017): yüzen buton + tray hafif `SsayCare.Tray.exe` (WinForms/GDI, GPU sürücüsü yüklemez).
+  WPF ana pencere yalnızca açıkken çalışır. Ortak kod `SsayCare.Client`'ta. Ayarlar süreçler arası kilitli
+  oku-değiştir-yaz ile tutulur ve dosya izleme ile eşitlenir.
+- Düzeltme: Ayarlar sayfası açılırken çöküyordu (kaydırıcı sınırına int `x:Static`).
+- Testler: `SsayCare.App.Tests` (sayfa XAML yükleme, temizlik akışı, simge adları) ve `SsayCare.Client.Tests`
+  (geometri, menü yerleşimi, süreçler arası ayarlar, sağlık halkası); katman kuralları Tray'i kapsar. Toplam 321 test
+  (1 Sandbox-only atlanır).
 
 ### Faz 0 — Temel
 - Mimari doküman, SAFETY.md ve ADR 0001–0012, 0015 eklendi.

@@ -51,14 +51,23 @@ Bir "bakım aracı" iki yönden tehlikelidir: **(a)** kullanıcının sistemine 
 ```
  Kullanıcı oturumu (Medium IL, yetkisiz)                       Session 0 (LocalSystem)
 ┌─────────────────────────────┐                             ┌──────────────────────────────────────┐
-│ SsayCare.App.exe (WPF)       │   \\.\pipe\SsayCare.Engine.v1 │ SsayCare.Engine.exe (Windows Service) │
-│  ViewModel → IpcClient ──────┼──── ACL'li, çerçeveli JSON ──►│  PipeServer → CallerVerifier          │
-│  FloatingButton / Tray       │◄─── olay akışı (ilerleme) ────┤  → CommandDispatcher (whitelist)      │
-└─────────────────────────────┘                             │  → ActionHost (Analyze/Preview/Apply) │
-┌─────────────────────────────┐                             │  → Safety (Journal, Quarantine, RP)   │
-│ scc.exe (CLI)                │──── aynı sözleşme ──────────►│  → Modules → Platform (Win32/WMI)     │
+│ SsayCare.Tray.exe (WinForms) │   \\.\pipe\SsayCare.Engine.v1 │ SsayCare.Engine.exe (Windows Service) │
+│  Tray + yüzen buton (GDI)    │──── ACL'li, çerçeveli JSON ──►│  PipeServer → CallerVerifier          │
+│  sürekli, hafif              │◄─── olay akışı (ilerleme) ────┤  → CommandDispatcher (whitelist)      │
+└──────────┬──────────────────┘                             │  → ActionHost (Analyze/Preview/Apply) │
+   adlandırılmış olaylar                                    │  → Safety (Journal, Quarantine, RP)   │
+   (göster/ayarlar/çıkış)                                   │  → Modules → Platform (Win32/WMI)     │
+┌──────────┴──────────────────┐                             │                                      │
+│ SsayCare.exe (WPF)           │──── aynı sözleşme ──────────►│                                      │
+│  ana pencere, isteğe bağlı   │                             │                                      │
+└─────────────────────────────┘                             │                                      │
+┌─────────────────────────────┐                             │                                      │
+│ scc.exe (CLI)                │──── aynı sözleşme ──────────►│                                      │
 └─────────────────────────────┘                             └──────────────────────────────────────┘
 ```
+
+UI iki süreçtir (ADR-0017): WPF her süreçte Direct3D cihazı açıp GPU sürücülerini yüklediği için, sürekli açık yüzen buton
+ayrı ve GDI ile çizilen bir süreçtedir. Ana pencere yalnızca açıkken bellekte durur.
 
 **Kararlar**
 
@@ -106,7 +115,9 @@ SsayCare/
 │  ├─ SsayCare.Engine/                 # Worker Service host + CommandDispatcher + ActionHost  (Faz 0: iskelet)
 │  ├─ SsayCare.Modules.*/              # Faz 1+ (Faz 0'da oluşturulmaz — boş proje tutmayacağız)
 │  ├─ SsayCare.Rules/                  # Faz 1+
-│  ├─ SsayCare.App/                    # Faz 1
+│  ├─ SsayCare.Client/                 # Faz 1: UI teknolojisinden bağımsız istemci kodu (ayarlar, Engine geçidi, geometri)
+│  ├─ SsayCare.Tray/                   # Faz 1: hafif sürekli süreç — tray + yüzen buton (WinForms/GDI, ADR-0017)
+│  ├─ SsayCare.App/                    # Faz 1: WPF ana pencere, yalnızca açıkken çalışır
 │  └─ SsayCare.Cli/                    # Faz 1 (iskelet) / Faz 5 (tam)
 └─ tests/
    ├─ SsayCare.Testing/                # paylaşılan fake'ler: RecordingFileSystem, InMemoryRegistry, FakeClock, "WriteForbidden" sarmalayıcıları
@@ -360,6 +371,7 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 | 0012 | Paketleme: MSI (WiX) birincil, MSIX ikincil | aşağıda |
 | 0013 | Yürütme ve taklit (impersonation) modeli | Faz 1'de yazıldı (`docs/ADR/0013-yurutme-ve-taklit-modeli.md`) |
 | 0016 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Faz 5'te yazılır (önceki 0013 numarası yürütme modeline verildi) |
+| 0017 | UI süreç ayrımı: hafif tray/yüzen buton süreci + isteğe bağlı WPF ana pencere | Faz 1'de yazıldı (`docs/ADR/0017-ui-surec-ayrimi.md`) |
 | 0014 | Donanım sensörleri ayrı süreçte, WinRing0 yasak | Faz 4'te yazılır |
 | 0015 | Test stratejisi: okuma/yazma ayrılmış soyutlamalar, Sandbox entegrasyonu | |
 
@@ -381,12 +393,40 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 
 ---
 
-## 12. Faz 1 — UI süreci (SsayCare.App)
+## 12. Faz 1 — UI süreçleri (ADR-0017)
 
-- **Bağımlılıklar:** App yalnızca `Core`, `Ipc`, `Localization` projelerine bağlıdır (`ProjectReferenceRulesTests` ile zorlanır). Karar, risk ve hesap Engine'dedir; ViewModel'ler `IEngineGateway` üzerinden komut gönderir.
-- **Kompozisyon:** DI kapsayıcısı yok, `App.xaml.cs` elle kurar (VARSAYIM: az sayıda servis). Tek örnek: `Local\SsayCare.App` mutex'i + "göster" olayı.
-- **Başlatma modları:** Normal başlatma ana pencereyi açar. `--background` (HKCU Run, "Windows ile başlat") yalnızca tray + yüzen buton kurar; ana pencere ilk gösterimde oluşturulur.
-- **Bağlantı:** `EngineGateway` bağlantıyı tembel kurar, kopunca durumu `Disconnected` yapar ve sonraki çağrıda yeniden bağlanır. Komutları kendiliğinden tekrar etmez.
+- **Projeler:** `SsayCare.Client` (UI teknolojisinden bağımsız: ayarlar, `EngineGateway`, hızlı temizlik, `EdgeSnapper`,
+  `MenuPlacement`, `HealthProbe`, `UiProcesses`), `SsayCare.Tray` (WinForms, WPF yok), `SsayCare.App` (WPF). İkisi de
+  yalnızca `Core`, `Ipc`, `Localization`, `Client` kullanır. App, Tray'e yalnızca birlikte dağıtım için başvurur. Kurallar
+  `ProjectReferenceRulesTests` ile zorlanır: Tray'de WPF ve paket yok, Tray türleri internal.
+- **Yaşam döngüsü:**
+  - Tray süreci sürekli çalışır. "Windows ile başlat" onu kaydeder (HKCU Run).
+  - Ana pencere tray'den açılır: `Local\SsayCare.App.Show` olayı varsa tetiklenir, yoksa `SsayCare.exe` başlatılır.
+  - Ana pencere kapanınca süreç biter. Ana pencere açılırken tray çalışmıyorsa onu başlatır.
+  - Tray'den Çıkış `Local\SsayCare.App.Exit` ile ana pencereyi de kapatır.
+  - Eski `SsayCare.exe --background` girdisi yalnızca tray'i başlatır.
+- **Kompozisyon:** DI kapsayıcısı yok; `App.xaml.cs` ve `TrayContext` elle kurar (VARSAYIM: az sayıda servis). Her süreç için
+  oturum başına tek örnek (`Local\SsayCare.App`, `Local\SsayCare.Tray` mutex'leri).
+- **Bağlantı:** Her süreç kendi `EngineGateway`'ini tutar. Gateway bağlantıyı tembel kurar, kopunca durumu `Unavailable`
+  yapar ve sonraki çağrıda yeniden bağlanır. Komutları kendiliğinden tekrar etmez.
 - **Hızlı Temizlik:** UI eylem seçmez; `maintenance.quick-clean` gönderir, listeyi Engine belirler.
-- **Yüzen buton:** Ayrı katmanlı pencere (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`), fiziksel piksel geometrisi (`EdgeSnapper`, saf fonksiyonlar, birim testli). Konum monitör aygıt adı + göreli koordinat olarak saklanır. `RegisterHotKey` (Ctrl+Alt+S), `SHQueryUserNotificationState` 2 sn'de bir sorgulanır.
-- **Ayarlar:** `%LocalAppData%\SsayCare\settings.json`, atomik yazma; bozuk dosya `.corrupt` olarak kenara alınır, varsayılanlarla devam edilir.
+- **Yüzen buton (Tray):**
+  - Katmanlı pencere, `UpdateLayeredWindow` + GDI+ bitmap (piksel başı alfa). Saydam köşeler tıklamayı alttaki uygulamaya bırakır.
+  - `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE` + `MA_NOACTIVATE`. Fiziksel piksel geometrisi: boyut = ayar × monitör DPI'ı.
+  - Konum, monitör aygıt adı + göreli koordinat olarak saklanır.
+  - `RegisterHotKey` (Ctrl+Alt+S); `SHQueryUserNotificationState` 2 sn'de bir sorgulanır.
+  - Çizim yalnızca durum değişince yapılır. Dönen yay için zamanlayıcı yalnızca iş sürerken çalışır.
+  - Hızlı menü standart WinForms denetimleridir (klavye/Ekran Okuyucu). Menü açılınca odak alır, odak kaybında kapanır.
+- **Ayarlar:** `%LocalAppData%\SsayCare\settings.json`, iki yazar. Her yazma `Local\SsayCare.Settings` mutex'i altında
+  oku-değiştir-yazdır; yazma atomiktir. Diğer süreç değişikliği `FileSystemWatcher` ile alır. Bozuk dosya `.corrupt`
+  olarak kenara alınır, varsayılanlarla devam edilir.
+- **Performans bütçesi (ölçüm, Release, bu geliştirme makinesi):**
+
+  | Ölçüt | Değer |
+  |---|---|
+  | Tray boşta CPU | %0,002 |
+  | Private bytes | 63,4 MB |
+  | GPU sürücüsü | yüklenmiyor |
+
+  Private bytes'ın ~53 MB'ı (tahmini) pencere açan her sürece enjekte edilen üçüncü taraf kancadan gelir (RivaTuner,
+  `RTSSHooks64.dll`). Kancasız süreç payı tahminen ~10 MB. DOĞRULA: temiz ortamda (Windows Sandbox / VM) ölçüm.
