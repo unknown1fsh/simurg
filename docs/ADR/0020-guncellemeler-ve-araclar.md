@@ -173,8 +173,11 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
 
 - Yalnızca kullanıcı kendi API anahtarını girdiyse ve her dosya için ayrı tıkladığında çalışır.
 - Yalnızca SHA-256 gönderilir; dosya yüklenmez: `GET https://www.virustotal.com/api/v3/files/{sha256}`.
-- Anahtar ayarlarda DPAPI ile (CurrentUser) şifreli saklanır; log'a yazılmaz.
-- Ücretsiz anahtarın dakikada 4 istek sınırına uyulur.
+- Anahtar `%LOCALAPPDATA%\SsayCare\virustotal.key` dosyasında DPAPI (CurrentUser, ek entropi) ile şifreli saklanır;
+  `settings.json`'a ve log'a yazılmaz. `CryptProtectData` doğrudan çağrılır. Trade-off: `ProtectedData` paketi tek
+  çağrı için yeni bağımlılık olurdu.
+- Ücretsiz anahtarın dakikada 4 istek sınırı yerelde de uygulanır: sınır doluysa ağa çıkılmaz, bekleme süresi gösterilir.
+- "Bulunamadı" sonucu "temiz" diye sunulmaz; VirusTotal dosyayı hiç görmemiş demektir.
 
 ### 7. Bu fazda olmayanlar
 
