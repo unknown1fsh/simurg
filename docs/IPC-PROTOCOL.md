@@ -1,0 +1,46 @@
+# SSAY Care — IPC Protokolü (v1)
+
+UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek iletişim kanalı.
+
+## Taşıma
+
+- Pipe: `\\.\pipe\SsayCare.Engine.v1` (`AppInfo.EnginePipeName`), byte modu, asenkron.
+- Sunucu ilk örneği `FirstPipeInstance` ile açar: aynı adda önceden açılmış pipe (squatting) varsa Engine **başlamaz** (çıkış kodu 1).
+- DACL: SYSTEM + Administrators tam, INTERACTIVE okuma/yazma, NETWORK **reddedilir**.
+- İstemci, sunucunun süreç kimliğini (`GetNamedPipeServerProcessId`) ve imzasını doğrulamadan el sıkışma göndermez (`ServerVerifier`).
+- İstemci `TokenImpersonationLevel.Impersonation` ile bağlanır; daha düşük seviye reddedilir (CurrentUser eylemleri çağıran taklit edilerek yürütülür).
+
+## Çerçeve
+
+`[uint32 little-endian uzunluk][UTF-8 JSON]`, en fazla 4 MiB. Aşan veya kesik çerçeve → bağlantı kapatılır, yanıt verilmez.
+
+## JSON
+
+- System.Text.Json source-gen, `UnmappedMemberHandling.Disallow` (bilinmeyen alan = protokol hatası), `MaxDepth = 32`.
+- Polimorfizm kapalı listeyle: zarf `$type` (`request` / `response` / `event`), komut `$command`, sonuç `$result`. Listede olmayan ayırıcı = protokol hatası → bağlantı kapatılır.
+- Kimlikler doğrulanmış tiplerdir: `ActionId` (regex `^[a-z0-9]+(\.[a-z0-9-]+)+$` benzeri), `FindingId`, `AnalysisId`, `ChangesetId`. Yol, registry anahtarı veya komut satırı taşıyan **hiçbir alan yoktur**.
+
+## Akış
+
+1. İlk mesaj `hello {ProtocolVersion, ClientVersion}` olmalı; değilse `ipc.hello-required` hatası ve bağlantı kapanır. Sürüm uyumsuzsa `ipc.version-mismatch`.
+2. Sonraki her `request` bir `response {Result | Error{Code, Message}}` alır; uzun işlemler aynı `CorrelationId` ile `event {progress}` yayar.
+
+## Komutlar
+
+| `$command` | Parametreler | Yetki |
+|---|---|---|
+| `hello` | ProtocolVersion, ClientVersion | herkes |
+| `engine.status` | — | herkes |
+| `restore-point.status` | — | herkes |
+| `changesets.list` | Limit (1–500) | standart kullanıcı yalnızca kendininkileri görür |
+| `changesets.interrupted` | — | aynı filtre |
+| `action.analyze` | ActionId, Options | Machine kapsamı → Administrators; OS uyumluluğu kontrol edilir |
+| `action.preview` | AnalysisId, Selection | yalnızca analizin sahibi |
+| `action.apply` | AnalysisId, Selection, Options | sahibi; analiz bir kez uygulanır; seçim analizdeki bulgularla sınırlı; Moderate+ → restore point |
+| `changeset.rollback` | ChangesetId | sahibi veya admin; Machine kapsamı → admin |
+
+Analizler Engine belleğinde, sahip SID başına tutulur (TTL 15 dk). İstemci bulgu içeriğini geri göndermez — Engine kendi analizine güvenir.
+
+## Hata kodları
+
+`SsayCareException.ErrorCode` aynen iletilir (örn. `action.not-found`, `action.unauthorized`, `analysis.expired`, `apply.plan-invalid`, `restore-point.skipped`, `restore-point.error`). İstemci tarafı: `ipc.untrusted-server`, `ipc.disconnected`. Beklenmeyen hatalar `engine.internal` olarak döner; ayrıntı yalnızca Engine log'unda.

@@ -4,6 +4,16 @@
 > 1. Makine kapsamlı eylemler yalnızca `BUILTIN\Administrators` üyesi çağıranlar için (ADR-0011).
 > 2. Farklı birimlerde karantina: birim başına ACL'li gizli `X:\.SsayCareQuarantine` (ADR-0008).
 > 3. Restore point sıklık sınırı değiştirilmez; sıra numarasıyla doğrulanır, kullanıcıya sorulur (ADR-0010).
+>
+> **Faz 0 uygulama notları (taslaktan sapmalar — kod esastır):**
+> - Port arayüzleri `SsayCare.Core.Ports` altında (Platform'da değil); **System.IO.Abstractions kullanılmıyor** — kendi dar `IReadOnlyFileSystem`/`ISecureFileOps` portlarımız yeterli, ek bağımlılık yok.
+> - TFM `net10.0-windows10.0.19041.0` (CA1416 platform analizi için sürümlü TFM).
+> - Pipe sunucusu ve çağıran doğrulaması `SsayCare.Engine/Ipc` içinde; `SsayCare.Ipc` yalnızca protokol + istemci (UI sürecine yüklenir, üçüncü parti bağımlılığı yok — test ile kanıtlı).
+> - Karantinadan geri yükleme: hedef dizin `FILE_SHARE_DELETE` olmadan açılıp "sabitlenir", sonra tam yolla rename (RootDirectory'li rename hata 87 döndüğü için). Sabitlemenin yeniden adlandırmayı engellediği testle kanıtlı.
+> - `FileQuarantined` kaydı hash taşımaz (write-ahead: kayıt taşımadan önce yazılır); SHA-256 taşıma sonrası manifest'e yazılır.
+> - `IServiceManager`/`IScheduledTaskManager` gerçek implementasyonları Faz 2'ye ertelendi (Engine'de `NotSupported`).
+> - IPC protokolü ayrıntıları: `docs/IPC-PROTOCOL.md`.
+>
 > Etiketler: **VARSAYIM:** doğrulanmamış kabul · **DOĞRULA:** Faz 0'da küçük deneyle/Microsoft Learn ile teyit edilecek davranış · **AÇIK SORU:** senin kararın gerekiyor.
 
 ---

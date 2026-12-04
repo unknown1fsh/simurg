@@ -11,3 +11,5 @@ TestResults/
 *.db-shm
 coverage*/
 *.binlog
+
+sandbox/out/

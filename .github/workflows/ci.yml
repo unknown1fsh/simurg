@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore SsayCare.slnx
+      - name: Build
+        run: dotnet build SsayCare.slnx --no-restore -c Release
+      - name: Test
+        # Yıkıcı testler SSAYCARE_SANDBOX=1 olmadan kendini atlar.
+        run: dotnet test --solution SsayCare.slnx --no-build -c Release
+      - name: Format
+        run: dotnet format SsayCare.slnx --verify-no-changes --no-restore

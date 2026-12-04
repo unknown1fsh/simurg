@@ -1,0 +1,19 @@
+<!--
+  Yıkıcı entegrasyon testleri için Windows Sandbox yapılandırması (Pro/Enterprise).
+  Önce ana makinede:  dotnet publish tests/SsayCare.IntegrationTests -c Release -r win-x64 --self-contained -o sandbox/out
+  Sonra bu dosyayı çift tıklayın. Depo kökü salt okunur bağlanır; testler sandbox içinde SSAYCARE_SANDBOX=1 ile koşar.
+  NOT: HostFolder yolunu kendi depo konumunuza göre düzenleyin (.wsb göreli yol desteklemez).
+-->
+<Configuration>
+  <Networking>Disable</Networking>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>D:\repo\projects_beta\SSAY-Care-Master-Prompt\sandbox\out</HostFolder>
+      <SandboxFolder>C:\SsayCareTests</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>cmd.exe /c "set SSAYCARE_SANDBOX=1&amp;&amp; C:\SsayCareTests\SsayCare.IntegrationTests.exe &gt; C:\Users\WDAGUtilityAccount\Desktop\results.txt 2&gt;&amp;1"</Command>
+  </LogonCommand>
+</Configuration>

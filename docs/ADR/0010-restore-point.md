@@ -8,5 +8,6 @@
 - `SystemRestorePointCreationFrequency` **değiştirilmez**. Kullanıcıya son noktanın tarihi gösterilir; devam açık onay ister.
 - System Protection kapalıysa `Moderate+` eylemler bloklanır, açma önerilir.
 
-## DOĞRULA
-24 saat penceresinde API'nin dönüş kodu; Windows 11 24H2/25H2'de davranış farkı. Deney: Sandbox'ta art arda iki nokta.
+## Doğrulama
+- Microsoft Learn (`SRSetRestorePointW`): sıklık penceresi içinde çağrı TRUE döner ama **önceki** noktanın sıra numarasını verir. Bu nedenle başarı yalnızca sıra numarasının artmasıyla kabul edilir (karar teyit edildi).
+- Hâlâ DOĞRULA: Windows 11 24H2/25H2'de davranış farkı ve servis sürecinde COM güvenlik gereksinimi (`CoInitializeSecurity`). Deney: `RestorePointSandboxTests` (yalnızca `SSAYCARE_SANDBOX=1`, `sandbox/SsayCare.Integration.wsb`).
