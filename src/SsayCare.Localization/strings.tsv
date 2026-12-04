@@ -184,3 +184,84 @@ tray.quick-clean	Quick clean	Hızlı temizlik
 fab.hotkey-unavailable	The Ctrl+Alt+S shortcut is used by another app; use the tray menu instead.	Ctrl+Alt+S kısayolu başka bir uygulama tarafından kullanılıyor; tray menüsünü kullanın.
 app.already-running	SSAY Care is already running.	SSAY Care zaten çalışıyor.
 tray.app-unavailable	The SSAY Care window could not be started. Repairing the installation may help.	SSAY Care penceresi başlatılamadı. Kurulumu onarmak sorunu giderebilir.
+optimization.startup.user.title	Startup apps (your account)	Başlangıç uygulamaları (hesabınız)
+optimization.startup.user.description	Programs that start when you sign in. Disabling uses the same switch as Task Manager; nothing is deleted.	Oturum açtığınızda başlayan programlar. Devre dışı bırakma Görev Yöneticisi ile aynı anahtarı kullanır; hiçbir şey silinmez.
+optimization.startup.machine.title	Startup apps (all users)	Başlangıç uygulamaları (tüm kullanıcılar)
+optimization.startup.machine.description	Programs that start for every user who signs in. Disabling uses the same switch as Task Manager; nothing is deleted.	Oturum açan her kullanıcı için başlayan programlar. Devre dışı bırakma Görev Yöneticisi ile aynı anahtarı kullanır; hiçbir şey silinmez.
+optimization.tweaks.user.title	Windows settings (your account)	Windows ayarları (hesabınız)
+optimization.tweaks.user.description	Turns off web results in search, suggestions and ads in Start and Settings, and restores the classic context menu. Only documented policies and the values Settings itself writes.	Aramadaki web sonuçlarını, Başlat ve Ayarlar'daki öneri ve reklamları kapatır, klasik bağlam menüsünü geri getirir. Yalnızca belgelenmiş politikalar ve Ayarlar uygulamasının kendi yazdığı değerler.
+optimization.tweaks.machine.title	Windows settings (all users)	Windows ayarları (tüm kullanıcılar)
+optimization.tweaks.machine.description	Machine-wide policies for Recall, widgets and consumer features. Security settings are never changed.	Recall, pencere öğeleri ve tüketici deneyimleri için makine geneli politikalar. Güvenlik ayarları asla değiştirilmez.
+optimization.tweaks.gpu-scheduling.title	Hardware-accelerated GPU scheduling	Donanım hızlandırmalı GPU zamanlaması
+optimization.tweaks.gpu-scheduling.description	Turns on GPU scheduling where Windows reports that your graphics driver supports it. Takes effect after a restart.	Windows grafik sürücünüzün desteklediğini bildiriyorsa GPU zamanlamasını açar. Yeniden başlatmadan sonra etkili olur.
+optimization.context-menu.user.title	Context menu entries (your account)	Bağlam menüsü girdileri (hesabınız)
+optimization.context-menu.user.description	Right-click entries added by apps for your account. Hiding uses Windows' LegacyDisable switch; the entry is kept.	Uygulamaların hesabınıza eklediği sağ tık girdileri. Gizleme Windows'un LegacyDisable anahtarını kullanır; girdi korunur.
+optimization.context-menu.machine.title	Context menu entries (all users)	Bağlam menüsü girdileri (tüm kullanıcılar)
+optimization.context-menu.machine.description	Right-click entries added by apps for all users. Windows' own entries are not listed.	Uygulamaların tüm kullanıcılara eklediği sağ tık girdileri. Windows'un kendi girdileri listelenmez.
+optimization.services.safe.title	Services: safe profile	Servisler: güvenli profil
+optimization.services.safe.description	Turns off remote registry access and unused demo services and moves a few background services to manual start. No service is ever turned on.	Uzaktan registry erişimini ve kullanılmayan demo servislerini kapatır, birkaç arka plan servisini El ile başlatmaya alır. Hiçbir servis açılmaz.
+optimization.services.balanced.title	Services: balanced profile	Servisler: dengeli profil
+optimization.services.balanced.description	Safe profile plus background services that Windows can start on demand. Security, update, audio and networking services are locked.	Güvenli profil ve Windows'un gerektiğinde başlatabileceği arka plan servisleri. Güvenlik, güncelleme, ses ve ağ servisleri kilitlidir.
+optimization.disk.optimize.title	Optimize drives	Sürücüleri iyileştir
+optimization.disk.optimize.description	Runs Windows' own drive optimizer: defragmentation on hard disks, TRIM on SSDs. SSDs are never defragmented.	Windows'un kendi sürücü iyileştiricisini çalıştırır: sabit diskte birleştirme, SSD'de TRIM. SSD'ler asla birleştirilmez.
+optimization.result.policy-denied	Blocked by the safety policy: {0}	Güvenlik politikası engelledi: {0}
+optimization.result.changed	Changed since the scan; left as it is. Scan again.	Taramadan sonra değişmiş; olduğu gibi bırakıldı. Yeniden tarayın.
+optimization.result.write-failed	Could not be changed: {0}	Değiştirilemedi: {0}
+optimization.verify.not-persisted	The change did not persist (another program or policy may have reverted it).	Değişiklik kalıcı olmadı (başka bir program ya da politika geri almış olabilir).
+optimization.result.service-protected	Windows protects this service; it was not changed.	Windows bu servisi koruyor; değiştirilmedi.
+optimization.result.service-locked	This service is locked and is never changed.	Bu servis kilitli ve asla değiştirilmez.
+optimization.result.tool-failed	Windows' tool ended with exit code {0}.	Windows aracı {0} çıkış koduyla sonlandı.
+optimization.warning.active-dependents	{0} is used by {1}. Those services may stop working if it is disabled.	{0} şu servisler tarafından kullanılıyor: {1}. Devre dışı bırakılırsa bunlar çalışmayabilir.
+optimization.startup.finding	{0}	{0}
+optimization.startup.why.missing	The program file no longer exists. This entry does nothing at sign-in.	Program dosyası artık yok. Bu girdi oturum açılışında hiçbir şey yapmaz.
+optimization.startup.why.unsigned	The program is not digitally signed; its publisher cannot be verified.	Program dijital olarak imzalı değil; yayıncısı doğrulanamıyor.
+optimization.startup.why.invalid	The program's digital signature is not valid. Check where it came from.	Programın dijital imzası geçerli değil. Nereden geldiğini kontrol edin.
+optimization.startup.why.signed	Signed by its publisher. Disable it only if you do not need it right after sign-in.	Yayıncısı tarafından imzalı. Yalnızca oturum açar açmaz gerekmiyorsa devre dışı bırakın.
+optimization.startup.why.shortcut	A shortcut in the Startup folder. Disable it if you do not need it right after sign-in.	Başlangıç klasöründe bir kısayol. Oturum açar açmaz gerekmiyorsa devre dışı bırakın.
+optimization.startup.why.unresolved	Runs a Windows component with arguments. Disable it only if you know what it is.	Bir Windows bileşenini argümanlarla çalıştırır. Yalnızca ne olduğunu biliyorsanız devre dışı bırakın.
+optimization.startup.impact-not-measured	Sign-in impact is not measured yet, so no time savings are shown.	Oturum açma etkisi henüz ölçülmüyor; bu yüzden süre kazancı gösterilmez.
+optimization.signature.Valid	Valid signature	Geçerli imza
+optimization.signature.NotSigned	Not signed	İmzasız
+optimization.signature.Invalid	Invalid signature	Geçersiz imza
+optimization.signature.FileNotFound	File not found	Dosya bulunamadı
+optimization.context-menu.finding	{0} ({1})	{0} ({1})
+optimization.context-menu.why	Added by an app. Hiding it shortens the menu; the app keeps working.	Bir uygulama ekledi. Gizlemek menüyü kısaltır; uygulama çalışmaya devam eder.
+optimization.services.finding	{0}: {1} → {2}	{0}: {1} → {2}
+optimization.disk.finding	Drive {0} ({1})	{0} sürücüsü ({1})
+optimization.disk.why.hdd	Hard disk: Windows defragments it so files are read faster.	Sabit disk: Windows dosyaların daha hızlı okunması için birleştirir.
+optimization.disk.why.ssd	SSD: Windows sends TRIM so the drive keeps its write speed. It is not defragmented.	SSD: Windows yazma hızının korunması için TRIM gönderir. Birleştirme yapılmaz.
+optimization.disk.health	Media {0}, health {1}, temperature {2} °C, wear {3}%, read errors {4}	Medya {0}, sağlık {1}, sıcaklık {2} °C, aşınma %{3}, okuma hatası {4}
+optimization.disk.warning.unknown-media	The media type of {0} is unknown (for example a storage pool); it was not optimized.	{0} için medya tipi bilinmiyor (ör. depolama havuzu); iyileştirilmedi.
+optimization.disk.warning.unhealthy	{0} reports health "{1}". Back up your data; the drive is not optimized because it would add load.	{0} sağlık durumu "{1}". Verilerinizi yedekleyin; ek yük bindireceği için sürücü iyileştirilmez.
+optimization.tweak.web-search.title	Web results in Windows search	Windows aramasında web sonuçları
+optimization.tweak.web-search.why	Search sends what you type to Bing and mixes web results into local results. The policy keeps search local.	Arama yazdıklarınızı Bing'e gönderir ve yerel sonuçlara web sonuçları karıştırır. Politika aramayı yerel tutar.
+optimization.tweak.suggestions.title	Suggestions and promoted apps	Öneriler ve tanıtılan uygulamalar
+optimization.tweak.suggestions.why	Start, Settings and tips show promoted apps and suggestions. Turning them off is the same as the switches in Settings.	Başlat, Ayarlar ve ipuçları tanıtılan uygulamalar ve öneriler gösterir. Kapatmak Ayarlar'daki anahtarlarla aynıdır.
+optimization.tweak.copilot.title	Copilot in the taskbar	Görev çubuğunda Copilot
+optimization.tweak.copilot.why	Turns off the built-in Copilot pane with Microsoft's policy (Windows 11 22H2/23H2).	Yerleşik Copilot bölmesini Microsoft politikasıyla kapatır (Windows 11 22H2/23H2).
+optimization.tweak.game-mode.title	Game Mode is off	Oyun Modu kapalı
+optimization.tweak.game-mode.why	Game Mode prioritises the game and pauses Windows Update driver installs while playing. Windows has it on by default.	Oyun Modu oyuna öncelik verir ve oynarken Windows Update sürücü kurulumlarını bekletir. Windows'ta varsayılan olarak açıktır.
+optimization.tweak.classic-context-menu.title	Classic right-click menu	Klasik sağ tık menüsü
+optimization.tweak.classic-context-menu.why	Shows the full menu without "Show more options". Takes effect after Explorer restarts or you sign in again.	Menüyü "Daha fazla seçenek göster" olmadan tam gösterir. Explorer yeniden başlayınca ya da yeniden oturum açınca etkili olur.
+optimization.tweak.recall.title	Recall snapshots	Recall anlık görüntüleri
+optimization.tweak.recall.why	Recall saves screenshots of your activity on Copilot+ PCs. The policy turns off saving snapshots.	Recall, Copilot+ bilgisayarlarda etkinliğinizin ekran görüntülerini kaydeder. Politika anlık görüntü kaydını kapatır.
+optimization.tweak.widgets.title	Widgets board	Pencere öğeleri panosu
+optimization.tweak.widgets.why	The widgets board loads news and ads in the background. The policy turns it off for all users.	Pencere öğeleri panosu arka planda haber ve reklam yükler. Politika tüm kullanıcılar için kapatır.
+optimization.tweak.consumer-features.title	Microsoft consumer experiences	Microsoft tüketici deneyimleri
+optimization.tweak.consumer-features.why	Stops Windows from installing suggested apps and showing promotions (Enterprise and Education).	Windows'un önerilen uygulamaları kurmasını ve tanıtım göstermesini durdurur (Enterprise ve Education).
+optimization.tweak.gpu-scheduling.title	GPU scheduling is off	GPU zamanlaması kapalı
+optimization.tweak.gpu-scheduling.why	Your driver supports it. It can lower latency in games; if a game misbehaves, undo it from History. Needs a restart.	Sürücünüz destekliyor. Oyunlarda gecikmeyi azaltabilir; bir oyun sorun çıkarırsa Geçmiş'ten geri alın. Yeniden başlatma gerekir.
+optimization.service.remoteregistry.why	Lets other computers read and change this PC's registry. Off by default in Windows 11; turning it off is hardening.	Diğer bilgisayarların bu PC'nin registry'sini okumasına ve değiştirmesine izin verir. Windows 11'de varsayılan kapalıdır; kapatmak sertleştirmedir.
+optimization.service.retaildemo.why	Only used by store demo PCs.	Yalnızca mağaza tanıtım bilgisayarlarında kullanılır.
+optimization.service.mapsbroker.why	Updates offline maps. On manual start, the Maps app starts it when needed.	Çevrimdışı haritaları günceller. El ile başlatmada Haritalar uygulaması gerektiğinde başlatır.
+optimization.service.fax.why	Sends and receives faxes. On manual start it runs only when you fax.	Faks gönderir ve alır. El ile başlatmada yalnızca faks gönderirken çalışır.
+optimization.service.trkwks.why	Tracks moved files across NTFS volumes on a network. Rarely needed on home PCs; it can start on demand.	Ağdaki NTFS birimleri arasında taşınan dosyaları izler. Ev bilgisayarlarında nadiren gerekir; gerektiğinde başlayabilir.
+optimization.service.wmpnetworksvc.why	Shares Windows Media Player libraries on the network. It can start on demand.	Windows Media Player kitaplıklarını ağda paylaşır. Gerektiğinde başlayabilir.
+optimization.service.walletservice.why	Used by the wallet feature of Windows. It can start on demand.	Windows'un cüzdan özelliği tarafından kullanılır. Gerektiğinde başlayabilir.
+optimization.service.stisvc.why	Image acquisition for scanners and cameras. It starts when a device needs it.	Tarayıcılar ve kameralar için görüntü alma. Bir cihaz gerektirdiğinde başlar.
+service-start.Boot	Boot	Önyükleme
+service-start.System	System	Sistem
+service-start.Automatic	Automatic	Otomatik
+service-start.AutomaticDelayed	Automatic (delayed)	Otomatik (gecikmeli)
+service-start.Manual	Manual	El ile
+service-start.Disabled	Disabled	Devre dışı

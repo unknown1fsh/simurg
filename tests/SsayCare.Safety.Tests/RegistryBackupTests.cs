@@ -139,4 +139,18 @@ public sealed class RegistryWritePolicyTests
     [InlineData(RegistryRoot.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Ghost", null)]
     public void Ordinary_tweak_locations_are_allowed(RegistryRoot root, string subKey, string? value) =>
         _policy.Evaluate(new RegistryKeyPath(root, subKey), value).Should().BeNull();
+
+    [Theory]
+    [InlineData(@"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}", null)]
+    [InlineData(@"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32", "")]
+    public void Classic_context_menu_override_is_the_only_allowed_com_key_for_the_user(string subKey, string? value) =>
+        _policy.Evaluate(new RegistryKeyPath(RegistryRoot.CurrentUser, subKey), value).Should().BeNull();
+
+    [Theory]
+    [InlineData(RegistryRoot.LocalMachine, @"SOFTWARE\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32")]
+    [InlineData(RegistryRoot.ClassesRoot, @"CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32")]
+    [InlineData(RegistryRoot.CurrentUser, @"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a3}\InprocServer32")]
+    [InlineData(RegistryRoot.CurrentUser, @"Software\Classes\CLSID")]
+    public void Classic_context_menu_exception_does_not_widen_to_other_com_keys(RegistryRoot root, string subKey) =>
+        _policy.Evaluate(new RegistryKeyPath(root, subKey), string.Empty).Should().NotBeNull();
 }

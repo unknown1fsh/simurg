@@ -14,11 +14,14 @@ using SsayCare.Engine.Ipc;
 using SsayCare.Platform;
 using SsayCare.Platform.FileSystem;
 using SsayCare.Modules.Cleaning;
+using SsayCare.Modules.Optimization;
 using SsayCare.Platform.Os;
 using SsayCare.Platform.Processes;
 using SsayCare.Platform.Registry;
 using SsayCare.Platform.RestorePoints;
 using SsayCare.Platform.Security;
+using SsayCare.Platform.Services;
+using SsayCare.Platform.Storage;
 using SsayCare.Safety.Journal;
 using SsayCare.Safety.Quarantine;
 
@@ -59,12 +62,16 @@ internal static class Program
         builder.Services.AddSingleton<IQuarantine>(sp => sp.GetRequiredService<QuarantineStore>());
 
         // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
-        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog(CleaningModule.Providers));
+        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers]));
         builder.Services.AddSingleton(new QuickCleanPolicy(CleaningModule.QuickClean.Select(static id => new ActionId(id)).ToList()));
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
         builder.Services.AddSingleton<CommandDispatcher>();
         builder.Services.AddSingleton<IAuthenticodeVerifier, AuthenticodeVerifier>();
+        builder.Services.AddSingleton<ISignatureVerifier, SignatureVerifier>();
+        builder.Services.AddSingleton<IServiceManager, WindowsServiceManager>();
+        builder.Services.AddSingleton<IStorageInfo, WindowsStorageInfo>();
+        builder.Services.AddSingleton<ISystemTools, WindowsSystemTools>();
         builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
 #if DEBUG
             new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),

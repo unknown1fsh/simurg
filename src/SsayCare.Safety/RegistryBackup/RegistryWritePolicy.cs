@@ -40,6 +40,11 @@ public sealed class RegistryWritePolicy : IRegistryWritePolicy
         ArgumentNullException.ThrowIfNull(key);
         var segments = key.SubKey.Split('\\', StringSplitOptions.RemoveEmptyEntries);
 
+        if (IsClassicContextMenuOverride(key))
+        {
+            return null;
+        }
+
         if (segments.Any(ComSegments.Contains))
         {
             return "COM registration keys are never modified";
@@ -83,6 +88,15 @@ public sealed class RegistryWritePolicy : IRegistryWritePolicy
 
         return null;
     }
+
+    /// <summary>
+    /// Tek COM istisnası (ADR-0018): Windows 11 klasik bağlam menüsü, bu CLSID'nin yalnızca çağıran kullanıcının
+    /// sınıflarında boş bir <c>InprocServer32</c> ile geçersiz kılınmasıdır. Makine geneli kayıt ve başka CLSID kapalı kalır.
+    /// </summary>
+    internal const string ClassicContextMenuKey = @"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}";
+
+    private static bool IsClassicContextMenuOverride(RegistryKeyPath key) =>
+        key.Root == RegistryRoot.CurrentUser && IsSameOrUnder(key.SubKey, ClassicContextMenuKey);
 
     private static bool IsSameOrUnder(string path, string root) =>
         path.Equals(root, StringComparison.OrdinalIgnoreCase) ||

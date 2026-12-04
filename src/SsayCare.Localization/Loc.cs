@@ -38,7 +38,8 @@ public static class Loc
     public static string Text(LocalizedText text, CultureInfo? culture = null)
     {
         ArgumentNullException.ThrowIfNull(text);
-        return Format(text.Key, culture ?? CultureInfo.CurrentUICulture, [.. text.Args]);
+        culture ??= CultureInfo.CurrentUICulture;
+        return Format(text.Key, culture, [.. text.Args.Select(a => LocalizedText.TryGetResourceKey(a, out var key) ? Get(key, culture) : a)]);
     }
 
     /// <summary>Bayt miktarını kullanıcı kültüründe okunur biçime çevirir (1.024 tabanı, "1,8 GB").</summary>

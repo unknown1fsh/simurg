@@ -31,6 +31,10 @@ internal sealed class WindowsCallerScopedFactory(
     ISecureFileOps fileOps,
     IQuarantine quarantine,
     IProcessQuery processes,
+    IServiceManager services,
+    ISignatureVerifier signatures,
+    IStorageInfo storage,
+    ISystemTools tools,
     EngineDataPaths paths,
     ILoggerFactory loggers) : ICallerScopedFactory
 {
@@ -47,7 +51,8 @@ internal sealed class WindowsCallerScopedFactory(
             scope == ActionScope.CurrentUser ? new ImpersonatingFileOps(fileOps, caller.Token) : fileOps,
             quarantine,
             processes,
-            clock);
+            clock,
+            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools));
 
     public RollbackService CreateRollbackService(CallerContext caller)
     {
@@ -57,7 +62,7 @@ internal sealed class WindowsCallerScopedFactory(
             new RegistryBackupStore(paths.Changesets),
             quarantine,
             PolicyFor(caller),
-            new NotYetSupportedServiceManager(),
+            services,
             new NotYetSupportedTaskManager());
         return new RollbackService(journal, reverter, loggers.CreateLogger<RollbackService>());
     }
@@ -68,18 +73,11 @@ internal sealed class WindowsCallerScopedFactory(
                 _ => ProtectedLocationsProvider.ResolveKnownFolders(caller.Token.AccessToken))
             .GetFor(caller.Identity));
 
-    // Servis/görev değiştiren eylemler Faz 2'de geldiğinde gerçek implementasyonlar burada bağlanır.
-    private sealed class NotYetSupportedServiceManager : IServiceManager
-    {
-        public ServiceStartType? GetStartType(string serviceName) => throw new NotSupportedException("Service management arrives in phase 2.");
-
-        public void SetStartType(string serviceName, ServiceStartType startType) => throw new NotSupportedException("Service management arrives in phase 2.");
-    }
-
+    // Zamanlanmış görev değiştiren eylem henüz yok (Faz 3: güvenlik/gizlilik denetimi ile).
     private sealed class NotYetSupportedTaskManager : IScheduledTaskManager
     {
-        public bool? IsEnabled(string taskPath) => throw new NotSupportedException("Task management arrives in phase 2.");
+        public bool? IsEnabled(string taskPath) => throw new NotSupportedException("Task management arrives in phase 3.");
 
-        public void SetEnabled(string taskPath, bool enabled) => throw new NotSupportedException("Task management arrives in phase 2.");
+        public void SetEnabled(string taskPath, bool enabled) => throw new NotSupportedException("Task management arrives in phase 3.");
     }
 }

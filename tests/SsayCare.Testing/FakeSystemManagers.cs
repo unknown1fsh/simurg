@@ -1,5 +1,6 @@
 using SsayCare.Core.Ports;
 using SsayCare.Core.Registry;
+using SsayCare.Core.Safety;
 
 namespace SsayCare.Testing;
 
@@ -7,9 +8,33 @@ public sealed class FakeServiceManager : IServiceManager
 {
     public Dictionary<string, ServiceStartType> Services { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Servis adı → bağımlı (devre dışı olmayan) servisler.</summary>
+    public Dictionary<string, List<string>> Dependents { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public HashSet<string> Running { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>SCM'nin erişimi reddettiği (TrustedInstaller korumalı) servisler.</summary>
+    public HashSet<string> Protected { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public int WriteCount { get; private set; }
+
+    public ServiceInfo? Describe(string serviceName) =>
+        Services.TryGetValue(serviceName, out var type)
+            ? new ServiceInfo(serviceName, serviceName + " display", type, Running.Contains(serviceName), Dependents.GetValueOrDefault(serviceName) ?? [])
+            : null;
+
     public ServiceStartType? GetStartType(string serviceName) => Services.TryGetValue(serviceName, out var t) ? t : null;
 
-    public void SetStartType(string serviceName, ServiceStartType startType) => Services[serviceName] = startType;
+    public void SetStartType(string serviceName, ServiceStartType startType)
+    {
+        WriteCount++;
+        if (Protected.Contains(serviceName))
+        {
+            throw new UnauthorizedAccessException($"Access to service '{serviceName}' is denied.");
+        }
+
+        Services[serviceName] = startType;
+    }
 }
 
 public sealed class FakeScheduledTaskManager : IScheduledTaskManager
@@ -19,4 +44,47 @@ public sealed class FakeScheduledTaskManager : IScheduledTaskManager
     public bool? IsEnabled(string taskPath) => Tasks.TryGetValue(taskPath, out var e) ? e : null;
 
     public void SetEnabled(string taskPath, bool enabled) => Tasks[taskPath] = enabled;
+}
+
+public sealed class FakeSignatureVerifier : ISignatureVerifier
+{
+    public Dictionary<string, SignatureState> States { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public SignatureState Verify(string filePath) => States.GetValueOrDefault(filePath, SignatureState.FileNotFound);
+}
+
+public sealed class FakeStorageInfo : IStorageInfo
+{
+    public List<VolumeHealth> Volumes { get; } = [];
+
+    public IReadOnlyList<VolumeHealth> GetFixedVolumes() => Volumes;
+}
+
+public sealed class FakeSystemTools : ISystemTools
+{
+    public List<char> Optimized { get; } = [];
+
+    public int ExitCode { get; set; }
+
+    public Task<ToolRunResult> OptimizeVolumeAsync(char driveLetter, CancellationToken ct)
+    {
+        Optimized.Add(driveLetter);
+        return Task.FromResult(new ToolRunResult(ExitCode, "ok"));
+    }
+}
+
+/// <summary>Sahte sistem denetimleri; testler yazma sayılarını bileşenlerden okur.</summary>
+public sealed class FakeSystemControls
+{
+    public InMemoryRegistry Registry { get; } = new();
+
+    public FakeServiceManager Services { get; } = new();
+
+    public FakeSignatureVerifier Signatures { get; } = new();
+
+    public FakeStorageInfo Storage { get; } = new();
+
+    public FakeSystemTools Tools { get; } = new();
+
+    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools);
 }

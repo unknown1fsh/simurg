@@ -14,9 +14,11 @@ namespace SsayCare.Core.Changes;
 [JsonDerivedType(typeof(RegistryValueSet), "registry.value-set")]
 [JsonDerivedType(typeof(RegistryValueDeleted), "registry.value-deleted")]
 [JsonDerivedType(typeof(RegistryKeyDeleted), "registry.key-deleted")]
+[JsonDerivedType(typeof(RegistryKeyCreated), "registry.key-created")]
 [JsonDerivedType(typeof(ServiceStartTypeChanged), "service.start-type")]
 [JsonDerivedType(typeof(ScheduledTaskStateChanged), "task.state")]
 [JsonDerivedType(typeof(RestorePointCreated), "restore-point.created")]
+[JsonDerivedType(typeof(MaintenanceRun), "maintenance.run")]
 public abstract record ChangeRecord
 {
     [JsonIgnore]
@@ -92,4 +94,28 @@ public sealed record RestorePointCreated(long SequenceNumber, string Description
     public override bool IsInformational => true;
 
     public override string Target => $"RestorePoint #{SequenceNumber}";
+}
+
+/// <summary>
+/// Windows'un kendi bakım aracıyla yapılan, yapılandırma değiştirmeyen iş (ör. birim optimizasyonu). Geri alınacak
+/// durum yoktur; denetim için kaydedilir.
+/// </summary>
+public sealed record MaintenanceRun(string Operation, string Subject) : ChangeRecord
+{
+    public override Reversibility Reversibility => Reversibility.FullyReversible;
+
+    public override bool IsInformational => true;
+
+    public override string Target => $"{Operation}: {Subject}";
+}
+
+/// <summary>
+/// Uygulama sırasında oluşturulan en üst anahtar. Geri almada, altında hiçbir değer kalmamışsa ağaç silinir; değer varsa
+/// (başkası yazmışsa) dokunulmaz. Böylece veri kaybı olmadan anahtar varlığına bağlı ayarlar da geri döner.
+/// </summary>
+public sealed record RegistryKeyCreated(RegistryKeyPath Key) : ChangeRecord
+{
+    public override Reversibility Reversibility => Reversibility.FullyReversible;
+
+    public override string Target => Key.ToString();
 }

@@ -580,4 +580,247 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="tray.app-unavailable" xml:space="preserve">
     <value>The SSAY Care window could not be started. Repairing the installation may help.</value>
   </data>
+  <data name="optimization.startup.user.title" xml:space="preserve">
+    <value>Startup apps (your account)</value>
+  </data>
+  <data name="optimization.startup.user.description" xml:space="preserve">
+    <value>Programs that start when you sign in. Disabling uses the same switch as Task Manager; nothing is deleted.</value>
+  </data>
+  <data name="optimization.startup.machine.title" xml:space="preserve">
+    <value>Startup apps (all users)</value>
+  </data>
+  <data name="optimization.startup.machine.description" xml:space="preserve">
+    <value>Programs that start for every user who signs in. Disabling uses the same switch as Task Manager; nothing is deleted.</value>
+  </data>
+  <data name="optimization.tweaks.user.title" xml:space="preserve">
+    <value>Windows settings (your account)</value>
+  </data>
+  <data name="optimization.tweaks.user.description" xml:space="preserve">
+    <value>Turns off web results in search, suggestions and ads in Start and Settings, and restores the classic context menu. Only documented policies and the values Settings itself writes.</value>
+  </data>
+  <data name="optimization.tweaks.machine.title" xml:space="preserve">
+    <value>Windows settings (all users)</value>
+  </data>
+  <data name="optimization.tweaks.machine.description" xml:space="preserve">
+    <value>Machine-wide policies for Recall, widgets and consumer features. Security settings are never changed.</value>
+  </data>
+  <data name="optimization.tweaks.gpu-scheduling.title" xml:space="preserve">
+    <value>Hardware-accelerated GPU scheduling</value>
+  </data>
+  <data name="optimization.tweaks.gpu-scheduling.description" xml:space="preserve">
+    <value>Turns on GPU scheduling where Windows reports that your graphics driver supports it. Takes effect after a restart.</value>
+  </data>
+  <data name="optimization.context-menu.user.title" xml:space="preserve">
+    <value>Context menu entries (your account)</value>
+  </data>
+  <data name="optimization.context-menu.user.description" xml:space="preserve">
+    <value>Right-click entries added by apps for your account. Hiding uses Windows' LegacyDisable switch; the entry is kept.</value>
+  </data>
+  <data name="optimization.context-menu.machine.title" xml:space="preserve">
+    <value>Context menu entries (all users)</value>
+  </data>
+  <data name="optimization.context-menu.machine.description" xml:space="preserve">
+    <value>Right-click entries added by apps for all users. Windows' own entries are not listed.</value>
+  </data>
+  <data name="optimization.services.safe.title" xml:space="preserve">
+    <value>Services: safe profile</value>
+  </data>
+  <data name="optimization.services.safe.description" xml:space="preserve">
+    <value>Turns off remote registry access and unused demo services and moves a few background services to manual start. No service is ever turned on.</value>
+  </data>
+  <data name="optimization.services.balanced.title" xml:space="preserve">
+    <value>Services: balanced profile</value>
+  </data>
+  <data name="optimization.services.balanced.description" xml:space="preserve">
+    <value>Safe profile plus background services that Windows can start on demand. Security, update, audio and networking services are locked.</value>
+  </data>
+  <data name="optimization.disk.optimize.title" xml:space="preserve">
+    <value>Optimize drives</value>
+  </data>
+  <data name="optimization.disk.optimize.description" xml:space="preserve">
+    <value>Runs Windows' own drive optimizer: defragmentation on hard disks, TRIM on SSDs. SSDs are never defragmented.</value>
+  </data>
+  <data name="optimization.result.policy-denied" xml:space="preserve">
+    <value>Blocked by the safety policy: {0}</value>
+  </data>
+  <data name="optimization.result.changed" xml:space="preserve">
+    <value>Changed since the scan; left as it is. Scan again.</value>
+  </data>
+  <data name="optimization.result.write-failed" xml:space="preserve">
+    <value>Could not be changed: {0}</value>
+  </data>
+  <data name="optimization.verify.not-persisted" xml:space="preserve">
+    <value>The change did not persist (another program or policy may have reverted it).</value>
+  </data>
+  <data name="optimization.result.service-protected" xml:space="preserve">
+    <value>Windows protects this service; it was not changed.</value>
+  </data>
+  <data name="optimization.result.service-locked" xml:space="preserve">
+    <value>This service is locked and is never changed.</value>
+  </data>
+  <data name="optimization.result.tool-failed" xml:space="preserve">
+    <value>Windows' tool ended with exit code {0}.</value>
+  </data>
+  <data name="optimization.warning.active-dependents" xml:space="preserve">
+    <value>{0} is used by {1}. Those services may stop working if it is disabled.</value>
+  </data>
+  <data name="optimization.startup.finding" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="optimization.startup.why.missing" xml:space="preserve">
+    <value>The program file no longer exists. This entry does nothing at sign-in.</value>
+  </data>
+  <data name="optimization.startup.why.unsigned" xml:space="preserve">
+    <value>The program is not digitally signed; its publisher cannot be verified.</value>
+  </data>
+  <data name="optimization.startup.why.invalid" xml:space="preserve">
+    <value>The program's digital signature is not valid. Check where it came from.</value>
+  </data>
+  <data name="optimization.startup.why.signed" xml:space="preserve">
+    <value>Signed by its publisher. Disable it only if you do not need it right after sign-in.</value>
+  </data>
+  <data name="optimization.startup.why.shortcut" xml:space="preserve">
+    <value>A shortcut in the Startup folder. Disable it if you do not need it right after sign-in.</value>
+  </data>
+  <data name="optimization.startup.why.unresolved" xml:space="preserve">
+    <value>Runs a Windows component with arguments. Disable it only if you know what it is.</value>
+  </data>
+  <data name="optimization.startup.impact-not-measured" xml:space="preserve">
+    <value>Sign-in impact is not measured yet, so no time savings are shown.</value>
+  </data>
+  <data name="optimization.signature.Valid" xml:space="preserve">
+    <value>Valid signature</value>
+  </data>
+  <data name="optimization.signature.NotSigned" xml:space="preserve">
+    <value>Not signed</value>
+  </data>
+  <data name="optimization.signature.Invalid" xml:space="preserve">
+    <value>Invalid signature</value>
+  </data>
+  <data name="optimization.signature.FileNotFound" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="optimization.context-menu.finding" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="optimization.context-menu.why" xml:space="preserve">
+    <value>Added by an app. Hiding it shortens the menu; the app keeps working.</value>
+  </data>
+  <data name="optimization.services.finding" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="optimization.disk.finding" xml:space="preserve">
+    <value>Drive {0} ({1})</value>
+  </data>
+  <data name="optimization.disk.why.hdd" xml:space="preserve">
+    <value>Hard disk: Windows defragments it so files are read faster.</value>
+  </data>
+  <data name="optimization.disk.why.ssd" xml:space="preserve">
+    <value>SSD: Windows sends TRIM so the drive keeps its write speed. It is not defragmented.</value>
+  </data>
+  <data name="optimization.disk.health" xml:space="preserve">
+    <value>Media {0}, health {1}, temperature {2} °C, wear {3}%, read errors {4}</value>
+  </data>
+  <data name="optimization.disk.warning.unknown-media" xml:space="preserve">
+    <value>The media type of {0} is unknown (for example a storage pool); it was not optimized.</value>
+  </data>
+  <data name="optimization.disk.warning.unhealthy" xml:space="preserve">
+    <value>{0} reports health "{1}". Back up your data; the drive is not optimized because it would add load.</value>
+  </data>
+  <data name="optimization.tweak.web-search.title" xml:space="preserve">
+    <value>Web results in Windows search</value>
+  </data>
+  <data name="optimization.tweak.web-search.why" xml:space="preserve">
+    <value>Search sends what you type to Bing and mixes web results into local results. The policy keeps search local.</value>
+  </data>
+  <data name="optimization.tweak.suggestions.title" xml:space="preserve">
+    <value>Suggestions and promoted apps</value>
+  </data>
+  <data name="optimization.tweak.suggestions.why" xml:space="preserve">
+    <value>Start, Settings and tips show promoted apps and suggestions. Turning them off is the same as the switches in Settings.</value>
+  </data>
+  <data name="optimization.tweak.copilot.title" xml:space="preserve">
+    <value>Copilot in the taskbar</value>
+  </data>
+  <data name="optimization.tweak.copilot.why" xml:space="preserve">
+    <value>Turns off the built-in Copilot pane with Microsoft's policy (Windows 11 22H2/23H2).</value>
+  </data>
+  <data name="optimization.tweak.game-mode.title" xml:space="preserve">
+    <value>Game Mode is off</value>
+  </data>
+  <data name="optimization.tweak.game-mode.why" xml:space="preserve">
+    <value>Game Mode prioritises the game and pauses Windows Update driver installs while playing. Windows has it on by default.</value>
+  </data>
+  <data name="optimization.tweak.classic-context-menu.title" xml:space="preserve">
+    <value>Classic right-click menu</value>
+  </data>
+  <data name="optimization.tweak.classic-context-menu.why" xml:space="preserve">
+    <value>Shows the full menu without "Show more options". Takes effect after Explorer restarts or you sign in again.</value>
+  </data>
+  <data name="optimization.tweak.recall.title" xml:space="preserve">
+    <value>Recall snapshots</value>
+  </data>
+  <data name="optimization.tweak.recall.why" xml:space="preserve">
+    <value>Recall saves screenshots of your activity on Copilot+ PCs. The policy turns off saving snapshots.</value>
+  </data>
+  <data name="optimization.tweak.widgets.title" xml:space="preserve">
+    <value>Widgets board</value>
+  </data>
+  <data name="optimization.tweak.widgets.why" xml:space="preserve">
+    <value>The widgets board loads news and ads in the background. The policy turns it off for all users.</value>
+  </data>
+  <data name="optimization.tweak.consumer-features.title" xml:space="preserve">
+    <value>Microsoft consumer experiences</value>
+  </data>
+  <data name="optimization.tweak.consumer-features.why" xml:space="preserve">
+    <value>Stops Windows from installing suggested apps and showing promotions (Enterprise and Education).</value>
+  </data>
+  <data name="optimization.tweak.gpu-scheduling.title" xml:space="preserve">
+    <value>GPU scheduling is off</value>
+  </data>
+  <data name="optimization.tweak.gpu-scheduling.why" xml:space="preserve">
+    <value>Your driver supports it. It can lower latency in games; if a game misbehaves, undo it from History. Needs a restart.</value>
+  </data>
+  <data name="optimization.service.remoteregistry.why" xml:space="preserve">
+    <value>Lets other computers read and change this PC's registry. Off by default in Windows 11; turning it off is hardening.</value>
+  </data>
+  <data name="optimization.service.retaildemo.why" xml:space="preserve">
+    <value>Only used by store demo PCs.</value>
+  </data>
+  <data name="optimization.service.mapsbroker.why" xml:space="preserve">
+    <value>Updates offline maps. On manual start, the Maps app starts it when needed.</value>
+  </data>
+  <data name="optimization.service.fax.why" xml:space="preserve">
+    <value>Sends and receives faxes. On manual start it runs only when you fax.</value>
+  </data>
+  <data name="optimization.service.trkwks.why" xml:space="preserve">
+    <value>Tracks moved files across NTFS volumes on a network. Rarely needed on home PCs; it can start on demand.</value>
+  </data>
+  <data name="optimization.service.wmpnetworksvc.why" xml:space="preserve">
+    <value>Shares Windows Media Player libraries on the network. It can start on demand.</value>
+  </data>
+  <data name="optimization.service.walletservice.why" xml:space="preserve">
+    <value>Used by the wallet feature of Windows. It can start on demand.</value>
+  </data>
+  <data name="optimization.service.stisvc.why" xml:space="preserve">
+    <value>Image acquisition for scanners and cameras. It starts when a device needs it.</value>
+  </data>
+  <data name="service-start.Boot" xml:space="preserve">
+    <value>Boot</value>
+  </data>
+  <data name="service-start.System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="service-start.Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="service-start.AutomaticDelayed" xml:space="preserve">
+    <value>Automatic (delayed)</value>
+  </data>
+  <data name="service-start.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="service-start.Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
 </root>

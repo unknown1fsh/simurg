@@ -580,4 +580,247 @@ Komutlar:
   <data name="tray.app-unavailable" xml:space="preserve">
     <value>SSAY Care penceresi başlatılamadı. Kurulumu onarmak sorunu giderebilir.</value>
   </data>
+  <data name="optimization.startup.user.title" xml:space="preserve">
+    <value>Başlangıç uygulamaları (hesabınız)</value>
+  </data>
+  <data name="optimization.startup.user.description" xml:space="preserve">
+    <value>Oturum açtığınızda başlayan programlar. Devre dışı bırakma Görev Yöneticisi ile aynı anahtarı kullanır; hiçbir şey silinmez.</value>
+  </data>
+  <data name="optimization.startup.machine.title" xml:space="preserve">
+    <value>Başlangıç uygulamaları (tüm kullanıcılar)</value>
+  </data>
+  <data name="optimization.startup.machine.description" xml:space="preserve">
+    <value>Oturum açan her kullanıcı için başlayan programlar. Devre dışı bırakma Görev Yöneticisi ile aynı anahtarı kullanır; hiçbir şey silinmez.</value>
+  </data>
+  <data name="optimization.tweaks.user.title" xml:space="preserve">
+    <value>Windows ayarları (hesabınız)</value>
+  </data>
+  <data name="optimization.tweaks.user.description" xml:space="preserve">
+    <value>Aramadaki web sonuçlarını, Başlat ve Ayarlar'daki öneri ve reklamları kapatır, klasik bağlam menüsünü geri getirir. Yalnızca belgelenmiş politikalar ve Ayarlar uygulamasının kendi yazdığı değerler.</value>
+  </data>
+  <data name="optimization.tweaks.machine.title" xml:space="preserve">
+    <value>Windows ayarları (tüm kullanıcılar)</value>
+  </data>
+  <data name="optimization.tweaks.machine.description" xml:space="preserve">
+    <value>Recall, pencere öğeleri ve tüketici deneyimleri için makine geneli politikalar. Güvenlik ayarları asla değiştirilmez.</value>
+  </data>
+  <data name="optimization.tweaks.gpu-scheduling.title" xml:space="preserve">
+    <value>Donanım hızlandırmalı GPU zamanlaması</value>
+  </data>
+  <data name="optimization.tweaks.gpu-scheduling.description" xml:space="preserve">
+    <value>Windows grafik sürücünüzün desteklediğini bildiriyorsa GPU zamanlamasını açar. Yeniden başlatmadan sonra etkili olur.</value>
+  </data>
+  <data name="optimization.context-menu.user.title" xml:space="preserve">
+    <value>Bağlam menüsü girdileri (hesabınız)</value>
+  </data>
+  <data name="optimization.context-menu.user.description" xml:space="preserve">
+    <value>Uygulamaların hesabınıza eklediği sağ tık girdileri. Gizleme Windows'un LegacyDisable anahtarını kullanır; girdi korunur.</value>
+  </data>
+  <data name="optimization.context-menu.machine.title" xml:space="preserve">
+    <value>Bağlam menüsü girdileri (tüm kullanıcılar)</value>
+  </data>
+  <data name="optimization.context-menu.machine.description" xml:space="preserve">
+    <value>Uygulamaların tüm kullanıcılara eklediği sağ tık girdileri. Windows'un kendi girdileri listelenmez.</value>
+  </data>
+  <data name="optimization.services.safe.title" xml:space="preserve">
+    <value>Servisler: güvenli profil</value>
+  </data>
+  <data name="optimization.services.safe.description" xml:space="preserve">
+    <value>Uzaktan registry erişimini ve kullanılmayan demo servislerini kapatır, birkaç arka plan servisini El ile başlatmaya alır. Hiçbir servis açılmaz.</value>
+  </data>
+  <data name="optimization.services.balanced.title" xml:space="preserve">
+    <value>Servisler: dengeli profil</value>
+  </data>
+  <data name="optimization.services.balanced.description" xml:space="preserve">
+    <value>Güvenli profil ve Windows'un gerektiğinde başlatabileceği arka plan servisleri. Güvenlik, güncelleme, ses ve ağ servisleri kilitlidir.</value>
+  </data>
+  <data name="optimization.disk.optimize.title" xml:space="preserve">
+    <value>Sürücüleri iyileştir</value>
+  </data>
+  <data name="optimization.disk.optimize.description" xml:space="preserve">
+    <value>Windows'un kendi sürücü iyileştiricisini çalıştırır: sabit diskte birleştirme, SSD'de TRIM. SSD'ler asla birleştirilmez.</value>
+  </data>
+  <data name="optimization.result.policy-denied" xml:space="preserve">
+    <value>Güvenlik politikası engelledi: {0}</value>
+  </data>
+  <data name="optimization.result.changed" xml:space="preserve">
+    <value>Taramadan sonra değişmiş; olduğu gibi bırakıldı. Yeniden tarayın.</value>
+  </data>
+  <data name="optimization.result.write-failed" xml:space="preserve">
+    <value>Değiştirilemedi: {0}</value>
+  </data>
+  <data name="optimization.verify.not-persisted" xml:space="preserve">
+    <value>Değişiklik kalıcı olmadı (başka bir program ya da politika geri almış olabilir).</value>
+  </data>
+  <data name="optimization.result.service-protected" xml:space="preserve">
+    <value>Windows bu servisi koruyor; değiştirilmedi.</value>
+  </data>
+  <data name="optimization.result.service-locked" xml:space="preserve">
+    <value>Bu servis kilitli ve asla değiştirilmez.</value>
+  </data>
+  <data name="optimization.result.tool-failed" xml:space="preserve">
+    <value>Windows aracı {0} çıkış koduyla sonlandı.</value>
+  </data>
+  <data name="optimization.warning.active-dependents" xml:space="preserve">
+    <value>{0} şu servisler tarafından kullanılıyor: {1}. Devre dışı bırakılırsa bunlar çalışmayabilir.</value>
+  </data>
+  <data name="optimization.startup.finding" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="optimization.startup.why.missing" xml:space="preserve">
+    <value>Program dosyası artık yok. Bu girdi oturum açılışında hiçbir şey yapmaz.</value>
+  </data>
+  <data name="optimization.startup.why.unsigned" xml:space="preserve">
+    <value>Program dijital olarak imzalı değil; yayıncısı doğrulanamıyor.</value>
+  </data>
+  <data name="optimization.startup.why.invalid" xml:space="preserve">
+    <value>Programın dijital imzası geçerli değil. Nereden geldiğini kontrol edin.</value>
+  </data>
+  <data name="optimization.startup.why.signed" xml:space="preserve">
+    <value>Yayıncısı tarafından imzalı. Yalnızca oturum açar açmaz gerekmiyorsa devre dışı bırakın.</value>
+  </data>
+  <data name="optimization.startup.why.shortcut" xml:space="preserve">
+    <value>Başlangıç klasöründe bir kısayol. Oturum açar açmaz gerekmiyorsa devre dışı bırakın.</value>
+  </data>
+  <data name="optimization.startup.why.unresolved" xml:space="preserve">
+    <value>Bir Windows bileşenini argümanlarla çalıştırır. Yalnızca ne olduğunu biliyorsanız devre dışı bırakın.</value>
+  </data>
+  <data name="optimization.startup.impact-not-measured" xml:space="preserve">
+    <value>Oturum açma etkisi henüz ölçülmüyor; bu yüzden süre kazancı gösterilmez.</value>
+  </data>
+  <data name="optimization.signature.Valid" xml:space="preserve">
+    <value>Geçerli imza</value>
+  </data>
+  <data name="optimization.signature.NotSigned" xml:space="preserve">
+    <value>İmzasız</value>
+  </data>
+  <data name="optimization.signature.Invalid" xml:space="preserve">
+    <value>Geçersiz imza</value>
+  </data>
+  <data name="optimization.signature.FileNotFound" xml:space="preserve">
+    <value>Dosya bulunamadı</value>
+  </data>
+  <data name="optimization.context-menu.finding" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="optimization.context-menu.why" xml:space="preserve">
+    <value>Bir uygulama ekledi. Gizlemek menüyü kısaltır; uygulama çalışmaya devam eder.</value>
+  </data>
+  <data name="optimization.services.finding" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="optimization.disk.finding" xml:space="preserve">
+    <value>{0} sürücüsü ({1})</value>
+  </data>
+  <data name="optimization.disk.why.hdd" xml:space="preserve">
+    <value>Sabit disk: Windows dosyaların daha hızlı okunması için birleştirir.</value>
+  </data>
+  <data name="optimization.disk.why.ssd" xml:space="preserve">
+    <value>SSD: Windows yazma hızının korunması için TRIM gönderir. Birleştirme yapılmaz.</value>
+  </data>
+  <data name="optimization.disk.health" xml:space="preserve">
+    <value>Medya {0}, sağlık {1}, sıcaklık {2} °C, aşınma %{3}, okuma hatası {4}</value>
+  </data>
+  <data name="optimization.disk.warning.unknown-media" xml:space="preserve">
+    <value>{0} için medya tipi bilinmiyor (ör. depolama havuzu); iyileştirilmedi.</value>
+  </data>
+  <data name="optimization.disk.warning.unhealthy" xml:space="preserve">
+    <value>{0} sağlık durumu "{1}". Verilerinizi yedekleyin; ek yük bindireceği için sürücü iyileştirilmez.</value>
+  </data>
+  <data name="optimization.tweak.web-search.title" xml:space="preserve">
+    <value>Windows aramasında web sonuçları</value>
+  </data>
+  <data name="optimization.tweak.web-search.why" xml:space="preserve">
+    <value>Arama yazdıklarınızı Bing'e gönderir ve yerel sonuçlara web sonuçları karıştırır. Politika aramayı yerel tutar.</value>
+  </data>
+  <data name="optimization.tweak.suggestions.title" xml:space="preserve">
+    <value>Öneriler ve tanıtılan uygulamalar</value>
+  </data>
+  <data name="optimization.tweak.suggestions.why" xml:space="preserve">
+    <value>Başlat, Ayarlar ve ipuçları tanıtılan uygulamalar ve öneriler gösterir. Kapatmak Ayarlar'daki anahtarlarla aynıdır.</value>
+  </data>
+  <data name="optimization.tweak.copilot.title" xml:space="preserve">
+    <value>Görev çubuğunda Copilot</value>
+  </data>
+  <data name="optimization.tweak.copilot.why" xml:space="preserve">
+    <value>Yerleşik Copilot bölmesini Microsoft politikasıyla kapatır (Windows 11 22H2/23H2).</value>
+  </data>
+  <data name="optimization.tweak.game-mode.title" xml:space="preserve">
+    <value>Oyun Modu kapalı</value>
+  </data>
+  <data name="optimization.tweak.game-mode.why" xml:space="preserve">
+    <value>Oyun Modu oyuna öncelik verir ve oynarken Windows Update sürücü kurulumlarını bekletir. Windows'ta varsayılan olarak açıktır.</value>
+  </data>
+  <data name="optimization.tweak.classic-context-menu.title" xml:space="preserve">
+    <value>Klasik sağ tık menüsü</value>
+  </data>
+  <data name="optimization.tweak.classic-context-menu.why" xml:space="preserve">
+    <value>Menüyü "Daha fazla seçenek göster" olmadan tam gösterir. Explorer yeniden başlayınca ya da yeniden oturum açınca etkili olur.</value>
+  </data>
+  <data name="optimization.tweak.recall.title" xml:space="preserve">
+    <value>Recall anlık görüntüleri</value>
+  </data>
+  <data name="optimization.tweak.recall.why" xml:space="preserve">
+    <value>Recall, Copilot+ bilgisayarlarda etkinliğinizin ekran görüntülerini kaydeder. Politika anlık görüntü kaydını kapatır.</value>
+  </data>
+  <data name="optimization.tweak.widgets.title" xml:space="preserve">
+    <value>Pencere öğeleri panosu</value>
+  </data>
+  <data name="optimization.tweak.widgets.why" xml:space="preserve">
+    <value>Pencere öğeleri panosu arka planda haber ve reklam yükler. Politika tüm kullanıcılar için kapatır.</value>
+  </data>
+  <data name="optimization.tweak.consumer-features.title" xml:space="preserve">
+    <value>Microsoft tüketici deneyimleri</value>
+  </data>
+  <data name="optimization.tweak.consumer-features.why" xml:space="preserve">
+    <value>Windows'un önerilen uygulamaları kurmasını ve tanıtım göstermesini durdurur (Enterprise ve Education).</value>
+  </data>
+  <data name="optimization.tweak.gpu-scheduling.title" xml:space="preserve">
+    <value>GPU zamanlaması kapalı</value>
+  </data>
+  <data name="optimization.tweak.gpu-scheduling.why" xml:space="preserve">
+    <value>Sürücünüz destekliyor. Oyunlarda gecikmeyi azaltabilir; bir oyun sorun çıkarırsa Geçmiş'ten geri alın. Yeniden başlatma gerekir.</value>
+  </data>
+  <data name="optimization.service.remoteregistry.why" xml:space="preserve">
+    <value>Diğer bilgisayarların bu PC'nin registry'sini okumasına ve değiştirmesine izin verir. Windows 11'de varsayılan kapalıdır; kapatmak sertleştirmedir.</value>
+  </data>
+  <data name="optimization.service.retaildemo.why" xml:space="preserve">
+    <value>Yalnızca mağaza tanıtım bilgisayarlarında kullanılır.</value>
+  </data>
+  <data name="optimization.service.mapsbroker.why" xml:space="preserve">
+    <value>Çevrimdışı haritaları günceller. El ile başlatmada Haritalar uygulaması gerektiğinde başlatır.</value>
+  </data>
+  <data name="optimization.service.fax.why" xml:space="preserve">
+    <value>Faks gönderir ve alır. El ile başlatmada yalnızca faks gönderirken çalışır.</value>
+  </data>
+  <data name="optimization.service.trkwks.why" xml:space="preserve">
+    <value>Ağdaki NTFS birimleri arasında taşınan dosyaları izler. Ev bilgisayarlarında nadiren gerekir; gerektiğinde başlayabilir.</value>
+  </data>
+  <data name="optimization.service.wmpnetworksvc.why" xml:space="preserve">
+    <value>Windows Media Player kitaplıklarını ağda paylaşır. Gerektiğinde başlayabilir.</value>
+  </data>
+  <data name="optimization.service.walletservice.why" xml:space="preserve">
+    <value>Windows'un cüzdan özelliği tarafından kullanılır. Gerektiğinde başlayabilir.</value>
+  </data>
+  <data name="optimization.service.stisvc.why" xml:space="preserve">
+    <value>Tarayıcılar ve kameralar için görüntü alma. Bir cihaz gerektirdiğinde başlar.</value>
+  </data>
+  <data name="service-start.Boot" xml:space="preserve">
+    <value>Önyükleme</value>
+  </data>
+  <data name="service-start.System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="service-start.Automatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="service-start.AutomaticDelayed" xml:space="preserve">
+    <value>Otomatik (gecikmeli)</value>
+  </data>
+  <data name="service-start.Manual" xml:space="preserve">
+    <value>El ile</value>
+  </data>
+  <data name="service-start.Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
 </root>

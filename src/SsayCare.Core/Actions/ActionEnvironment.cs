@@ -28,7 +28,13 @@ public sealed record ActionEnvironment(
     ISecureFileOps FileOps,
     IQuarantine Quarantine,
     IProcessQuery Processes,
-    IClock Clock);
+    IClock Clock,
+    SystemControls? Controls = null)
+{
+    /// <summary>Sistem yapılandırması değiştiren eylemler için zorunlu; dosya temizliği kullanmaz.</summary>
+    public SystemControls RequiredControls =>
+        Controls ?? throw new InvalidOperationException("This action requires system controls; the engine did not provide them.");
+}
 
 /// <summary>Kataloğa kayıtlı eylem tanımı. Engine whitelist'i bu sağlayıcıların listesidir.</summary>
 public interface IActionProvider

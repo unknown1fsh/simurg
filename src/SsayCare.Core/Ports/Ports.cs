@@ -125,9 +125,12 @@ public interface ISecureFileOps
     FileOpResult DeleteEmptyDirectory(string path, PathAuthorization authorization);
 }
 
-/// <summary>Servis başlangıç tipi. Değişiklikler yalnızca SCM API ile yapılır (registry ile değil). Windows implementasyonu: Faz 2.</summary>
+/// <summary>Servis başlangıç tipi. Değişiklikler yalnızca SCM API ile yapılır (registry ile değil).</summary>
 public interface IServiceManager
 {
+    /// <summary>Servis yoksa <c>null</c>.</summary>
+    ServiceInfo? Describe(string serviceName);
+
     Registry.ServiceStartType? GetStartType(string serviceName);
 
     void SetStartType(string serviceName, Registry.ServiceStartType startType);

@@ -45,6 +45,15 @@ public sealed class ChangeReverter(
                 registry.SetValue(deleted.Path, deleted.Before);
                 break;
 
+            case RegistryKeyCreated created:
+                EnsureRegistryAllowed(created.Key, null);
+                if (registry.KeyExists(created.Key) && !HasAnyValue(created.Key))
+                {
+                    registry.DeleteKeyTree(created.Key);
+                }
+
+                break;
+
             case RegistryKeyDeleted keyDeleted:
                 EnsureRegistryAllowed(keyDeleted.Key, null);
                 var snapshot = await registryBackups.LoadAsync(entry.Changeset, keyDeleted.SnapshotFile, ct).ConfigureAwait(false);
@@ -74,13 +83,16 @@ public sealed class ChangeReverter(
             case FileDeleted:
                 throw new InvalidOperationException("Direct deletions are irreversible.");
 
-            case RestorePointCreated:
+            case RestorePointCreated or MaintenanceRun:
                 break;
 
             default:
                 throw new NotSupportedException($"No reverter for {entry.Record.GetType().Name}.");
         }
     }
+
+    private bool HasAnyValue(RegistryKeyPath key) =>
+        registry.GetValueNames(key).Count > 0 || registry.GetSubKeyNames(key).Any(name => HasAnyValue(key.Child(name)));
 
     private void EnsureRegistryAllowed(RegistryKeyPath key, string? valueName)
     {

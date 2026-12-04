@@ -4,6 +4,9 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Primitives;
 using SsayCare.Modules.Cleaning;
+using SsayCare.Modules.Optimization;
+using SsayCare.Modules.Optimization.Services;
+using SsayCare.Modules.Optimization.Tweaks;
 using SsayCare.Testing;
 
 namespace SsayCare.Localization.Tests;
@@ -16,7 +19,7 @@ public sealed class LocalizationCoverageTests
     [Theory]
     [MemberData(nameof(Cultures))]
     public void Every_action_title_and_description_is_translated(string culture) =>
-        MissingIn(culture, CleaningModule.Providers.SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
+        MissingIn(culture, CleaningModule.Providers.Concat(OptimizationModule.Providers).SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
             .Should().BeEmpty();
 
     [Theory]
@@ -49,12 +52,36 @@ public sealed class LocalizationCoverageTests
 
     [Theory]
     [MemberData(nameof(Cultures))]
+    public void Every_optimization_text_tweak_and_service_reason_is_translated(string culture)
+    {
+        var keys = typeof(OptimizationText).GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Where(static f => f.IsLiteral)
+            .Select(static f => (string)f.GetRawConstantValue()!)
+            .Concat(TweakCatalog.All.Append(TweakCatalog.GpuScheduling).SelectMany(static t => new[] { OptimizationText.TweakTitle(t.Key), OptimizationText.TweakWhy(t.Key) }))
+            .Concat(ServiceCatalog.Balanced.Select(static s => OptimizationText.ServiceWhy(s.Name)));
+
+        MissingIn(culture, keys).Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Resource_arguments_are_translated_and_plain_arguments_are_not()
+    {
+        var text = new LocalizedText("optimization.services.finding", ["Fax", LocalizedText.ResourceArg("service-start.Automatic"), LocalizedText.ResourceArg("service-start.Manual")]);
+
+        Loc.Text(text, new CultureInfo("tr")).Should().Be("Fax: Otomatik → El ile");
+        Loc.Text(text, new CultureInfo("en")).Should().Be("Fax: Automatic → Manual");
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
     public void Every_enum_shown_to_users_is_translated(string culture)
     {
         var keys = Enum.GetNames<RiskLevel>().Select(static n => "risk." + n)
             .Concat(Enum.GetNames<Reversibility>().Select(static n => "reversibility." + n))
             .Concat(Enum.GetNames<ActionScope>().Select(static n => "scope." + n))
-            .Concat(Enum.GetNames<ChangesetOutcome>().Select(static n => "outcome." + n));
+            .Concat(Enum.GetNames<ChangesetOutcome>().Select(static n => "outcome." + n))
+            .Concat(Enum.GetNames<SsayCare.Core.Registry.ServiceStartType>().Select(static n => "service-start." + n))
+            .Concat(Enum.GetValues<SsayCare.Core.Ports.SignatureState>().Select(OptimizationText.Signature));
 
         MissingIn(culture, keys).Should().BeEmpty();
     }

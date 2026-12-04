@@ -8,6 +8,7 @@
     <Project Path="src/SsayCare.Ipc/SsayCare.Ipc.csproj" />
     <Project Path="src/SsayCare.Localization/SsayCare.Localization.csproj" />
     <Project Path="src/SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
+    <Project Path="src/SsayCare.Modules.Optimization/SsayCare.Modules.Optimization.csproj" />
     <Project Path="src/SsayCare.Platform/SsayCare.Platform.csproj" />
     <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
     <Project Path="src/SsayCare.Tray/SsayCare.Tray.csproj" />
@@ -21,6 +22,7 @@
     <Project Path="tests/SsayCare.Ipc.Tests/SsayCare.Ipc.Tests.csproj" />
     <Project Path="tests/SsayCare.Localization.Tests/SsayCare.Localization.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Cleaning.Tests/SsayCare.Modules.Cleaning.Tests.csproj" />
+    <Project Path="tests/SsayCare.Modules.Optimization.Tests/SsayCare.Modules.Optimization.Tests.csproj" />
     <Project Path="tests/SsayCare.Platform.Tests/SsayCare.Platform.Tests.csproj" />
     <Project Path="tests/SsayCare.Safety.Tests/SsayCare.Safety.Tests.csproj" />
     <Project Path="tests/SsayCare.Testing/SsayCare.Testing.csproj" />

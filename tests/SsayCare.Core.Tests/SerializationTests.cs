@@ -23,6 +23,8 @@ public sealed class SerializationTests
                 RegistryValue.FromMultiString(["a", "b"])),
             new ServiceStartTypeChanged("SysMain", ServiceStartType.Automatic, ServiceStartType.Manual),
             new RestorePointCreated(42, "SSAY Care"),
+            new RegistryKeyCreated(new RegistryKeyPath(RegistryRoot.LocalMachine, @"Software\Policies\Microsoft\Dsh")),
+            new MaintenanceRun("defrag /O", "C:"),
         ];
 
         foreach (var record in records)
