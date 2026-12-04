@@ -11,6 +11,7 @@
     <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/SsayCare.App.Tests/SsayCare.App.Tests.csproj" />
     <Project Path="tests/SsayCare.Core.Tests/SsayCare.Core.Tests.csproj" />
     <Project Path="tests/SsayCare.Engine.Tests/SsayCare.Engine.Tests.csproj" />
     <Project Path="tests/SsayCare.IntegrationTests/SsayCare.IntegrationTests.csproj" />

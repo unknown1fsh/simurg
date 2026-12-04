@@ -138,6 +138,15 @@ public partial class FloatingButtonWindow
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        if (msg == NativeMethods.WmGetMinMaxInfo)
+        {
+            // Windows kenarlıksız pencerelere de en az ~136 px genişlik uygular (SM_CXMINTRACK); düzeltilmezse pencere
+            // butondan geniş olur, kenara yapışma kayar ve saydam şeritler alttaki uygulamanın tıklamalarını yutar.
+            NativeMethods.SetMinimumTrackSize(lParam, 1, 1);
+            handled = true;
+            return IntPtr.Zero;
+        }
+
         if (msg == NativeMethods.WmHotKey && wParam.ToInt32() == HotkeyId)
         {
             _sessionHidden = IsVisible;
@@ -310,6 +319,8 @@ public partial class FloatingButtonWindow
     {
         Root.Width = options.Size;
         Root.Height = options.Size;
+        Width = options.Size;
+        Height = options.Size;
         if (!Root.IsMouseOver && !QuickMenu.IsOpen)
         {
             Opacity = options.IdleOpacity;

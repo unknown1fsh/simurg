@@ -6,7 +6,7 @@
         Title="{Binding AccessibleName}"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
-        SizeToContent="WidthAndHeight"
+        MinWidth="0" MinHeight="0"
         AutomationProperties.Name="{Binding AccessibleName}">
 
     <Grid x:Name="Root" Background="Transparent">
@@ -20,36 +20,39 @@
         </Grid.ContextMenu>
         <!-- Sağlık halkası: renk durum, dönen yay arka plan işi. -->
         <Ellipse x:Name="Ring" StrokeThickness="3" Stroke="{Binding Ring, Converter={StaticResource RingBrushConverter}}" />
-        <Ellipse x:Name="BusyArc" StrokeThickness="3" Stroke="{DynamicResource SystemAccentColorPrimaryBrush}"
+        <Ellipse x:Name="BusyArc" StrokeThickness="3" Stroke="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
                  StrokeDashArray="6 30" RenderTransformOrigin="0.5,0.5"
                  Visibility="{Binding IsWorking, Converter={StaticResource BoolToVisibility}}">
             <Ellipse.RenderTransform>
                 <RotateTransform x:Name="BusyRotation" />
             </Ellipse.RenderTransform>
         </Ellipse>
-        <Ellipse Margin="5" Fill="{DynamicResource ApplicationBackgroundBrush}" Opacity="0.92" />
-        <Ellipse Margin="5" Stroke="{DynamicResource ControlStrokeColorDefaultBrush}" StrokeThickness="1" />
-        <ui:SymbolIcon Symbol="Broom24" FontSize="22" Foreground="{DynamicResource TextFillColorPrimaryBrush}" IsHitTestVisible="False" />
+        <Ellipse Margin="5" Fill="{DynamicResource Fab.Surface}" Stroke="{DynamicResource Fab.Stroke}" StrokeThickness="1" />
+        <!-- Vektör simge: yazı tipine bağlı değil, katmanlı pencerede ve her DPI ölçeğinde net. -->
+        <Viewbox Width="22" Height="22" IsHitTestVisible="False">
+            <Path Fill="{DynamicResource Fab.Foreground}"
+                  Data="M12,2 L14,10 L22,12 L14,14 L12,22 L10,14 L2,12 L10,10 Z M19,2 L19.8,4.2 L22,5 L19.8,5.8 L19,8 L18.2,5.8 L16,5 L18.2,4.2 Z" />
+        </Viewbox>
 
         <!-- Hızlı eylem menüsü: sol tık. -->
         <Popup x:Name="QuickMenu" PlacementTarget="{Binding ElementName=Root}" Placement="Left"
                StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade"
                Opened="OnQuickMenuOpened" Closed="OnQuickMenuClosed">
-            <Border Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+            <Border Background="{DynamicResource Fab.Surface}" BorderBrush="{DynamicResource Fab.Stroke}"
                     BorderThickness="1" CornerRadius="8" Padding="8" Width="240" Margin="4">
                 <StackPanel>
                     <ui:Button Content="{l:Loc fab.quick-clean}" Appearance="Primary" Command="{Binding QuickCleanCommand}"
                                HorizontalAlignment="Stretch" Margin="0,2" />
                     <ui:Button Content="{l:Loc fab.game-mode}" IsEnabled="False" HorizontalAlignment="Stretch" Margin="0,2" />
-                    <TextBlock Text="{Binding QuickClean.LastResult}" Style="{StaticResource SecondaryText}" Margin="2,4"
+                    <TextBlock Text="{Binding QuickClean.LastResult}" Style="{StaticResource FabSecondaryText}" Margin="2,4"
                                Visibility="{Binding QuickClean.LastResult, Converter={StaticResource NullToCollapsed}}" />
-                    <Border Margin="0,6" Padding="8,6" CornerRadius="6" Background="{DynamicResource ControlFillColorDefaultBrush}"
+                    <Border Margin="0,6" Padding="8,6" CornerRadius="6" Background="{DynamicResource Fab.Card}"
                             AutomationProperties.Name="{l:Loc fab.status}">
                         <StackPanel>
-                            <TextBlock Text="{l:Loc fab.status}" FontWeight="SemiBold" Style="{StaticResource BodyText}" />
-                            <TextBlock Text="{Binding CpuText}" Style="{StaticResource SecondaryText}" />
-                            <TextBlock Text="{Binding MemoryText}" Style="{StaticResource SecondaryText}" />
-                            <TextBlock Text="{Binding DiskText}" Style="{StaticResource SecondaryText}"
+                            <TextBlock Text="{l:Loc fab.status}" FontWeight="SemiBold" Style="{StaticResource FabText}" />
+                            <TextBlock Text="{Binding CpuText}" Style="{StaticResource FabSecondaryText}" />
+                            <TextBlock Text="{Binding MemoryText}" Style="{StaticResource FabSecondaryText}" />
+                            <TextBlock Text="{Binding DiskText}" Style="{StaticResource FabSecondaryText}"
                                        Visibility="{Binding DiskText, Converter={StaticResource NullToCollapsed}}" />
                         </StackPanel>
                     </Border>

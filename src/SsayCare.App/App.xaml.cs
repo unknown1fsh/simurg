@@ -28,6 +28,8 @@ public partial class App
     private EngineGateway? _engine;
     private TrayIcon? _tray;
     private MainWindow? _main;
+    private Func<MainWindow>? _createMain;
+    private SettingsStore? _settingsStore;
     private FloatingButtonWindow? _fab;
     private bool _watchingSystemTheme;
 
@@ -56,6 +58,7 @@ public partial class App
         _showWait = ThreadPool.RegisterWaitForSingleObject(_showSignal, (_, _) => Dispatcher.BeginInvoke(ShowMain), null, Timeout.Infinite, executeOnlyOnce: false);
 
         var settings = new SettingsStore(SettingsStore.DefaultPath);
+        _settingsStore = settings;
         ApplyLanguage(settings.Current.Language);
 
         _engine = new EngineGateway();
@@ -71,8 +74,9 @@ public partial class App
             new CleaningViewModel(_engine, dialogs, settings),
             new HistoryViewModel(_engine, dialogs),
             settingsPage);
-        _main = new MainWindow(shell);
-        MainWindow = _main;
+        // Ana pencere ilk gösterimde kurulur: "Windows ile başlat" (yalnızca tray + yüzen buton) modunda FluentWindow,
+        // Mica ve sayfa şablonları belleğe alınmaz (yüzen buton bellek bütçesi, CLAUDE.md §7).
+        _createMain = () => new MainWindow(shell);
         ApplyTheme(settings.Current.Theme);
         settings.Changed += (_, s) => ApplyTheme(s.Theme);
 
@@ -105,7 +109,17 @@ public partial class App
         base.OnExit(e);
     }
 
-    private void ShowMain() => _main?.ShowAndActivate();
+    private void ShowMain()
+    {
+        if (_main is null && _createMain is not null)
+        {
+            _main = _createMain();
+            MainWindow = _main;
+            ApplyTheme(_settingsStore!.Current.Theme);
+        }
+
+        _main?.ShowAndActivate();
+    }
 
     private async void ExitApplication()
     {
@@ -160,6 +174,8 @@ public partial class App
 
                 break;
         }
+
+        FloatingButton.FabPalette.Apply(Resources, ApplicationThemeManager.GetAppTheme() != ApplicationTheme.Light);
     }
 
     /// <summary>Beklenmeyen UI hatası: yerel log'a yazılır, kullanıcıya kendi dilinde gösterilir; tray uygulaması düşmez.</summary>

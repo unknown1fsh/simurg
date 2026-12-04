@@ -74,4 +74,22 @@
         <Setter Property="Margin" Value="0,6" />
         <Setter Property="LastChildFill" Value="True" />
     </Style>
+
+    <!-- Yüzen buton paleti. Mica fırçaları (ApplicationBackgroundBrush) katmanlı pencerede saydam olduğundan kullanılmaz;
+         değerler FabPalette.Apply ile temaya göre (açık/koyu) değiştirilir. Buradakiler koyu varsayılan. -->
+    <SolidColorBrush x:Key="Fab.Surface" Color="#F2202020" />
+    <SolidColorBrush x:Key="Fab.Card" Color="#FF2D2D2D" />
+    <SolidColorBrush x:Key="Fab.Stroke" Color="#40FFFFFF" />
+    <SolidColorBrush x:Key="Fab.Foreground" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Fab.SecondaryForeground" Color="#B3FFFFFF" />
+
+    <Style x:Key="FabText" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource Fab.Foreground}" />
+    </Style>
+
+    <Style x:Key="FabSecondaryText" TargetType="TextBlock" BasedOn="{StaticResource FabText}">
+        <Setter Property="Foreground" Value="{DynamicResource Fab.SecondaryForeground}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
 </ResourceDictionary>

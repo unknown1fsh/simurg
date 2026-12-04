@@ -13,6 +13,10 @@ internal static partial class NativeMethods
     public const long WsExToolWindow = 0x00000080;
     public const long WsExNoActivate = 0x08000000;
     public const int WmHotKey = 0x0312;
+    public const int WmGetMinMaxInfo = 0x0024;
+
+    // MINMAXINFO: ptReserved, ptMaxSize, ptMaxPosition, ptMinTrackSize, ptMaxTrackSize (POINT = 2 × int32).
+    private const int MinTrackSizeOffset = 3 * 8;
     public const uint ModAlt = 0x0001;
     public const uint ModControl = 0x0002;
     public const uint ModNoRepeat = 0x4000;
@@ -65,6 +69,12 @@ internal static partial class NativeMethods
     /// <summary>Fiziksel piksel konumuna taşır; odak çalmaz, z-sırasını (topmost) bozmaz.</summary>
     public static void MoveWindow(IntPtr hwnd, int x, int y) =>
         SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0, SwpNoSize | SwpNoZOrder | SwpNoActivate);
+
+    public static void SetMinimumTrackSize(IntPtr minMaxInfo, int width, int height)
+    {
+        Marshal.WriteInt32(minMaxInfo, MinTrackSizeOffset, width);
+        Marshal.WriteInt32(minMaxInfo, MinTrackSizeOffset + 4, height);
+    }
 
     public static NotificationState QueryNotificationState() =>
         SHQueryUserNotificationState(out var state) == 0 ? (NotificationState)state : NotificationState.AcceptsNotifications;
