@@ -543,3 +543,17 @@ toolbox.repair.print-queue.title	Clear print queue	Yazdırma kuyruğunu temizle
 toolbox.repair.print-queue.description	Stops the print spooler, deletes stuck print jobs and starts it again. Pending jobs are lost.	Yazdırma biriktiricisini durdurur, takılan işleri siler ve yeniden başlatır. Bekleyen işler kaybolur.
 toolbox.repair.print-queue.finding	Delete all pending print jobs	Bekleyen tüm yazdırma işlerini sil
 toolbox.repair.print-queue.why	Use it when a job is stuck and blocks the printer.	Takılan bir iş yazıcıyı kilitliyorsa kullanın.
+cleaning.developer.caches.title	Developer package caches	Geliştirici paket önbellekleri
+cleaning.developer.caches.description	Download caches of npm, pnpm, Yarn, NuGet, pip and Gradle. Tools download them again when needed. Files changed in the last hour are skipped.	npm, pnpm, Yarn, NuGet, pip ve Gradle indirme önbellekleri. Araçlar gerektiğinde yeniden indirir. Son bir saatte değişen dosyalar atlanır.
+cleaning.developer.artifacts.title	Developer build leftovers	Geliştirici derleme artıkları
+cleaning.developer.artifacts.description	Maven local repository, node_modules and build outputs untouched for 90 days, and older JetBrains IDE folders. Moved to quarantine. Docker data is not touched: use "docker system df" and "docker system prune" yourself.	Maven yerel deposu, 90 gündür değişmeyen node_modules ve derleme çıktıları, eski JetBrains IDE klasörleri. Karantinaya taşınır. Docker verisine dokunulmaz: "docker system df" ve "docker system prune" komutlarını kendiniz kullanın.
+cleaning.finding.dev-cache	{0} cache	{0} önbelleği
+cleaning.why.dev-cache	Only downloaded packages; the next install or build fetches what it needs again.	Yalnızca indirilmiş paketler; sonraki kurulum ya da derleme gerekeni yeniden indirir.
+cleaning.finding.dev-maven	Maven local repository: {0}	Maven yerel deposu: {0}
+cleaning.why.dev-maven	Maven downloads dependencies again, but modules you installed locally (mvn install) must be built again.	Maven bağımlılıkları yeniden indirir; ancak yerelde kurduğunuz modüllerin (mvn install) yeniden derlenmesi gerekir.
+cleaning.finding.dev-node-modules	Unused node_modules: {0}	Kullanılmayan node_modules: {0}
+cleaning.why.dev-node-modules	Not changed for 90 days. Run "npm install" in the project to get it back.	90 gündür değişmedi. Geri almak için projede "npm install" çalıştırın.
+cleaning.finding.dev-build-output	Old build output: {0}	Eski derleme çıktısı: {0}
+cleaning.why.dev-build-output	Found next to a project file and not changed for 90 days. The next build creates it again.	Bir proje dosyasının yanında ve 90 gündür değişmedi. Sonraki derleme yeniden oluşturur.
+cleaning.finding.dev-jetbrains	Older JetBrains IDE data: {0}	Eski JetBrains IDE verisi: {0}
+cleaning.why.dev-jetbrains	A newer version of the same IDE has its own folder; this one is left over from an update.	Aynı IDE'nin daha yeni sürümünün kendi klasörü var; bu klasör bir güncellemeden kalmış.

@@ -1660,4 +1660,46 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="toolbox.repair.print-queue.why" xml:space="preserve">
     <value>Use it when a job is stuck and blocks the printer.</value>
   </data>
+  <data name="cleaning.developer.caches.title" xml:space="preserve">
+    <value>Developer package caches</value>
+  </data>
+  <data name="cleaning.developer.caches.description" xml:space="preserve">
+    <value>Download caches of npm, pnpm, Yarn, NuGet, pip and Gradle. Tools download them again when needed. Files changed in the last hour are skipped.</value>
+  </data>
+  <data name="cleaning.developer.artifacts.title" xml:space="preserve">
+    <value>Developer build leftovers</value>
+  </data>
+  <data name="cleaning.developer.artifacts.description" xml:space="preserve">
+    <value>Maven local repository, node_modules and build outputs untouched for 90 days, and older JetBrains IDE folders. Moved to quarantine. Docker data is not touched: use "docker system df" and "docker system prune" yourself.</value>
+  </data>
+  <data name="cleaning.finding.dev-cache" xml:space="preserve">
+    <value>{0} cache</value>
+  </data>
+  <data name="cleaning.why.dev-cache" xml:space="preserve">
+    <value>Only downloaded packages; the next install or build fetches what it needs again.</value>
+  </data>
+  <data name="cleaning.finding.dev-maven" xml:space="preserve">
+    <value>Maven local repository: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-maven" xml:space="preserve">
+    <value>Maven downloads dependencies again, but modules you installed locally (mvn install) must be built again.</value>
+  </data>
+  <data name="cleaning.finding.dev-node-modules" xml:space="preserve">
+    <value>Unused node_modules: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-node-modules" xml:space="preserve">
+    <value>Not changed for 90 days. Run "npm install" in the project to get it back.</value>
+  </data>
+  <data name="cleaning.finding.dev-build-output" xml:space="preserve">
+    <value>Old build output: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-build-output" xml:space="preserve">
+    <value>Found next to a project file and not changed for 90 days. The next build creates it again.</value>
+  </data>
+  <data name="cleaning.finding.dev-jetbrains" xml:space="preserve">
+    <value>Older JetBrains IDE data: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-jetbrains" xml:space="preserve">
+    <value>A newer version of the same IDE has its own folder; this one is left over from an update.</value>
+  </data>
 </root>

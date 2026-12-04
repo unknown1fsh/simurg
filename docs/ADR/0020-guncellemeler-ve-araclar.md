@@ -56,19 +56,21 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
 
 ### 2. Geliştirici temizliği: Temizlik modülü, kullanıcı kapsamı, isteğe bağlı
 
-- **Paket yöneticisi önbellekleri** (npm, pnpm, yarn, NuGet `http-cache`/`plugins-cache`, pip, Gradle `caches`, Maven
-  `~/.m2/repository`):
-  - Yeniden indirilebilen önbellekler. Safe, silme, varsayılan seçili değil.
+- **Paket yöneticisi önbellekleri** (npm, pnpm, yarn, NuGet `http-cache`/`plugins-cache`, pip, Gradle `caches`):
+  - Yeniden indirilebilen önbellekler. Safe, silme, varsayılan seçili değil. Son bir saatte değişen dosyalar atlanır.
+- **Maven `~/.m2/repository`:** Low, karantina. Yerelde `mvn install` ile kurulmuş kendi modülleri yeniden
+  indirilemez.
   - NuGet `packages` klasörü önbellek değildir; derleme onu doğrudan kullanır. Dokunulmaz.
 - **Eski `node_modules` ve derleme çıktıları:**
   - Klasörün son yazma zamanı 90 günden eskiyse listelenir.
   - Derleme çıktıları: `bin`/`obj` bir `.csproj`'un yanındaysa, `target` bir `pom.xml`'in, `build` bir
     `build.gradle(.kts)`'nin yanındaysa.
-  - Low, karantina. Kullanıcı profili altında en fazla 6 düzey derinliğe inilir. `AppData`, OneDrive ve reparse
+  - Low, karantina. Kullanıcı profili altında en fazla 6 düzey derinliğe ve 50.000 klasöre inilir. `AppData`, OneDrive ve reparse
     point'ler atlanır.
 - **JetBrains:** Aynı ürünün daha yeni sürümü varsa eski sürüm klasörleri listelenir. Low, karantina.
-- **Docker:** Yalnızca rapor. Başka bir uygulamanın verisini Engine silmez; `docker system prune` komutu kullanıcıya
-  önerilir.
+- **Docker:** Ürün Docker'a dokunmaz ve `docker` çalıştırmaz. Açıklama metni kullanıcıya `docker system df` ve
+  `docker system prune` komutlarını önerir. Trade-off: boyut raporu yok; karşılığında Docker CLI'ye ve WSL disk
+  imajına bağımlılık da yok.
 
 ### 3. Güncellemeler
 

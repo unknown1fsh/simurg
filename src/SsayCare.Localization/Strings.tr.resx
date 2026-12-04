@@ -1660,4 +1660,46 @@ Komutlar:
   <data name="toolbox.repair.print-queue.why" xml:space="preserve">
     <value>Takılan bir iş yazıcıyı kilitliyorsa kullanın.</value>
   </data>
+  <data name="cleaning.developer.caches.title" xml:space="preserve">
+    <value>Geliştirici paket önbellekleri</value>
+  </data>
+  <data name="cleaning.developer.caches.description" xml:space="preserve">
+    <value>npm, pnpm, Yarn, NuGet, pip ve Gradle indirme önbellekleri. Araçlar gerektiğinde yeniden indirir. Son bir saatte değişen dosyalar atlanır.</value>
+  </data>
+  <data name="cleaning.developer.artifacts.title" xml:space="preserve">
+    <value>Geliştirici derleme artıkları</value>
+  </data>
+  <data name="cleaning.developer.artifacts.description" xml:space="preserve">
+    <value>Maven yerel deposu, 90 gündür değişmeyen node_modules ve derleme çıktıları, eski JetBrains IDE klasörleri. Karantinaya taşınır. Docker verisine dokunulmaz: "docker system df" ve "docker system prune" komutlarını kendiniz kullanın.</value>
+  </data>
+  <data name="cleaning.finding.dev-cache" xml:space="preserve">
+    <value>{0} önbelleği</value>
+  </data>
+  <data name="cleaning.why.dev-cache" xml:space="preserve">
+    <value>Yalnızca indirilmiş paketler; sonraki kurulum ya da derleme gerekeni yeniden indirir.</value>
+  </data>
+  <data name="cleaning.finding.dev-maven" xml:space="preserve">
+    <value>Maven yerel deposu: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-maven" xml:space="preserve">
+    <value>Maven bağımlılıkları yeniden indirir; ancak yerelde kurduğunuz modüllerin (mvn install) yeniden derlenmesi gerekir.</value>
+  </data>
+  <data name="cleaning.finding.dev-node-modules" xml:space="preserve">
+    <value>Kullanılmayan node_modules: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-node-modules" xml:space="preserve">
+    <value>90 gündür değişmedi. Geri almak için projede "npm install" çalıştırın.</value>
+  </data>
+  <data name="cleaning.finding.dev-build-output" xml:space="preserve">
+    <value>Eski derleme çıktısı: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-build-output" xml:space="preserve">
+    <value>Bir proje dosyasının yanında ve 90 gündür değişmedi. Sonraki derleme yeniden oluşturur.</value>
+  </data>
+  <data name="cleaning.finding.dev-jetbrains" xml:space="preserve">
+    <value>Eski JetBrains IDE verisi: {0}</value>
+  </data>
+  <data name="cleaning.why.dev-jetbrains" xml:space="preserve">
+    <value>Aynı IDE'nin daha yeni sürümünün kendi klasörü var; bu klasör bir güncellemeden kalmış.</value>
+  </data>
 </root>

@@ -21,6 +21,10 @@ public static class CleaningModule
     public const string RecentItems = "privacy.traces.recent-items";
     public const string JumpLists = "privacy.traces.jump-lists";
 
+    /// <summary>Geliştirici temizliği (ADR-0020 §2): önbellekler ve yeniden üretilebilir proje çıktıları.</summary>
+    public const string DeveloperCaches = "cleaning.developer.caches";
+    public const string DeveloperArtifacts = "cleaning.developer.artifacts";
+
     /// <summary>Hızlı Temizlik (yüzen buton, zamanlayıcı) yalnızca bu Safe ve kullanıcı kapsamlı eylemleri çalıştırır.</summary>
     public static IReadOnlyList<string> QuickClean { get; } = [UserTemp, ThumbnailCache, ShaderCache, UserErrorReports, BrowserCache];
 
@@ -38,5 +42,7 @@ public static class CleaningModule
         new FileCleaningProvider(BrowserCookies, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, BrowserTargets.Cookies),
         new FileCleaningProvider(RecentItems, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => TraceTargets.RecentItems(e), ActionCategory.Privacy),
         new FileCleaningProvider(JumpLists, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, (e, _) => TraceTargets.JumpLists(e), ActionCategory.Privacy),
+        new FileCleaningProvider(DeveloperCaches, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => DeveloperTargets.Caches(e)),
+        new FileCleaningProvider(DeveloperArtifacts, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, DeveloperTargets.Artifacts),
     ];
 }

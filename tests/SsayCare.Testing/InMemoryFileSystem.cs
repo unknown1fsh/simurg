@@ -16,10 +16,10 @@ public sealed class InMemoryFileSystem : IReadOnlyFileSystem
         return this;
     }
 
-    public InMemoryFileSystem AddDirectory(string path, FileAttributes attributes = FileAttributes.Directory)
+    public InMemoryFileSystem AddDirectory(string path, FileAttributes attributes = FileAttributes.Directory, DateTimeOffset? lastWrite = null)
     {
         AddParents(path);
-        var time = new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var time = lastWrite ?? new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero);
         _entries[path] = new FileSystemEntry(path, true, 0, attributes | FileAttributes.Directory, time, time);
         return this;
     }
