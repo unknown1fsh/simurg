@@ -144,8 +144,11 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
 ### 5. Disk haritası ve kopya dosya bulucu (istemci)
 
 - **Disk haritası:**
-  - Kullanıcı yetkisiyle hızlı klasik tarama: `FindFirstFileExW` + `FIND_FIRST_EX_LARGE_FETCH` + `FindExInfoBasic`,
-    üst düzey klasörler paralel taranır. Reparse point izlenmez. Boyut olarak ayrılan boyut kullanılır.
+  - Kullanıcı yetkisiyle klasik tarama: .NET `FileSystemEnumerable` (altta `NtQueryDirectoryFile`, büyük tamponla);
+    üst düzey klasörler paralel taranır. Reparse point izlenmez, sayısı raporlanır; okunamayan klasörler sayılır.
+  - Boyut olarak **mantıksal boyut** kullanılır. Trade-off: ayrılan boyut (sıkıştırma/seyrek dosya) her dosya için ek
+    `GetCompressedFileSizeW` çağrısı ister ve taramayı belirgin yavaşlatır; fark çoğu sistemde küçüktür. UI "boyut"
+    değerinin mantıksal olduğunu söyler.
   - Treemap görünümü, en büyük 1000 dosya.
   - **MFT doğrudan okuma bu fazda yapılmaz.** Ham birim erişimi yönetici ister. Engine'de yapılırsa tüm kullanıcıların
     dosya adları IPC'ye taşınır ve elle NTFS kayıt ayrıştırma (fixup, `$ATTRIBUTE_LIST`) eklenir; bu, saldırı yüzeyi
@@ -155,8 +158,13 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
   - Kademeli eşleştirme: boyut → ilk/son 64 KB karması → tam XxHash3. `System.IO.Hashing` Microsoft paketidir; tek yeni
     bağımlılıktır.
   - Aynı dosyanın sabit bağlantıları (birim seri no + dosya kimliği aynı) kopya sayılmaz.
-  - Kaldırma Windows'un **Geri Dönüşüm Kutusu**'na yapılır (`IFileOperation`, `FOFX_RECYCLEONDELETE`). Geri alma
-    Windows'un kendi mekanizmasıyladır.
+  - Kaldırma Windows'un **Geri Dönüşüm Kutusu**'na yapılır: `SHFileOperationW` + `FOF_ALLOWUNDO` +
+    `FOF_WANTNUKEWARNING` (dosya kutuya sığmazsa Windows kalıcı silmeden önce sorar). Trade-off: `IFileOperation`
+    daha yeni API'dir ama COM arayüz tanımları ister; tek dosyalık bu çağrı aynı davranışı verir. Geri alma
+    Windows'un kendi "Geri yükle" komutudur.
+  - Kaldırmadan hemen önce hem kalacak dosya hem kaldırılacak dosya tam karmayla yeniden doğrulanır; tarama sonrası
+    değişen dosyaya dokunulmaz.
+  - Bulut yer tutucuları (`RECALL_ON_DATA_ACCESS`, `OFFLINE`) ve sistem dosyaları taranmaz: okumak indirmeyi tetikler.
   - Her grupta en az bir kopya kalır. Bu UI'da ve testte zorlanır.
   - Kopyayı sabit bağlantıya dönüştürme **sunulmaz**: birine yapılan düzenleme ötekini de değiştirir ve kullanıcı
     bunu beklemez.

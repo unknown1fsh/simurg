@@ -7,6 +7,8 @@
     <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
     <ProjectReference Include="../SsayCare.Ipc/SsayCare.Ipc.csproj" />
     <ProjectReference Include="../SsayCare.Localization/SsayCare.Localization.csproj" />
+    <!-- ADR-0020 §5: kopya bulucu için XxHash3 (Microsoft paketi). -->
+    <PackageReference Include="System.IO.Hashing" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="SsayCare.Client.Tests" />

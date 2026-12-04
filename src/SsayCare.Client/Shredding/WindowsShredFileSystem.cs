@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
+using SsayCare.Client.Interop;
 
 namespace SsayCare.Client.Shredding;
 
@@ -59,7 +60,7 @@ public sealed partial class WindowsShredFileSystem : IShredFileSystem
         public Target(SafeFileHandle handle)
         {
             _handle = handle;
-            if (!GetFileInformationByHandle(handle, out var info))
+            if (!NativeMethods.GetFileInformationByHandle(handle, out var info))
             {
                 throw Error();
             }
@@ -153,31 +154,11 @@ public sealed partial class WindowsShredFileSystem : IShredFileSystem
         }
     }
 
-    /// <summary>FILETIME alanları iki DWORD'dür (4 bayt hizalı): long kullanıldığı için Pack = 4 gerekir.</summary>
-    [StructLayout(LayoutKind.Sequential, Pack = 4)]
-    private struct ByHandleFileInformation
-    {
-        public uint FileAttributes;
-        public long CreationTime;
-        public long LastAccessTime;
-        public long LastWriteTime;
-        public uint VolumeSerialNumber;
-        public uint FileSizeHigh;
-        public uint FileSizeLow;
-        public uint NumberOfLinks;
-        public uint FileIndexHigh;
-        public uint FileIndexLow;
-    }
-
     [LibraryImport("kernel32.dll", EntryPoint = "GetFileAttributesW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     private static partial uint GetFileAttributesW(string path);
 
     [LibraryImport("kernel32.dll", EntryPoint = "CreateFileW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     private static partial SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
-
-    [LibraryImport("kernel32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool GetFileInformationByHandle(SafeFileHandle handle, out ByHandleFileInformation info);
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
