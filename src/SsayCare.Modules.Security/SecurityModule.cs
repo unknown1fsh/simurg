@@ -7,5 +7,5 @@ public static class SecurityModule
 {
     public const string Status = "security.status";
 
-    public static IReadOnlyList<IReportProvider> Reports { get; } = [];
+    public static IReadOnlyList<IReportProvider> Reports { get; } = [new SecurityStatusReport()];
 }

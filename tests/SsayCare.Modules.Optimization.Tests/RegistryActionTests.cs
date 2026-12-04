@@ -2,6 +2,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Registry;
+using SsayCare.Core.Inventory;
 using SsayCare.Modules.Optimization.Startup;
 using SsayCare.Testing;
 

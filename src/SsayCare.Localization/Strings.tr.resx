@@ -1045,4 +1045,367 @@ Komutlar:
   <data name="drift.missing" xml:space="preserve">
     <value>(yok)</value>
   </data>
+  <data name="security.status.title" xml:space="preserve">
+    <value>Güvenlik durumu</value>
+  </data>
+  <data name="security.status.description" xml:space="preserve">
+    <value>Windows korumasının salt okuma denetimi. Hiçbir şey değiştirilmez; düzeltmeler Windows'un kendi ayarlarını açar.</value>
+  </data>
+  <data name="security.section.antivirus" xml:space="preserve">
+    <value>Virüs koruması</value>
+  </data>
+  <data name="security.section.firewall" xml:space="preserve">
+    <value>Güvenlik Duvarı</value>
+  </data>
+  <data name="security.section.account" xml:space="preserve">
+    <value>Hesap koruması</value>
+  </data>
+  <data name="security.section.device" xml:space="preserve">
+    <value>Cihaz güvenliği</value>
+  </data>
+  <data name="security.section.startup" xml:space="preserve">
+    <value>Başlangıç öğeleri</value>
+  </data>
+  <data name="security.section.network" xml:space="preserve">
+    <value>Dinleyen portlar</value>
+  </data>
+  <data name="security.item.antivirus.product" xml:space="preserve">
+    <value>Antivirüs ürünü</value>
+  </data>
+  <data name="security.item.defender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="security.item.defender.realtime" xml:space="preserve">
+    <value>Gerçek zamanlı koruma</value>
+  </data>
+  <data name="security.item.defender.signatures" xml:space="preserve">
+    <value>Koruma güncelleştirmeleri</value>
+  </data>
+  <data name="security.item.defender.tamper" xml:space="preserve">
+    <value>Kurcalama koruması</value>
+  </data>
+  <data name="security.item.firewall.domain" xml:space="preserve">
+    <value>Etki alanı ağı</value>
+  </data>
+  <data name="security.item.firewall.private" xml:space="preserve">
+    <value>Özel ağ</value>
+  </data>
+  <data name="security.item.firewall.public" xml:space="preserve">
+    <value>Ortak ağ</value>
+  </data>
+  <data name="security.item.uac" xml:space="preserve">
+    <value>Kullanıcı Hesabı Denetimi</value>
+  </data>
+  <data name="security.item.smartscreen" xml:space="preserve">
+    <value>Uygulama ve dosyalar için SmartScreen</value>
+  </data>
+  <data name="security.item.administrators" xml:space="preserve">
+    <value>Yerel yöneticiler</value>
+  </data>
+  <data name="security.item.secure-boot" xml:space="preserve">
+    <value>Güvenli Önyükleme</value>
+  </data>
+  <data name="security.item.tpm" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="security.item.memory-integrity" xml:space="preserve">
+    <value>Bellek bütünlüğü</value>
+  </data>
+  <data name="security.item.encryption" xml:space="preserve">
+    <value>Sürücü şifreleme</value>
+  </data>
+  <data name="security.item.startup.entry" xml:space="preserve">
+    <value>Başlangıç öğesi imzası</value>
+  </data>
+  <data name="security.item.ports" xml:space="preserve">
+    <value>Dinleyen portlar</value>
+  </data>
+  <data name="security.item.ports.tcp" xml:space="preserve">
+    <value>TCP portu</value>
+  </data>
+  <data name="security.item.ports.udp" xml:space="preserve">
+    <value>UDP portları</value>
+  </data>
+  <data name="security.detail.antivirus.product.on" xml:space="preserve">
+    <value>{0} açık ve güncel.</value>
+  </data>
+  <data name="security.detail.antivirus.product.off" xml:space="preserve">
+    <value>{0} kurulu ancak kapalı.</value>
+  </data>
+  <data name="security.detail.antivirus.product.outdated" xml:space="preserve">
+    <value>{0} güncel değil.</value>
+  </data>
+  <data name="security.detail.defender.unknown" xml:space="preserve">
+    <value>Defender durumu okunamadı.</value>
+  </data>
+  <data name="security.detail.defender.passive" xml:space="preserve">
+    <value>Başka bir antivirüs bu bilgisayarı koruduğu için Defender pasif.</value>
+  </data>
+  <data name="security.detail.defender.no-protection" xml:space="preserve">
+    <value>Bu bilgisayarı koruyan bir antivirüs yok.</value>
+  </data>
+  <data name="security.detail.defender.realtime.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.defender.realtime.off" xml:space="preserve">
+    <value>Kapalı: yeni tehditler engellenmiyor.</value>
+  </data>
+  <data name="security.detail.defender.realtime.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.defender.signatures.fresh" xml:space="preserve">
+    <value>{0} gün önce güncellendi.</value>
+  </data>
+  <data name="security.detail.defender.signatures.stale" xml:space="preserve">
+    <value>En son {0} gün önce güncellendi.</value>
+  </data>
+  <data name="security.detail.defender.tamper.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.defender.tamper.off" xml:space="preserve">
+    <value>Kapalı: kötü amaçlı yazılım Defender ayarlarını değiştirebilir.</value>
+  </data>
+  <data name="security.detail.defender.tamper.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.firewall.domain.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.firewall.domain.off" xml:space="preserve">
+    <value>Kapalı.</value>
+  </data>
+  <data name="security.detail.firewall.domain.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.firewall.private.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.firewall.private.off" xml:space="preserve">
+    <value>Kapalı.</value>
+  </data>
+  <data name="security.detail.firewall.private.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.firewall.public.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.firewall.public.off" xml:space="preserve">
+    <value>Kapalı.</value>
+  </data>
+  <data name="security.detail.firewall.public.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.uac.on" xml:space="preserve">
+    <value>Açık, onay güvenli masaüstünde soruluyor.</value>
+  </data>
+  <data name="security.detail.uac.off" xml:space="preserve">
+    <value>Kapalı: her program tam yetkiyle çalışıyor.</value>
+  </data>
+  <data name="security.detail.uac.never-notify" xml:space="preserve">
+    <value>Hiçbir zaman bildirme olarak ayarlı.</value>
+  </data>
+  <data name="security.detail.uac.no-secure-desktop" xml:space="preserve">
+    <value>Onaylar güvenli masaüstünde gösterilmiyor.</value>
+  </data>
+  <data name="security.detail.smartscreen.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.smartscreen.off" xml:space="preserve">
+    <value>Kapalı: indirilen bilinmeyen uygulamalar denetlenmiyor.</value>
+  </data>
+  <data name="security.detail.administrators.members" xml:space="preserve">
+    <value>{0} üye: {1}</value>
+  </data>
+  <data name="security.detail.administrators.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.secure-boot.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.secure-boot.off" xml:space="preserve">
+    <value>Bellenim ayarlarında kapalı.</value>
+  </data>
+  <data name="security.detail.secure-boot.unsupported" xml:space="preserve">
+    <value>Bildirilmiyor (eski BIOS ya da desteklenmiyor).</value>
+  </data>
+  <data name="security.detail.tpm.unknown" xml:space="preserve">
+    <value>Okunamadı (Engine servisi gerekir).</value>
+  </data>
+  <data name="security.detail.tpm.missing" xml:space="preserve">
+    <value>TPM bulunamadı.</value>
+  </data>
+  <data name="security.detail.tpm.disabled" xml:space="preserve">
+    <value>TPM var ancak etkin değil.</value>
+  </data>
+  <data name="security.detail.tpm.old" xml:space="preserve">
+    <value>TPM sürümü {0}; Windows 11 için 2.0 gerekir.</value>
+  </data>
+  <data name="security.detail.tpm.ready" xml:space="preserve">
+    <value>TPM {0} hazır.</value>
+  </data>
+  <data name="security.detail.memory-integrity.on" xml:space="preserve">
+    <value>Açık.</value>
+  </data>
+  <data name="security.detail.memory-integrity.off" xml:space="preserve">
+    <value>Kapalı.</value>
+  </data>
+  <data name="security.detail.memory-integrity.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.encryption.on" xml:space="preserve">
+    <value>{0} şifreli.</value>
+  </data>
+  <data name="security.detail.encryption.off" xml:space="preserve">
+    <value>{0} şifreli değil.</value>
+  </data>
+  <data name="security.detail.encryption.volume-unknown" xml:space="preserve">
+    <value>{0}: durum bilinmiyor.</value>
+  </data>
+  <data name="security.detail.encryption.unknown" xml:space="preserve">
+    <value>Okunamadı (Engine servisi gerekir).</value>
+  </data>
+  <data name="security.detail.encryption.unsupported" xml:space="preserve">
+    <value>Bu sürümde BitLocker yok.</value>
+  </data>
+  <data name="security.detail.startup.entry.NotSigned" xml:space="preserve">
+    <value>{0}: {1} imzasız.</value>
+  </data>
+  <data name="security.detail.startup.entry.Invalid" xml:space="preserve">
+    <value>{0}: {1} geçersiz imzalı.</value>
+  </data>
+  <data name="security.detail.startup.entry.FileNotFound" xml:space="preserve">
+    <value>{0}: {1} mevcut değil.</value>
+  </data>
+  <data name="security.detail.startup.entry.Valid" xml:space="preserve">
+    <value>{0}: {1} imzalı.</value>
+  </data>
+  <data name="security.detail.startup.entry.all-signed" xml:space="preserve">
+    <value>Açık {0} başlangıç programının tümü imzalı.</value>
+  </data>
+  <data name="security.detail.ports.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="security.detail.ports.tcp.listening" xml:space="preserve">
+    <value>Port {0}: {1} (PID {2})</value>
+  </data>
+  <data name="security.detail.ports.tcp.rdp" xml:space="preserve">
+    <value>Uzak Masaüstü portu {0}: {1} (PID {2})</value>
+  </data>
+  <data name="security.detail.ports.udp.count" xml:space="preserve">
+    <value>Ağdan erişilebilen {0} UDP portu.</value>
+  </data>
+  <data name="security.remedy.antivirus.product" xml:space="preserve">
+    <value>Ürünü açıp korumayı açın ya da güncelleyin.</value>
+  </data>
+  <data name="security.remedy.defender" xml:space="preserve">
+    <value>Windows Güvenliği'nde Microsoft Defender'ı açın.</value>
+  </data>
+  <data name="security.remedy.defender.realtime" xml:space="preserve">
+    <value>Windows Güvenliği'nde gerçek zamanlı korumayı açın.</value>
+  </data>
+  <data name="security.remedy.defender.signatures" xml:space="preserve">
+    <value>Windows Güvenliği'nde koruma güncelleştirmelerini denetleyin.</value>
+  </data>
+  <data name="security.remedy.defender.tamper" xml:space="preserve">
+    <value>Windows Güvenliği'nde kurcalama korumasını açın.</value>
+  </data>
+  <data name="security.remedy.firewall" xml:space="preserve">
+    <value>Güvenlik Duvarı'nı Windows Güvenliği'nde açın. Bilgisayarı bir kurum yönetiyorsa yöneticinize danışın.</value>
+  </data>
+  <data name="security.remedy.uac" xml:space="preserve">
+    <value>Denetim Masası &gt; Kullanıcı Hesapları &gt; Kullanıcı Hesabı Denetimi ayarlarını değiştir: varsayılan düzeyi seçin.</value>
+  </data>
+  <data name="security.remedy.smartscreen" xml:space="preserve">
+    <value>Windows Güvenliği'nde "Uygulamaları ve dosyaları denetle"yi açın.</value>
+  </data>
+  <data name="security.remedy.administrators" xml:space="preserve">
+    <value>Günlük işler için standart hesap kullanın ve tanımadığınız yöneticileri kaldırın.</value>
+  </data>
+  <data name="security.remedy.secure-boot" xml:space="preserve">
+    <value>UEFI bellenim ayarlarında Güvenli Önyükleme'yi açın.</value>
+  </data>
+  <data name="security.remedy.tpm" xml:space="preserve">
+    <value>UEFI bellenim ayarlarında TPM'i (fTPM/PTT) etkinleştirin.</value>
+  </data>
+  <data name="security.remedy.memory-integrity" xml:space="preserve">
+    <value>Windows Güvenliği'nde Çekirdek yalıtımı altında bellek bütünlüğünü açın.</value>
+  </data>
+  <data name="security.remedy.encryption" xml:space="preserve">
+    <value>Ayarlar &gt; Gizlilik ve güvenlik'te BitLocker'ı ya da cihaz şifrelemeyi açın.</value>
+  </data>
+  <data name="security.remedy.startup.entry" xml:space="preserve">
+    <value>Yayımcıyı denetleyin; gerekmiyorsa Optimizasyon &gt; Başlangıç'tan devre dışı bırakın.</value>
+  </data>
+  <data name="security.remedy.rdp" xml:space="preserve">
+    <value>Kullanmıyorsanız Uzak Masaüstü'nü kapatın.</value>
+  </data>
+  <data name="privacy.permissions.title" xml:space="preserve">
+    <value>Uygulama izinleri</value>
+  </data>
+  <data name="privacy.permissions.description" xml:space="preserve">
+    <value>Hangi uygulamanın kamerayı, mikrofonu ve konumu ne zaman kullandığı. Salt okuma.</value>
+  </data>
+  <data name="privacy.browser-protection.title" xml:space="preserve">
+    <value>Tarayıcı koruması</value>
+  </data>
+  <data name="privacy.browser-protection.description" xml:space="preserve">
+    <value>Politika ile zorlanan ana sayfa, arama motoru ve uzantılar. Salt okuma.</value>
+  </data>
+  <data name="privacy.permissions.section.webcam" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="privacy.permissions.section.microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="privacy.permissions.section.location" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="privacy.permissions.app" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="privacy.permissions.in-use" xml:space="preserve">
+    <value>Şu anda kullanıyor.</value>
+  </data>
+  <data name="privacy.permissions.last-used" xml:space="preserve">
+    <value>Son kullanım {0}</value>
+  </data>
+  <data name="privacy.permissions.remedy" xml:space="preserve">
+    <value>Bunu beklemiyorsanız bu uygulamanın erişimini Ayarlar'dan kapatın.</value>
+  </data>
+  <data name="privacy.permissions.access" xml:space="preserve">
+    <value>Uygulama erişimi</value>
+  </data>
+  <data name="privacy.permissions.allowed" xml:space="preserve">
+    <value>İzinli (uygulama başına ayarlar geçerli).</value>
+  </data>
+  <data name="privacy.permissions.denied" xml:space="preserve">
+    <value>Tüm uygulamalar için kapalı.</value>
+  </data>
+  <data name="privacy.permissions.none" xml:space="preserve">
+    <value>Hiçbir uygulama kullanmadı.</value>
+  </data>
+  <data name="privacy.browser.section" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="privacy.browser.policy.homepage" xml:space="preserve">
+    <value>Politika ile belirlenen ana sayfa</value>
+  </data>
+  <data name="privacy.browser.policy.startup" xml:space="preserve">
+    <value>Politika ile belirlenen başlangıç sayfası</value>
+  </data>
+  <data name="privacy.browser.policy.search" xml:space="preserve">
+    <value>Politika ile belirlenen arama motoru</value>
+  </data>
+  <data name="privacy.browser.policy.extensions" xml:space="preserve">
+    <value>Politika ile kurulan uzantılar</value>
+  </data>
+  <data name="privacy.browser.policy-detail" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="privacy.browser.policy-remedy" xml:space="preserve">
+    <value>Bilgisayarı bir kurum yönetmiyorsa bunu büyük olasılıkla istenmeyen bir yazılım ayarladı. Programı kaldırın ve gösterilen politika anahtarını silin (önce yedekleyin).</value>
+  </data>
+  <data name="privacy.browser.no-policy" xml:space="preserve">
+    <value>Politika ile yönetilmiyor.</value>
+  </data>
 </root>

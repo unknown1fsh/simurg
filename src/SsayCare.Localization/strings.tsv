@@ -338,3 +338,124 @@ drift.notification	{0} applied setting(s) were changed back by Windows or anothe
 drift.none	No drift: all {0} applied values are still in place.	Sapma yok: uygulanan {0} değerin tümü yerinde.
 drift.item	{0}: expected {1}, now {2} ({3}, applied {4})	{0}: beklenen {1}, şimdi {2} ({3}, uygulanma {4})
 drift.missing	(missing)	(yok)
+security.status.title	Security status	Güvenlik durumu
+security.status.description	Read-only check of Windows protection. Nothing is changed; fixes open Windows' own settings.	Windows korumasının salt okuma denetimi. Hiçbir şey değiştirilmez; düzeltmeler Windows'un kendi ayarlarını açar.
+security.section.antivirus	Virus protection	Virüs koruması
+security.section.firewall	Firewall	Güvenlik Duvarı
+security.section.account	Account protection	Hesap koruması
+security.section.device	Device security	Cihaz güvenliği
+security.section.startup	Startup items	Başlangıç öğeleri
+security.section.network	Listening ports	Dinleyen portlar
+security.item.antivirus.product	Antivirus product	Antivirüs ürünü
+security.item.defender	Microsoft Defender	Microsoft Defender
+security.item.defender.realtime	Real-time protection	Gerçek zamanlı koruma
+security.item.defender.signatures	Protection updates	Koruma güncelleştirmeleri
+security.item.defender.tamper	Tamper protection	Kurcalama koruması
+security.item.firewall.domain	Domain network	Etki alanı ağı
+security.item.firewall.private	Private network	Özel ağ
+security.item.firewall.public	Public network	Ortak ağ
+security.item.uac	User Account Control	Kullanıcı Hesabı Denetimi
+security.item.smartscreen	SmartScreen for apps and files	Uygulama ve dosyalar için SmartScreen
+security.item.administrators	Local administrators	Yerel yöneticiler
+security.item.secure-boot	Secure Boot	Güvenli Önyükleme
+security.item.tpm	TPM	TPM
+security.item.memory-integrity	Memory integrity	Bellek bütünlüğü
+security.item.encryption	Drive encryption	Sürücü şifreleme
+security.item.startup.entry	Startup item signature	Başlangıç öğesi imzası
+security.item.ports	Listening ports	Dinleyen portlar
+security.item.ports.tcp	TCP port	TCP portu
+security.item.ports.udp	UDP ports	UDP portları
+security.detail.antivirus.product.on	{0} is on and up to date.	{0} açık ve güncel.
+security.detail.antivirus.product.off	{0} is installed but turned off.	{0} kurulu ancak kapalı.
+security.detail.antivirus.product.outdated	{0} is out of date.	{0} güncel değil.
+security.detail.defender.unknown	Defender status could not be read.	Defender durumu okunamadı.
+security.detail.defender.passive	Defender is passive because another antivirus protects this PC.	Başka bir antivirüs bu bilgisayarı koruduğu için Defender pasif.
+security.detail.defender.no-protection	No antivirus is protecting this PC.	Bu bilgisayarı koruyan bir antivirüs yok.
+security.detail.defender.realtime.on	On.	Açık.
+security.detail.defender.realtime.off	Off: new threats are not blocked.	Kapalı: yeni tehditler engellenmiyor.
+security.detail.defender.realtime.unknown	Could not be read.	Okunamadı.
+security.detail.defender.signatures.fresh	Updated {0} day(s) ago.	{0} gün önce güncellendi.
+security.detail.defender.signatures.stale	Last updated {0} days ago.	En son {0} gün önce güncellendi.
+security.detail.defender.tamper.on	On.	Açık.
+security.detail.defender.tamper.off	Off: malware could change Defender settings.	Kapalı: kötü amaçlı yazılım Defender ayarlarını değiştirebilir.
+security.detail.defender.tamper.unknown	Could not be read.	Okunamadı.
+security.detail.firewall.domain.on	On.	Açık.
+security.detail.firewall.domain.off	Off.	Kapalı.
+security.detail.firewall.domain.unknown	Could not be read.	Okunamadı.
+security.detail.firewall.private.on	On.	Açık.
+security.detail.firewall.private.off	Off.	Kapalı.
+security.detail.firewall.private.unknown	Could not be read.	Okunamadı.
+security.detail.firewall.public.on	On.	Açık.
+security.detail.firewall.public.off	Off.	Kapalı.
+security.detail.firewall.public.unknown	Could not be read.	Okunamadı.
+security.detail.uac.on	On, prompts on the secure desktop.	Açık, onay güvenli masaüstünde soruluyor.
+security.detail.uac.off	Turned off: every program runs with full rights.	Kapalı: her program tam yetkiyle çalışıyor.
+security.detail.uac.never-notify	Set to never notify.	Hiçbir zaman bildirme olarak ayarlı.
+security.detail.uac.no-secure-desktop	Prompts are not shown on the secure desktop.	Onaylar güvenli masaüstünde gösterilmiyor.
+security.detail.smartscreen.on	On.	Açık.
+security.detail.smartscreen.off	Off: unknown downloaded apps are not checked.	Kapalı: indirilen bilinmeyen uygulamalar denetlenmiyor.
+security.detail.administrators.members	{0} member(s): {1}	{0} üye: {1}
+security.detail.administrators.unknown	Could not be read.	Okunamadı.
+security.detail.secure-boot.on	On.	Açık.
+security.detail.secure-boot.off	Off in the firmware settings.	Bellenim ayarlarında kapalı.
+security.detail.secure-boot.unsupported	Not reported (legacy BIOS or not supported).	Bildirilmiyor (eski BIOS ya da desteklenmiyor).
+security.detail.tpm.unknown	Could not be read (needs the Engine service).	Okunamadı (Engine servisi gerekir).
+security.detail.tpm.missing	No TPM found.	TPM bulunamadı.
+security.detail.tpm.disabled	TPM is present but not enabled.	TPM var ancak etkin değil.
+security.detail.tpm.old	TPM version {0}; Windows 11 needs 2.0.	TPM sürümü {0}; Windows 11 için 2.0 gerekir.
+security.detail.tpm.ready	TPM {0} is ready.	TPM {0} hazır.
+security.detail.memory-integrity.on	On.	Açık.
+security.detail.memory-integrity.off	Off.	Kapalı.
+security.detail.memory-integrity.unknown	Could not be read.	Okunamadı.
+security.detail.encryption.on	{0} is encrypted.	{0} şifreli.
+security.detail.encryption.off	{0} is not encrypted.	{0} şifreli değil.
+security.detail.encryption.volume-unknown	{0}: status unknown.	{0}: durum bilinmiyor.
+security.detail.encryption.unknown	Could not be read (needs the Engine service).	Okunamadı (Engine servisi gerekir).
+security.detail.encryption.unsupported	BitLocker is not available on this edition.	Bu sürümde BitLocker yok.
+security.detail.startup.entry.NotSigned	{0}: {1} is not signed.	{0}: {1} imzasız.
+security.detail.startup.entry.Invalid	{0}: {1} has an invalid signature.	{0}: {1} geçersiz imzalı.
+security.detail.startup.entry.FileNotFound	{0}: {1} does not exist.	{0}: {1} mevcut değil.
+security.detail.startup.entry.Valid	{0}: {1} is signed.	{0}: {1} imzalı.
+security.detail.startup.entry.all-signed	All {0} enabled startup programs are signed.	Açık {0} başlangıç programının tümü imzalı.
+security.detail.ports.unknown	Could not be read.	Okunamadı.
+security.detail.ports.tcp.listening	Port {0}: {1} (PID {2})	Port {0}: {1} (PID {2})
+security.detail.ports.tcp.rdp	Remote Desktop port {0}: {1} (PID {2})	Uzak Masaüstü portu {0}: {1} (PID {2})
+security.detail.ports.udp.count	{0} UDP port(s) reachable from the network.	Ağdan erişilebilen {0} UDP portu.
+security.remedy.antivirus.product	Open the product and turn protection on or update it.	Ürünü açıp korumayı açın ya da güncelleyin.
+security.remedy.defender	Turn on Microsoft Defender in Windows Security.	Windows Güvenliği'nde Microsoft Defender'ı açın.
+security.remedy.defender.realtime	Turn on real-time protection in Windows Security.	Windows Güvenliği'nde gerçek zamanlı korumayı açın.
+security.remedy.defender.signatures	Check for protection updates in Windows Security.	Windows Güvenliği'nde koruma güncelleştirmelerini denetleyin.
+security.remedy.defender.tamper	Turn on tamper protection in Windows Security.	Windows Güvenliği'nde kurcalama korumasını açın.
+security.remedy.firewall	Turn the firewall on in Windows Security. If a company manages this PC, ask your administrator.	Güvenlik Duvarı'nı Windows Güvenliği'nde açın. Bilgisayarı bir kurum yönetiyorsa yöneticinize danışın.
+security.remedy.uac	Control Panel > User Accounts > Change User Account Control settings: choose the default level.	Denetim Masası > Kullanıcı Hesapları > Kullanıcı Hesabı Denetimi ayarlarını değiştir: varsayılan düzeyi seçin.
+security.remedy.smartscreen	Turn on "Check apps and files" in Windows Security.	Windows Güvenliği'nde "Uygulamaları ve dosyaları denetle"yi açın.
+security.remedy.administrators	Use a standard account for daily work and remove administrators you do not recognise.	Günlük işler için standart hesap kullanın ve tanımadığınız yöneticileri kaldırın.
+security.remedy.secure-boot	Turn on Secure Boot in the UEFI firmware settings.	UEFI bellenim ayarlarında Güvenli Önyükleme'yi açın.
+security.remedy.tpm	Enable the TPM (fTPM/PTT) in the UEFI firmware settings.	UEFI bellenim ayarlarında TPM'i (fTPM/PTT) etkinleştirin.
+security.remedy.memory-integrity	Turn on memory integrity under Core isolation in Windows Security.	Windows Güvenliği'nde Çekirdek yalıtımı altında bellek bütünlüğünü açın.
+security.remedy.encryption	Turn on BitLocker or device encryption in Settings > Privacy & security.	Ayarlar > Gizlilik ve güvenlik'te BitLocker'ı ya da cihaz şifrelemeyi açın.
+security.remedy.startup.entry	Check the publisher; if you do not need it, disable it under Optimization > Startup.	Yayımcıyı denetleyin; gerekmiyorsa Optimizasyon > Başlangıç'tan devre dışı bırakın.
+security.remedy.rdp	Turn off Remote Desktop if you do not use it.	Kullanmıyorsanız Uzak Masaüstü'nü kapatın.
+privacy.permissions.title	App permissions	Uygulama izinleri
+privacy.permissions.description	Which apps used the camera, microphone and location, and when. Read only.	Hangi uygulamanın kamerayı, mikrofonu ve konumu ne zaman kullandığı. Salt okuma.
+privacy.browser-protection.title	Browser protection	Tarayıcı koruması
+privacy.browser-protection.description	Homepage, search engine and extensions forced by policy. Read only.	Politika ile zorlanan ana sayfa, arama motoru ve uzantılar. Salt okuma.
+privacy.permissions.section.webcam	Camera	Kamera
+privacy.permissions.section.microphone	Microphone	Mikrofon
+privacy.permissions.section.location	Location	Konum
+privacy.permissions.app	{0}	{0}
+privacy.permissions.in-use	In use now.	Şu anda kullanıyor.
+privacy.permissions.last-used	Last used {0}	Son kullanım {0}
+privacy.permissions.remedy	If you did not expect this, turn off access for this app in Settings.	Bunu beklemiyorsanız bu uygulamanın erişimini Ayarlar'dan kapatın.
+privacy.permissions.access	Access for apps	Uygulama erişimi
+privacy.permissions.allowed	Allowed (per-app settings apply).	İzinli (uygulama başına ayarlar geçerli).
+privacy.permissions.denied	Turned off for all apps.	Tüm uygulamalar için kapalı.
+privacy.permissions.none	No app has used it.	Hiçbir uygulama kullanmadı.
+privacy.browser.section	{0}	{0}
+privacy.browser.policy.homepage	Homepage set by policy	Politika ile belirlenen ana sayfa
+privacy.browser.policy.startup	Startup page set by policy	Politika ile belirlenen başlangıç sayfası
+privacy.browser.policy.search	Search engine set by policy	Politika ile belirlenen arama motoru
+privacy.browser.policy.extensions	Extensions installed by policy	Politika ile kurulan uzantılar
+privacy.browser.policy-detail	{0} — {1}	{0} — {1}
+privacy.browser.policy-remedy	If no company manages this PC, unwanted software probably set this. Remove the program and delete the policy key shown (back it up first).	Bilgisayarı bir kurum yönetmiyorsa bunu büyük olasılıkla istenmeyen bir yazılım ayarladı. Programı kaldırın ve gösterilen politika anahtarını silin (önce yedekleyin).
+privacy.browser.no-policy	Not managed by policy.	Politika ile yönetilmiyor.

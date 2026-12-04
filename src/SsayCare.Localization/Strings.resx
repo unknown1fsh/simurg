@@ -1045,4 +1045,367 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="drift.missing" xml:space="preserve">
     <value>(missing)</value>
   </data>
+  <data name="security.status.title" xml:space="preserve">
+    <value>Security status</value>
+  </data>
+  <data name="security.status.description" xml:space="preserve">
+    <value>Read-only check of Windows protection. Nothing is changed; fixes open Windows' own settings.</value>
+  </data>
+  <data name="security.section.antivirus" xml:space="preserve">
+    <value>Virus protection</value>
+  </data>
+  <data name="security.section.firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="security.section.account" xml:space="preserve">
+    <value>Account protection</value>
+  </data>
+  <data name="security.section.device" xml:space="preserve">
+    <value>Device security</value>
+  </data>
+  <data name="security.section.startup" xml:space="preserve">
+    <value>Startup items</value>
+  </data>
+  <data name="security.section.network" xml:space="preserve">
+    <value>Listening ports</value>
+  </data>
+  <data name="security.item.antivirus.product" xml:space="preserve">
+    <value>Antivirus product</value>
+  </data>
+  <data name="security.item.defender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="security.item.defender.realtime" xml:space="preserve">
+    <value>Real-time protection</value>
+  </data>
+  <data name="security.item.defender.signatures" xml:space="preserve">
+    <value>Protection updates</value>
+  </data>
+  <data name="security.item.defender.tamper" xml:space="preserve">
+    <value>Tamper protection</value>
+  </data>
+  <data name="security.item.firewall.domain" xml:space="preserve">
+    <value>Domain network</value>
+  </data>
+  <data name="security.item.firewall.private" xml:space="preserve">
+    <value>Private network</value>
+  </data>
+  <data name="security.item.firewall.public" xml:space="preserve">
+    <value>Public network</value>
+  </data>
+  <data name="security.item.uac" xml:space="preserve">
+    <value>User Account Control</value>
+  </data>
+  <data name="security.item.smartscreen" xml:space="preserve">
+    <value>SmartScreen for apps and files</value>
+  </data>
+  <data name="security.item.administrators" xml:space="preserve">
+    <value>Local administrators</value>
+  </data>
+  <data name="security.item.secure-boot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="security.item.tpm" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="security.item.memory-integrity" xml:space="preserve">
+    <value>Memory integrity</value>
+  </data>
+  <data name="security.item.encryption" xml:space="preserve">
+    <value>Drive encryption</value>
+  </data>
+  <data name="security.item.startup.entry" xml:space="preserve">
+    <value>Startup item signature</value>
+  </data>
+  <data name="security.item.ports" xml:space="preserve">
+    <value>Listening ports</value>
+  </data>
+  <data name="security.item.ports.tcp" xml:space="preserve">
+    <value>TCP port</value>
+  </data>
+  <data name="security.item.ports.udp" xml:space="preserve">
+    <value>UDP ports</value>
+  </data>
+  <data name="security.detail.antivirus.product.on" xml:space="preserve">
+    <value>{0} is on and up to date.</value>
+  </data>
+  <data name="security.detail.antivirus.product.off" xml:space="preserve">
+    <value>{0} is installed but turned off.</value>
+  </data>
+  <data name="security.detail.antivirus.product.outdated" xml:space="preserve">
+    <value>{0} is out of date.</value>
+  </data>
+  <data name="security.detail.defender.unknown" xml:space="preserve">
+    <value>Defender status could not be read.</value>
+  </data>
+  <data name="security.detail.defender.passive" xml:space="preserve">
+    <value>Defender is passive because another antivirus protects this PC.</value>
+  </data>
+  <data name="security.detail.defender.no-protection" xml:space="preserve">
+    <value>No antivirus is protecting this PC.</value>
+  </data>
+  <data name="security.detail.defender.realtime.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.defender.realtime.off" xml:space="preserve">
+    <value>Off: new threats are not blocked.</value>
+  </data>
+  <data name="security.detail.defender.realtime.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.defender.signatures.fresh" xml:space="preserve">
+    <value>Updated {0} day(s) ago.</value>
+  </data>
+  <data name="security.detail.defender.signatures.stale" xml:space="preserve">
+    <value>Last updated {0} days ago.</value>
+  </data>
+  <data name="security.detail.defender.tamper.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.defender.tamper.off" xml:space="preserve">
+    <value>Off: malware could change Defender settings.</value>
+  </data>
+  <data name="security.detail.defender.tamper.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.firewall.domain.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.firewall.domain.off" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="security.detail.firewall.domain.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.firewall.private.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.firewall.private.off" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="security.detail.firewall.private.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.firewall.public.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.firewall.public.off" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="security.detail.firewall.public.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.uac.on" xml:space="preserve">
+    <value>On, prompts on the secure desktop.</value>
+  </data>
+  <data name="security.detail.uac.off" xml:space="preserve">
+    <value>Turned off: every program runs with full rights.</value>
+  </data>
+  <data name="security.detail.uac.never-notify" xml:space="preserve">
+    <value>Set to never notify.</value>
+  </data>
+  <data name="security.detail.uac.no-secure-desktop" xml:space="preserve">
+    <value>Prompts are not shown on the secure desktop.</value>
+  </data>
+  <data name="security.detail.smartscreen.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.smartscreen.off" xml:space="preserve">
+    <value>Off: unknown downloaded apps are not checked.</value>
+  </data>
+  <data name="security.detail.administrators.members" xml:space="preserve">
+    <value>{0} member(s): {1}</value>
+  </data>
+  <data name="security.detail.administrators.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.secure-boot.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.secure-boot.off" xml:space="preserve">
+    <value>Off in the firmware settings.</value>
+  </data>
+  <data name="security.detail.secure-boot.unsupported" xml:space="preserve">
+    <value>Not reported (legacy BIOS or not supported).</value>
+  </data>
+  <data name="security.detail.tpm.unknown" xml:space="preserve">
+    <value>Could not be read (needs the Engine service).</value>
+  </data>
+  <data name="security.detail.tpm.missing" xml:space="preserve">
+    <value>No TPM found.</value>
+  </data>
+  <data name="security.detail.tpm.disabled" xml:space="preserve">
+    <value>TPM is present but not enabled.</value>
+  </data>
+  <data name="security.detail.tpm.old" xml:space="preserve">
+    <value>TPM version {0}; Windows 11 needs 2.0.</value>
+  </data>
+  <data name="security.detail.tpm.ready" xml:space="preserve">
+    <value>TPM {0} is ready.</value>
+  </data>
+  <data name="security.detail.memory-integrity.on" xml:space="preserve">
+    <value>On.</value>
+  </data>
+  <data name="security.detail.memory-integrity.off" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="security.detail.memory-integrity.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.encryption.on" xml:space="preserve">
+    <value>{0} is encrypted.</value>
+  </data>
+  <data name="security.detail.encryption.off" xml:space="preserve">
+    <value>{0} is not encrypted.</value>
+  </data>
+  <data name="security.detail.encryption.volume-unknown" xml:space="preserve">
+    <value>{0}: status unknown.</value>
+  </data>
+  <data name="security.detail.encryption.unknown" xml:space="preserve">
+    <value>Could not be read (needs the Engine service).</value>
+  </data>
+  <data name="security.detail.encryption.unsupported" xml:space="preserve">
+    <value>BitLocker is not available on this edition.</value>
+  </data>
+  <data name="security.detail.startup.entry.NotSigned" xml:space="preserve">
+    <value>{0}: {1} is not signed.</value>
+  </data>
+  <data name="security.detail.startup.entry.Invalid" xml:space="preserve">
+    <value>{0}: {1} has an invalid signature.</value>
+  </data>
+  <data name="security.detail.startup.entry.FileNotFound" xml:space="preserve">
+    <value>{0}: {1} does not exist.</value>
+  </data>
+  <data name="security.detail.startup.entry.Valid" xml:space="preserve">
+    <value>{0}: {1} is signed.</value>
+  </data>
+  <data name="security.detail.startup.entry.all-signed" xml:space="preserve">
+    <value>All {0} enabled startup programs are signed.</value>
+  </data>
+  <data name="security.detail.ports.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="security.detail.ports.tcp.listening" xml:space="preserve">
+    <value>Port {0}: {1} (PID {2})</value>
+  </data>
+  <data name="security.detail.ports.tcp.rdp" xml:space="preserve">
+    <value>Remote Desktop port {0}: {1} (PID {2})</value>
+  </data>
+  <data name="security.detail.ports.udp.count" xml:space="preserve">
+    <value>{0} UDP port(s) reachable from the network.</value>
+  </data>
+  <data name="security.remedy.antivirus.product" xml:space="preserve">
+    <value>Open the product and turn protection on or update it.</value>
+  </data>
+  <data name="security.remedy.defender" xml:space="preserve">
+    <value>Turn on Microsoft Defender in Windows Security.</value>
+  </data>
+  <data name="security.remedy.defender.realtime" xml:space="preserve">
+    <value>Turn on real-time protection in Windows Security.</value>
+  </data>
+  <data name="security.remedy.defender.signatures" xml:space="preserve">
+    <value>Check for protection updates in Windows Security.</value>
+  </data>
+  <data name="security.remedy.defender.tamper" xml:space="preserve">
+    <value>Turn on tamper protection in Windows Security.</value>
+  </data>
+  <data name="security.remedy.firewall" xml:space="preserve">
+    <value>Turn the firewall on in Windows Security. If a company manages this PC, ask your administrator.</value>
+  </data>
+  <data name="security.remedy.uac" xml:space="preserve">
+    <value>Control Panel &gt; User Accounts &gt; Change User Account Control settings: choose the default level.</value>
+  </data>
+  <data name="security.remedy.smartscreen" xml:space="preserve">
+    <value>Turn on "Check apps and files" in Windows Security.</value>
+  </data>
+  <data name="security.remedy.administrators" xml:space="preserve">
+    <value>Use a standard account for daily work and remove administrators you do not recognise.</value>
+  </data>
+  <data name="security.remedy.secure-boot" xml:space="preserve">
+    <value>Turn on Secure Boot in the UEFI firmware settings.</value>
+  </data>
+  <data name="security.remedy.tpm" xml:space="preserve">
+    <value>Enable the TPM (fTPM/PTT) in the UEFI firmware settings.</value>
+  </data>
+  <data name="security.remedy.memory-integrity" xml:space="preserve">
+    <value>Turn on memory integrity under Core isolation in Windows Security.</value>
+  </data>
+  <data name="security.remedy.encryption" xml:space="preserve">
+    <value>Turn on BitLocker or device encryption in Settings &gt; Privacy &amp; security.</value>
+  </data>
+  <data name="security.remedy.startup.entry" xml:space="preserve">
+    <value>Check the publisher; if you do not need it, disable it under Optimization &gt; Startup.</value>
+  </data>
+  <data name="security.remedy.rdp" xml:space="preserve">
+    <value>Turn off Remote Desktop if you do not use it.</value>
+  </data>
+  <data name="privacy.permissions.title" xml:space="preserve">
+    <value>App permissions</value>
+  </data>
+  <data name="privacy.permissions.description" xml:space="preserve">
+    <value>Which apps used the camera, microphone and location, and when. Read only.</value>
+  </data>
+  <data name="privacy.browser-protection.title" xml:space="preserve">
+    <value>Browser protection</value>
+  </data>
+  <data name="privacy.browser-protection.description" xml:space="preserve">
+    <value>Homepage, search engine and extensions forced by policy. Read only.</value>
+  </data>
+  <data name="privacy.permissions.section.webcam" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="privacy.permissions.section.microphone" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="privacy.permissions.section.location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="privacy.permissions.app" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="privacy.permissions.in-use" xml:space="preserve">
+    <value>In use now.</value>
+  </data>
+  <data name="privacy.permissions.last-used" xml:space="preserve">
+    <value>Last used {0}</value>
+  </data>
+  <data name="privacy.permissions.remedy" xml:space="preserve">
+    <value>If you did not expect this, turn off access for this app in Settings.</value>
+  </data>
+  <data name="privacy.permissions.access" xml:space="preserve">
+    <value>Access for apps</value>
+  </data>
+  <data name="privacy.permissions.allowed" xml:space="preserve">
+    <value>Allowed (per-app settings apply).</value>
+  </data>
+  <data name="privacy.permissions.denied" xml:space="preserve">
+    <value>Turned off for all apps.</value>
+  </data>
+  <data name="privacy.permissions.none" xml:space="preserve">
+    <value>No app has used it.</value>
+  </data>
+  <data name="privacy.browser.section" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="privacy.browser.policy.homepage" xml:space="preserve">
+    <value>Homepage set by policy</value>
+  </data>
+  <data name="privacy.browser.policy.startup" xml:space="preserve">
+    <value>Startup page set by policy</value>
+  </data>
+  <data name="privacy.browser.policy.search" xml:space="preserve">
+    <value>Search engine set by policy</value>
+  </data>
+  <data name="privacy.browser.policy.extensions" xml:space="preserve">
+    <value>Extensions installed by policy</value>
+  </data>
+  <data name="privacy.browser.policy-detail" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="privacy.browser.policy-remedy" xml:space="preserve">
+    <value>If no company manages this PC, unwanted software probably set this. Remove the program and delete the policy key shown (back it up first).</value>
+  </data>
+  <data name="privacy.browser.no-policy" xml:space="preserve">
+    <value>Not managed by policy.</value>
+  </data>
 </root>

@@ -3,6 +3,7 @@ using SsayCare.Core.Actions.Registry;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Reports;
 using SsayCare.Modules.Privacy.Policies;
+using SsayCare.Modules.Privacy.Reports;
 using SsayCare.Modules.Privacy.Traces;
 
 namespace SsayCare.Modules.Privacy;
@@ -14,6 +15,8 @@ public static class PrivacyModule
     public const string PoliciesUser = "privacy.policies.user";
     public const string PoliciesMachine = "privacy.policies.machine";
     public const string PoliciesRestrictive = "privacy.policies.restrictive";
+    public const string PermissionsReport = "privacy.permissions";
+    public const string BrowserProtectionReport = "privacy.browser-protection";
 
     /// <summary>Sapma algılamanın izlediği eylemler: uygulanan değerler kalıcı olmalıdır.</summary>
     public static IReadOnlyList<string> PolicyActions { get; } = [PoliciesUser, PoliciesMachine, PoliciesRestrictive];
@@ -26,7 +29,7 @@ public static class PrivacyModule
         Registry(PoliciesRestrictive, ActionScope.Machine, RiskLevel.Moderate, new PolicyPlanner([.. PolicyCatalog.All.Where(static p => p.Badge == PolicyBadge.NotRecommended)])),
     ];
 
-    public static IReadOnlyList<IReportProvider> Reports { get; } = [];
+    public static IReadOnlyList<IReportProvider> Reports { get; } = [new PermissionAuditReport(), new Reports.BrowserProtectionReport()];
 
     private static RegistryActionProvider Registry(string id, ActionScope scope, RiskLevel risk, IRegistryPlanner planner) =>
         new(new ActionId(id), ActionCategory.Privacy, new LocalizedText(PrivacyText.Title(id)), new LocalizedText(PrivacyText.Description(id)), scope, risk, planner);

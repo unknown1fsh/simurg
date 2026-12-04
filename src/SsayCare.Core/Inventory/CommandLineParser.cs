@@ -1,12 +1,12 @@
 using SsayCare.Core.Actions;
 
-namespace SsayCare.Modules.Optimization.Startup;
+namespace SsayCare.Core.Inventory;
 
 /// <summary>
 /// Başlangıç komutundan çalıştırılabilir dosya yolunu çıkarır (yalnızca kanıt ve imza denetimi için; hiçbir şey çalıştırılmaz).
 /// Ortam değişkenleri servis sürecinin değil, çağıranın klasörleriyle çözülür.
 /// </summary>
-internal static class CommandLineParser
+public static class CommandLineParser
 {
     private static readonly string[] ExecutableExtensions = [".exe", ".com", ".bat", ".cmd"];
 

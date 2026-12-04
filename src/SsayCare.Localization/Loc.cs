@@ -39,8 +39,13 @@ public static class Loc
     {
         ArgumentNullException.ThrowIfNull(text);
         culture ??= CultureInfo.CurrentUICulture;
-        return Format(text.Key, culture, [.. text.Args.Select(a => LocalizedText.TryGetResourceKey(a, out var key) ? Get(key, culture) : a)]);
+        return Format(text.Key, culture, [.. text.Args.Select(a => Argument(a, culture))]);
     }
+
+    private static string Argument(string arg, CultureInfo culture) =>
+        LocalizedText.TryGetResourceKey(arg, out var key) ? Get(key, culture)
+        : LocalizedText.TryGetTime(arg, out var time) ? time.ToLocalTime().ToString("g", culture)
+        : arg;
 
     /// <summary>Bayt miktarını kullanıcı kültüründe okunur biçime çevirir (1.024 tabanı, "1,8 GB").</summary>
     public static string Bytes(long bytes, CultureInfo? culture = null)
