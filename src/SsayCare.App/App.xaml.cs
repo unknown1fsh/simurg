@@ -8,6 +8,7 @@ using SsayCare.App.ViewModels;
 using SsayCare.App.Views;
 using SsayCare.Client;
 using SsayCare.Client.Settings;
+using SsayCare.Client.Shredding;
 using Wpf.Ui.Appearance;
 
 namespace SsayCare.App;
@@ -60,12 +61,15 @@ public partial class App
         var engine = new EngineGateway();
         var quickClean = new QuickCleanService(engine);
         var dialogs = new DialogService();
+        var links = new SettingsLinkLauncher();
         _settingsPage = new SettingsViewModel(_settings, StartupRegistration.ForTray());
         _shell = new ShellViewModel(
             engine,
             new DashboardViewModel(engine, quickClean),
             new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
             new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Optimization),
+            PrivacyPage(engine, dialogs, links),
+            new ReportPageViewModel(engine, links, "nav.security", "security.status"),
             new HistoryViewModel(engine, dialogs),
             _settingsPage);
 
@@ -113,6 +117,25 @@ public partial class App
     }
 
     /// <summary>Tray süreci kapalıysa (ör. kullanıcı tray'den çıktı ya da Windows ile başlatma kapalı) yeniden başlatılır.</summary>
+    private TabbedPageViewModel PrivacyPage(IEngineGateway engine, IDialogService dialogs, ISettingsLinkLauncher links)
+    {
+        var media = new StorageMediaDetector();
+        var tools = new PrivacyTools(
+            new FileShredder(new WindowsShredFileSystem(), FileShredder.DefaultProtectedRoots()),
+            FreeSpaceWiper.ForThisPc(new WindowsWipeEnvironment(), media),
+            media,
+            static () => [.. DriveInfo.GetDrives().Where(static d => d.DriveType == DriveType.Fixed).Select(static d => d.Name)],
+            ClipboardCleaner.Clear);
+        return new TabbedPageViewModel(
+            "nav.privacy",
+            [
+                new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Privacy),
+                new ReportPageViewModel(engine, links, "privacy.permissions.title", "privacy.permissions"),
+                new ReportPageViewModel(engine, links, "privacy.browser-protection.title", "privacy.browser-protection"),
+                new PrivacyToolsViewModel(tools, dialogs),
+            ]);
+    }
+
     private static void EnsureTrayRunning()
     {
         if (!UiProcesses.IsRunning(UiProcesses.TrayInstanceName))
@@ -192,6 +215,12 @@ public partial class App
 
 internal sealed class DialogService : IDialogService
 {
+    public IReadOnlyList<string> PickFiles()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Multiselect = true, CheckFileExists = true, DereferenceLinks = false };
+        return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FileNames : [];
+    }
+
     public bool Confirm(string message)
     {
         var owner = Application.Current?.MainWindow is { IsVisible: true } window ? window : null;
@@ -199,5 +228,27 @@ internal sealed class DialogService : IDialogService
             ? MessageBox.Show(message, "SSAY Care", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
             : MessageBox.Show(owner, message, "SSAY Care", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         return result == MessageBoxResult.Yes;
+    }
+}
+
+/// <summary>ms-settings: ve windowsdefender: bağlantılarını kabukla açar; çağıran önce RemedyLinks ile denetler.</summary>
+internal sealed class SettingsLinkLauncher : ISettingsLinkLauncher
+{
+    public bool Open(string uri)
+    {
+        if (!SsayCare.Core.Reports.RemedyLinks.IsAllowed(uri))
+        {
+            return false;
+        }
+
+        try
+        {
+            using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri) { UseShellExecute = true });
+            return true;
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            return false;
+        }
     }
 }

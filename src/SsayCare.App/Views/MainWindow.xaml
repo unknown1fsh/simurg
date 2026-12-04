@@ -15,6 +15,9 @@
         <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><views:HistoryView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ComingSoonViewModel}"><views:ComingSoonView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportPageViewModel}"><views:ReportView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TabbedPageViewModel}"><views:TabbedPageView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PrivacyToolsViewModel}"><views:PrivacyToolsView /></DataTemplate>
 
         <DataTemplate x:Key="NavItemTemplate" DataType="{x:Type vm:NavItem}">
             <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">

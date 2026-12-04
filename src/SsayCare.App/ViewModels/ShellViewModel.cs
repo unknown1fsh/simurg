@@ -20,6 +20,8 @@ public sealed partial class ShellViewModel : ObservableObject
         DashboardViewModel dashboard,
         MaintenancePageViewModel cleaning,
         MaintenancePageViewModel optimization,
+        PageViewModel privacy,
+        PageViewModel security,
         HistoryViewModel history,
         SettingsViewModel settings)
     {
@@ -29,8 +31,8 @@ public sealed partial class ShellViewModel : ObservableObject
             new(dashboard.Title, "Home24", dashboard),
             new(cleaning.Title, "Broom24", cleaning),
             new(optimization.Title, "Rocket24", optimization),
-            Soon("nav.privacy", "ShieldLock24"),
-            Soon("nav.security", "Shield24"),
+            new(privacy.Title, "ShieldLock24", privacy),
+            new(security.Title, "Shield24", security),
             Soon("nav.updates", "ArrowSync24"),
             Soon("nav.monitoring", "DataLine24"),
             Soon("nav.toolbox", "Toolbox24"),

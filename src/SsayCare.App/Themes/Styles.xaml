@@ -9,6 +9,12 @@
     <SolidColorBrush x:Key="Risk.High" Color="#D84315" />
     <SolidColorBrush x:Key="Risk.Expert" Color="#C62828" />
 
+    <SolidColorBrush x:Key="Status.Good" Color="#2E7D32" />
+    <SolidColorBrush x:Key="Status.Info" Color="#0277BD" />
+    <SolidColorBrush x:Key="Status.Unknown" Color="#616161" />
+    <SolidColorBrush x:Key="Status.Warning" Color="#B26A00" />
+    <SolidColorBrush x:Key="Status.Bad" Color="#C62828" />
+
     <SolidColorBrush x:Key="Notice.Warning.Background" Color="#33F9A825" />
     <SolidColorBrush x:Key="Notice.Error.Background" Color="#33C62828" />
 

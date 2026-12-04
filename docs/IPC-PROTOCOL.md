@@ -1,4 +1,4 @@
-# SSAY Care — IPC Protokolü (v1)
+# SSAY Care — IPC Protokolü (v2)
 
 UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek iletişim kanalı.
 
@@ -40,6 +40,11 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 | `changeset.rollback` | ChangesetId | sahibi veya admin; Machine kapsamı → admin |
 | `catalog.list` | — | herkes; çağıranın OS'una uyan eylem tanımları (başlık/açıklama anahtarları, risk, geri alınabilirlik) |
 | `maintenance.quick-clean` | — | herkes; eylem listesi **Engine'de** sabit (`QuickCleanPolicy`). Her eylem yeniden denetlenir: `Safe`, restore point/yeniden başlatma gerektirmez, çağıran yetkili, OS uyumlu. Her eylem ayrı changeset açar |
+| `report.list` | — | herkes; çağıranın görebileceği salt okuma raporların tanımları (v2) |
+| `report.get` | Report (ActionId) | herkes; rapor çağıranın kimliğiyle üretilir, okunamayan alanlar `Unknown` döner; hiçbir şey değiştirmez. Çözüm bağlantıları yalnızca `ms-settings:` / `windowsdefender:` (`RemedyLinks`) (v2) |
+| `settings.drift` | — | çağıranın görebildiği, geri alınmamış gizlilik/optimizasyon changeset'lerinde uygulanan değer bugün farklı mı; yalnızca bildirir (v2) |
+
+Sürüm geçmişi: v2 (Faz 3) rapor ve sapma komutlarını ekledi; v1 istemcisi `ipc.version-mismatch` alır.
 
 Analizler Engine belleğinde, sahip SID başına tutulur (TTL 15 dk). İstemci bulgu içeriğini geri göndermez — Engine kendi analizine güvenir.
 

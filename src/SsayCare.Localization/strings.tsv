@@ -459,3 +459,58 @@ privacy.browser.policy.extensions	Extensions installed by policy	Politika ile ku
 privacy.browser.policy-detail	{0} — {1}	{0} — {1}
 privacy.browser.policy-remedy	If no company manages this PC, unwanted software probably set this. Remove the program and delete the policy key shown (back it up first).	Bilgisayarı bir kurum yönetmiyorsa bunu büyük olasılıkla istenmeyen bir yazılım ayarladı. Programı kaldırın ve gösterilen politika anahtarını silin (önce yedekleyin).
 privacy.browser.no-policy	Not managed by policy.	Politika ile yönetilmiyor.
+report.summary	Overall: {0} · checked {1}	Genel durum: {0} · denetim {1}
+report.refresh	Check again	Yeniden denetle
+report.read-only	Read only: nothing is changed. "Open settings" opens Windows' own settings page.	Salt okuma: hiçbir şey değiştirilmez. "Ayarları aç" Windows'un kendi ayar sayfasını açar.
+report.open-settings	Open settings	Ayarları aç
+report.link-failed	The settings page could not be opened.	Ayar sayfası açılamadı.
+privacy.tab.cleanup	Traces and settings	İzler ve ayarlar
+privacy.page.nothing-found	No traces or privacy settings to change.	Silinecek iz ya da değiştirilecek gizlilik ayarı yok.
+privacy.page.note	Privacy settings use documented Windows policies. If Windows changes one back, you are notified; it is not forced again.	Gizlilik ayarları belgelenmiş Windows politikalarını kullanır. Windows birini geri çevirirse bildirilir; zorla yeniden uygulanmaz.
+privacy.tools.title	Tools	Araçlar
+privacy.shred.title	File shredder	Dosya parçalayıcı
+privacy.shred.description	Overwrites files before deleting them. This cannot be undone and does not appear in History. On SSDs overwriting is not guaranteed because of wear levelling: use BitLocker, or the manufacturer's Secure Erase before giving the drive away.	Dosyaların üzerine yazıp siler. Geri alınamaz ve Geçmiş'te görünmez. SSD'de aşınma dengeleme yüzünden üzerine yazma garanti değildir: BitLocker kullanın ya da diski elden çıkarmadan önce üreticinin Secure Erase aracını çalıştırın.
+privacy.shred.add-files	Add files…	Dosya ekle…
+privacy.shred.clear-list	Clear list	Listeyi temizle
+privacy.shred.method	Overwrite method	Üzerine yazma yöntemi
+privacy.shred.method.OnePass	1 pass (random, recommended)	1 geçiş (rastgele, önerilen)
+privacy.shred.method.ThreePass	3 passes (slower, no measurable gain)	3 geçiş (daha yavaş, ölçülebilir kazancı yok)
+privacy.shred.run	Shred	Parçala
+privacy.shred.confirm	{0} file(s) will be destroyed permanently. This cannot be undone. Continue?	{0} dosya kalıcı olarak yok edilecek. Bu işlem geri alınamaz. Devam edilsin mi?
+privacy.shred.ssd-warning	At least one file is on an SSD or a drive of unknown type: old copies of the data may remain on the drive.	En az bir dosya SSD'de ya da türü bilinmeyen bir diskte: verinin eski kopyaları diskte kalabilir.
+privacy.shred.progress	File {0}/{1}, pass {2}/{3}: {4}	Dosya {0}/{1}, geçiş {2}/{3}: {4}
+privacy.shred.result	{0} shredded, {1} refused, {2} failed or cancelled.	{0} parçalandı, {1} reddedildi, {2} başarısız ya da iptal.
+privacy.shred.line	{0}: {1}	{0}: {1}
+privacy.shred.refused.NotAbsolute	not a full path	tam yol değil
+privacy.shred.refused.NetworkPath	network files cannot be shredded	ağ dosyaları parçalanamaz
+privacy.shred.refused.NotFound	file not found	dosya bulunamadı
+privacy.shred.refused.Directory	folders cannot be shredded	klasörler parçalanamaz
+privacy.shred.refused.ReparsePoint	links and junctions are not followed	bağlantılar ve kavşaklar izlenmez
+privacy.shred.refused.CloudFile	cloud file: copies stay in the cloud, delete it there	bulut dosyası: kopyalar bulutta kalır, oradan silin
+privacy.shred.refused.Protected	system or program files are protected	sistem ve program dosyaları korunur
+privacy.shred.refused.HardLinked	the file has other names (hard links)	dosyanın başka adları var (sabit bağlantı)
+privacy.shred.refused.NotInPlace	compressed or sparse files are not overwritten in place	sıkıştırılmış ya da seyrek dosyaların üzerine yerinde yazılmaz
+privacy.shred.refused.ReadOnly	the file is read-only	dosya salt okunur
+privacy.shred.refused.InUse	the file is in use; close the program and try again	dosya kullanımda; programı kapatıp tekrar deneyin
+privacy.shred.refused.AccessDenied	access denied	erişim reddedildi
+privacy.wipe.title	Wipe free space	Boş alanı sil
+privacy.wipe.description	Overwrites the free space of a hard disk with Windows' own tool (cipher /w) so deleted files cannot be recovered. It can take hours and keeps the disk busy. Not offered on SSDs: TRIM already releases deleted blocks and overwriting only wears the drive.	Silinmiş dosyalar kurtarılamasın diye sabit diskin boş alanının üzerine Windows'un kendi aracıyla (cipher /w) yazar. Saatler sürebilir ve diski meşgul eder. SSD'de sunulmaz: TRIM silinen blokları zaten serbest bırakır, üzerine yazmak yalnızca diski yıpratır.
+privacy.wipe.run	Wipe free space	Boş alanı sil
+privacy.wipe.drive	{0} — {1}	{0} — {1}
+privacy.wipe.media.Hdd	hard disk	sabit disk
+privacy.wipe.media.Ssd	SSD	SSD
+privacy.wipe.media.Unknown	disk type unknown	disk türü bilinmiyor
+privacy.wipe.refused.InvalidVolume	not available	kullanılamıyor
+privacy.wipe.refused.NotFixed	removable or network drive	çıkarılabilir ya da ağ sürücüsü
+privacy.wipe.refused.NotNtfs	not NTFS	NTFS değil
+privacy.wipe.refused.Ssd	SSD: not needed	SSD: gerekmez
+privacy.wipe.confirm	The free space of {0} will be overwritten. This can take hours. Continue?	{0} biriminin boş alanının üzerine yazılacak. Bu saatler sürebilir. Devam edilsin mi?
+privacy.wipe.unknown-media	The disk type could not be detected. If it is an SSD, this only wears the drive.	Disk türü algılanamadı. SSD ise bu işlem yalnızca diski yıpratır.
+privacy.wipe.done	Free space of {0} was overwritten.	{0} biriminin boş alanının üzerine yazıldı.
+privacy.wipe.failed	cipher ended with code {0}.	cipher {0} koduyla bitti.
+privacy.clipboard.title	Clipboard	Pano
+privacy.clipboard.description	Clears the clipboard and the Win+V history. Pinned history items are kept by Windows.	Panoyu ve Win+V geçmişini temizler. Sabitlenmiş geçmiş öğelerini Windows korur.
+privacy.clipboard.run	Clear clipboard	Panoyu temizle
+privacy.clipboard.done	Clipboard cleared (history is off).	Pano temizlendi (geçmiş kapalı).
+privacy.clipboard.done-history	Clipboard and history cleared.	Pano ve geçmiş temizlendi.
+privacy.clipboard.failed	The clipboard is in use by another program. Try again.	Pano başka bir program tarafından kullanılıyor. Tekrar deneyin.

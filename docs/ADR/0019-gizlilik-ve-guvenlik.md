@@ -128,19 +128,32 @@ Ek kısıt: Engine istemciden yol, değer ya da komut kabul etmez. Güvenlik aya
 - Bu işler **kullanıcı sürecinde** (`SsayCare.Client`) ve kullanıcının kendi yetkisiyle çalışır. Engine'e dosya yolu
   göndermek ADR-0005'i deler ve SYSTEM yetkisiyle rastgele dosya ezmeyi mümkün kılar (LPE). Bu yüzden kesinlikle
   Engine'de değildir.
-- Parçalayıcı:
-  - Reparse point, bulut yer tutucusu (`RECALL_ON_DATA_ACCESS`/`OFFLINE`) ve Windows/Program Files altındaki dosyalar
-    reddedilir.
-  - Dosya 1 ya da 3 geçişte rastgele baytlarla, yazma doğrudan diske gidecek biçimde (write-through) üzerine yazılır.
-  - Ardından rastgele bir adla yeniden adlandırılır, sıfır boyuta kesilir ve silinir.
+- Parçalayıcı (`FileShredder`):
+  - Denetim ve yazma **aynı, paylaşımsız tanıtıcı** üzerinden yapılır: dosya `FILE_FLAG_OPEN_REPARSE_POINT` ile açılır;
+    gerçek yol (`GetFinalPathNameByHandle`), öznitelikler ve sabit bağlantı sayısı yazmadan önce tanıtıcıdan yeniden
+    okunur. Yol denetimden sonra bir bağlantıyla değiştirilse bile başka dosya ezilmez.
+  - Reddedilenler: ağ ve aygıt yolları (`\\`), klasörler, reparse point'ler, bulut dosyaları (`OFFLINE`,
+    `RECALL_ON_OPEN`, `RECALL_ON_DATA_ACCESS`, `PINNED`, `UNPINNED`; yer tutucu indirilmeden önce `GetFileAttributes` ile
+    bakılır), Windows / Program Files / ProgramData altı ve `System` öznitelikli dosyalar, birden çok sabit bağlantısı
+    olanlar (veri öteki adlarla paylaşılır), sıkıştırılmış ve seyrek dosyalar (üzerine yazma yerinde olmaz), salt okunur
+    dosyalar.
+  - 1 geçiş rastgele (önerilen) ya da 3 geçiş (0x00, 0xFF, rastgele); `FILE_FLAG_WRITE_THROUGH` + her geçişten sonra
+    `FlushFileBuffers`. Ardından sıfır boyuta kesilir, rastgele adla yeniden adlandırılır ve tanıtıcı kapanırken silinir
+    (`FileDispositionInfo`).
+  - İptal dosya ortasında olursa dosya kısmen ezilmiş kalır ve "iptal" olarak raporlanır; kalan dosyalara dokunulmaz.
 - Medya tipi `IOCTL_STORAGE_QUERY_PROPERTY(StorageDeviceSeekPenaltyProperty)` ile sorgulanır; yönetici yetkisi
   gerekmez.
-  - **SSD ya da bilinmeyen medyada** parçalayıcı açık bir uyarıdan sonra çalışır. Uyarı şudur: wear leveling yüzünden
+  - **SSD ya da bilinmeyen medyada** parçalayıcı, onay penceresindeki açık uyarıdan sonra çalışır: wear leveling yüzünden
     üzerine yazma garanti değildir; doğru yöntem BitLocker ya da üreticinin Secure Erase aracıdır.
-  - **Boş alan silme SSD'de kapalıdır**: etkisizdir ve gereksiz aşınma yaratır.
-- Boş alan silme HDD'de `cipher.exe /w:<sürücü>` ile yapılır: Windows'un kendi aracı, mutlak System32 yolu, sabit
-  argümanlar. İptal edilirse `EFSTMPWP` klasörü kalabilir ve UI bunu söyler.
-- Parçalama geri alınamaz. Journal'a girmez (Engine dışı), iki aşamalı onay ister.
+  - **Boş alan silme SSD'de kapalıdır**: etkisizdir ve gereksiz aşınma yaratır. Bilinmeyen medyada uyarıyla sunulur.
+- Boş alan silme `cipher.exe /w:<klasör>` ile yapılır: Windows'un kendi aracı, mutlak System32 yolu, sabit argümanlar,
+  yalnızca sabit NTFS birimleri. Standart kullanıcı C:\ köküne yazamadığı için sistem biriminde kullanıcının geçici
+  klasörü verilir. İptalde cipher'ın bıraktığı `EFSTMPWP` klasörü, çalıştırmadan önce yoksa silinir.
+  DOĞRULA (Sandbox): cipher'ın dolgu klasörünü verilen klasörde açtığı ve iptal sonrası artık.
+- Pano: içerik ve Win+V geçmişi WinRT `Clipboard.Clear` / `ClearHistory` ile temizlenir; sabitlenmiş öğeleri Windows
+  korur.
+- Parçalama geri alınamaz. Journal'a girmez (Engine dışı) ve Geçmiş'te görünmez. Her çalıştırma, dosya sayısını ve
+  geri alınamazlığı söyleyen açık onay ister; düğme tehlike görünümündedir.
 
 ## Sonuçlar
 - Yeni projeler: `SsayCare.Modules.Privacy`, `SsayCare.Modules.Security` ve test projeleri.

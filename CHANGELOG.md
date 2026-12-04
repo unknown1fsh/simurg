@@ -4,6 +4,28 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Faz 3 — Gizlilik ve Güvenlik
+- Core: ortak registry eylemi (`Actions.Registry`, değer silme dâhil), salt okuma rapor sözleşmesi (`Reports`,
+  `RemedyLinks` izin listesi), `ISecurityProbe`, başlangıç envanteri Core'a taşındı (ADR-0019).
+- Yeni modül `SsayCare.Modules.Privacy`:
+  - İz silici: Çalıştır geçmişi, yazılan yollar, Explorer arama geçmişi, Office MRU (registry, tam yedekli) ve son
+    öğeler / jump list'ler (dosya; jump list karantinaya).
+  - Gizlilik politikaları (kullanıcı / makine / kısıtlayıcı): yalnızca belgelenmiş politika anahtarları; Önerilen /
+    Kısmen / Önerilmez rozetleri.
+  - Raporlar: uygulama izinleri (kamera, mikrofon, konum kullanım zaman çizelgesi) ve tarayıcı koruması (politika ile
+    zorlanan ana sayfa, arama motoru, uzantılar).
+- Yeni modül `SsayCare.Modules.Security`: güvenlik durumu raporu (antivirüs/Defender, Güvenlik Duvarı, UAC, SmartScreen,
+  yerel yöneticiler, Secure Boot, TPM, bellek bütünlüğü, sürücü şifreleme, imzasız başlangıç öğeleri, ağdan erişilebilir
+  portlar). Salt okuma; düzeltmeler Windows'un kendi ayar sayfasını açar.
+- Ayar sapması algılama (`settings.drift`): uygulanan gizlilik ve optimizasyon ayarlarını Windows geri çevirdiyse tray
+  bildirir; yeniden zorla uygulanmaz.
+- İstemci: dosya parçalayıcı, boş alan silme (`cipher /w`, SSD'de kapalı) ve pano temizliği; kullanıcı yetkisiyle,
+  Engine dışında.
+- IPC protokolü v2: `report.list`, `report.get`, `settings.drift`.
+- UI: Gizlilik (sekmeli: izler ve ayarlar, izinler, tarayıcı, araçlar) ve Güvenlik sayfaları.
+- CLI: `scc reports`, `scc report <id> [--json]`, `scc drift`.
+- Lokalizasyon: 515 metin (TR/EN); raporların her senaryosu ve XAML anahtarları testle denetlenir.
+
 ### Faz 2 — Optimizasyon
 - Yeni modül `SsayCare.Modules.Optimization` (ADR-0018). 10 eylem; hedefler kodda tanımlı kataloglardır.
   - Başlangıç Yöneticisi (kullanıcı/makine): Run, Run32, Başlangıç klasörleri. Devre dışı bırakma `StartupApproved` ile;

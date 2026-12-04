@@ -459,3 +459,25 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 - **Gerçek sistemde salt okuma doğrulaması (bu makine):** analiz 5 başlangıç öğesi, 3 ayar, 4 bağlam menüsü girdisi ve
   C: (SSD) / D: (HDD) birimlerini buldu. Medya tipi bilinmeyen G: uyarıyla atlandı. Apply bu makinede çalıştırılmadı
   (CLAUDE.md §10.2).
+
+## 14. Faz 3 — Gizlilik ve Güvenlik (ADR-0019)
+
+- **Modüller:** `SsayCare.Modules.Privacy` ve `SsayCare.Modules.Security` (yalnızca Core).
+
+  | Kimlik | Tür | Kapsam | Risk | Mekanizma |
+  |---|---|---|---|---|
+  | `privacy.traces.registry` | Eylem | Kullanıcı | Low | MRU değerleri silinir, tam `.reg` yedekli |
+  | `privacy.traces.recent-items` / `.jump-lists` | Eylem | Kullanıcı | Safe / Low | Dosya silme / karantina |
+  | `privacy.policies.user` / `.machine` / `.restrictive` | Eylem | Kullanıcı / Makine | Low / Moderate | Belgelenmiş politika anahtarları |
+  | `privacy.permissions` | Rapor | Kullanıcı | — | `CapabilityAccessManager\ConsentStore` |
+  | `privacy.browser-protection` | Rapor | Kullanıcı | — | Tarayıcı politika anahtarları |
+  | `security.status` | Rapor | Kullanıcı | — | WMI, registry, iphlpapi, netapi32 (`ISecurityProbe`) |
+
+- **Raporlar eylem değildir:** Analiz/Uygula yaşam döngüsü yok, changeset açmaz. Engine `ScopeExecutor` ile çağıranın
+  kimliğinde üretir; okunamayan alan `Unknown` olur, rapor yine döner. Çözüm bağlantıları Core'da ve istemcide
+  `RemedyLinks` izin listesiyle iki kez denetlenir.
+- **Sapma algılama:** `SettingsDriftDetector` (Engine) + `SettingsDriftWatcher` (tray, 3 dk sonra ve 6 saatte bir).
+- **Parçalayıcı / boş alan / pano:** `SsayCare.Client/Shredding`, kullanıcı sürecinde. Engine'e yol gönderilmez (LPE
+  kapısı olurdu). Ayrıntı: ADR-0019 §8.
+- **UI:** Gizlilik sayfası `TabbedPageViewModel` (izler ve ayarlar = `MaintenancePage.Privacy`, iki rapor, araçlar);
+  Güvenlik sayfası `ReportPageViewModel`. Kalan bölümler (Güncellemeler, İzleme, Araç Kutusu) Faz 4'te.

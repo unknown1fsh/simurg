@@ -333,4 +333,8 @@ public sealed record MaintenancePage(
     /// <summary>Servis profilleri (Moderate) birbirinin üst kümesidir; varsayılan analize alınmaz, kullanıcı birini seçer.</summary>
     public static MaintenancePage Optimization { get; } =
         new(ActionCategory.Optimization, "nav.optimization", "optimization.page.nothing-found", false, "optimization.page.note", static d => d.Risk <= RiskLevel.Low);
+
+    /// <summary>İz silme ve gizlilik politikaları. Kısıtlayıcı politika (Moderate) varsayılan analize alınmaz.</summary>
+    public static MaintenancePage Privacy { get; } =
+        new(ActionCategory.Privacy, "privacy.tab.cleanup", "privacy.page.nothing-found", false, "privacy.page.note", static d => d.Risk <= RiskLevel.Low);
 }

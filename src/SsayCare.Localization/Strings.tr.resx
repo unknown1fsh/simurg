@@ -1408,4 +1408,169 @@ Komutlar:
   <data name="privacy.browser.no-policy" xml:space="preserve">
     <value>Politika ile yönetilmiyor.</value>
   </data>
+  <data name="report.summary" xml:space="preserve">
+    <value>Genel durum: {0} · denetim {1}</value>
+  </data>
+  <data name="report.refresh" xml:space="preserve">
+    <value>Yeniden denetle</value>
+  </data>
+  <data name="report.read-only" xml:space="preserve">
+    <value>Salt okuma: hiçbir şey değiştirilmez. "Ayarları aç" Windows'un kendi ayar sayfasını açar.</value>
+  </data>
+  <data name="report.open-settings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="report.link-failed" xml:space="preserve">
+    <value>Ayar sayfası açılamadı.</value>
+  </data>
+  <data name="privacy.tab.cleanup" xml:space="preserve">
+    <value>İzler ve ayarlar</value>
+  </data>
+  <data name="privacy.page.nothing-found" xml:space="preserve">
+    <value>Silinecek iz ya da değiştirilecek gizlilik ayarı yok.</value>
+  </data>
+  <data name="privacy.page.note" xml:space="preserve">
+    <value>Gizlilik ayarları belgelenmiş Windows politikalarını kullanır. Windows birini geri çevirirse bildirilir; zorla yeniden uygulanmaz.</value>
+  </data>
+  <data name="privacy.tools.title" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="privacy.shred.title" xml:space="preserve">
+    <value>Dosya parçalayıcı</value>
+  </data>
+  <data name="privacy.shred.description" xml:space="preserve">
+    <value>Dosyaların üzerine yazıp siler. Geri alınamaz ve Geçmiş'te görünmez. SSD'de aşınma dengeleme yüzünden üzerine yazma garanti değildir: BitLocker kullanın ya da diski elden çıkarmadan önce üreticinin Secure Erase aracını çalıştırın.</value>
+  </data>
+  <data name="privacy.shred.add-files" xml:space="preserve">
+    <value>Dosya ekle…</value>
+  </data>
+  <data name="privacy.shred.clear-list" xml:space="preserve">
+    <value>Listeyi temizle</value>
+  </data>
+  <data name="privacy.shred.method" xml:space="preserve">
+    <value>Üzerine yazma yöntemi</value>
+  </data>
+  <data name="privacy.shred.method.OnePass" xml:space="preserve">
+    <value>1 geçiş (rastgele, önerilen)</value>
+  </data>
+  <data name="privacy.shred.method.ThreePass" xml:space="preserve">
+    <value>3 geçiş (daha yavaş, ölçülebilir kazancı yok)</value>
+  </data>
+  <data name="privacy.shred.run" xml:space="preserve">
+    <value>Parçala</value>
+  </data>
+  <data name="privacy.shred.confirm" xml:space="preserve">
+    <value>{0} dosya kalıcı olarak yok edilecek. Bu işlem geri alınamaz. Devam edilsin mi?</value>
+  </data>
+  <data name="privacy.shred.ssd-warning" xml:space="preserve">
+    <value>En az bir dosya SSD'de ya da türü bilinmeyen bir diskte: verinin eski kopyaları diskte kalabilir.</value>
+  </data>
+  <data name="privacy.shred.progress" xml:space="preserve">
+    <value>Dosya {0}/{1}, geçiş {2}/{3}: {4}</value>
+  </data>
+  <data name="privacy.shred.result" xml:space="preserve">
+    <value>{0} parçalandı, {1} reddedildi, {2} başarısız ya da iptal.</value>
+  </data>
+  <data name="privacy.shred.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="privacy.shred.refused.NotAbsolute" xml:space="preserve">
+    <value>tam yol değil</value>
+  </data>
+  <data name="privacy.shred.refused.NetworkPath" xml:space="preserve">
+    <value>ağ dosyaları parçalanamaz</value>
+  </data>
+  <data name="privacy.shred.refused.NotFound" xml:space="preserve">
+    <value>dosya bulunamadı</value>
+  </data>
+  <data name="privacy.shred.refused.Directory" xml:space="preserve">
+    <value>klasörler parçalanamaz</value>
+  </data>
+  <data name="privacy.shred.refused.ReparsePoint" xml:space="preserve">
+    <value>bağlantılar ve kavşaklar izlenmez</value>
+  </data>
+  <data name="privacy.shred.refused.CloudFile" xml:space="preserve">
+    <value>bulut dosyası: kopyalar bulutta kalır, oradan silin</value>
+  </data>
+  <data name="privacy.shred.refused.Protected" xml:space="preserve">
+    <value>sistem ve program dosyaları korunur</value>
+  </data>
+  <data name="privacy.shred.refused.HardLinked" xml:space="preserve">
+    <value>dosyanın başka adları var (sabit bağlantı)</value>
+  </data>
+  <data name="privacy.shred.refused.NotInPlace" xml:space="preserve">
+    <value>sıkıştırılmış ya da seyrek dosyaların üzerine yerinde yazılmaz</value>
+  </data>
+  <data name="privacy.shred.refused.ReadOnly" xml:space="preserve">
+    <value>dosya salt okunur</value>
+  </data>
+  <data name="privacy.shred.refused.InUse" xml:space="preserve">
+    <value>dosya kullanımda; programı kapatıp tekrar deneyin</value>
+  </data>
+  <data name="privacy.shred.refused.AccessDenied" xml:space="preserve">
+    <value>erişim reddedildi</value>
+  </data>
+  <data name="privacy.wipe.title" xml:space="preserve">
+    <value>Boş alanı sil</value>
+  </data>
+  <data name="privacy.wipe.description" xml:space="preserve">
+    <value>Silinmiş dosyalar kurtarılamasın diye sabit diskin boş alanının üzerine Windows'un kendi aracıyla (cipher /w) yazar. Saatler sürebilir ve diski meşgul eder. SSD'de sunulmaz: TRIM silinen blokları zaten serbest bırakır, üzerine yazmak yalnızca diski yıpratır.</value>
+  </data>
+  <data name="privacy.wipe.run" xml:space="preserve">
+    <value>Boş alanı sil</value>
+  </data>
+  <data name="privacy.wipe.drive" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="privacy.wipe.media.Hdd" xml:space="preserve">
+    <value>sabit disk</value>
+  </data>
+  <data name="privacy.wipe.media.Ssd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="privacy.wipe.media.Unknown" xml:space="preserve">
+    <value>disk türü bilinmiyor</value>
+  </data>
+  <data name="privacy.wipe.refused.InvalidVolume" xml:space="preserve">
+    <value>kullanılamıyor</value>
+  </data>
+  <data name="privacy.wipe.refused.NotFixed" xml:space="preserve">
+    <value>çıkarılabilir ya da ağ sürücüsü</value>
+  </data>
+  <data name="privacy.wipe.refused.NotNtfs" xml:space="preserve">
+    <value>NTFS değil</value>
+  </data>
+  <data name="privacy.wipe.refused.Ssd" xml:space="preserve">
+    <value>SSD: gerekmez</value>
+  </data>
+  <data name="privacy.wipe.confirm" xml:space="preserve">
+    <value>{0} biriminin boş alanının üzerine yazılacak. Bu saatler sürebilir. Devam edilsin mi?</value>
+  </data>
+  <data name="privacy.wipe.unknown-media" xml:space="preserve">
+    <value>Disk türü algılanamadı. SSD ise bu işlem yalnızca diski yıpratır.</value>
+  </data>
+  <data name="privacy.wipe.done" xml:space="preserve">
+    <value>{0} biriminin boş alanının üzerine yazıldı.</value>
+  </data>
+  <data name="privacy.wipe.failed" xml:space="preserve">
+    <value>cipher {0} koduyla bitti.</value>
+  </data>
+  <data name="privacy.clipboard.title" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="privacy.clipboard.description" xml:space="preserve">
+    <value>Panoyu ve Win+V geçmişini temizler. Sabitlenmiş geçmiş öğelerini Windows korur.</value>
+  </data>
+  <data name="privacy.clipboard.run" xml:space="preserve">
+    <value>Panoyu temizle</value>
+  </data>
+  <data name="privacy.clipboard.done" xml:space="preserve">
+    <value>Pano temizlendi (geçmiş kapalı).</value>
+  </data>
+  <data name="privacy.clipboard.done-history" xml:space="preserve">
+    <value>Pano ve geçmiş temizlendi.</value>
+  </data>
+  <data name="privacy.clipboard.failed" xml:space="preserve">
+    <value>Pano başka bir program tarafından kullanılıyor. Tekrar deneyin.</value>
+  </data>
 </root>

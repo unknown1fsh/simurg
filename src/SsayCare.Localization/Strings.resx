@@ -1408,4 +1408,169 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="privacy.browser.no-policy" xml:space="preserve">
     <value>Not managed by policy.</value>
   </data>
+  <data name="report.summary" xml:space="preserve">
+    <value>Overall: {0} · checked {1}</value>
+  </data>
+  <data name="report.refresh" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="report.read-only" xml:space="preserve">
+    <value>Read only: nothing is changed. "Open settings" opens Windows' own settings page.</value>
+  </data>
+  <data name="report.open-settings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="report.link-failed" xml:space="preserve">
+    <value>The settings page could not be opened.</value>
+  </data>
+  <data name="privacy.tab.cleanup" xml:space="preserve">
+    <value>Traces and settings</value>
+  </data>
+  <data name="privacy.page.nothing-found" xml:space="preserve">
+    <value>No traces or privacy settings to change.</value>
+  </data>
+  <data name="privacy.page.note" xml:space="preserve">
+    <value>Privacy settings use documented Windows policies. If Windows changes one back, you are notified; it is not forced again.</value>
+  </data>
+  <data name="privacy.tools.title" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="privacy.shred.title" xml:space="preserve">
+    <value>File shredder</value>
+  </data>
+  <data name="privacy.shred.description" xml:space="preserve">
+    <value>Overwrites files before deleting them. This cannot be undone and does not appear in History. On SSDs overwriting is not guaranteed because of wear levelling: use BitLocker, or the manufacturer's Secure Erase before giving the drive away.</value>
+  </data>
+  <data name="privacy.shred.add-files" xml:space="preserve">
+    <value>Add files…</value>
+  </data>
+  <data name="privacy.shred.clear-list" xml:space="preserve">
+    <value>Clear list</value>
+  </data>
+  <data name="privacy.shred.method" xml:space="preserve">
+    <value>Overwrite method</value>
+  </data>
+  <data name="privacy.shred.method.OnePass" xml:space="preserve">
+    <value>1 pass (random, recommended)</value>
+  </data>
+  <data name="privacy.shred.method.ThreePass" xml:space="preserve">
+    <value>3 passes (slower, no measurable gain)</value>
+  </data>
+  <data name="privacy.shred.run" xml:space="preserve">
+    <value>Shred</value>
+  </data>
+  <data name="privacy.shred.confirm" xml:space="preserve">
+    <value>{0} file(s) will be destroyed permanently. This cannot be undone. Continue?</value>
+  </data>
+  <data name="privacy.shred.ssd-warning" xml:space="preserve">
+    <value>At least one file is on an SSD or a drive of unknown type: old copies of the data may remain on the drive.</value>
+  </data>
+  <data name="privacy.shred.progress" xml:space="preserve">
+    <value>File {0}/{1}, pass {2}/{3}: {4}</value>
+  </data>
+  <data name="privacy.shred.result" xml:space="preserve">
+    <value>{0} shredded, {1} refused, {2} failed or cancelled.</value>
+  </data>
+  <data name="privacy.shred.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="privacy.shred.refused.NotAbsolute" xml:space="preserve">
+    <value>not a full path</value>
+  </data>
+  <data name="privacy.shred.refused.NetworkPath" xml:space="preserve">
+    <value>network files cannot be shredded</value>
+  </data>
+  <data name="privacy.shred.refused.NotFound" xml:space="preserve">
+    <value>file not found</value>
+  </data>
+  <data name="privacy.shred.refused.Directory" xml:space="preserve">
+    <value>folders cannot be shredded</value>
+  </data>
+  <data name="privacy.shred.refused.ReparsePoint" xml:space="preserve">
+    <value>links and junctions are not followed</value>
+  </data>
+  <data name="privacy.shred.refused.CloudFile" xml:space="preserve">
+    <value>cloud file: copies stay in the cloud, delete it there</value>
+  </data>
+  <data name="privacy.shred.refused.Protected" xml:space="preserve">
+    <value>system or program files are protected</value>
+  </data>
+  <data name="privacy.shred.refused.HardLinked" xml:space="preserve">
+    <value>the file has other names (hard links)</value>
+  </data>
+  <data name="privacy.shred.refused.NotInPlace" xml:space="preserve">
+    <value>compressed or sparse files are not overwritten in place</value>
+  </data>
+  <data name="privacy.shred.refused.ReadOnly" xml:space="preserve">
+    <value>the file is read-only</value>
+  </data>
+  <data name="privacy.shred.refused.InUse" xml:space="preserve">
+    <value>the file is in use; close the program and try again</value>
+  </data>
+  <data name="privacy.shred.refused.AccessDenied" xml:space="preserve">
+    <value>access denied</value>
+  </data>
+  <data name="privacy.wipe.title" xml:space="preserve">
+    <value>Wipe free space</value>
+  </data>
+  <data name="privacy.wipe.description" xml:space="preserve">
+    <value>Overwrites the free space of a hard disk with Windows' own tool (cipher /w) so deleted files cannot be recovered. It can take hours and keeps the disk busy. Not offered on SSDs: TRIM already releases deleted blocks and overwriting only wears the drive.</value>
+  </data>
+  <data name="privacy.wipe.run" xml:space="preserve">
+    <value>Wipe free space</value>
+  </data>
+  <data name="privacy.wipe.drive" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="privacy.wipe.media.Hdd" xml:space="preserve">
+    <value>hard disk</value>
+  </data>
+  <data name="privacy.wipe.media.Ssd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="privacy.wipe.media.Unknown" xml:space="preserve">
+    <value>disk type unknown</value>
+  </data>
+  <data name="privacy.wipe.refused.InvalidVolume" xml:space="preserve">
+    <value>not available</value>
+  </data>
+  <data name="privacy.wipe.refused.NotFixed" xml:space="preserve">
+    <value>removable or network drive</value>
+  </data>
+  <data name="privacy.wipe.refused.NotNtfs" xml:space="preserve">
+    <value>not NTFS</value>
+  </data>
+  <data name="privacy.wipe.refused.Ssd" xml:space="preserve">
+    <value>SSD: not needed</value>
+  </data>
+  <data name="privacy.wipe.confirm" xml:space="preserve">
+    <value>The free space of {0} will be overwritten. This can take hours. Continue?</value>
+  </data>
+  <data name="privacy.wipe.unknown-media" xml:space="preserve">
+    <value>The disk type could not be detected. If it is an SSD, this only wears the drive.</value>
+  </data>
+  <data name="privacy.wipe.done" xml:space="preserve">
+    <value>Free space of {0} was overwritten.</value>
+  </data>
+  <data name="privacy.wipe.failed" xml:space="preserve">
+    <value>cipher ended with code {0}.</value>
+  </data>
+  <data name="privacy.clipboard.title" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="privacy.clipboard.description" xml:space="preserve">
+    <value>Clears the clipboard and the Win+V history. Pinned history items are kept by Windows.</value>
+  </data>
+  <data name="privacy.clipboard.run" xml:space="preserve">
+    <value>Clear clipboard</value>
+  </data>
+  <data name="privacy.clipboard.done" xml:space="preserve">
+    <value>Clipboard cleared (history is off).</value>
+  </data>
+  <data name="privacy.clipboard.done-history" xml:space="preserve">
+    <value>Clipboard and history cleared.</value>
+  </data>
+  <data name="privacy.clipboard.failed" xml:space="preserve">
+    <value>The clipboard is in use by another program. Try again.</value>
+  </data>
 </root>

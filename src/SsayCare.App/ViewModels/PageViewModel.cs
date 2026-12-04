@@ -58,3 +58,22 @@ public sealed class ComingSoonViewModel(string titleKey) : PageViewModel(titleKe
 {
     public string Message { get; } = Loc.Get("page.coming-soon");
 }
+
+/// <summary>Sekmeli sayfa (Gizlilik): her sekme kendi sayfa modelidir ve yalnızca gösterildiğinde yüklenir.</summary>
+public sealed partial class TabbedPageViewModel(string titleKey, IReadOnlyList<PageViewModel> tabs) : PageViewModel(titleKey)
+{
+    public IReadOnlyList<PageViewModel> Tabs { get; } = tabs;
+
+    [ObservableProperty]
+    public partial PageViewModel? SelectedTab { get; set; } = tabs.Count > 0 ? tabs[0] : null;
+
+    public override Task OnShownAsync() => SelectedTab?.OnShownAsync() ?? Task.CompletedTask;
+
+    partial void OnSelectedTabChanged(PageViewModel? value)
+    {
+        if (value is not null)
+        {
+            _ = value.OnShownAsync();
+        }
+    }
+}

@@ -32,7 +32,14 @@ public sealed class SymbolConverter : IValueConverter
 public sealed class RiskBrushConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-        value is RiskLevel risk && Application.Current?.TryFindResource("Risk." + risk) is Brush brush ? brush : Brushes.Gray;
+        value switch
+        {
+            RiskLevel risk => Find("Risk." + risk),
+            SsayCare.Core.Reports.ReportStatus status => Find("Status." + status),
+            _ => Brushes.Gray,
+        };
+
+    private static Brush Find(string key) => Application.Current?.TryFindResource(key) as Brush ?? Brushes.Gray;
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
