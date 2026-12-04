@@ -91,7 +91,11 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
 **b. Sürücüler (`updates.drivers`, Engine, Makine, Moderate, geri yükleme noktasıyla)**
 - WUA COM: `IUpdateSearcher.Search("IsInstalled=0 and Type='Driver'")`. Yalnızca Microsoft'un dağıttığı sürücüler.
 - Kurulum yalnızca analizde bulunan güncelleme kimlikleriyle yapılır (`IUpdateDownloader` + `IUpdateInstaller`).
-- Port: `IWindowsUpdateAgent`. Testte sahte uygulanır.
+- Port: `IWindowsUpdateAgent`. Testte sahte uygulanır. Platform: geç bağlanan COM (`Microsoft.Update.Session`).
+- Lisans onayı isteyen güncelleme kurulmaz, "atlandı" olarak raporlanır. Kullanıcı onayı Windows Update ayarlarında verir.
+- `DriverClass = Firmware` olan bulgular **High** risktir ve ayrı bir açıklamayla gelir. Bellenimi geri yükleme noktası
+  geri alamaz; elektrik kesintisi cihazı açılmaz hâle getirebilir. (Gerçek makinede Lenovo bellenimi böyle sunuldu.)
+- WUA'nın eşzamanlı Search/Download/Install çağrıları kesilemez. İptal yalnızca adımlar arasında denetlenir.
 
 **c. Rapor `updates.status` (salt okuma)**
 - Bekleyen yazılım güncellemeleri: WUA önbelleği, `Online = false`; ağa çıkmaz.

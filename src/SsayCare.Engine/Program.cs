@@ -18,6 +18,7 @@ using SsayCare.Modules.Optimization;
 using SsayCare.Modules.Privacy;
 using SsayCare.Modules.Security;
 using SsayCare.Modules.Toolbox;
+using SsayCare.Modules.Updates;
 using SsayCare.Platform.Os;
 using SsayCare.Platform.Processes;
 using SsayCare.Platform.Registry;
@@ -25,6 +26,7 @@ using SsayCare.Platform.RestorePoints;
 using SsayCare.Platform.Security;
 using SsayCare.Platform.Services;
 using SsayCare.Platform.Storage;
+using SsayCare.Platform.Updates;
 using SsayCare.Safety.Journal;
 using SsayCare.Safety.Quarantine;
 
@@ -68,7 +70,7 @@ internal static class Program
         builder.Services.AddSingleton<IQuarantine>(sp => sp.GetRequiredService<QuarantineStore>());
 
         // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
-        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers, .. PrivacyModule.Providers, .. ToolboxModule.Providers]));
+        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers, .. PrivacyModule.Providers, .. ToolboxModule.Providers, .. UpdatesModule.Providers]));
         builder.Services.AddSingleton(new QuickCleanPolicy(CleaningModule.QuickClean.Select(static id => new ActionId(id)).ToList()));
         builder.Services.AddSingleton(new DriftPolicy(new HashSet<ActionId>(
             PrivacyModule.PolicyActions.Concat(DriftTrackedOptimizations).Select(static id => new ActionId(id)))));
@@ -83,7 +85,9 @@ internal static class Program
         builder.Services.AddSingleton<ISystemTools, WindowsSystemTools>();
         builder.Services.AddSingleton<IRepairTools, WindowsRepairTools>();
         builder.Services.AddSingleton<ISecurityProbe, WindowsSecurityProbe>();
-        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports], sp.GetRequiredService<IActionCatalog>()));
+        builder.Services.AddSingleton<IWindowsUpdateAgent, WindowsUpdateAgent>();
+        builder.Services.AddSingleton<IUpdateStatusProbe, WindowsUpdateStatusProbe>();
+        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports, .. UpdatesModule.Reports], sp.GetRequiredService<IActionCatalog>()));
         builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
 #if DEBUG
             new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),

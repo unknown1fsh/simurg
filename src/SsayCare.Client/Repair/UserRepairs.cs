@@ -20,7 +20,8 @@ public enum UserRepair
 /// <summary>Sabit komutu süreç olarak başlatır; çıkış kodunu döndürür.</summary>
 public interface ICommandRunner
 {
-    Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct);
+    /// <param name="outputEncoding">Çıktının kodlaması; verilmezse konsolun OEM kod sayfası.</param>
+    Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct, Encoding? outputEncoding = null);
 }
 
 public sealed class UserRepairs(ICommandRunner runner, string systemDirectory)
@@ -43,10 +44,11 @@ public sealed class UserRepairs(ICommandRunner runner, string systemDirectory)
         };
 }
 
-/// <summary>Gerçek süreç: PATH araması yok, kabuk yok, argümanlar liste olarak geçer.</summary>
+/// <summary>Gerçek süreç: PATH araması yok, kabuk yok, argümanlar liste olarak geçer. Satır başındaki boşluklar korunur:
+/// tablo çıktısı sütun konumuyla ayrıştırılır.</summary>
 public sealed class ProcessCommandRunner : ICommandRunner
 {
-    public async Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct)
+    public async Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct, Encoding? outputEncoding = null)
     {
         ArgumentNullException.ThrowIfNull(arguments);
         if (!Path.IsPathFullyQualified(executable))
@@ -55,15 +57,15 @@ public sealed class ProcessCommandRunner : ICommandRunner
         }
 
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        var oem = Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
+        var encoding = outputEncoding ?? Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
         var start = new ProcessStartInfo(executable)
         {
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            StandardOutputEncoding = oem,
-            StandardErrorEncoding = oem,
+            StandardOutputEncoding = encoding,
+            StandardErrorEncoding = encoding,
         };
         foreach (var argument in arguments)
         {
@@ -92,7 +94,7 @@ public sealed class ProcessCommandRunner : ICommandRunner
         {
             if (!string.IsNullOrWhiteSpace(line))
             {
-                output?.Report(line.Trim());
+                output?.Report(line.TrimEnd());
             }
         }
     }

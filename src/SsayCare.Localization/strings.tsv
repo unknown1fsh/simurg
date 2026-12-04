@@ -557,3 +557,40 @@ cleaning.finding.dev-build-output	Old build output: {0}	Eski derleme çıktısı
 cleaning.why.dev-build-output	Found next to a project file and not changed for 90 days. The next build creates it again.	Bir proje dosyasının yanında ve 90 gündür değişmedi. Sonraki derleme yeniden oluşturur.
 cleaning.finding.dev-jetbrains	Older JetBrains IDE data: {0}	Eski JetBrains IDE verisi: {0}
 cleaning.why.dev-jetbrains	A newer version of the same IDE has its own folder; this one is left over from an update.	Aynı IDE'nin daha yeni sürümünün kendi klasörü var; bu klasör bir güncellemeden kalmış.
+updates.drivers.title	Driver updates from Windows Update	Windows Update sürücü güncellemeleri
+updates.drivers.description	Drivers that Microsoft offers through Windows Update for this PC. A restore point is created first; a driver can also be rolled back in Device Manager. No third-party driver sites are used.	Microsoft'un bu bilgisayar için Windows Update üzerinden sunduğu sürücüler. Önce geri yükleme noktası oluşturulur; sürücü Aygıt Yöneticisi'nden de geri alınabilir. Üçüncü taraf sürücü siteleri kullanılmaz.
+updates.drivers.finding	{0}	{0}
+updates.drivers.why	{0} {1} driver dated {2}, offered by Windows Update.	{0} {1} sürücüsü, tarih {2}; Windows Update tarafından sunuluyor.
+updates.drivers.why-undated	{0} {1} driver offered by Windows Update.	{0} {1} sürücüsü; Windows Update tarafından sunuluyor.
+updates.result.failed	Windows Update could not install it (code {0}).	Windows Update kuramadı (kod {0}).
+updates.result.eula	Needs license acceptance. Install it from Windows Update settings.	Lisans onayı gerekiyor. Windows Update ayarlarından kurun.
+updates.result.reboot	Installed. Restart to finish.	Kuruldu. Tamamlamak için yeniden başlatın.
+updates.result.gone	No longer offered by Windows Update; it may already be installed.	Windows Update artık sunmuyor; zaten kurulmuş olabilir.
+updates.status.title	Windows Update status	Windows Update durumu
+updates.status.description	Pending updates from the last Windows Update scan, recent failed installs, pending restart and graphics driver version. Read only; does not go online.	Son Windows Update taramasında bekleyen güncellemeler, son başarısız kurulumlar, bekleyen yeniden başlatma ve ekran kartı sürücüsü sürümü. Salt okuma; internete çıkmaz.
+updates.section.windows-update	Windows Update	Windows Update
+updates.section.pending	Pending updates	Bekleyen güncellemeler
+updates.section.drivers	Graphics drivers	Ekran kartı sürücüleri
+updates.item.pending	Pending updates	Bekleyen güncellemeler
+updates.item.reboot	Restart	Yeniden başlatma
+updates.item.failures	Failed installs (last 30 days)	Başarısız kurulumlar (son 30 gün)
+updates.item.pending.update	Update	Güncelleme
+updates.item.gpu	Graphics driver	Ekran kartı sürücüsü
+updates.detail.pending.unknown	Could not be read.	Okunamadı.
+updates.detail.pending.none	No pending updates in the last scan.	Son taramada bekleyen güncelleme yok.
+updates.detail.pending.count	{0} updates waiting to be installed.	Kurulmayı bekleyen {0} güncelleme var.
+updates.detail.reboot.pending	Windows is waiting for a restart to finish updates.	Windows güncellemeleri tamamlamak için yeniden başlatma bekliyor.
+updates.detail.reboot.none	No restart needed.	Yeniden başlatma gerekmiyor.
+updates.detail.reboot.unknown	Could not be read.	Okunamadı.
+updates.detail.failures.unknown	Update history could not be read.	Güncelleme geçmişi okunamadı.
+updates.detail.failures.none	No failed installs.	Başarısız kurulum yok.
+updates.detail.failures.count	{0} updates failed. Latest: {1} ({2}).	{0} güncelleme başarısız oldu. En son: {1} ({2}).
+updates.detail.pending.update.title	{0}	{0}
+updates.detail.gpu.unknown	Could not be read.	Okunamadı.
+updates.detail.gpu.version	{0}: version {1}, dated {2}.	{0}: sürüm {1}, tarih {2}.
+updates.detail.gpu.version-undated	{0}: version {1}.	{0}: sürüm {1}.
+updates.remedy.pending	Open Windows Update and install them.	Windows Update'i açıp kurun.
+updates.remedy.reboot	Save your work and restart.	Çalışmanızı kaydedip yeniden başlatın.
+updates.remedy.failures	Try Windows Update again. If it keeps failing, use "Reset Windows Update components" in the Toolbox.	Windows Update'i yeniden deneyin. Hata sürerse Araç Kutusu'ndaki "Windows Update bileşenlerini sıfırla"yı kullanın.
+updates.remedy.gpu	Compare with the latest version on the manufacturer's official website (NVIDIA, AMD or Intel).	Üreticinin resmi sitesindeki (NVIDIA, AMD ya da Intel) en son sürümle karşılaştırın.
+updates.drivers.why-firmware	Firmware update from {0}. A restore point cannot undo it, and an interruption (power loss) can leave the device unable to start. Install only on mains power.	{0} bellenim güncellemesi. Geri yükleme noktası bunu geri alamaz; yarıda kesilirse (elektrik kesintisi) cihaz açılmayabilir. Yalnızca prize takılıyken kurun.

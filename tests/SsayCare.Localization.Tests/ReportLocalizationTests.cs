@@ -6,6 +6,7 @@ using SsayCare.Core.Registry;
 using SsayCare.Core.Reports;
 using SsayCare.Modules.Privacy;
 using SsayCare.Modules.Security;
+using SsayCare.Modules.Updates;
 using SsayCare.Testing;
 
 namespace SsayCare.Localization.Tests;
@@ -43,6 +44,52 @@ public sealed class ReportLocalizationTests
         var info = new CultureInfo(culture);
         keys.Distinct().Where(k => !Loc.Has(k, culture == "en" ? CultureInfo.InvariantCulture : info)).Should().BeEmpty();
         keys.Should().Contain(["security.detail.uac.never-notify", "security.detail.tpm.old", "security.detail.startup.entry.FileNotFound", "privacy.browser.policy.extensions"]);
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public async Task Every_update_report_and_driver_text_is_translated(string culture)
+    {
+        FakeUpdateStatusProbe[] scenarios =
+        [
+            new(),
+            new() { Pending = [], History = [], RebootPending = false, VideoDrivers = [] },
+            new()
+            {
+                Pending = [new AvailableUpdate("id", 1, "KB1", null, null, null, null, true)],
+                History = [new UpdateHistoryEntry("KB2", Now.AddDays(-1), UpdateOperationResult.Failed, 1)],
+                RebootPending = true,
+                VideoDrivers = [new VideoDriver("GPU", "Maker", "1.0", Now), new VideoDriver("GPU", null, null, null)],
+            },
+        ];
+        var keys = new List<string>();
+        foreach (var probe in scenarios)
+        {
+            foreach (var provider in UpdatesModule.Reports)
+            {
+                keys.Add(provider.Descriptor.Title.Key);
+                keys.Add(provider.Descriptor.Description.Key);
+                var environment = Environment(new InMemoryRegistry(), new InMemoryFileSystem(), new FakeSecurityProbe(), new FakeSignatureVerifier()) with
+                {
+                    Probes = new SystemProbes(new FakeSignatureVerifier(), new FakeSecurityProbe(), probe),
+                };
+                var report = await provider.GenerateAsync(environment, CancellationToken.None);
+                keys.AddRange(report.Sections.SelectMany(static s => s.Items
+                    .SelectMany(static i => new[] { i.Title.Key, i.Detail?.Key, i.Remedy?.Key })
+                    .Append(s.Title.Key))
+                    .OfType<string>());
+            }
+        }
+
+        keys.AddRange(UpdatesModule.Providers.SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }));
+        keys.AddRange(typeof(UpdatesModule).Assembly.GetType("SsayCare.Modules.Updates.UpdatesText")!
+            .GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(static f => f.IsLiteral)
+            .Select(static f => (string)f.GetRawConstantValue()!));
+
+        var info = new CultureInfo(culture);
+        keys.Distinct().Where(k => !Loc.Has(k, culture == "en" ? CultureInfo.InvariantCulture : info)).Should().BeEmpty();
+        keys.Should().Contain(["updates.detail.failures.count", "updates.detail.gpu.version-undated", "updates.section.pending"]);
     }
 
     private static IEnumerable<(InMemoryRegistry, InMemoryFileSystem, FakeSecurityProbe, FakeSignatureVerifier)> Scenarios()

@@ -80,7 +80,11 @@ public static partial class RemedyLinks
 }
 
 /// <summary>Salt okuma sistem sorguları. Raporlar yazma yetenekli hiçbir bağımlılık almaz.</summary>
-public sealed record SystemProbes(ISignatureVerifier Signatures, ISecurityProbe Security);
+public sealed record SystemProbes(ISignatureVerifier Signatures, ISecurityProbe Security, IUpdateStatusProbe? Updates = null)
+{
+    public IUpdateStatusProbe RequiredUpdates =>
+        Updates ?? throw new InvalidOperationException("This report requires the update status probe; the engine did not provide it.");
+}
 
 /// <param name="Context">Çağıranın salt okuma registry ve dosya sistemi görünümü.</param>
 public sealed record ReportEnvironment(AnalysisContext Context, UserFolders User, SystemFolders System, SystemProbes Probes);

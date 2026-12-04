@@ -1702,4 +1702,115 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="cleaning.why.dev-jetbrains" xml:space="preserve">
     <value>A newer version of the same IDE has its own folder; this one is left over from an update.</value>
   </data>
+  <data name="updates.drivers.title" xml:space="preserve">
+    <value>Driver updates from Windows Update</value>
+  </data>
+  <data name="updates.drivers.description" xml:space="preserve">
+    <value>Drivers that Microsoft offers through Windows Update for this PC. A restore point is created first; a driver can also be rolled back in Device Manager. No third-party driver sites are used.</value>
+  </data>
+  <data name="updates.drivers.finding" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="updates.drivers.why" xml:space="preserve">
+    <value>{0} {1} driver dated {2}, offered by Windows Update.</value>
+  </data>
+  <data name="updates.drivers.why-undated" xml:space="preserve">
+    <value>{0} {1} driver offered by Windows Update.</value>
+  </data>
+  <data name="updates.result.failed" xml:space="preserve">
+    <value>Windows Update could not install it (code {0}).</value>
+  </data>
+  <data name="updates.result.eula" xml:space="preserve">
+    <value>Needs license acceptance. Install it from Windows Update settings.</value>
+  </data>
+  <data name="updates.result.reboot" xml:space="preserve">
+    <value>Installed. Restart to finish.</value>
+  </data>
+  <data name="updates.result.gone" xml:space="preserve">
+    <value>No longer offered by Windows Update; it may already be installed.</value>
+  </data>
+  <data name="updates.status.title" xml:space="preserve">
+    <value>Windows Update status</value>
+  </data>
+  <data name="updates.status.description" xml:space="preserve">
+    <value>Pending updates from the last Windows Update scan, recent failed installs, pending restart and graphics driver version. Read only; does not go online.</value>
+  </data>
+  <data name="updates.section.windows-update" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="updates.section.pending" xml:space="preserve">
+    <value>Pending updates</value>
+  </data>
+  <data name="updates.section.drivers" xml:space="preserve">
+    <value>Graphics drivers</value>
+  </data>
+  <data name="updates.item.pending" xml:space="preserve">
+    <value>Pending updates</value>
+  </data>
+  <data name="updates.item.reboot" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="updates.item.failures" xml:space="preserve">
+    <value>Failed installs (last 30 days)</value>
+  </data>
+  <data name="updates.item.pending.update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="updates.item.gpu" xml:space="preserve">
+    <value>Graphics driver</value>
+  </data>
+  <data name="updates.detail.pending.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="updates.detail.pending.none" xml:space="preserve">
+    <value>No pending updates in the last scan.</value>
+  </data>
+  <data name="updates.detail.pending.count" xml:space="preserve">
+    <value>{0} updates waiting to be installed.</value>
+  </data>
+  <data name="updates.detail.reboot.pending" xml:space="preserve">
+    <value>Windows is waiting for a restart to finish updates.</value>
+  </data>
+  <data name="updates.detail.reboot.none" xml:space="preserve">
+    <value>No restart needed.</value>
+  </data>
+  <data name="updates.detail.reboot.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="updates.detail.failures.unknown" xml:space="preserve">
+    <value>Update history could not be read.</value>
+  </data>
+  <data name="updates.detail.failures.none" xml:space="preserve">
+    <value>No failed installs.</value>
+  </data>
+  <data name="updates.detail.failures.count" xml:space="preserve">
+    <value>{0} updates failed. Latest: {1} ({2}).</value>
+  </data>
+  <data name="updates.detail.pending.update.title" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="updates.detail.gpu.unknown" xml:space="preserve">
+    <value>Could not be read.</value>
+  </data>
+  <data name="updates.detail.gpu.version" xml:space="preserve">
+    <value>{0}: version {1}, dated {2}.</value>
+  </data>
+  <data name="updates.detail.gpu.version-undated" xml:space="preserve">
+    <value>{0}: version {1}.</value>
+  </data>
+  <data name="updates.remedy.pending" xml:space="preserve">
+    <value>Open Windows Update and install them.</value>
+  </data>
+  <data name="updates.remedy.reboot" xml:space="preserve">
+    <value>Save your work and restart.</value>
+  </data>
+  <data name="updates.remedy.failures" xml:space="preserve">
+    <value>Try Windows Update again. If it keeps failing, use "Reset Windows Update components" in the Toolbox.</value>
+  </data>
+  <data name="updates.remedy.gpu" xml:space="preserve">
+    <value>Compare with the latest version on the manufacturer's official website (NVIDIA, AMD or Intel).</value>
+  </data>
+  <data name="updates.drivers.why-firmware" xml:space="preserve">
+    <value>Firmware update from {0}. A restore point cannot undo it, and an interruption (power loss) can leave the device unable to start. Install only on mains power.</value>
+  </data>
 </root>

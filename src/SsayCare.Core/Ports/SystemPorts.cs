@@ -71,8 +71,13 @@ public sealed record SystemControls(
     ISignatureVerifier Signatures,
     IStorageInfo Storage,
     ISystemTools Tools,
-    IRepairTools? Repair = null)
+    IRepairTools? Repair = null,
+    IWindowsUpdateAgent? Updates = null)
 {
+    /// <summary>Sürücü güncelleme eylemi için zorunlu.</summary>
+    public IWindowsUpdateAgent RequiredUpdates =>
+        Updates ?? throw new InvalidOperationException("This action requires the Windows Update agent; the engine did not provide it.");
+
     /// <summary>Onarım eylemleri için zorunlu.</summary>
     public IRepairTools RequiredRepair =>
         Repair ?? throw new InvalidOperationException("This action requires repair tools; the engine did not provide them.");

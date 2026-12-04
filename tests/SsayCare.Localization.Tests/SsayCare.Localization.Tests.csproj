@@ -6,5 +6,6 @@
     <ProjectReference Include="../../src/SsayCare.Modules.Privacy/SsayCare.Modules.Privacy.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Toolbox/SsayCare.Modules.Toolbox.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Modules.Updates/SsayCare.Modules.Updates.csproj" />
   </ItemGroup>
 </Project>

@@ -37,6 +37,8 @@ internal sealed class WindowsCallerScopedFactory(
     IStorageInfo storage,
     ISystemTools tools,
     IRepairTools repair,
+    IWindowsUpdateAgent updates,
+    IUpdateStatusProbe updateStatus,
     ISecurityProbe security,
     EngineDataPaths paths,
     ILoggerFactory loggers) : ICallerScopedFactory
@@ -55,14 +57,14 @@ internal sealed class WindowsCallerScopedFactory(
             quarantine,
             processes,
             clock,
-            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools, repair));
+            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools, repair, updates));
 
     public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
         new(
             CreateAnalysisContext(caller),
             UserFolderResolver.Resolve(caller.Token.AccessToken),
             UserFolderResolver.ResolveSystem(),
-            new SystemProbes(signatures, security));
+            new SystemProbes(signatures, security, updateStatus));
 
     public RollbackService CreateRollbackService(CallerContext caller)
     {

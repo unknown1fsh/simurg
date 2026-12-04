@@ -29,7 +29,7 @@ public sealed class UserRepairsTests
     {
         public List<(string, string)> Runs { get; } = [];
 
-        public Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct)
+        public Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, IProgress<string>? output, CancellationToken ct, System.Text.Encoding? outputEncoding = null)
         {
             Runs.Add((executable, string.Join(' ', arguments)));
             return Task.FromResult(0);

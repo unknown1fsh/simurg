@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/SsayCare.Modules.Updates/SsayCare.Modules.Updates.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Safety/SsayCare.Safety.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Platform/SsayCare.Platform.csproj" />
+  </ItemGroup>
+</Project>

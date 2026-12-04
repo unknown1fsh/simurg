@@ -88,7 +88,9 @@ public sealed class FakeSystemControls
 
     public FakeRepairTools Repair { get; } = new();
 
-    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools, Repair);
+    public FakeWindowsUpdateAgent Updates { get; } = new();
+
+    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools, Repair, Updates);
 }
 
 /// <summary>Güvenlik sorguları; her alan ayrı ayarlanır, varsayılan "okunamadı" (<c>null</c>).</summary>
@@ -141,4 +143,43 @@ public sealed class FakeRepairTools : IRepairTools
 
         return Task.FromResult(new ToolRunResult(ExitCode, string.Join("\n", OutputLines)));
     }
+}
+
+/// <summary>Windows Update ajanı: arama sonucu ve kurulum sonucu ayarlanır, kurulum çağrıları kaydedilir.</summary>
+public sealed class FakeWindowsUpdateAgent : IWindowsUpdateAgent
+{
+    public List<AvailableUpdate> Drivers { get; } = [];
+
+    public List<(string UpdateId, int Revision)> Installs { get; } = [];
+
+    public Func<string, UpdateInstallResult> InstallResult { get; set; } = static id => new UpdateInstallResult(id, UpdateOperationResult.Succeeded, 0, false);
+
+    public Task<IReadOnlyList<AvailableUpdate>> SearchDriversAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<AvailableUpdate>>([.. Drivers]);
+
+    public Task<UpdateInstallResult> InstallDriverAsync(string updateId, int revision, IProgress<string>? output, CancellationToken ct)
+    {
+        Installs.Add((updateId, revision));
+        output?.Report("installing");
+        return Task.FromResult(InstallResult(updateId));
+    }
+}
+
+/// <summary>Windows Update durumu; her alan ayrı ayarlanır, varsayılan "okunamadı" (<c>null</c>).</summary>
+public sealed class FakeUpdateStatusProbe : IUpdateStatusProbe
+{
+    public List<AvailableUpdate>? Pending { get; set; }
+
+    public List<UpdateHistoryEntry>? History { get; set; }
+
+    public bool? RebootPending { get; set; }
+
+    public List<VideoDriver>? VideoDrivers { get; set; }
+
+    public IReadOnlyList<AvailableUpdate>? GetPendingUpdates() => Pending;
+
+    public IReadOnlyList<UpdateHistoryEntry>? GetRecentHistory(int count) => History?.Take(count).ToList();
+
+    public bool? IsRebootPending() => RebootPending;
+
+    public IReadOnlyList<VideoDriver>? GetVideoDrivers() => VideoDrivers;
 }

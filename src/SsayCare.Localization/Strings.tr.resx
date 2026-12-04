@@ -1702,4 +1702,115 @@ Komutlar:
   <data name="cleaning.why.dev-jetbrains" xml:space="preserve">
     <value>Aynı IDE'nin daha yeni sürümünün kendi klasörü var; bu klasör bir güncellemeden kalmış.</value>
   </data>
+  <data name="updates.drivers.title" xml:space="preserve">
+    <value>Windows Update sürücü güncellemeleri</value>
+  </data>
+  <data name="updates.drivers.description" xml:space="preserve">
+    <value>Microsoft'un bu bilgisayar için Windows Update üzerinden sunduğu sürücüler. Önce geri yükleme noktası oluşturulur; sürücü Aygıt Yöneticisi'nden de geri alınabilir. Üçüncü taraf sürücü siteleri kullanılmaz.</value>
+  </data>
+  <data name="updates.drivers.finding" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="updates.drivers.why" xml:space="preserve">
+    <value>{0} {1} sürücüsü, tarih {2}; Windows Update tarafından sunuluyor.</value>
+  </data>
+  <data name="updates.drivers.why-undated" xml:space="preserve">
+    <value>{0} {1} sürücüsü; Windows Update tarafından sunuluyor.</value>
+  </data>
+  <data name="updates.result.failed" xml:space="preserve">
+    <value>Windows Update kuramadı (kod {0}).</value>
+  </data>
+  <data name="updates.result.eula" xml:space="preserve">
+    <value>Lisans onayı gerekiyor. Windows Update ayarlarından kurun.</value>
+  </data>
+  <data name="updates.result.reboot" xml:space="preserve">
+    <value>Kuruldu. Tamamlamak için yeniden başlatın.</value>
+  </data>
+  <data name="updates.result.gone" xml:space="preserve">
+    <value>Windows Update artık sunmuyor; zaten kurulmuş olabilir.</value>
+  </data>
+  <data name="updates.status.title" xml:space="preserve">
+    <value>Windows Update durumu</value>
+  </data>
+  <data name="updates.status.description" xml:space="preserve">
+    <value>Son Windows Update taramasında bekleyen güncellemeler, son başarısız kurulumlar, bekleyen yeniden başlatma ve ekran kartı sürücüsü sürümü. Salt okuma; internete çıkmaz.</value>
+  </data>
+  <data name="updates.section.windows-update" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="updates.section.pending" xml:space="preserve">
+    <value>Bekleyen güncellemeler</value>
+  </data>
+  <data name="updates.section.drivers" xml:space="preserve">
+    <value>Ekran kartı sürücüleri</value>
+  </data>
+  <data name="updates.item.pending" xml:space="preserve">
+    <value>Bekleyen güncellemeler</value>
+  </data>
+  <data name="updates.item.reboot" xml:space="preserve">
+    <value>Yeniden başlatma</value>
+  </data>
+  <data name="updates.item.failures" xml:space="preserve">
+    <value>Başarısız kurulumlar (son 30 gün)</value>
+  </data>
+  <data name="updates.item.pending.update" xml:space="preserve">
+    <value>Güncelleme</value>
+  </data>
+  <data name="updates.item.gpu" xml:space="preserve">
+    <value>Ekran kartı sürücüsü</value>
+  </data>
+  <data name="updates.detail.pending.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="updates.detail.pending.none" xml:space="preserve">
+    <value>Son taramada bekleyen güncelleme yok.</value>
+  </data>
+  <data name="updates.detail.pending.count" xml:space="preserve">
+    <value>Kurulmayı bekleyen {0} güncelleme var.</value>
+  </data>
+  <data name="updates.detail.reboot.pending" xml:space="preserve">
+    <value>Windows güncellemeleri tamamlamak için yeniden başlatma bekliyor.</value>
+  </data>
+  <data name="updates.detail.reboot.none" xml:space="preserve">
+    <value>Yeniden başlatma gerekmiyor.</value>
+  </data>
+  <data name="updates.detail.reboot.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="updates.detail.failures.unknown" xml:space="preserve">
+    <value>Güncelleme geçmişi okunamadı.</value>
+  </data>
+  <data name="updates.detail.failures.none" xml:space="preserve">
+    <value>Başarısız kurulum yok.</value>
+  </data>
+  <data name="updates.detail.failures.count" xml:space="preserve">
+    <value>{0} güncelleme başarısız oldu. En son: {1} ({2}).</value>
+  </data>
+  <data name="updates.detail.pending.update.title" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="updates.detail.gpu.unknown" xml:space="preserve">
+    <value>Okunamadı.</value>
+  </data>
+  <data name="updates.detail.gpu.version" xml:space="preserve">
+    <value>{0}: sürüm {1}, tarih {2}.</value>
+  </data>
+  <data name="updates.detail.gpu.version-undated" xml:space="preserve">
+    <value>{0}: sürüm {1}.</value>
+  </data>
+  <data name="updates.remedy.pending" xml:space="preserve">
+    <value>Windows Update'i açıp kurun.</value>
+  </data>
+  <data name="updates.remedy.reboot" xml:space="preserve">
+    <value>Çalışmanızı kaydedip yeniden başlatın.</value>
+  </data>
+  <data name="updates.remedy.failures" xml:space="preserve">
+    <value>Windows Update'i yeniden deneyin. Hata sürerse Araç Kutusu'ndaki "Windows Update bileşenlerini sıfırla"yı kullanın.</value>
+  </data>
+  <data name="updates.remedy.gpu" xml:space="preserve">
+    <value>Üreticinin resmi sitesindeki (NVIDIA, AMD ya da Intel) en son sürümle karşılaştırın.</value>
+  </data>
+  <data name="updates.drivers.why-firmware" xml:space="preserve">
+    <value>{0} bellenim güncellemesi. Geri yükleme noktası bunu geri alamaz; yarıda kesilirse (elektrik kesintisi) cihaz açılmayabilir. Yalnızca prize takılıyken kurun.</value>
+  </data>
 </root>
