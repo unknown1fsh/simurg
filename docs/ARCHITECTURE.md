@@ -358,7 +358,8 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 | 0010 | Restore point stratejisi ve sıklık sınırı | Limit değiştirilmez, doğrulama sıra numarasıyla |
 | 0011 | Çağıran yetkilendirme ve ActionScope | AÇIK SORU 1'e bağlı |
 | 0012 | Paketleme: MSI (WiX) birincil, MSIX ikincil | aşağıda |
-| 0013 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Faz 1'de yazılır |
+| 0013 | Yürütme ve taklit (impersonation) modeli | Faz 1'de yazıldı (`docs/ADR/0013-yurutme-ve-taklit-modeli.md`) |
+| 0016 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Faz 5'te yazılır (önceki 0013 numarası yürütme modeline verildi) |
 | 0014 | Donanım sensörleri ayrı süreçte, WinRing0 yasak | Faz 4'te yazılır |
 | 0015 | Test stratejisi: okuma/yazma ayrılmış soyutlamalar, Sandbox entegrasyonu | |
 
@@ -377,3 +378,15 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 - .NET 10 SDK (bu makinede **şu an kurulu değil** — `dotnet --list-sdks` boş).
 - Windows Sandbox özelliği (entegrasyon testleri için; Pro sürümde mevcut).
 - Git deposu Faz 0'ın ilk adımında `git init` ile oluşturulur.
+
+---
+
+## 12. Faz 1 — UI süreci (SsayCare.App)
+
+- **Bağımlılıklar:** App yalnızca `Core`, `Ipc`, `Localization` projelerine bağlıdır (`ProjectReferenceRulesTests` ile zorlanır). Karar, risk ve hesap Engine'dedir; ViewModel'ler `IEngineGateway` üzerinden komut gönderir.
+- **Kompozisyon:** DI kapsayıcısı yok, `App.xaml.cs` elle kurar (VARSAYIM: az sayıda servis). Tek örnek: `Local\SsayCare.App` mutex'i + "göster" olayı.
+- **Başlatma modları:** Normal başlatma ana pencereyi açar. `--background` (HKCU Run, "Windows ile başlat") yalnızca tray + yüzen buton kurar; ana pencere ilk gösterimde oluşturulur.
+- **Bağlantı:** `EngineGateway` bağlantıyı tembel kurar, kopunca durumu `Disconnected` yapar ve sonraki çağrıda yeniden bağlanır. Komutları kendiliğinden tekrar etmez.
+- **Hızlı Temizlik:** UI eylem seçmez; `maintenance.quick-clean` gönderir, listeyi Engine belirler.
+- **Yüzen buton:** Ayrı katmanlı pencere (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`), fiziksel piksel geometrisi (`EdgeSnapper`, saf fonksiyonlar, birim testli). Konum monitör aygıt adı + göreli koordinat olarak saklanır. `RegisterHotKey` (Ctrl+Alt+S), `SHQueryUserNotificationState` 2 sn'de bir sorgulanır.
+- **Ayarlar:** `%LocalAppData%\SsayCare\settings.json`, atomik yazma; bozuk dosya `.corrupt` olarak kenara alınır, varsayılanlarla devam edilir.

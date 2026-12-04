@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Faz 1 — MVP
+- Engine: Windows servisi + geliştirme konsol modu, ADR-0013 yürütme/taklit modeli, `catalog.list` ve Engine tarafından belirlenen `maintenance.quick-clean` komutları.
+- Temizlik (10 eylem): kullanıcı/Windows Temp, thumbnail ve shader önbelleği, kullanıcı/sistem WER raporları, bellek dökümleri; tarayıcı önbelleği, geçmişi, çerezleri (çoklu profil). Önizleme → Uygula → Geri Al uçtan uca.
+- CLI: `scc` (status, list, scan, clean `--dry-run`/`--yes`/`--include`, history, rollback).
+- Lokalizasyon: TR/EN kaynak projesi (184 metin).
+- IPC: bağlantı kopunca istemci asılmaz/çökmez (`ipc.disconnected`); `LocalizedText` serileştirme düzeltmesi; restore point listesi okunamazsa durum "bilinmiyor".
+- App (WPF + WPF-UI): kabuk, Kontrol Paneli, Temizlik, Geçmiş (Undo), Ayarlar; tray; yüzen buton (kenara yapışma, peek, çoklu monitör/DPI, tam ekranda gizlenme, kısayol, hızlı menü); "Windows ile başlat" arka plan modu.
+- Testler: `SsayCare.App.Tests` (geometri, ayarlar, temizlik akışı, simge adları); toplam 301 test (1 Sandbox-only atlanır).
+
 ### Faz 0 — Temel
 - Mimari doküman, SAFETY.md ve ADR 0001–0012, 0015 eklendi.
 - Core sözleşmeleri: `IMaintenanceAction` yaşam döngüsü, bulgular, değişiklik kayıtları, portlar, OS uyumluluğu.

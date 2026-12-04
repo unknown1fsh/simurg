@@ -22,7 +22,7 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 
 ## Akış
 
-1. İlk mesaj `hello {ProtocolVersion, ClientVersion}` olmalı; değilse `ipc.hello-required` hatası ve bağlantı kapanır. Sürüm uyumsuzsa `ipc.version-mismatch`.
+1. İlk mesaj `hello {ProtocolVersion, ClientVersion}` olmalı; değilse `ipc.hello-required` hatası ve bağlantı kapanır. Sürüm uyumsuzsa `ipc.version-mismatch`. `hello` 10 sn içinde gelmezse bağlantı kapatılır (bağlantı yuvası tüketmeye karşı; en fazla 8 eşzamanlı bağlantı).
 2. Sonraki her `request` bir `response {Result | Error{Code, Message}}` alır; uzun işlemler aynı `CorrelationId` ile `event {progress}` yayar.
 
 ## Komutlar
@@ -38,9 +38,11 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 | `action.preview` | AnalysisId, Selection | yalnızca analizin sahibi |
 | `action.apply` | AnalysisId, Selection, Options | sahibi; analiz bir kez uygulanır; seçim analizdeki bulgularla sınırlı; Moderate+ → restore point |
 | `changeset.rollback` | ChangesetId | sahibi veya admin; Machine kapsamı → admin |
+| `catalog.list` | — | herkes; çağıranın OS'una uyan eylem tanımları (başlık/açıklama anahtarları, risk, geri alınabilirlik) |
+| `maintenance.quick-clean` | — | herkes; eylem listesi **Engine'de** sabit (`QuickCleanPolicy`). Her eylem yeniden denetlenir: `Safe`, restore point/yeniden başlatma gerektirmez, çağıran yetkili, OS uyumlu. Her eylem ayrı changeset açar |
 
 Analizler Engine belleğinde, sahip SID başına tutulur (TTL 15 dk). İstemci bulgu içeriğini geri göndermez — Engine kendi analizine güvenir.
 
 ## Hata kodları
 
-`SsayCareException.ErrorCode` aynen iletilir (örn. `action.not-found`, `action.unauthorized`, `analysis.expired`, `apply.plan-invalid`, `restore-point.skipped`, `restore-point.error`). İstemci tarafı: `ipc.untrusted-server`, `ipc.disconnected`. Beklenmeyen hatalar `engine.internal` olarak döner; ayrıntı yalnızca Engine log'unda.
+`SsayCareException.ErrorCode` aynen iletilir (örn. `action.not-found`, `action.unauthorized`, `analysis.expired`, `apply.plan-invalid`, `restore-point.skipped`, `restore-point.error`). İstemci tarafı: `ipc.untrusted-server`, `ipc.disconnected` (bağlantı koptuktan sonraki her çağrı beklemeden bu hatayla döner; istemci komutu **kendiliğinden yeniden denemez** — `action.apply` idempotent değildir). Beklenmeyen hatalar `engine.internal` olarak döner; ayrıntı yalnızca Engine log'unda.
