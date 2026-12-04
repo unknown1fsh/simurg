@@ -1,0 +1,72 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using SsayCare.App.Services;
+using SsayCare.Localization;
+
+namespace SsayCare.App.ViewModels;
+
+/// <param name="Symbol">WPF-UI <c>SymbolRegular</c> adı (ör. "Home24").</param>
+public sealed record NavItem(string Title, string Symbol, PageViewModel Page);
+
+/// <summary>Ana pencere: sol navigasyon (CLAUDE.md §8 sırası) ve Engine bağlantı durumu.</summary>
+public sealed partial class ShellViewModel : ObservableObject
+{
+    private readonly IEngineGateway _engine;
+
+    public ShellViewModel(
+        IEngineGateway engine,
+        DashboardViewModel dashboard,
+        CleaningViewModel cleaning,
+        HistoryViewModel history,
+        SettingsViewModel settings)
+    {
+        _engine = engine;
+        Items =
+        [
+            new(dashboard.Title, "Home24", dashboard),
+            new(cleaning.Title, "Broom24", cleaning),
+            Soon("nav.optimization", "Rocket24"),
+            Soon("nav.privacy", "ShieldLock24"),
+            Soon("nav.security", "Shield24"),
+            Soon("nav.updates", "ArrowSync24"),
+            Soon("nav.monitoring", "DataLine24"),
+            Soon("nav.toolbox", "Toolbox24"),
+            new(history.Title, "History24", history),
+        ];
+        FooterItems = [new(settings.Title, "Settings24", settings)];
+        SelectedItem = Items[0];
+        _engine.StateChanged += (_, _) => UpdateEngineBanner();
+    }
+
+    public ObservableCollection<NavItem> Items { get; }
+
+    public ObservableCollection<NavItem> FooterItems { get; }
+
+    [ObservableProperty]
+    public partial NavItem? SelectedItem { get; set; }
+
+    [ObservableProperty]
+    public partial string? EngineBanner { get; set; }
+
+    public void Navigate(PageViewModel page)
+    {
+        SelectedItem = Items.Concat(FooterItems).FirstOrDefault(i => i.Page == page) ?? SelectedItem;
+    }
+
+    partial void OnSelectedItemChanged(NavItem? value)
+    {
+        if (value is not null)
+        {
+            _ = value.Page.OnShownAsync();
+        }
+    }
+
+    private void UpdateEngineBanner() =>
+        EngineBanner = _engine.State == EngineConnectionState.Unavailable ? Loc.Get("error.engine.unavailable") : null;
+
+    private static NavItem Soon(string key, string symbol)
+    {
+        var page = new ComingSoonViewModel(key);
+        return new NavItem(page.Title, symbol, page);
+    }
+}

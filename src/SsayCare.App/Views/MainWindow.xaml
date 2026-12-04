@@ -1,0 +1,63 @@
+<ui:FluentWindow x:Class="SsayCare.App.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:SsayCare.App.ViewModels"
+                 xmlns:views="clr-namespace:SsayCare.App.Views"
+                 Title="SSAY Care"
+                 Width="1100" Height="740" MinWidth="820" MinHeight="560"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleaningViewModel}"><views:CleaningView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><views:HistoryView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ComingSoonViewModel}"><views:ComingSoonView /></DataTemplate>
+
+        <DataTemplate x:Key="NavItemTemplate" DataType="{x:Type vm:NavItem}">
+            <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">
+                <ui:SymbolIcon Symbol="{Binding Symbol, Converter={StaticResource SymbolConverter}}" FontSize="18" Margin="0,0,12,0" />
+                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="SSAY Care" />
+
+        <Border Grid.Row="1" Style="{StaticResource ErrorNotice}" Margin="16,0,16,8"
+                Visibility="{Binding EngineBanner, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding EngineBanner}" Style="{StaticResource BodyText}" />
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Grid.Column="0" Margin="8,0,0,8">
+                <ListBox DockPanel.Dock="Bottom" x:Name="FooterNav"
+                         ItemsSource="{Binding FooterItems}" ItemTemplate="{StaticResource NavItemTemplate}"
+                         SelectionChanged="OnFooterSelectionChanged"
+                         AutomationProperties.Name="{Binding FooterItems[0].Title}" />
+                <ListBox x:Name="MainNav"
+                         ItemsSource="{Binding Items}" ItemTemplate="{StaticResource NavItemTemplate}"
+                         SelectionChanged="OnMainSelectionChanged"
+                         AutomationProperties.Name="SSAY Care" />
+            </DockPanel>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="24,8,24,24">
+                <ContentControl Content="{Binding SelectedItem.Page}" Focusable="False" />
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

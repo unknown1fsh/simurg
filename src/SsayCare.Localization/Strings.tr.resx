@@ -538,4 +538,43 @@ Komutlar:
   <data name="cli.freed" xml:space="preserve">
     <value>{0} boşaltıldı (karantinadaki dosyalar silinene kadar sayılmaz).</value>
   </data>
+  <data name="cleaning.freed" xml:space="preserve">
+    <value>{0} boşaltıldı.</value>
+  </data>
+  <data name="cleaning.estimate-note" xml:space="preserve">
+    <value>* Tahmini: analiz sırasında ölçüldü; gerçek miktar temizlikten sonra raporlanır.</value>
+  </data>
+  <data name="preview.DeleteFile" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="preview.QuarantineFile" xml:space="preserve">
+    <value>Karantinaya al</value>
+  </data>
+  <data name="preview.SetRegistryValue" xml:space="preserve">
+    <value>Registry değeri ayarla</value>
+  </data>
+  <data name="preview.DeleteRegistryValue" xml:space="preserve">
+    <value>Registry değerini sil</value>
+  </data>
+  <data name="preview.DeleteRegistryKey" xml:space="preserve">
+    <value>Registry anahtarını sil</value>
+  </data>
+  <data name="preview.ChangeServiceStartType" xml:space="preserve">
+    <value>Servis başlangıç türünü değiştir</value>
+  </data>
+  <data name="preview.ChangeScheduledTaskState" xml:space="preserve">
+    <value>Zamanlanmış görevi değiştir</value>
+  </data>
+  <data name="preview.Other" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="tray.quick-clean" xml:space="preserve">
+    <value>Hızlı temizlik</value>
+  </data>
+  <data name="fab.hotkey-unavailable" xml:space="preserve">
+    <value>Ctrl+Alt+S kısayolu başka bir uygulama tarafından kullanılıyor; tray menüsünü kullanın.</value>
+  </data>
+  <data name="app.already-running" xml:space="preserve">
+    <value>SSAY Care zaten çalışıyor.</value>
+  </data>
 </root>

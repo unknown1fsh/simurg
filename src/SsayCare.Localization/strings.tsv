@@ -170,3 +170,16 @@ cli.no-selection	No findings selected for {0}.	{0} için seçili bulgu yok.
 cli.changeset	Changeset {0}: {1}	Değişiklik kümesi {0}: {1}
 cli.unknown-command	Unknown command: {0}	Bilinmeyen komut: {0}
 cli.freed	Freed {0} (quarantined files are not counted until they are purged).	{0} boşaltıldı (karantinadaki dosyalar silinene kadar sayılmaz).
+cleaning.freed	Freed {0}.	{0} boşaltıldı.
+cleaning.estimate-note	* Estimated: measured during analysis; the actual amount is reported after cleaning.	* Tahmini: analiz sırasında ölçüldü; gerçek miktar temizlikten sonra raporlanır.
+preview.DeleteFile	Delete	Sil
+preview.QuarantineFile	Quarantine	Karantinaya al
+preview.SetRegistryValue	Set registry value	Registry değeri ayarla
+preview.DeleteRegistryValue	Delete registry value	Registry değerini sil
+preview.DeleteRegistryKey	Delete registry key	Registry anahtarını sil
+preview.ChangeServiceStartType	Change service start type	Servis başlangıç türünü değiştir
+preview.ChangeScheduledTaskState	Change scheduled task	Zamanlanmış görevi değiştir
+preview.Other	Change	Değiştir
+tray.quick-clean	Quick clean	Hızlı temizlik
+fab.hotkey-unavailable	The Ctrl+Alt+S shortcut is used by another app; use the tray menu instead.	Ctrl+Alt+S kısayolu başka bir uygulama tarafından kullanılıyor; tray menüsünü kullanın.
+app.already-running	SSAY Care is already running.	SSAY Care zaten çalışıyor.

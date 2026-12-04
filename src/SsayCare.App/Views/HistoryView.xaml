@@ -1,0 +1,40 @@
+<UserControl x:Class="SsayCare.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="{Binding IrreversibleNotice}" Style="{StaticResource SecondaryText}" Margin="0,0,0,12" />
+
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
+        </Border>
+        <TextBlock Text="{Binding StatusText}" Style="{StaticResource BodyText}" Margin="0,0,0,8"
+                   Visibility="{Binding StatusText, Converter={StaticResource NullToCollapsed}}" />
+        <TextBlock Text="{l:Loc history.empty}" Style="{StaticResource SecondaryText}"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+
+        <ItemsControl ItemsSource="{Binding Changesets}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,0,0,8">
+                        <DockPanel>
+                            <ui:Button DockPanel.Dock="Right" Content="{l:Loc history.rollback}" Command="{Binding RollbackCommand}"
+                                       Visibility="{Binding CanRollBack, Converter={StaticResource BoolToVisibility}}"
+                                       AutomationProperties.Name="{Binding Title}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Style="{StaticResource BodyText}" />
+                                <TextBlock Style="{StaticResource SecondaryText}">
+                                    <Run Text="{Binding When, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Outcome, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Entries, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ui:Button Content="{l:Loc common.retry}" Command="{Binding RefreshCommand}" Margin="0,8,0,0" />
+    </StackPanel>
+</UserControl>

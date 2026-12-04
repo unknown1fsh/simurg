@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <!-- Tray simgesi için yalnızca NotifyIcon (WinForms paylaşımlı çerçevede; ek paket yok). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SsayCare</AssemblyName>
+    <RootNamespace>SsayCare.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WFO0003: WinForms yalnızca NotifyIcon için; DPI farkındalığı WPF süreci olarak manifestte (Per-Monitor V2) kalmalı. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF ve WinForms aynı adlı türler taşır (Application, MessageBox, ...): örtük WinForms/Drawing using'leri kapalı. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <ProjectReference Include="../SsayCare.Ipc/SsayCare.Ipc.csproj" />
+    <ProjectReference Include="../SsayCare.Localization/SsayCare.Localization.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SsayCare.App.Tests" />
+  </ItemGroup>
+</Project>

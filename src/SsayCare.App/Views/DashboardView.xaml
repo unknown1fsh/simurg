@@ -1,0 +1,45 @@
+<UserControl x:Class="SsayCare.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding InterruptedText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding InterruptedText}" Style="{StaticResource BodyText}" />
+        </Border>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="{l:Loc dashboard.engine}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                <TextBlock Text="{Binding EngineText}" Style="{StaticResource BodyText}" />
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="{l:Loc dashboard.restore}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                <TextBlock Text="{Binding RestoreText}" Style="{StaticResource BodyText}" />
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="{l:Loc fab.quick-clean}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button Content="{l:Loc fab.quick-clean}" Appearance="Primary" Command="{Binding QuickCleanCommand}"
+                               Margin="0,0,12,0" />
+                    <TextBlock Text="{Binding QuickClean.LastResult}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </StackPanel>
+            </StackPanel>
+        </ui:Card>
+
+        <TextBlock Text="{Binding ScoreNotice}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
+        <ui:Button Content="{l:Loc common.retry}" Command="{Binding RefreshCommand}" Margin="0,12,0,0"
+                   Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}" />
+    </StackPanel>
+</UserControl>

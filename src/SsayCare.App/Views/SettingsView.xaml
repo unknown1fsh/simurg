@@ -1,0 +1,75 @@
+<UserControl x:Class="SsayCare.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure"
+             xmlns:svc="clr-namespace:SsayCare.App.Services">
+    <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
+        </Border>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ComboBox DockPanel.Dock="Right" Width="220" ItemsSource="{Binding Languages}" DisplayMemberPath="Text"
+                              SelectedValuePath="Value" SelectedValue="{Binding Language}" AutomationProperties.Name="{l:Loc settings.language}" />
+                    <TextBlock Text="{l:Loc settings.language}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <TextBlock Text="{Binding LanguageNotice}" Style="{StaticResource SecondaryText}"
+                           Visibility="{Binding LanguageNotice, Converter={StaticResource NullToCollapsed}}" />
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ComboBox DockPanel.Dock="Right" Width="220" ItemsSource="{Binding Themes}" DisplayMemberPath="Text"
+                              SelectedValuePath="Value" SelectedValue="{Binding Theme}" AutomationProperties.Name="{l:Loc settings.theme}" />
+                    <TextBlock Text="{l:Loc settings.theme}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ExpertMode}" AutomationProperties.Name="{l:Loc settings.mode}" />
+                    <StackPanel>
+                        <TextBlock Text="{l:Loc settings.mode}" Style="{StaticResource BodyText}" />
+                        <TextBlock Text="{l:Loc settings.mode.hint}" Style="{StaticResource SecondaryText}" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding StartWithWindows}" AutomationProperties.Name="{l:Loc settings.startup}" />
+                    <TextBlock Text="{l:Loc settings.startup}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+            </StackPanel>
+        </ui:Card>
+
+        <TextBlock Text="{l:Loc settings.fab}" Style="{StaticResource SectionTitle}" />
+        <ui:Card>
+            <StackPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding FabVisible}" AutomationProperties.Name="{l:Loc settings.fab.visible}" />
+                    <TextBlock Text="{l:Loc settings.fab.visible}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static svc:FloatingButtonSettings.MinSize}" Maximum="{x:Static svc:FloatingButtonSettings.MaxSize}"
+                            TickFrequency="4" IsSnapToTickEnabled="True" Value="{Binding FabSize}" AutomationProperties.Name="{l:Loc settings.fab.size}" />
+                    <TextBlock Text="{l:Loc settings.fab.size}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="0.3" Maximum="1" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                            Value="{Binding FabIdleOpacity}" AutomationProperties.Name="{l:Loc settings.fab.idle-opacity}" />
+                    <TextBlock Text="{l:Loc settings.fab.idle-opacity}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding FabSnap}" AutomationProperties.Name="{l:Loc settings.fab.snap}" />
+                    <TextBlock Text="{l:Loc settings.fab.snap}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding FabPeek}" AutomationProperties.Name="{l:Loc settings.fab.peek}" />
+                    <TextBlock Text="{l:Loc settings.fab.peek}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding FabHideInFullScreen}" AutomationProperties.Name="{l:Loc settings.fab.hide-fullscreen}" />
+                    <TextBlock Text="{l:Loc settings.fab.hide-fullscreen}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <TextBlock Text="{l:Loc settings.fab.hotkey}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0" />
+                <ui:Button Content="{l:Loc fab.reset}" Command="{Binding ResetButtonPositionCommand}" Margin="0,12,0,0" />
+            </StackPanel>
+        </ui:Card>
+    </StackPanel>
+</UserControl>

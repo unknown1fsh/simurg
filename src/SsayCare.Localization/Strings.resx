@@ -538,4 +538,43 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="cli.freed" xml:space="preserve">
     <value>Freed {0} (quarantined files are not counted until they are purged).</value>
   </data>
+  <data name="cleaning.freed" xml:space="preserve">
+    <value>Freed {0}.</value>
+  </data>
+  <data name="cleaning.estimate-note" xml:space="preserve">
+    <value>* Estimated: measured during analysis; the actual amount is reported after cleaning.</value>
+  </data>
+  <data name="preview.DeleteFile" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="preview.QuarantineFile" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="preview.SetRegistryValue" xml:space="preserve">
+    <value>Set registry value</value>
+  </data>
+  <data name="preview.DeleteRegistryValue" xml:space="preserve">
+    <value>Delete registry value</value>
+  </data>
+  <data name="preview.DeleteRegistryKey" xml:space="preserve">
+    <value>Delete registry key</value>
+  </data>
+  <data name="preview.ChangeServiceStartType" xml:space="preserve">
+    <value>Change service start type</value>
+  </data>
+  <data name="preview.ChangeScheduledTaskState" xml:space="preserve">
+    <value>Change scheduled task</value>
+  </data>
+  <data name="preview.Other" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="tray.quick-clean" xml:space="preserve">
+    <value>Quick clean</value>
+  </data>
+  <data name="fab.hotkey-unavailable" xml:space="preserve">
+    <value>The Ctrl+Alt+S shortcut is used by another app; use the tray menu instead.</value>
+  </data>
+  <data name="app.already-running" xml:space="preserve">
+    <value>SSAY Care is already running.</value>
+  </data>
 </root>

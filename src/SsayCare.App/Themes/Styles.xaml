@@ -1,0 +1,77 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:infra="clr-namespace:SsayCare.App.Infrastructure">
+
+    <!-- Risk rozetleri: renk tek başına anlam taşımaz, rozet metni her zaman yazılır (erişilebilirlik). -->
+    <SolidColorBrush x:Key="Risk.Safe" Color="#2E7D32" />
+    <SolidColorBrush x:Key="Risk.Low" Color="#0277BD" />
+    <SolidColorBrush x:Key="Risk.Moderate" Color="#B26A00" />
+    <SolidColorBrush x:Key="Risk.High" Color="#D84315" />
+    <SolidColorBrush x:Key="Risk.Expert" Color="#C62828" />
+
+    <SolidColorBrush x:Key="Ring.Unknown" Color="#8A8A8A" />
+    <SolidColorBrush x:Key="Ring.Good" Color="#43A047" />
+    <SolidColorBrush x:Key="Ring.Attention" Color="#F9A825" />
+
+    <SolidColorBrush x:Key="Notice.Warning.Background" Color="#33F9A825" />
+    <SolidColorBrush x:Key="Notice.Error.Background" Color="#33C62828" />
+
+    <infra:SymbolConverter x:Key="SymbolConverter" />
+    <infra:RiskBrushConverter x:Key="RiskBrushConverter" />
+    <infra:RingBrushConverter x:Key="RingBrushConverter" />
+    <infra:NullToCollapsedConverter x:Key="NullToCollapsed" />
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+    <Style x:Key="PageTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,16,0,8" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="BodyText" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="SecondaryText" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style x:Key="RiskBadge" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="6,1" />
+        <Setter Property="Margin" Value="8,0,0,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="RiskBadgeText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style x:Key="WarningNotice" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Notice.Warning.Background}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <Style x:Key="ErrorNotice" TargetType="Border" BasedOn="{StaticResource WarningNotice}">
+        <Setter Property="Background" Value="{StaticResource Notice.Error.Background}" />
+    </Style>
+
+    <Style x:Key="SettingRow" TargetType="DockPanel">
+        <Setter Property="Margin" Value="0,6" />
+        <Setter Property="LastChildFill" Value="True" />
+    </Style>
+</ResourceDictionary>

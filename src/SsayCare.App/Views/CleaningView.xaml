@@ -1,0 +1,107 @@
+<UserControl x:Class="SsayCare.App.Views.CleaningView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+
+        <!-- Araç çubuğu: Analiz → Önizle → Uygula -->
+        <WrapPanel Margin="0,0,0,12">
+            <ui:Button Content="{l:Loc cleaning.analyze}" Appearance="Primary" Command="{Binding AnalyzeCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc cleaning.preview}" Command="{Binding PreviewCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc cleaning.apply}" Command="{Binding ApplyCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}" Margin="0,0,8,8"
+                       Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="8,0,0,8" Style="{StaticResource BodyText}" />
+        </WrapPanel>
+
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
+        </Border>
+        <ItemsControl ItemsSource="{Binding Warnings}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource WarningNotice}">
+                        <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" />
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{Binding HiddenNotice}" Style="{StaticResource SecondaryText}" Margin="0,0,0,8"
+                   Visibility="{Binding HiddenNotice, Converter={StaticResource NullToCollapsed}}" />
+        <TextBlock Text="{Binding SelectionSummary}" FontWeight="SemiBold" Style="{StaticResource BodyText}" Margin="0,0,0,8"
+                   Visibility="{Binding SelectionSummary, Converter={StaticResource NullToCollapsed}}" />
+
+        <!-- Eylemler ve bulgular -->
+        <ItemsControl ItemsSource="{Binding Actions}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,0,0,8" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Style="{StaticResource RiskBadge}" Background="{Binding Risk, Converter={StaticResource RiskBrushConverter}}">
+                                    <TextBlock Text="{Binding Badges}" Style="{StaticResource RiskBadgeText}" />
+                                </Border>
+                                <CheckBox IsChecked="{Binding IsIncluded}" IsEnabled="{Binding CanRun}" AutomationProperties.Name="{Binding Title}">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Style="{StaticResource BodyText}" />
+                                </CheckBox>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Description}" Style="{StaticResource SecondaryText}" Margin="28,2,0,0" />
+                            <TextBlock Text="{Binding RequiresAdminNotice}" Style="{StaticResource SecondaryText}" Margin="28,2,0,0"
+                                       Visibility="{Binding RequiresAdminNotice, Converter={StaticResource NullToCollapsed}}" />
+
+                            <ItemsControl ItemsSource="{Binding Findings}" Margin="28,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,4">
+                                            <DockPanel>
+                                                <Border DockPanel.Dock="Right" Style="{StaticResource RiskBadge}" Background="{Binding Risk, Converter={StaticResource RiskBrushConverter}}">
+                                                    <TextBlock Text="{Binding RiskText}" Style="{StaticResource RiskBadgeText}" />
+                                                </Border>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Gain}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                                                <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Title}">
+                                                    <TextBlock Text="{Binding Title}" Style="{StaticResource BodyText}" />
+                                                </CheckBox>
+                                            </DockPanel>
+                                            <Expander Header="{l:Loc cleaning.why}" Margin="28,2,0,0">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Why}" Style="{StaticResource BodyText}" />
+                                                    <TextBlock Text="{l:Loc cleaning.details}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0" />
+                                                    <ItemsControl ItemsSource="{Binding Details}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Expander>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{l:Loc cleaning.estimate-note}" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+
+        <!-- Önizleme: uygulanacak her değişiklik, sanal listede -->
+        <TextBlock Text="{Binding PreviewTitle}" Style="{StaticResource SectionTitle}"
+                   Visibility="{Binding PreviewTitle, Converter={StaticResource NullToCollapsed}}" />
+        <ListBox ItemsSource="{Binding PreviewLines}" MaxHeight="320"
+                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                 Visibility="{Binding PreviewTitle, Converter={StaticResource NullToCollapsed}}"
+                 AutomationProperties.Name="{Binding PreviewTitle}" />
+
+        <ItemsControl ItemsSource="{Binding Results}" Margin="0,12,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" Margin="0,2" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

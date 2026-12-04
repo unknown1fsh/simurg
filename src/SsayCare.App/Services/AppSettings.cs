@@ -1,0 +1,64 @@
+using System.Text.Json.Serialization;
+
+namespace SsayCare.App.Services;
+
+public enum ThemePreference
+{
+    System,
+    Light,
+    Dark,
+}
+
+/// <summary>Kullanıcı ayarları (%LOCALAPPDATA%\SsayCare\settings.json). Yalnızca sunum tercihleri; güvenlik kararı içermez.</summary>
+public sealed record AppSettings
+{
+    /// <summary>"" = Windows dilini izle; aksi hâlde "tr" veya "en".</summary>
+    public string Language { get; init; } = string.Empty;
+
+    public ThemePreference Theme { get; init; } = ThemePreference.System;
+
+    /// <summary>Basit modda Moderate ve üzeri riskli öğeler gizlenir (CLAUDE.md §8).</summary>
+    public bool ExpertMode { get; init; }
+
+    public bool StartWithWindows { get; init; }
+
+    public FloatingButtonSettings FloatingButton { get; init; } = new();
+}
+
+public sealed record FloatingButtonSettings
+{
+    public const int MinSize = 48;
+    public const int MaxSize = 64;
+
+    public bool Visible { get; init; } = true;
+
+    public int Size { get; init; } = 56;
+
+    /// <summary>Boştayken opaklık (0.3–1.0); fare üzerindeyken her zaman 1.</summary>
+    public double IdleOpacity { get; init; } = 0.6;
+
+    public bool SnapToEdge { get; init; } = true;
+
+    public bool PeekAtEdge { get; init; }
+
+    public bool HideInFullScreen { get; init; } = true;
+
+    public ButtonPosition? Position { get; init; }
+
+    public FloatingButtonSettings Normalize() => this with
+    {
+        Size = Math.Clamp(Size, MinSize, MaxSize),
+        IdleOpacity = Math.Clamp(double.IsFinite(IdleOpacity) ? IdleOpacity : 0.6, 0.3, 1.0),
+    };
+}
+
+/// <summary>
+/// Monitör kimliği + çalışma alanına göre göreli konum (0–1). Mutlak piksel saklanmaz: çözünürlük, DPI ya da
+/// monitör düzeni değişince buton yine aynı köşeye yakın, görünür bir yere gelir.
+/// </summary>
+/// <param name="Monitor">Monitör aygıt adı (<c>\\.\DISPLAY2</c>); bulunamazsa birincil monitör kullanılır.</param>
+public sealed record ButtonPosition(string Monitor, double RelativeX, double RelativeY)
+{
+    [JsonIgnore]
+    public bool IsValid => double.IsFinite(RelativeX) && double.IsFinite(RelativeY);
+}

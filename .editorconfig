@@ -50,3 +50,8 @@ dotnet_diagnostic.CA1859.severity = none
 # referans vermesi mimari testiyle engellenir. CA2007, UI sürecine de yüklenen Core ve Ipc'de zorunlu kalır.
 [src/{SsayCare.Safety,SsayCare.Platform,SsayCare.Engine,SsayCare.Modules.*}/**.cs]
 dotnet_diagnostic.CA2007.severity = none
+
+# UI ve CLI uygulama kodu: devam UI iş parçacığında olmalı (WPF) ya da bağlam yok (konsol); ConfigureAwait(false)
+# yalnızca kütüphanelerde anlamlı. WPF'in ürettiği partial sınıflar ve XAML code-behind bu kuralla uyumludur.
+[src/{SsayCare.App,SsayCare.Cli}/**.cs]
+dotnet_diagnostic.CA2007.severity = none
