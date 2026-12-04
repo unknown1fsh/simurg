@@ -25,6 +25,10 @@ public static class CleaningModule
     public const string DeveloperCaches = "cleaning.developer.caches";
     public const string DeveloperArtifacts = "cleaning.developer.artifacts";
 
+    /// <summary>Kural paketlerinden gelen eylemler (ADR-0021 §1–2): yerleşik uygulama önbellekleri ve içe aktarılan kurallar.</summary>
+    public const string AppCaches = "cleaning.apps";
+    public const string ImportedRules = "cleaning.imported";
+
     /// <summary>Hızlı Temizlik (yüzen buton, zamanlayıcı) yalnızca bu Safe ve kullanıcı kapsamlı eylemleri çalıştırır.</summary>
     public static IReadOnlyList<string> QuickClean { get; } = [UserTemp, ThumbnailCache, ShaderCache, UserErrorReports, BrowserCache];
 
@@ -44,5 +48,7 @@ public static class CleaningModule
         new FileCleaningProvider(JumpLists, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, (e, _) => TraceTargets.JumpLists(e), ActionCategory.Privacy),
         new FileCleaningProvider(DeveloperCaches, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => DeveloperTargets.Caches(e)),
         new FileCleaningProvider(DeveloperArtifacts, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, DeveloperTargets.Artifacts),
+        new FileCleaningProvider(AppCaches, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => RuleTargets.AppCaches(e)),
+        new FileCleaningProvider(ImportedRules, ActionScope.CurrentUser, RiskLevel.Moderate, CleanupMode.Quarantine, RuleTargets.Imported),
     ];
 }

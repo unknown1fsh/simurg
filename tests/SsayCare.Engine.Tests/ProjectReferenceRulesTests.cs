@@ -16,14 +16,16 @@ public sealed class ProjectReferenceRulesTests
         ["SsayCare.Platform"] = ["SsayCare.Core"],
         ["SsayCare.Safety"] = ["SsayCare.Core"],
         ["SsayCare.Localization"] = ["SsayCare.Core"],
-        ["SsayCare.Modules.*"] = ["SsayCare.Core"],
+        // ADR-0021 §1: kural paketi modeli yalnızca Core'a bağlı bir veri kitaplığıdır.
+        ["SsayCare.Rules"] = ["SsayCare.Core"],
+        ["SsayCare.Modules.*"] = ["SsayCare.Core", "SsayCare.Rules"],
         ["SsayCare.Engine"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Platform", "SsayCare.Safety", "SsayCare.Modules.*"],
         ["SsayCare.Cli"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
-        ["SsayCare.Client"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
+        ["SsayCare.Client"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Rules"],
         ["SsayCare.Tray"] = ["SsayCare.Client"],
 
         // Tray'e başvuru yalnızca birlikte dağıtım içindir (ADR-0017); Tray türleri internal olduğundan kodda kullanılamaz.
-        ["SsayCare.App"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client", "SsayCare.Tray"],
+        ["SsayCare.App"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client", "SsayCare.Tray", "SsayCare.Rules"],
     };
 
     [Fact]

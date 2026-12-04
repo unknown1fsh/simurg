@@ -1,0 +1,82 @@
+// Uygulama önbellekleri (ADR-0021 §1). Yalnızca yeniden indirilen/üretilen veri; oturum, ayar ve belgeler yok.
+// Uygulama açıkken atlanır (süreç asla sonlandırılmaz). DOĞRULA: Teams (yeni) ve Spotify yolları sürüme göre değişebilir.
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "discord",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "discord/Cache" },
+        { "base": "RoamingAppData", "path": "discord/Code Cache" },
+        { "base": "RoamingAppData", "path": "discord/GPUCache" }
+      ],
+      "blockingProcesses": [ "Discord.exe" ]
+    },
+    {
+      "id": "teams-classic",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Microsoft/Teams/Cache" },
+        { "base": "RoamingAppData", "path": "Microsoft/Teams/Code Cache" },
+        { "base": "RoamingAppData", "path": "Microsoft/Teams/GPUCache" }
+      ],
+      "blockingProcesses": [ "Teams.exe" ]
+    },
+    {
+      "id": "teams",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "LocalAppData", "path": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/Default/Cache" },
+        { "base": "LocalAppData", "path": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/Default/Code Cache" }
+      ],
+      "blockingProcesses": [ "ms-teams.exe" ]
+    },
+    {
+      "id": "slack",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Slack/Cache" },
+        { "base": "RoamingAppData", "path": "Slack/Code Cache" },
+        { "base": "RoamingAppData", "path": "Slack/GPUCache" }
+      ],
+      "blockingProcesses": [ "slack.exe" ]
+    },
+    {
+      "id": "spotify",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "LocalAppData", "path": "Spotify/Data" },
+        { "base": "LocalAppData", "path": "Spotify/Browser/Cache" }
+      ],
+      "blockingProcesses": [ "Spotify.exe" ]
+    },
+    {
+      "id": "steam",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "LocalAppData", "path": "Steam/htmlcache" }
+      ],
+      "blockingProcesses": [ "steam.exe", "steamwebhelper.exe" ]
+    },
+    {
+      "id": "vscode",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Code/Cache" },
+        { "base": "RoamingAppData", "path": "Code/CachedData" },
+        { "base": "RoamingAppData", "path": "Code/Code Cache" },
+        { "base": "RoamingAppData", "path": "Code/GPUCache" },
+        { "base": "RoamingAppData", "path": "Code/CachedExtensionVSIXs" }
+      ],
+      "blockingProcesses": [ "Code.exe" ]
+    }
+  ]
+}

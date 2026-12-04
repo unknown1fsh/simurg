@@ -2162,4 +2162,112 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="toolbox.file-check.rate-limited" xml:space="preserve">
     <value>The free limit of 4 lookups per minute was reached. Try again in {0} s.</value>
   </data>
+  <data name="cleaning.apps.title" xml:space="preserve">
+    <value>App caches</value>
+  </data>
+  <data name="cleaning.apps.description" xml:space="preserve">
+    <value>Caches of Discord, Teams, Slack, Spotify, Steam and VS Code. They are downloaded again when needed. Skipped while the app is open.</value>
+  </data>
+  <data name="cleaning.finding.apps.discord" xml:space="preserve">
+    <value>Discord cache</value>
+  </data>
+  <data name="cleaning.why.apps.discord" xml:space="preserve">
+    <value>Web and GPU cache of the Discord app; your messages and settings are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.teams-classic" xml:space="preserve">
+    <value>Microsoft Teams (classic) cache</value>
+  </data>
+  <data name="cleaning.why.apps.teams-classic" xml:space="preserve">
+    <value>Web and GPU cache of classic Teams; Teams rebuilds it on start.</value>
+  </data>
+  <data name="cleaning.finding.apps.teams" xml:space="preserve">
+    <value>Microsoft Teams cache</value>
+  </data>
+  <data name="cleaning.why.apps.teams" xml:space="preserve">
+    <value>Browser cache of the new Teams app; sign-in and chats are kept.</value>
+  </data>
+  <data name="cleaning.finding.apps.slack" xml:space="preserve">
+    <value>Slack cache</value>
+  </data>
+  <data name="cleaning.why.apps.slack" xml:space="preserve">
+    <value>Web and GPU cache of the Slack app; workspaces stay signed in.</value>
+  </data>
+  <data name="cleaning.finding.apps.spotify" xml:space="preserve">
+    <value>Spotify cache</value>
+  </data>
+  <data name="cleaning.why.apps.spotify" xml:space="preserve">
+    <value>Streaming cache of Spotify. Downloaded (offline) songs are kept in a different folder and are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.steam" xml:space="preserve">
+    <value>Steam web cache</value>
+  </data>
+  <data name="cleaning.why.apps.steam" xml:space="preserve">
+    <value>Store and community page cache of the Steam client; games are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.vscode" xml:space="preserve">
+    <value>Visual Studio Code cache</value>
+  </data>
+  <data name="cleaning.why.apps.vscode" xml:space="preserve">
+    <value>Caches and downloaded extension packages of VS Code; installed extensions and settings are kept.</value>
+  </data>
+  <data name="cleaning.imported.title" xml:space="preserve">
+    <value>Imported rules</value>
+  </data>
+  <data name="cleaning.imported.description" xml:space="preserve">
+    <value>Community rules you imported from winapp2.ini. Only files in your AppData; everything goes to quarantine and nothing is preselected.</value>
+  </data>
+  <data name="cleaning.finding.imported" xml:space="preserve">
+    <value>{0} (imported rule)</value>
+  </data>
+  <data name="cleaning.why.imported" xml:space="preserve">
+    <value>From a community rule you imported. Not reviewed by SSAY Care: check the file list in the preview.</value>
+  </data>
+  <data name="rules.tab" xml:space="preserve">
+    <value>Community rules</value>
+  </data>
+  <data name="rules.description" xml:space="preserve">
+    <value>Import winapp2.ini (the community database used by CCleaner and BleachBit). Only file rules inside your AppData folders are taken; registry rules, rules with exclusions or warnings and anything outside your profile are skipped.</value>
+  </data>
+  <data name="rules.import" xml:space="preserve">
+    <value>Import winapp2.ini…</value>
+  </data>
+  <data name="rules.clear" xml:space="preserve">
+    <value>Remove imported rules</value>
+  </data>
+  <data name="rules.clear-confirm" xml:space="preserve">
+    <value>Remove all imported rules? Files already cleaned are not affected.</value>
+  </data>
+  <data name="rules.none" xml:space="preserve">
+    <value>No imported rules.</value>
+  </data>
+  <data name="rules.count" xml:space="preserve">
+    <value>{0} imported rule(s)</value>
+  </data>
+  <data name="rules.imported" xml:space="preserve">
+    <value>{0} entries imported as {1} rule(s); {2} skipped; {3} registry key(s) ignored.</value>
+  </data>
+  <data name="rules.skipped" xml:space="preserve">
+    <value>{0} skipped: {1}</value>
+  </data>
+  <data name="rules.skip.Warning" xml:space="preserve">
+    <value>marked as risky by the community</value>
+  </data>
+  <data name="rules.skip.ExcludeKey" xml:space="preserve">
+    <value>uses exclusions</value>
+  </data>
+  <data name="rules.skip.RegistryOnly" xml:space="preserve">
+    <value>registry only</value>
+  </data>
+  <data name="rules.skip.OutsideProfile" xml:space="preserve">
+    <value>outside your AppData</value>
+  </data>
+  <data name="rules.skip.WildcardPath" xml:space="preserve">
+    <value>wildcard folder path</value>
+  </data>
+  <data name="rules.skip.InvalidPath" xml:space="preserve">
+    <value>invalid path or pattern</value>
+  </data>
+  <data name="rules.skip.Limit" xml:space="preserve">
+    <value>rule limit reached</value>
+  </data>
 </root>

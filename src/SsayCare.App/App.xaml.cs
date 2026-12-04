@@ -11,6 +11,7 @@ using SsayCare.Client.Settings;
 using SsayCare.Client.DiskMap;
 using SsayCare.Client.Duplicates;
 using SsayCare.Client.Repair;
+using SsayCare.Client.Rules;
 using SsayCare.Client.Shredding;
 using SsayCare.Client.Uninstall;
 using SsayCare.Client.Updates;
@@ -72,7 +73,12 @@ public partial class App
         _shell = new ShellViewModel(
             engine,
             new DashboardViewModel(engine, quickClean),
-            new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
+            new TabbedPageViewModel(
+                "nav.cleaning",
+                [
+                    new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
+                    new RulesViewModel(new ImportedRulesStore(ImportedRulesStore.DefaultPath), dialogs),
+                ]),
             new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Optimization),
             PrivacyPage(engine, dialogs, links),
             new ReportPageViewModel(engine, links, "nav.security", "security.status"),

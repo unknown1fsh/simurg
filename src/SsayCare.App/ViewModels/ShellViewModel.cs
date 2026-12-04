@@ -18,7 +18,7 @@ public sealed partial class ShellViewModel : ObservableObject
     public ShellViewModel(
         IEngineGateway engine,
         DashboardViewModel dashboard,
-        MaintenancePageViewModel cleaning,
+        PageViewModel cleaning,
         MaintenancePageViewModel optimization,
         PageViewModel privacy,
         PageViewModel security,

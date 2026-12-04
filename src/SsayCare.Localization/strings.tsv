@@ -710,3 +710,39 @@ toolbox.file-check.NotFound	VirusTotal has never seen this file. That does not m
 toolbox.file-check.InvalidKey	VirusTotal rejected the API key. Check it and save it again.	VirusTotal API anahtarını reddetti. Denetleyip yeniden kaydedin.
 toolbox.file-check.Failed	VirusTotal could not be reached or answered unexpectedly. Try again later.	VirusTotal'a ulaşılamadı ya da beklenmeyen bir yanıt verdi. Daha sonra yeniden deneyin.
 toolbox.file-check.rate-limited	The free limit of 4 lookups per minute was reached. Try again in {0} s.	Dakikada 4 sorguluk ücretsiz sınır doldu. {0} sn sonra yeniden deneyin.
+cleaning.apps.title	App caches	Uygulama önbellekleri
+cleaning.apps.description	Caches of Discord, Teams, Slack, Spotify, Steam and VS Code. They are downloaded again when needed. Skipped while the app is open.	Discord, Teams, Slack, Spotify, Steam ve VS Code önbellekleri. Gerektiğinde yeniden indirilir. Uygulama açıkken atlanır.
+cleaning.finding.apps.discord	Discord cache	Discord önbelleği
+cleaning.why.apps.discord	Web and GPU cache of the Discord app; your messages and settings are not touched.	Discord uygulamasının web ve GPU önbelleği; mesajlarınıza ve ayarlarınıza dokunulmaz.
+cleaning.finding.apps.teams-classic	Microsoft Teams (classic) cache	Microsoft Teams (klasik) önbelleği
+cleaning.why.apps.teams-classic	Web and GPU cache of classic Teams; Teams rebuilds it on start.	Klasik Teams'in web ve GPU önbelleği; Teams açılışta yeniden oluşturur.
+cleaning.finding.apps.teams	Microsoft Teams cache	Microsoft Teams önbelleği
+cleaning.why.apps.teams	Browser cache of the new Teams app; sign-in and chats are kept.	Yeni Teams uygulamasının tarayıcı önbelleği; oturum ve sohbetler korunur.
+cleaning.finding.apps.slack	Slack cache	Slack önbelleği
+cleaning.why.apps.slack	Web and GPU cache of the Slack app; workspaces stay signed in.	Slack uygulamasının web ve GPU önbelleği; çalışma alanlarında oturum açık kalır.
+cleaning.finding.apps.spotify	Spotify cache	Spotify önbelleği
+cleaning.why.apps.spotify	Streaming cache of Spotify. Downloaded (offline) songs are kept in a different folder and are not touched.	Spotify'ın akış önbelleği. İndirilen (çevrim dışı) şarkılar başka klasördedir, dokunulmaz.
+cleaning.finding.apps.steam	Steam web cache	Steam web önbelleği
+cleaning.why.apps.steam	Store and community page cache of the Steam client; games are not touched.	Steam istemcisinin mağaza ve topluluk sayfası önbelleği; oyunlara dokunulmaz.
+cleaning.finding.apps.vscode	Visual Studio Code cache	Visual Studio Code önbelleği
+cleaning.why.apps.vscode	Caches and downloaded extension packages of VS Code; installed extensions and settings are kept.	VS Code önbellekleri ve indirilmiş eklenti paketleri; kurulu eklentiler ve ayarlar korunur.
+cleaning.imported.title	Imported rules	İçe aktarılan kurallar
+cleaning.imported.description	Community rules you imported from winapp2.ini. Only files in your AppData; everything goes to quarantine and nothing is preselected.	winapp2.ini'den içe aktardığınız topluluk kuralları. Yalnızca AppData'nızdaki dosyalar; her şey karantinaya gider, hiçbir şey önceden seçilmez.
+cleaning.finding.imported	{0} (imported rule)	{0} (içe aktarılan kural)
+cleaning.why.imported	From a community rule you imported. Not reviewed by SSAY Care: check the file list in the preview.	İçe aktardığınız bir topluluk kuralından. SSAY Care tarafından incelenmedi: önizlemedeki dosya listesini denetleyin.
+rules.tab	Community rules	Topluluk kuralları
+rules.description	Import winapp2.ini (the community database used by CCleaner and BleachBit). Only file rules inside your AppData folders are taken; registry rules, rules with exclusions or warnings and anything outside your profile are skipped.	winapp2.ini'yi (CCleaner ve BleachBit'in kullandığı topluluk veritabanı) içe aktarın. Yalnızca AppData klasörlerinizdeki dosya kuralları alınır; registry kuralları, dışlama ya da uyarı içerenler ve profiliniz dışındaki her şey atlanır.
+rules.import	Import winapp2.ini…	winapp2.ini içe aktar…
+rules.clear	Remove imported rules	İçe aktarılan kuralları kaldır
+rules.clear-confirm	Remove all imported rules? Files already cleaned are not affected.	İçe aktarılan tüm kurallar kaldırılsın mı? Önceden temizlenen dosyalar etkilenmez.
+rules.none	No imported rules.	İçe aktarılan kural yok.
+rules.count	{0} imported rule(s)	{0} içe aktarılan kural
+rules.imported	{0} entries imported as {1} rule(s); {2} skipped; {3} registry key(s) ignored.	{0} girdi {1} kural olarak alındı; {2} atlandı; {3} registry anahtarı yok sayıldı.
+rules.skipped	{0} skipped: {1}	{0} atlandı: {1}
+rules.skip.Warning	marked as risky by the community	topluluk riskli olarak işaretlemiş
+rules.skip.ExcludeKey	uses exclusions	dışlama kullanıyor
+rules.skip.RegistryOnly	registry only	yalnızca registry
+rules.skip.OutsideProfile	outside your AppData	AppData'nız dışında
+rules.skip.WildcardPath	wildcard folder path	joker içeren klasör yolu
+rules.skip.InvalidPath	invalid path or pattern	geçersiz yol ya da desen
+rules.skip.Limit	rule limit reached	kural sınırı doldu

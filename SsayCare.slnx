@@ -13,6 +13,7 @@
     <Project Path="src/SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
     <Project Path="src/SsayCare.Modules.Toolbox/SsayCare.Modules.Toolbox.csproj" />
     <Project Path="src/SsayCare.Modules.Updates/SsayCare.Modules.Updates.csproj" />
+    <Project Path="src/SsayCare.Rules/SsayCare.Rules.csproj" />
     <Project Path="src/SsayCare.Platform/SsayCare.Platform.csproj" />
     <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
     <Project Path="src/SsayCare.Tray/SsayCare.Tray.csproj" />
@@ -31,6 +32,7 @@
     <Project Path="tests/SsayCare.Modules.Security.Tests/SsayCare.Modules.Security.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Toolbox.Tests/SsayCare.Modules.Toolbox.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Updates.Tests/SsayCare.Modules.Updates.Tests.csproj" />
+    <Project Path="tests/SsayCare.Rules.Tests/SsayCare.Rules.Tests.csproj" />
     <Project Path="tests/SsayCare.Platform.Tests/SsayCare.Platform.Tests.csproj" />
     <Project Path="tests/SsayCare.Safety.Tests/SsayCare.Safety.Tests.csproj" />
     <Project Path="tests/SsayCare.Testing/SsayCare.Testing.csproj" />

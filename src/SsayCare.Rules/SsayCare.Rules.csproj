@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ADR-0021 §1: kural modeli, katı okuyucu, yerleşik paket (gömülü kaynak) ve winapp2.ini dönüştürücü. Yalnızca Core. -->
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <EmbeddedResource Include="Packs/*.json" LogicalName="SsayCare.Rules.Packs.%(Filename).json" />
+    <InternalsVisibleTo Include="SsayCare.Rules.Tests" />
+  </ItemGroup>
+</Project>

@@ -62,11 +62,11 @@ public sealed class LocalizationCoverageTests
         {
             SystemTargets.UserTemp(env), SystemTargets.WindowsTemp(env), SystemTargets.ThumbnailCache(env), SystemTargets.ShaderCache(env),
             SystemTargets.UserErrorReports(env), SystemTargets.SystemErrorReports(env), SystemTargets.MemoryDumps(env),
-            DeveloperTargets.Caches(env),
+            DeveloperTargets.Caches(env), RuleTargets.AppCaches(env),
         }.SelectMany(static t => t).ToList();
 
         var keys = targets.SelectMany(static t => new[] { t.Title.Key, t.Why.Key })
-            .Concat(["cleaning.finding.browser-cache", "cleaning.why.browser-cache", "cleaning.finding.browser-history", "cleaning.why.browser-history", "cleaning.finding.browser-cookies", "cleaning.why.browser-cookies"])
+            .Concat(["cleaning.finding.browser-cache", "cleaning.why.browser-cache", "cleaning.finding.browser-history", "cleaning.why.browser-history", "cleaning.finding.browser-cookies", "cleaning.why.browser-cookies", "cleaning.finding.imported", "cleaning.why.imported"])
             .Concat(DeveloperArtifactKinds.SelectMany(static k => new[] { "cleaning.finding." + k, "cleaning.why." + k }))
             .Concat(typeof(CleaningModule).Assembly.GetType("SsayCare.Modules.Cleaning.CleaningText")!
                 .GetFields(BindingFlags.Public | BindingFlags.Static).Where(static f => f.IsLiteral).Select(static f => (string)f.GetRawConstantValue()!));

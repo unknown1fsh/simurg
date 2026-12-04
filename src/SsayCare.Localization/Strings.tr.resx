@@ -2162,4 +2162,112 @@ Komutlar:
   <data name="toolbox.file-check.rate-limited" xml:space="preserve">
     <value>Dakikada 4 sorguluk ücretsiz sınır doldu. {0} sn sonra yeniden deneyin.</value>
   </data>
+  <data name="cleaning.apps.title" xml:space="preserve">
+    <value>Uygulama önbellekleri</value>
+  </data>
+  <data name="cleaning.apps.description" xml:space="preserve">
+    <value>Discord, Teams, Slack, Spotify, Steam ve VS Code önbellekleri. Gerektiğinde yeniden indirilir. Uygulama açıkken atlanır.</value>
+  </data>
+  <data name="cleaning.finding.apps.discord" xml:space="preserve">
+    <value>Discord önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.discord" xml:space="preserve">
+    <value>Discord uygulamasının web ve GPU önbelleği; mesajlarınıza ve ayarlarınıza dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.teams-classic" xml:space="preserve">
+    <value>Microsoft Teams (klasik) önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.teams-classic" xml:space="preserve">
+    <value>Klasik Teams'in web ve GPU önbelleği; Teams açılışta yeniden oluşturur.</value>
+  </data>
+  <data name="cleaning.finding.apps.teams" xml:space="preserve">
+    <value>Microsoft Teams önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.teams" xml:space="preserve">
+    <value>Yeni Teams uygulamasının tarayıcı önbelleği; oturum ve sohbetler korunur.</value>
+  </data>
+  <data name="cleaning.finding.apps.slack" xml:space="preserve">
+    <value>Slack önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.slack" xml:space="preserve">
+    <value>Slack uygulamasının web ve GPU önbelleği; çalışma alanlarında oturum açık kalır.</value>
+  </data>
+  <data name="cleaning.finding.apps.spotify" xml:space="preserve">
+    <value>Spotify önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.spotify" xml:space="preserve">
+    <value>Spotify'ın akış önbelleği. İndirilen (çevrim dışı) şarkılar başka klasördedir, dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.steam" xml:space="preserve">
+    <value>Steam web önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.steam" xml:space="preserve">
+    <value>Steam istemcisinin mağaza ve topluluk sayfası önbelleği; oyunlara dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.vscode" xml:space="preserve">
+    <value>Visual Studio Code önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.vscode" xml:space="preserve">
+    <value>VS Code önbellekleri ve indirilmiş eklenti paketleri; kurulu eklentiler ve ayarlar korunur.</value>
+  </data>
+  <data name="cleaning.imported.title" xml:space="preserve">
+    <value>İçe aktarılan kurallar</value>
+  </data>
+  <data name="cleaning.imported.description" xml:space="preserve">
+    <value>winapp2.ini'den içe aktardığınız topluluk kuralları. Yalnızca AppData'nızdaki dosyalar; her şey karantinaya gider, hiçbir şey önceden seçilmez.</value>
+  </data>
+  <data name="cleaning.finding.imported" xml:space="preserve">
+    <value>{0} (içe aktarılan kural)</value>
+  </data>
+  <data name="cleaning.why.imported" xml:space="preserve">
+    <value>İçe aktardığınız bir topluluk kuralından. SSAY Care tarafından incelenmedi: önizlemedeki dosya listesini denetleyin.</value>
+  </data>
+  <data name="rules.tab" xml:space="preserve">
+    <value>Topluluk kuralları</value>
+  </data>
+  <data name="rules.description" xml:space="preserve">
+    <value>winapp2.ini'yi (CCleaner ve BleachBit'in kullandığı topluluk veritabanı) içe aktarın. Yalnızca AppData klasörlerinizdeki dosya kuralları alınır; registry kuralları, dışlama ya da uyarı içerenler ve profiliniz dışındaki her şey atlanır.</value>
+  </data>
+  <data name="rules.import" xml:space="preserve">
+    <value>winapp2.ini içe aktar…</value>
+  </data>
+  <data name="rules.clear" xml:space="preserve">
+    <value>İçe aktarılan kuralları kaldır</value>
+  </data>
+  <data name="rules.clear-confirm" xml:space="preserve">
+    <value>İçe aktarılan tüm kurallar kaldırılsın mı? Önceden temizlenen dosyalar etkilenmez.</value>
+  </data>
+  <data name="rules.none" xml:space="preserve">
+    <value>İçe aktarılan kural yok.</value>
+  </data>
+  <data name="rules.count" xml:space="preserve">
+    <value>{0} içe aktarılan kural</value>
+  </data>
+  <data name="rules.imported" xml:space="preserve">
+    <value>{0} girdi {1} kural olarak alındı; {2} atlandı; {3} registry anahtarı yok sayıldı.</value>
+  </data>
+  <data name="rules.skipped" xml:space="preserve">
+    <value>{0} atlandı: {1}</value>
+  </data>
+  <data name="rules.skip.Warning" xml:space="preserve">
+    <value>topluluk riskli olarak işaretlemiş</value>
+  </data>
+  <data name="rules.skip.ExcludeKey" xml:space="preserve">
+    <value>dışlama kullanıyor</value>
+  </data>
+  <data name="rules.skip.RegistryOnly" xml:space="preserve">
+    <value>yalnızca registry</value>
+  </data>
+  <data name="rules.skip.OutsideProfile" xml:space="preserve">
+    <value>AppData'nız dışında</value>
+  </data>
+  <data name="rules.skip.WildcardPath" xml:space="preserve">
+    <value>joker içeren klasör yolu</value>
+  </data>
+  <data name="rules.skip.InvalidPath" xml:space="preserve">
+    <value>geçersiz yol ya da desen</value>
+  </data>
+  <data name="rules.skip.Limit" xml:space="preserve">
+    <value>kural sınırı doldu</value>
+  </data>
 </root>

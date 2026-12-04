@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <!-- ADR-0021 §1: kural paketi modeli (yalnızca Core'a bağlı veri kitaplığı). -->
+    <ProjectReference Include="../SsayCare.Rules/SsayCare.Rules.csproj" />
     <InternalsVisibleTo Include="SsayCare.Modules.Cleaning.Tests" />
     <InternalsVisibleTo Include="SsayCare.Localization.Tests" />
   </ItemGroup>
