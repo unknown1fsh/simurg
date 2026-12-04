@@ -25,7 +25,8 @@ internal sealed class CommandDispatcher(
     IOsInfoProvider os,
     ICallerScopedFactory scoped,
     QuickCleanPolicy quickClean,
-    IReportCatalog reports)
+    IReportCatalog reports,
+    SettingsDriftDetector drift)
 {
     private static readonly string EngineVersion = typeof(CommandDispatcher).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
 
@@ -48,6 +49,7 @@ internal sealed class CommandDispatcher(
             QuickCleanCommand => await QuickCleanAsync(caller, progress, ct).ConfigureAwait(false),
             ListReportsCommand => new ReportCatalogResult(reports.Providers.Select(static p => p.Descriptor).OrderBy(static d => d.Id.Value, StringComparer.Ordinal).ToList()),
             GetReportCommand report => await ReportAsync(caller, report, ct).ConfigureAwait(false),
+            GetSettingsDriftCommand => await drift.DetectAsync(caller, ct).ConfigureAwait(false),
             _ => throw new ActionNotFoundException(command.GetType().Name),
         };
     }

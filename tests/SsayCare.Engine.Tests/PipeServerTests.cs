@@ -37,7 +37,8 @@ public sealed class PipeServerTests : IAsyncLifetime
             new FakeOs(TestOs.Win11Pro24H2),
             new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path),
             new QuickCleanPolicy([]),
-            new ReportCatalog([]));
+            new ReportCatalog([]),
+            new SettingsDriftDetector(journal, new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path), new DriftPolicy(new HashSet<ActionId>())));
         await StartServerAsync(new PipeServerOptions(_pipeName, PipeSecurityFactory.CreateCurrentUserSecurity));
     }
 

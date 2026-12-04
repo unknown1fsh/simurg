@@ -17,6 +17,8 @@ internal sealed class TrayContext : ApplicationContext
     private readonly TrayIcon _tray;
     private readonly FabWindow _fab;
     private readonly GameModeService _gameMode;
+    private readonly SettingsDriftWatcher _drift;
+    private readonly System.Windows.Forms.Timer _driftTimer = new() { Interval = (int)SettingsDriftWatcher.FirstCheckDelay.TotalMilliseconds };
     private string _language;
     private bool _exiting;
 
@@ -32,6 +34,10 @@ internal sealed class TrayContext : ApplicationContext
         _gameMode.RecoverAfterUnexpectedExit();
         _fab = new FabWindow(settings, _engine, quickClean, _gameMode, new SystemSnapshot(), _tray, new FabActions(OpenMain, OpenSettings));
 
+        _drift = new SettingsDriftWatcher(_engine, _tray);
+        _driftTimer.Tick += OnDriftTimer;
+        _driftTimer.Start();
+
         settings.WatchForExternalChanges();
         settings.Changed += OnSettingsChanged;
         _fab.UpdateVisibility();
@@ -42,6 +48,7 @@ internal sealed class TrayContext : ApplicationContext
         if (disposing)
         {
             _settings.Changed -= OnSettingsChanged;
+            _driftTimer.Dispose();
             _fab.Dispose();
             _tray.Dispose();
         }
@@ -75,6 +82,20 @@ internal sealed class TrayContext : ApplicationContext
         _tray.Dispose();
         await _engine.DisposeAsync();
         ExitThread();
+    }
+
+    /// <summary>İlk kontrol açılıştan birkaç dakika sonra (açılışı yavaşlatmamak için), sonra 6 saatte bir.</summary>
+    private async void OnDriftTimer(object? sender, EventArgs e)
+    {
+        _driftTimer.Interval = (int)SettingsDriftWatcher.Interval.TotalMilliseconds;
+        try
+        {
+            await _drift.CheckAsync(CancellationToken.None);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // Arka plan denetimi tray'i asla düşürmez; bir sonraki tetiklemede yeniden denenir.
+        }
     }
 
     private void OnSettingsChanged(object? sender, AppSettings settings)

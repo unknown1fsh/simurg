@@ -1033,4 +1033,16 @@ Komutlar:
   <data name="privacy.policy.tailored-experiences.why" xml:space="preserve">
     <value>Microsoft tanılama verilerinizi ipuçlarını, reklamları ve önerileri kişiselleştirmek için kullanmaz.</value>
   </data>
+  <data name="drift.notification" xml:space="preserve">
+    <value>Uygulanan {0} ayar Windows ya da başka bir program tarafından geri çevrildi. İncelemek için Gizlilik ya da Optimizasyon sayfasında yeniden tarayın.</value>
+  </data>
+  <data name="drift.none" xml:space="preserve">
+    <value>Sapma yok: uygulanan {0} değerin tümü yerinde.</value>
+  </data>
+  <data name="drift.item" xml:space="preserve">
+    <value>{0}: beklenen {1}, şimdi {2} ({3}, uygulanma {4})</value>
+  </data>
+  <data name="drift.missing" xml:space="preserve">
+    <value>(yok)</value>
+  </data>
 </root>

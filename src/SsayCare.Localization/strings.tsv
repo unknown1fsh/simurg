@@ -334,3 +334,7 @@ privacy.policy.location.title	Turn off location for the whole PC	Konumu tüm bil
 privacy.policy.location.why	No app or Windows feature can use location: Find my device, automatic time zone and weather stop working. Prefer per-app permissions in Settings.	Hiçbir uygulama ya da Windows özelliği konumu kullanamaz: Cihazımı bul, otomatik saat dilimi ve hava durumu çalışmaz. Ayarlar'daki uygulama başına izinleri tercih edin.
 privacy.policy.tailored-experiences.title	Do not use diagnostic data for tailored experiences	Kişiye özel deneyimler için tanılama verilerini kullanma
 privacy.policy.tailored-experiences.why	Microsoft does not use your diagnostic data to personalise tips, ads and recommendations.	Microsoft tanılama verilerinizi ipuçlarını, reklamları ve önerileri kişiselleştirmek için kullanmaz.
+drift.notification	{0} applied setting(s) were changed back by Windows or another program. Open Privacy or Optimization and scan again to review them.	Uygulanan {0} ayar Windows ya da başka bir program tarafından geri çevrildi. İncelemek için Gizlilik ya da Optimizasyon sayfasında yeniden tarayın.
+drift.none	No drift: all {0} applied values are still in place.	Sapma yok: uygulanan {0} değerin tümü yerinde.
+drift.item	{0}: expected {1}, now {2} ({3}, applied {4})	{0}: beklenen {1}, şimdi {2} ({3}, uygulanma {4})
+drift.missing	(missing)	(yok)

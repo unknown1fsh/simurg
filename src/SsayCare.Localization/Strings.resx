@@ -1033,4 +1033,16 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="privacy.policy.tailored-experiences.why" xml:space="preserve">
     <value>Microsoft does not use your diagnostic data to personalise tips, ads and recommendations.</value>
   </data>
+  <data name="drift.notification" xml:space="preserve">
+    <value>{0} applied setting(s) were changed back by Windows or another program. Open Privacy or Optimization and scan again to review them.</value>
+  </data>
+  <data name="drift.none" xml:space="preserve">
+    <value>No drift: all {0} applied values are still in place.</value>
+  </data>
+  <data name="drift.item" xml:space="preserve">
+    <value>{0}: expected {1}, now {2} ({3}, applied {4})</value>
+  </data>
+  <data name="drift.missing" xml:space="preserve">
+    <value>(missing)</value>
+  </data>
 </root>

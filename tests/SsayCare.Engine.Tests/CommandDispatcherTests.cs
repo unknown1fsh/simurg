@@ -268,6 +268,42 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
         act.Should().Throw<InvalidOperationException>();
     }
 
+    [Fact]
+    public async Task Settings_drift_reports_values_changed_back_and_ignores_rolled_back_or_matching_ones()
+    {
+        var path = new RegistryValuePath(new RegistryKeyPath(RegistryRoot.CurrentUser, @"Software\Policies\Test"), "Value");
+        var other = new RegistryValuePath(new RegistryKeyPath(RegistryRoot.CurrentUser, @"Software\Policies\Test"), "Other");
+        var undone = new RegistryValuePath(new RegistryKeyPath(RegistryRoot.CurrentUser, @"Software\Policies\Test"), "Undone");
+        await RecordAsync(Alice, (path, ChangeState.Applied), (other, ChangeState.Verified), (undone, ChangeState.RolledBack));
+        _registry.SetValue(path, RegistryValue.FromDWord(0));
+        _registry.SetValue(other, RegistryValue.FromDWord(1));
+        var d = Dispatcher();
+
+        var alice = (SettingsDriftResult)await Send(d, Caller(Alice), new GetSettingsDriftCommand());
+        var bob = (SettingsDriftResult)await Send(d, Caller(Bob), new GetSettingsDriftCommand());
+
+        alice.CheckedValues.Should().Be(2);
+        alice.Items.Should().ContainSingle().Which.Should().Match<DriftItem>(static i => i.Expected == "1" && i.Current == "0" && i.Target.EndsWith("[Value]"));
+        bob.Items.Should().BeEmpty("user-scoped settings of another account are read from that account's hive only");
+        _registry.GetValue(path).Should().Be(RegistryValue.FromDWord(0), "drift is reported, never re-applied");
+    }
+
+    private async Task RecordAsync(string sid, params (RegistryValuePath Path, ChangeState State)[] values)
+    {
+        var changeset = await _journal.BeginChangesetAsync(new ChangesetInfo(new ActionId("test.registry.tweak"), AnalysisId.New(), ActionScope.CurrentUser, sid), CancellationToken.None);
+        foreach (var (path, state) in values)
+        {
+            await using var change = await _journal.PrepareAsync(changeset, new RegistryValueSet(path, null, RegistryValue.FromDWord(1)), CancellationToken.None);
+            await change.CommitAsync(CancellationToken.None);
+            if (state != ChangeState.Applied)
+            {
+                await _journal.SetEntryStateAsync(change.EntryId, state, null, CancellationToken.None);
+            }
+        }
+
+        await _journal.CompleteChangesetAsync(changeset, ChangesetOutcome.Completed, CancellationToken.None);
+    }
+
     private static Task<IpcResult> Send(CommandDispatcher d, CallerContext c, IpcCommand cmd) =>
         d.DispatchAsync(c, cmd, new Progress<ActionProgress>(), CancellationToken.None);
 
@@ -294,7 +330,11 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
             new FakeOs(TestOs.Win11Pro24H2),
             new FakeScopedFactory(_journal, _registry, _clock, _temp.Path),
             quickClean,
-            new ReportCatalog(reports ?? []));
+            new ReportCatalog(reports ?? []),
+            Drift());
+
+    private SettingsDriftDetector Drift() =>
+        new(_journal, new FakeScopedFactory(_journal, _registry, _clock, _temp.Path), new DriftPolicy(new HashSet<ActionId> { new("test.registry.tweak") }));
 
     private RegistryTweakAction Action(ActionScope scope = ActionScope.CurrentUser, RiskLevel risk = RiskLevel.Safe) =>
         new(Builders.Descriptor(id: "test.registry.tweak", scope: scope, risk: risk, requiresRestorePoint: risk >= RiskLevel.Moderate), _registry);

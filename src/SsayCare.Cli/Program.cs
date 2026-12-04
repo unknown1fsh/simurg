@@ -144,8 +144,27 @@ internal sealed class Commands(EngineClient client, TextWriter output, Cancellat
         "rollback" => await RollbackAsync(args.Operands[0]).ConfigureAwait(false),
         "reports" => await ReportsAsync().ConfigureAwait(false),
         "report" => await ReportAsync(args.Operands[0], args.Json).ConfigureAwait(false),
+        "drift" => await DriftAsync().ConfigureAwait(false),
         _ => ExitCodes.Usage,
     };
+
+    /// <summary>Yalnızca bildirir; geri çevrilen ayar yeniden uygulanmaz (yeniden uygulamak için: <c>scc clean</c>).</summary>
+    private async Task<int> DriftAsync()
+    {
+        var drift = await client.SendAsync<SettingsDriftResult>(new GetSettingsDriftCommand(), null, ct).ConfigureAwait(false);
+        if (drift.Items.Count == 0)
+        {
+            output.WriteLine(Loc.Format("drift.none", drift.CheckedValues));
+            return ExitCodes.Success;
+        }
+
+        foreach (var item in drift.Items)
+        {
+            output.WriteLine(Loc.Format("drift.item", item.Target, item.Expected, item.Current ?? Loc.Get("drift.missing"), item.Action, item.AppliedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)));
+        }
+
+        return ExitCodes.Success;
+    }
 
     private async Task<int> ReportsAsync()
     {

@@ -31,6 +31,9 @@ namespace SsayCare.Engine;
 
 internal static class Program
 {
+    /// <summary>Uyguladığı değerlerin kalıcı olması beklenen optimizasyon eylemleri (sapma algılama, ADR-0019).</summary>
+    private static readonly string[] DriftTrackedOptimizations = [OptimizationModule.TweaksUser, OptimizationModule.TweaksMachine, OptimizationModule.GpuScheduling];
+
     public const string ServiceName = "SsayCareEngine";
 
     private static async Task<int> Main(string[] args)
@@ -66,6 +69,9 @@ internal static class Program
         // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
         builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers, .. PrivacyModule.Providers]));
         builder.Services.AddSingleton(new QuickCleanPolicy(CleaningModule.QuickClean.Select(static id => new ActionId(id)).ToList()));
+        builder.Services.AddSingleton(new DriftPolicy(new HashSet<ActionId>(
+            PrivacyModule.PolicyActions.Concat(DriftTrackedOptimizations).Select(static id => new ActionId(id)))));
+        builder.Services.AddSingleton<SettingsDriftDetector>();
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
         builder.Services.AddSingleton<CommandDispatcher>();
