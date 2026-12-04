@@ -6,6 +6,7 @@ using SsayCare.Core.Compatibility;
 using SsayCare.Core.Exceptions;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
+using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
 using SsayCare.Engine.Execution;
 using SsayCare.Engine.Ipc;
@@ -23,7 +24,8 @@ internal sealed class CommandDispatcher(
     IRestorePointService restorePoints,
     IOsInfoProvider os,
     ICallerScopedFactory scoped,
-    QuickCleanPolicy quickClean)
+    QuickCleanPolicy quickClean,
+    IReportCatalog reports)
 {
     private static readonly string EngineVersion = typeof(CommandDispatcher).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
 
@@ -44,6 +46,8 @@ internal sealed class CommandDispatcher(
             RollbackCommand rollback => await RollbackAsync(caller, rollback, progress, ct).ConfigureAwait(false),
             GetCatalogCommand => Catalog(),
             QuickCleanCommand => await QuickCleanAsync(caller, progress, ct).ConfigureAwait(false),
+            ListReportsCommand => new ReportCatalogResult(reports.Providers.Select(static p => p.Descriptor).OrderBy(static d => d.Id.Value, StringComparer.Ordinal).ToList()),
+            GetReportCommand report => await ReportAsync(caller, report, ct).ConfigureAwait(false),
             _ => throw new ActionNotFoundException(command.GetType().Name),
         };
     }
@@ -153,6 +157,23 @@ internal sealed class CommandDispatcher(
         var service = scoped.CreateRollbackService(caller);
         var result = await service.RollbackAsync(command.Changeset, progress, ct).ConfigureAwait(false);
         return new RollbackCommandResult(result);
+    }
+
+    /// <summary>
+    /// Raporlar salt okumadır: yazma yetenekli bağımlılık almaz, changeset açmaz. Makine kapsamlı rapor yönetici yetkisi
+    /// istemez; içeriği standart kullanıcının Windows araçlarıyla da görebildiği bilgidir (ADR-0019).
+    /// </summary>
+    private async Task<IpcResult> ReportAsync(CallerContext caller, GetReportCommand command, CancellationToken ct)
+    {
+        var provider = reports.Find(command.Report) ?? throw new ActionNotFoundException(command.Report.ToString());
+        var environment = scoped.CreateReportEnvironment(caller);
+        var report = await ScopeExecutor.RunAnalysisAsync(provider.Descriptor.Scope, caller, () => provider.GenerateAsync(environment, ct)).ConfigureAwait(false);
+        if (report.Id != provider.Descriptor.Id)
+        {
+            throw new InvalidOperationException($"Report '{provider.Descriptor.Id}' returned '{report.Id}'.");
+        }
+
+        return new ReportResult(report);
     }
 
     private async Task<IpcResult> QuickCleanAsync(CallerContext caller, IProgress<ActionProgress> progress, CancellationToken ct)

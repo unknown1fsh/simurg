@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Primitives;
+using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
 
 namespace SsayCare.Ipc.Protocol;
@@ -35,6 +36,9 @@ public sealed record EventMessage(Guid CorrelationId, IpcEvent Event) : IpcMessa
 [JsonDerivedType(typeof(RollbackCommand), "changeset.rollback")]
 [JsonDerivedType(typeof(GetCatalogCommand), "catalog.list")]
 [JsonDerivedType(typeof(QuickCleanCommand), "maintenance.quick-clean")]
+[JsonDerivedType(typeof(ListReportsCommand), "report.list")]
+[JsonDerivedType(typeof(GetReportCommand), "report.get")]
+[JsonDerivedType(typeof(GetSettingsDriftCommand), "settings.drift")]
 public abstract record IpcCommand;
 
 public sealed record HelloCommand(int ProtocolVersion, string ClientVersion) : IpcCommand;
@@ -66,6 +70,18 @@ public sealed record GetCatalogCommand : IpcCommand;
 /// </summary>
 public sealed record QuickCleanCommand : IpcCommand;
 
+/// <summary>Bu sistemde kayıtlı salt okuma raporlarının tanımları (ADR-0019).</summary>
+public sealed record ListReportsCommand : IpcCommand;
+
+/// <summary>Kayıtlı bir raporu üretir. Kimlik katalogda değilse reddedilir; rapor hiçbir şey değiştirmez.</summary>
+public sealed record GetReportCommand(ActionId Report) : IpcCommand;
+
+/// <summary>
+/// Uygulanmış ve geri alınmamış ayarların bugünkü değerlerini journal'daki hedef değerlerle karşılaştırır. Yalnızca
+/// bildirir; hiçbir ayar yeniden uygulanmaz (CLAUDE.md §6.5).
+/// </summary>
+public sealed record GetSettingsDriftCommand : IpcCommand;
+
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$result")]
 [JsonDerivedType(typeof(HelloResult), "hello")]
 [JsonDerivedType(typeof(EngineStatusResult), "engine.status")]
@@ -77,6 +93,9 @@ public sealed record QuickCleanCommand : IpcCommand;
 [JsonDerivedType(typeof(RollbackCommandResult), "changeset.rollback")]
 [JsonDerivedType(typeof(CatalogResult), "catalog")]
 [JsonDerivedType(typeof(QuickCleanResult), "maintenance.quick-clean")]
+[JsonDerivedType(typeof(ReportCatalogResult), "report.list")]
+[JsonDerivedType(typeof(ReportResult), "report")]
+[JsonDerivedType(typeof(SettingsDriftResult), "settings.drift")]
 public abstract record IpcResult;
 
 public sealed record HelloResult(int ProtocolVersion, string EngineVersion, string UserName, bool IsAdministrator) : IpcResult;
@@ -101,6 +120,15 @@ public sealed record CatalogResult(IReadOnlyList<ActionDescriptor> Actions) : Ip
 public sealed record QuickCleanItem(ActionId Action, ChangesetId? Changeset, long BytesFreed, int FailedItems, IReadOnlyList<AnalysisWarning> Warnings);
 
 public sealed record QuickCleanResult(IReadOnlyList<QuickCleanItem> Items, long BytesFreed) : IpcResult;
+
+public sealed record ReportCatalogResult(IReadOnlyList<ReportDescriptor> Reports) : IpcResult;
+
+public sealed record ReportResult(Report Report) : IpcResult;
+
+/// <param name="Expected">Ayar uygulanırken yazılan değer (insan okunur); <c>Current</c> null ise değer artık yok.</param>
+public sealed record DriftItem(ChangesetId Changeset, ActionId Action, DateTimeOffset AppliedAt, string Target, string Expected, string? Current);
+
+public sealed record SettingsDriftResult(IReadOnlyList<DriftItem> Items, int CheckedValues) : IpcResult;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$event")]
 [JsonDerivedType(typeof(ProgressEvent), "progress")]

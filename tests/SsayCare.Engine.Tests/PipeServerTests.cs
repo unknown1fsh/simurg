@@ -36,7 +36,8 @@ public sealed class PipeServerTests : IAsyncLifetime
             new FakeRestorePoints(),
             new FakeOs(TestOs.Win11Pro24H2),
             new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path),
-            new QuickCleanPolicy([]));
+            new QuickCleanPolicy([]),
+            new ReportCatalog([]));
         await StartServerAsync(new PipeServerOptions(_pipeName, PipeSecurityFactory.CreateCurrentUserSecurity));
     }
 

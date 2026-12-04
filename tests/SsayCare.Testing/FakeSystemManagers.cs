@@ -88,3 +88,35 @@ public sealed class FakeSystemControls
 
     public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools);
 }
+
+/// <summary>Güvenlik sorguları; her alan ayrı ayarlanır, varsayılan "okunamadı" (<c>null</c>).</summary>
+public sealed class FakeSecurityProbe : ISecurityProbe
+{
+    public DefenderStatus? Defender { get; set; }
+
+    public List<AntivirusProduct>? Antivirus { get; set; }
+
+    public List<VolumeEncryption>? Encryption { get; set; }
+
+    public TpmStatus? Tpm { get; set; }
+
+    public DeviceGuardStatus? DeviceGuard { get; set; }
+
+    public List<string>? Administrators { get; set; }
+
+    public List<ListeningPort>? Ports { get; set; }
+
+    public DefenderStatus? GetDefender() => Defender;
+
+    public IReadOnlyList<AntivirusProduct>? GetAntivirusProducts() => Antivirus;
+
+    public IReadOnlyList<VolumeEncryption>? GetVolumeEncryption() => Encryption;
+
+    public TpmStatus? GetTpm() => Tpm;
+
+    public DeviceGuardStatus? GetDeviceGuard() => DeviceGuard;
+
+    public IReadOnlyList<string>? GetLocalAdministrators() => Administrators;
+
+    public IReadOnlyList<ListeningPort>? GetListeningPorts() => Ports;
+}

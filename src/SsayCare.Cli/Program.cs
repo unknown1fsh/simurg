@@ -84,9 +84,9 @@ internal static class ExitCodes
     public const int CompletedWithErrors = 4;
 }
 
-internal sealed record CliArguments(string Command, IReadOnlyList<string> Operands, bool DryRun, bool Yes, IReadOnlyList<string> Include)
+internal sealed record CliArguments(string Command, IReadOnlyList<string> Operands, bool DryRun, bool Yes, IReadOnlyList<string> Include, bool Json = false)
 {
-    private static readonly HashSet<string> Known = ["status", "list", "scan", "clean", "history", "rollback"];
+    private static readonly HashSet<string> Known = ["status", "list", "scan", "clean", "history", "rollback", "reports", "report", "drift"];
 
     public static CliArguments? Parse(IReadOnlyList<string> args)
     {
@@ -97,7 +97,7 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
 
         var operands = new List<string>();
         var include = new List<string>();
-        bool dryRun = false, yes = false;
+        bool dryRun = false, yes = false, json = false;
         for (var i = 1; i < args.Count; i++)
         {
             switch (args[i])
@@ -107,6 +107,9 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
                     break;
                 case "--yes":
                     yes = true;
+                    break;
+                case "--json":
+                    json = true;
                     break;
                 case "--include" when i + 1 < args.Count:
                     include.Add(args[++i]);
@@ -122,10 +125,10 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
         var valid = args[0] switch
         {
             "clean" => operands.Count > 0,
-            "rollback" => operands.Count == 1,
+            "rollback" or "report" => operands.Count == 1,
             _ => true,
         };
-        return valid ? new CliArguments(args[0], operands, dryRun, yes, include) : null;
+        return valid ? new CliArguments(args[0], operands, dryRun, yes, include, json) : null;
     }
 }
 
@@ -139,8 +142,56 @@ internal sealed class Commands(EngineClient client, TextWriter output, Cancellat
         "clean" => await CleanAsync(args).ConfigureAwait(false),
         "history" => await HistoryAsync().ConfigureAwait(false),
         "rollback" => await RollbackAsync(args.Operands[0]).ConfigureAwait(false),
+        "reports" => await ReportsAsync().ConfigureAwait(false),
+        "report" => await ReportAsync(args.Operands[0], args.Json).ConfigureAwait(false),
         _ => ExitCodes.Usage,
     };
+
+    private async Task<int> ReportsAsync()
+    {
+        var catalog = await client.SendAsync<ReportCatalogResult>(new ListReportsCommand(), null, ct).ConfigureAwait(false);
+        foreach (var report in catalog.Reports)
+        {
+            output.WriteLine($"{report.Id,-36} {Loc.Text(report.Title)}  [{Loc.Get("scope." + report.Scope)}]");
+        }
+
+        return ExitCodes.Success;
+    }
+
+    /// <summary>Salt okuma rapor; <c>--json</c> makine tarafından okunur çıktı verir (betikler için).</summary>
+    private async Task<int> ReportAsync(string id, bool json)
+    {
+        if (!ActionId.IsValid(id))
+        {
+            output.WriteLine(Loc.Format("cli.unknown-report", id));
+            return ExitCodes.Usage;
+        }
+
+        var report = (await client.SendAsync<ReportResult>(new GetReportCommand(new ActionId(id)), null, ct).ConfigureAwait(false)).Report;
+        if (json)
+        {
+            output.WriteLine(System.Text.Json.JsonSerializer.Serialize(report, IpcJsonContext.Default.Report));
+            return ExitCodes.Success;
+        }
+
+        output.WriteLine($"{report.Id} · {report.GeneratedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)} · {Loc.Get("report-status." + report.Status)}");
+        foreach (var section in report.Sections)
+        {
+            output.WriteLine();
+            output.WriteLine($"## {Loc.Text(section.Title)} [{Loc.Get("report-status." + section.Status)}]");
+            foreach (var item in section.Items)
+            {
+                var detail = item.Detail is null ? string.Empty : " — " + Loc.Text(item.Detail);
+                output.WriteLine($"  [{Loc.Get("report-status." + item.Status)}] {Loc.Text(item.Title)}{detail}");
+                if (item.Remedy is not null)
+                {
+                    output.WriteLine($"      → {Loc.Text(item.Remedy)}{(item.RemedyUri is null ? string.Empty : $" ({item.RemedyUri})")}");
+                }
+            }
+        }
+
+        return ExitCodes.Success;
+    }
 
     private async Task<int> StatusAsync()
     {

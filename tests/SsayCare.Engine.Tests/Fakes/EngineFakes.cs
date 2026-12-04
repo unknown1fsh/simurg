@@ -7,6 +7,7 @@ using SsayCare.Core.Findings;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Registry;
+using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
 using SsayCare.Engine.Commands;
 using SsayCare.Engine.Ipc;
@@ -103,6 +104,15 @@ internal sealed class FakeScopedFactory(IChangeJournal journal, InMemoryRegistry
             Quarantine(),
             new FakeProcessQuery(),
             clock);
+
+    public FakeSecurityProbe Security { get; } = new();
+
+    public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
+        new(
+            CreateAnalysisContext(caller),
+            new UserFolders(Path.Combine(tempRoot, "profile"), Path.Combine(tempRoot, "profile", "local"), Path.Combine(tempRoot, "profile", "roaming")),
+            new SystemFolders(@"C:\Windows", @"C:\ProgramData"),
+            new SystemProbes(new FakeSignatureVerifier(), Security));
 
     public RollbackService CreateRollbackService(CallerContext caller)
     {

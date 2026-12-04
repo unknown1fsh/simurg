@@ -514,6 +514,9 @@ Komutlar:
       --yes                Onay sorusunu atla
   history                  Son değişiklik kümeleri
   rollback &lt;küme&gt;          Bir değişiklik kümesini geri al
+  reports                  Kullanılabilen salt okuma raporlar
+  report &lt;rapor&gt; [--json]  Bir raporu göster (değişiklik yapmaz)
+  drift                    Windows'un ya da başka bir programın geri çevirdiği ayarlar
 
 Çıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız, 4 hatalarla tamamlandı</value>
   </data>
@@ -858,5 +861,23 @@ Komutlar:
   </data>
   <data name="optimization.page.note" xml:space="preserve">
     <value>Hızlanma yüzdesi gösterilmez: yalnızca ölçülen raporlanır. Servis profilleri uzman modu gerektirir ve önce geri yükleme noktası oluşturur.</value>
+  </data>
+  <data name="cli.unknown-report" xml:space="preserve">
+    <value>Bilinmeyen rapor: {0}</value>
+  </data>
+  <data name="report-status.Good" xml:space="preserve">
+    <value>İyi</value>
+  </data>
+  <data name="report-status.Info" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="report-status.Unknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="report-status.Warning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="report-status.Bad" xml:space="preserve">
+    <value>İşlem gerekli</value>
   </data>
 </root>

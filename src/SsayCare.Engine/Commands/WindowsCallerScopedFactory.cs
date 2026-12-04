@@ -3,6 +3,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Registry;
+using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
 using SsayCare.Engine.Execution;
 using SsayCare.Engine.Ipc;
@@ -35,6 +36,7 @@ internal sealed class WindowsCallerScopedFactory(
     ISignatureVerifier signatures,
     IStorageInfo storage,
     ISystemTools tools,
+    ISecurityProbe security,
     EngineDataPaths paths,
     ILoggerFactory loggers) : ICallerScopedFactory
 {
@@ -53,6 +55,13 @@ internal sealed class WindowsCallerScopedFactory(
             processes,
             clock,
             new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools));
+
+    public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
+        new(
+            CreateAnalysisContext(caller),
+            UserFolderResolver.Resolve(caller.Token.AccessToken),
+            UserFolderResolver.ResolveSystem(),
+            new SystemProbes(signatures, security));
 
     public RollbackService CreateRollbackService(CallerContext caller)
     {
@@ -73,11 +82,11 @@ internal sealed class WindowsCallerScopedFactory(
                 _ => ProtectedLocationsProvider.ResolveKnownFolders(caller.Token.AccessToken))
             .GetFor(caller.Identity));
 
-    // Zamanlanmış görev değiştiren eylem henüz yok (Faz 3: güvenlik/gizlilik denetimi ile).
+    // Zamanlanmış görev değiştiren eylem henüz yok; görevler Faz 5 zamanlayıcısı ile gelir.
     private sealed class NotYetSupportedTaskManager : IScheduledTaskManager
     {
-        public bool? IsEnabled(string taskPath) => throw new NotSupportedException("Task management arrives in phase 3.");
+        public bool? IsEnabled(string taskPath) => throw new NotSupportedException("No action changes scheduled tasks yet.");
 
-        public void SetEnabled(string taskPath, bool enabled) => throw new NotSupportedException("Task management arrives in phase 3.");
+        public void SetEnabled(string taskPath, bool enabled) => throw new NotSupportedException("No action changes scheduled tasks yet.");
     }
 }

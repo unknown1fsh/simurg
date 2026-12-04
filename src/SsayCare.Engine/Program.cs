@@ -72,6 +72,8 @@ internal static class Program
         builder.Services.AddSingleton<IServiceManager, WindowsServiceManager>();
         builder.Services.AddSingleton<IStorageInfo, WindowsStorageInfo>();
         builder.Services.AddSingleton<ISystemTools, WindowsSystemTools>();
+        builder.Services.AddSingleton<ISecurityProbe, WindowsSecurityProbe>();
+        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([], sp.GetRequiredService<IActionCatalog>()));
         builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
 #if DEBUG
             new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),

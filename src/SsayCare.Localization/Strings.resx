@@ -514,6 +514,9 @@ Commands:
       --yes                Skip the confirmation prompt
   history                  Recent changesets
   rollback &lt;changeset&gt;     Undo a changeset
+  reports                  Read-only reports available
+  report &lt;report&gt; [--json] Show a report (changes nothing)
+  drift                    Applied settings that Windows or another program changed back
 
 Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 completed with errors</value>
   </data>
@@ -858,5 +861,23 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   </data>
   <data name="optimization.page.note" xml:space="preserve">
     <value>No speed-up percentages are shown: only what is measured is reported. Service profiles need expert mode and create a restore point first.</value>
+  </data>
+  <data name="cli.unknown-report" xml:space="preserve">
+    <value>Unknown report: {0}</value>
+  </data>
+  <data name="report-status.Good" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="report-status.Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="report-status.Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="report-status.Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="report-status.Bad" xml:space="preserve">
+    <value>Action needed</value>
   </data>
 </root>

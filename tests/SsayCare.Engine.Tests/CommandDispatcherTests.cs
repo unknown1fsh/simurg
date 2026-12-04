@@ -4,6 +4,7 @@ using SsayCare.Core.Compatibility;
 using SsayCare.Core.Exceptions;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Registry;
+using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
 using SsayCare.Engine.Commands;
 using SsayCare.Engine.Ipc;
@@ -240,6 +241,33 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
     }
 
 
+    [Fact]
+    public async Task Reports_are_listed_and_generated_read_only_and_unknown_ids_are_rejected()
+    {
+        var report = new StaticReport("security.test-status", ActionScope.Machine);
+        var d = Dispatcher(new QuickCleanPolicy([]), [report]);
+        var standardUser = Caller(Alice);
+
+        var list = (ReportCatalogResult)await Send(d, standardUser, new ListReportsCommand());
+        var result = (ReportResult)await Send(d, standardUser, new GetReportCommand(new ActionId("security.test-status")));
+        var unknown = () => Send(d, standardUser, new GetReportCommand(new ActionId("security.not-registered")));
+
+        list.Reports.Should().ContainSingle().Which.Id.Value.Should().Be("security.test-status");
+        result.Report.Sections.Should().ContainSingle();
+        await unknown.Should().ThrowAsync<ActionNotFoundException>();
+        (await _journal.ListChangesetsAsync(10, CancellationToken.None)).Should().BeEmpty("reports never open a changeset");
+    }
+
+    [Fact]
+    public void Report_ids_may_not_collide_with_action_ids()
+    {
+        var actions = new ActionCatalog([new SingletonProvider(Action())]);
+
+        var act = () => new ReportCatalog([new StaticReport("test.registry.tweak", ActionScope.CurrentUser)], actions);
+
+        act.Should().Throw<InvalidOperationException>();
+    }
+
     private static Task<IpcResult> Send(CommandDispatcher d, CallerContext c, IpcCommand cmd) =>
         d.DispatchAsync(c, cmd, new Progress<ActionProgress>(), CancellationToken.None);
 
@@ -255,7 +283,9 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
 
     private CommandDispatcher Dispatcher(params IMaintenanceAction[] actions) => Dispatcher(new QuickCleanPolicy([]), actions);
 
-    private CommandDispatcher Dispatcher(QuickCleanPolicy quickClean, params IMaintenanceAction[] actions) =>
+    private CommandDispatcher Dispatcher(QuickCleanPolicy quickClean, params IMaintenanceAction[] actions) => Dispatcher(quickClean, null, actions);
+
+    private CommandDispatcher Dispatcher(QuickCleanPolicy quickClean, IReadOnlyList<IReportProvider>? reports, params IMaintenanceAction[] actions) =>
         new(
             new ActionCatalog(actions.Select(static a => new SingletonProvider(a))),
             new AnalysisCache(_clock, TimeSpan.FromMinutes(15)),
@@ -263,8 +293,17 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
             _restorePoints,
             new FakeOs(TestOs.Win11Pro24H2),
             new FakeScopedFactory(_journal, _registry, _clock, _temp.Path),
-            quickClean);
+            quickClean,
+            new ReportCatalog(reports ?? []));
 
     private RegistryTweakAction Action(ActionScope scope = ActionScope.CurrentUser, RiskLevel risk = RiskLevel.Safe) =>
         new(Builders.Descriptor(id: "test.registry.tweak", scope: scope, risk: risk, requiresRestorePoint: risk >= RiskLevel.Moderate), _registry);
+}
+
+internal sealed class StaticReport(string id, ActionScope scope) : IReportProvider
+{
+    public ReportDescriptor Descriptor { get; } = new(new ActionId(id), ActionCategory.Security, new LocalizedText("t"), new LocalizedText("d"), scope);
+
+    public Task<Report> GenerateAsync(ReportEnvironment environment, CancellationToken ct) =>
+        Task.FromResult(new Report(Descriptor.Id, environment.Context.Clock.UtcNow, [new ReportSection("s", new LocalizedText("t"), [new ReportItem("i", new LocalizedText("t"), ReportStatus.Good)])]));
 }

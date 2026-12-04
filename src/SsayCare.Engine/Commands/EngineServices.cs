@@ -1,4 +1,5 @@
 using SsayCare.Core.Actions;
+using SsayCare.Core.Reports;
 using SsayCare.Engine.Ipc;
 using SsayCare.Safety.Rollback;
 
@@ -12,4 +13,7 @@ internal interface ICallerScopedFactory
     ActionEnvironment CreateEnvironment(CallerContext caller, ActionScope scope);
 
     RollbackService CreateRollbackService(CallerContext caller);
+
+    /// <summary>Salt okuma rapor ortamı: yazma yetenekli bağımlılık içermez.</summary>
+    ReportEnvironment CreateReportEnvironment(CallerContext caller);
 }
