@@ -15,6 +15,8 @@ using SsayCare.Platform;
 using SsayCare.Platform.FileSystem;
 using SsayCare.Modules.Cleaning;
 using SsayCare.Modules.Optimization;
+using SsayCare.Modules.Privacy;
+using SsayCare.Modules.Security;
 using SsayCare.Platform.Os;
 using SsayCare.Platform.Processes;
 using SsayCare.Platform.Registry;
@@ -62,7 +64,7 @@ internal static class Program
         builder.Services.AddSingleton<IQuarantine>(sp => sp.GetRequiredService<QuarantineStore>());
 
         // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
-        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers]));
+        builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog([.. CleaningModule.Providers, .. OptimizationModule.Providers, .. PrivacyModule.Providers]));
         builder.Services.AddSingleton(new QuickCleanPolicy(CleaningModule.QuickClean.Select(static id => new ActionId(id)).ToList()));
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
@@ -73,7 +75,7 @@ internal static class Program
         builder.Services.AddSingleton<IStorageInfo, WindowsStorageInfo>();
         builder.Services.AddSingleton<ISystemTools, WindowsSystemTools>();
         builder.Services.AddSingleton<ISecurityProbe, WindowsSecurityProbe>();
-        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([], sp.GetRequiredService<IActionCatalog>()));
+        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports], sp.GetRequiredService<IActionCatalog>()));
         builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
 #if DEBUG
             new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),

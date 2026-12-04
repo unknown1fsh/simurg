@@ -17,6 +17,10 @@ public static class CleaningModule
     public const string BrowserHistory = "cleaning.browser.history";
     public const string BrowserCookies = "cleaning.browser.cookies";
 
+    /// <summary>Dosya izleri Gizlilik sayfasında görünür; dosya altyapısı bu modüldedir (ADR-0019).</summary>
+    public const string RecentItems = "privacy.traces.recent-items";
+    public const string JumpLists = "privacy.traces.jump-lists";
+
     /// <summary>Hızlı Temizlik (yüzen buton, zamanlayıcı) yalnızca bu Safe ve kullanıcı kapsamlı eylemleri çalıştırır.</summary>
     public static IReadOnlyList<string> QuickClean { get; } = [UserTemp, ThumbnailCache, ShaderCache, UserErrorReports, BrowserCache];
 
@@ -32,5 +36,7 @@ public static class CleaningModule
         new FileCleaningProvider(BrowserCache, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, BrowserTargets.Cache),
         new FileCleaningProvider(BrowserHistory, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, BrowserTargets.History),
         new FileCleaningProvider(BrowserCookies, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, BrowserTargets.Cookies),
+        new FileCleaningProvider(RecentItems, ActionScope.CurrentUser, RiskLevel.Safe, CleanupMode.Delete, (e, _) => TraceTargets.RecentItems(e), ActionCategory.Privacy),
+        new FileCleaningProvider(JumpLists, ActionScope.CurrentUser, RiskLevel.Low, CleanupMode.Quarantine, (e, _) => TraceTargets.JumpLists(e), ActionCategory.Privacy),
     ];
 }

@@ -46,12 +46,14 @@ Ek kısıt: Engine istemciden yol, değer ya da komut kabul etmez. Güvenlik aya
   (Win+V), ana pencere sürecinde kullanıcının açık tıklamasıyla temizlenir. Bu işlem geri alınamaz ve UI bunu söyler.
   Journal'a girmez, çünkü sistem yapılandırması değil, oturum verisidir.
 
-### 3. Gizlilik politikaları kataloğu (`privacy.policies.user` / `.machine`)
+### 3. Gizlilik politikaları kataloğu (`privacy.policies.user` / `.machine` / `.restrictive`)
 - Yalnızca **belgelenmiş ADMX politika anahtarları** kullanılır (`Software\Policies\...`). Ayarlar uygulamasının iç
   değerleri kullanılmaz.
 - Her girdi bir rozet taşır: **Önerilen**, **Kısmen önerilen** ya da **Önerilmez**.
   - Önerilen girdiler varsayılan seçilidir. Diğerleri seçili değildir.
-  - Önerilmez girdiler `Moderate` risktedir. Basit modda gizlidir ve geri yükleme noktası ister.
+  - Önerilmez girdiler ayrı bir eylemdedir (`privacy.policies.restrictive`, `Moderate`). Basit modda gizlidir ve
+    geri yükleme noktası ister. Bugün tek girdi konum hizmetlerinin kapatılmasıdır: "Cihazımı bul", otomatik saat
+    dilimi ve hava durumu gibi özellikleri de bozar.
 - Katalogdaki politikalar ve nedenleri kod yorumlarındadır. Faz 2 ayar kataloğundakiler (web araması, öneriler, Copilot,
   Recall, tüketici deneyimleri) tekrar edilmez.
 - `AllowTelemetry` için 1 yazılır ("Gerekli tanılama verileri"). 0 değeri yalnızca Enterprise/Education sürümlerinde

@@ -157,7 +157,9 @@ public sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEnvi
         {
             if (TopmostMissingKey(edit.Path.Key) is { } created)
             {
-                if (controls.RegistryPolicy.Evaluate(created, null) is { } denied)
+                // Anahtar oluşturmak alt ağaçtaki hiçbir değeri etkilemez: alt ağaç (silme) kuralı değil, anahtarın kendi
+                // konumu denetlenir. Geri alma da yalnızca altında hiç değer kalmamışsa siler (ChangeReverter).
+                if (controls.RegistryPolicy.Evaluate(created, string.Empty) is { } denied)
                 {
                     return new LocalizedText(RegistryActionText.PolicyDenied, [denied]);
                 }

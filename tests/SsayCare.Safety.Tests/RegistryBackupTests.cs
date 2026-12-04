@@ -132,6 +132,18 @@ public sealed class RegistryWritePolicyTests
     public void Deleting_an_ancestor_of_a_protected_location_is_denied(string subKey) =>
         _policy.Evaluate(new RegistryKeyPath(RegistryRoot.LocalMachine, subKey), null).Should().NotBeNull();
 
+    /// <summary>
+    /// Anahtar oluşturma ve boş kalan oluşturulmuş anahtarın geri alınması alt ağaçtaki değerleri etkilemez; bu yüzden
+    /// anahtar düzeyinde (<c>string.Empty</c>) denetlenir. Korunan alt ağacın kendisi yine kapalıdır.
+    /// </summary>
+    [Fact]
+    public void Creating_a_key_above_a_protected_value_is_allowed_but_inside_a_protected_subtree_is_not()
+    {
+        _policy.Evaluate(new RegistryKeyPath(RegistryRoot.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System"), string.Empty).Should().BeNull();
+        _policy.Evaluate(new RegistryKeyPath(RegistryRoot.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows Defender\Spynet"), string.Empty).Should().NotBeNull();
+        _policy.Evaluate(new RegistryKeyPath(RegistryRoot.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System"), null).Should().NotBeNull();
+    }
+
     [Theory]
     [InlineData(RegistryRoot.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry")]
     [InlineData(RegistryRoot.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "EnableActivityFeed")]

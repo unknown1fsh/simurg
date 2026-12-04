@@ -14,6 +14,8 @@
     <ProjectReference Include="../SsayCare.Ipc/SsayCare.Ipc.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Optimization/SsayCare.Modules.Optimization.csproj" />
+    <ProjectReference Include="../SsayCare.Modules.Privacy/SsayCare.Modules.Privacy.csproj" />
+    <ProjectReference Include="../SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
     <InternalsVisibleTo Include="SsayCare.Engine.Tests" />
   </ItemGroup>
 </Project>

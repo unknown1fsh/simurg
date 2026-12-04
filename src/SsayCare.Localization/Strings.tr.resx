@@ -880,4 +880,157 @@ Komutlar:
   <data name="report-status.Bad" xml:space="preserve">
     <value>İşlem gerekli</value>
   </data>
+  <data name="privacy.traces.recent-items.title" xml:space="preserve">
+    <value>Son kullanılan öğeler</value>
+  </data>
+  <data name="privacy.traces.recent-items.description" xml:space="preserve">
+    <value>Profilinizdeki son açılan dosya kısayolları. Windows çalıştıkça bunları yeniden oluşturur.</value>
+  </data>
+  <data name="privacy.traces.jump-lists.title" xml:space="preserve">
+    <value>Atlama listeleri</value>
+  </data>
+  <data name="privacy.traces.jump-lists.description" xml:space="preserve">
+    <value>Görev çubuğu ve Başlat atlama listelerindeki son ve sabitlenmiş öğeler. Sabitlenmiş öğeler de silineceği için karantinaya taşınır; içerik 7 gün sonra kalıcı olarak silinir.</value>
+  </data>
+  <data name="privacy.traces.registry.title" xml:space="preserve">
+    <value>Kullanım geçmişi</value>
+  </data>
+  <data name="privacy.traces.registry.description" xml:space="preserve">
+    <value>Çalıştır kutusu, adres çubuğu ve Dosya Gezgini arama geçmişi ile Office son dosya listeleri. Yalnızca geçmiş değerleri silinir; her değer geri yüklenebilir.</value>
+  </data>
+  <data name="privacy.policies.user.title" xml:space="preserve">
+    <value>Gizlilik ayarları (hesabınız)</value>
+  </data>
+  <data name="privacy.policies.user.description" xml:space="preserve">
+    <value>Hesabınız için belgelenmiş Windows politikaları. Her değişiklik geri alınabilir.</value>
+  </data>
+  <data name="privacy.policies.machine.title" xml:space="preserve">
+    <value>Gizlilik ayarları (bu bilgisayar)</value>
+  </data>
+  <data name="privacy.policies.machine.description" xml:space="preserve">
+    <value>Tanılama verilerini, etkinlik geçmişini ve reklamı sınırlayan belgelenmiş Windows politikaları. Önerilen öğeler seçilidir; her değişiklik geri alınabilir.</value>
+  </data>
+  <data name="privacy.policies.restrictive.title" xml:space="preserve">
+    <value>Kısıtlayıcı gizlilik ayarları</value>
+  </data>
+  <data name="privacy.policies.restrictive.description" xml:space="preserve">
+    <value>Windows özelliklerini de bozan ayarlar (ör. konumu kapatmak). Önerilmez; önce geri yükleme noktası oluşturulur.</value>
+  </data>
+  <data name="cleaning.finding.recent-items" xml:space="preserve">
+    <value>Son kullanılan öğe kısayolları</value>
+  </data>
+  <data name="cleaning.why.recent-items" xml:space="preserve">
+    <value>Hangi dosyaları açtığınızı gösterir. Silmek dosyaların kendisine dokunmaz.</value>
+  </data>
+  <data name="cleaning.finding.jump-lists" xml:space="preserve">
+    <value>Atlama listesi verileri</value>
+  </data>
+  <data name="cleaning.why.jump-lists" xml:space="preserve">
+    <value>Uygulama başına son ve sık kullanılan dosyaları gösterir. Sabitlenmiş öğeler de silinir: yalnızca bunu kabul ediyorsanız seçin.</value>
+  </data>
+  <data name="privacy.traces.finding.run-history" xml:space="preserve">
+    <value>Çalıştır kutusu geçmişi</value>
+  </data>
+  <data name="privacy.traces.why.run-history" xml:space="preserve">
+    <value>Win+R'ye yazılan komutlar.</value>
+  </data>
+  <data name="privacy.traces.finding.typed-paths" xml:space="preserve">
+    <value>Dosya Gezgini adres çubuğu geçmişi</value>
+  </data>
+  <data name="privacy.traces.why.typed-paths" xml:space="preserve">
+    <value>Dosya Gezgini adres çubuğuna yazılan klasörler ve adresler.</value>
+  </data>
+  <data name="privacy.traces.finding.explorer-search" xml:space="preserve">
+    <value>Dosya Gezgini arama geçmişi</value>
+  </data>
+  <data name="privacy.traces.why.explorer-search" xml:space="preserve">
+    <value>Dosya Gezgini'nde aranan terimler.</value>
+  </data>
+  <data name="privacy.traces.finding.office-recent" xml:space="preserve">
+    <value>Office son dosyalar ve konumlar</value>
+  </data>
+  <data name="privacy.traces.why.office-recent" xml:space="preserve">
+    <value>Word, Excel ve PowerPoint'in son belge listeleri. Belgelere dokunulmaz.</value>
+  </data>
+  <data name="privacy.traces.evidence.values" xml:space="preserve">
+    <value>{0} değer</value>
+  </data>
+  <data name="privacy.policy.finding" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="privacy.badge.Recommended" xml:space="preserve">
+    <value>önerilen</value>
+  </data>
+  <data name="privacy.badge.Partial" xml:space="preserve">
+    <value>kısmen önerilen</value>
+  </data>
+  <data name="privacy.badge.NotRecommended" xml:space="preserve">
+    <value>önerilmez</value>
+  </data>
+  <data name="privacy.policy.telemetry.title" xml:space="preserve">
+    <value>Yalnızca gerekli tanılama verilerini gönder</value>
+  </data>
+  <data name="privacy.policy.telemetry.why" xml:space="preserve">
+    <value>Tanılama verilerini Windows'un güvenli ve güncel kalması için gereken en aza indirir. Tamamen kapatma yalnızca Enterprise ve Education sürümlerinde uygulanır.</value>
+  </data>
+  <data name="privacy.policy.feedback.title" xml:space="preserve">
+    <value>Geri bildirim isteme</value>
+  </data>
+  <data name="privacy.policy.feedback.why" xml:space="preserve">
+    <value>Windows geri bildirim sorularını göstermez.</value>
+  </data>
+  <data name="privacy.policy.activity-history.title" xml:space="preserve">
+    <value>Etkinlik geçmişini kapat</value>
+  </data>
+  <data name="privacy.policy.activity-history.why" xml:space="preserve">
+    <value>Windows kullandığınız uygulama, dosya ve sitelerin listesini toplamayı ve yüklemeyi durdurur.</value>
+  </data>
+  <data name="privacy.policy.advertising-id.title" xml:space="preserve">
+    <value>Reklam kimliğini kapat</value>
+  </data>
+  <data name="privacy.policy.advertising-id.why" xml:space="preserve">
+    <value>Uygulamalar kişiselleştirilmiş reklam için ortak bir kimlik kullanamaz.</value>
+  </data>
+  <data name="privacy.policy.handwriting.title" xml:space="preserve">
+    <value>El yazısı verilerini paylaşma</value>
+  </data>
+  <data name="privacy.policy.handwriting.why" xml:space="preserve">
+    <value>El yazısı örnekleri ve tanıma hataları Microsoft'a gönderilmez.</value>
+  </data>
+  <data name="privacy.policy.diagnostic-logs.title" xml:space="preserve">
+    <value>Tanılama günlüklerini ve bellek dökümlerini sınırla</value>
+  </data>
+  <data name="privacy.policy.diagnostic-logs.why" xml:space="preserve">
+    <value>Sorun raporlarıyla daha az ayrıntı gönderilir. Microsoft desteğinin sorunu teşhis etmesi zorlaşabilir.</value>
+  </data>
+  <data name="privacy.policy.online-speech.title" xml:space="preserve">
+    <value>Çevrimiçi konuşma tanımayı ve yazma kişiselleştirmesini kapat</value>
+  </data>
+  <data name="privacy.policy.online-speech.why" xml:space="preserve">
+    <value>Microsoft'un çevrimiçi hizmetini kullanan sesle yazma ve dikte çalışmaz.</value>
+  </data>
+  <data name="privacy.policy.error-reporting.title" xml:space="preserve">
+    <value>Windows Hata Bildirimi'ni kapat</value>
+  </data>
+  <data name="privacy.policy.error-reporting.why" xml:space="preserve">
+    <value>Çökme raporları gönderilmez ve Windows bilinen çözümleri öneremez.</value>
+  </data>
+  <data name="privacy.policy.cloud-clipboard.title" xml:space="preserve">
+    <value>Panoyu cihazlar arasında eşitleme</value>
+  </data>
+  <data name="privacy.policy.cloud-clipboard.why" xml:space="preserve">
+    <value>Kopyalanan içerik diğer cihazlarla eşitlenmek için yüklenmez. Yerel pano geçmişi çalışmaya devam eder.</value>
+  </data>
+  <data name="privacy.policy.location.title" xml:space="preserve">
+    <value>Konumu tüm bilgisayar için kapat</value>
+  </data>
+  <data name="privacy.policy.location.why" xml:space="preserve">
+    <value>Hiçbir uygulama ya da Windows özelliği konumu kullanamaz: Cihazımı bul, otomatik saat dilimi ve hava durumu çalışmaz. Ayarlar'daki uygulama başına izinleri tercih edin.</value>
+  </data>
+  <data name="privacy.policy.tailored-experiences.title" xml:space="preserve">
+    <value>Kişiye özel deneyimler için tanılama verilerini kullanma</value>
+  </data>
+  <data name="privacy.policy.tailored-experiences.why" xml:space="preserve">
+    <value>Microsoft tanılama verilerinizi ipuçlarını, reklamları ve önerileri kişiselleştirmek için kullanmaz.</value>
+  </data>
 </root>

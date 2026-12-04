@@ -283,3 +283,54 @@ report-status.Info	Info	Bilgi
 report-status.Unknown	Unknown	Bilinmiyor
 report-status.Warning	Warning	Uyarı
 report-status.Bad	Action needed	İşlem gerekli
+privacy.traces.recent-items.title	Recent items	Son kullanılan öğeler
+privacy.traces.recent-items.description	Shortcuts to recently opened files in your profile. Windows creates them again as you work.	Profilinizdeki son açılan dosya kısayolları. Windows çalıştıkça bunları yeniden oluşturur.
+privacy.traces.jump-lists.title	Jump lists	Atlama listeleri
+privacy.traces.jump-lists.description	Recent and pinned items in taskbar and Start jump lists. Moved to quarantine because pinned items are lost too; the content is removed for good after 7 days.	Görev çubuğu ve Başlat atlama listelerindeki son ve sabitlenmiş öğeler. Sabitlenmiş öğeler de silineceği için karantinaya taşınır; içerik 7 gün sonra kalıcı olarak silinir.
+privacy.traces.registry.title	Usage history	Kullanım geçmişi
+privacy.traces.registry.description	Run box, address bar and File Explorer search history, and Office recent file lists. Only the history values are removed; every value can be restored.	Çalıştır kutusu, adres çubuğu ve Dosya Gezgini arama geçmişi ile Office son dosya listeleri. Yalnızca geçmiş değerleri silinir; her değer geri yüklenebilir.
+privacy.policies.user.title	Privacy settings (your account)	Gizlilik ayarları (hesabınız)
+privacy.policies.user.description	Documented Windows policies for your account. Every change can be undone.	Hesabınız için belgelenmiş Windows politikaları. Her değişiklik geri alınabilir.
+privacy.policies.machine.title	Privacy settings (this PC)	Gizlilik ayarları (bu bilgisayar)
+privacy.policies.machine.description	Documented Windows policies that limit diagnostic data, activity history and advertising. Recommended items are selected; every change can be undone.	Tanılama verilerini, etkinlik geçmişini ve reklamı sınırlayan belgelenmiş Windows politikaları. Önerilen öğeler seçilidir; her değişiklik geri alınabilir.
+privacy.policies.restrictive.title	Restrictive privacy settings	Kısıtlayıcı gizlilik ayarları
+privacy.policies.restrictive.description	Settings that also break Windows features (for example turning off location). Not recommended; a restore point is created first.	Windows özelliklerini de bozan ayarlar (ör. konumu kapatmak). Önerilmez; önce geri yükleme noktası oluşturulur.
+cleaning.finding.recent-items	Recent item shortcuts	Son kullanılan öğe kısayolları
+cleaning.why.recent-items	Show which files you opened. Removing them does not touch the files themselves.	Hangi dosyaları açtığınızı gösterir. Silmek dosyaların kendisine dokunmaz.
+cleaning.finding.jump-lists	Jump list data	Atlama listesi verileri
+cleaning.why.jump-lists	Show recently and frequently used files per app. Pinned items are removed too: select only if you accept that.	Uygulama başına son ve sık kullanılan dosyaları gösterir. Sabitlenmiş öğeler de silinir: yalnızca bunu kabul ediyorsanız seçin.
+privacy.traces.finding.run-history	Run box history	Çalıştır kutusu geçmişi
+privacy.traces.why.run-history	Commands typed into Win+R.	Win+R'ye yazılan komutlar.
+privacy.traces.finding.typed-paths	File Explorer address bar history	Dosya Gezgini adres çubuğu geçmişi
+privacy.traces.why.typed-paths	Folders and addresses typed into the File Explorer address bar.	Dosya Gezgini adres çubuğuna yazılan klasörler ve adresler.
+privacy.traces.finding.explorer-search	File Explorer search history	Dosya Gezgini arama geçmişi
+privacy.traces.why.explorer-search	Terms searched for in File Explorer.	Dosya Gezgini'nde aranan terimler.
+privacy.traces.finding.office-recent	Office recent files and places	Office son dosyalar ve konumlar
+privacy.traces.why.office-recent	Recent document lists of Word, Excel and PowerPoint. The documents are not touched.	Word, Excel ve PowerPoint'in son belge listeleri. Belgelere dokunulmaz.
+privacy.traces.evidence.values	{0} values	{0} değer
+privacy.policy.finding	{0} ({1})	{0} ({1})
+privacy.badge.Recommended	recommended	önerilen
+privacy.badge.Partial	partly recommended	kısmen önerilen
+privacy.badge.NotRecommended	not recommended	önerilmez
+privacy.policy.telemetry.title	Send only required diagnostic data	Yalnızca gerekli tanılama verilerini gönder
+privacy.policy.telemetry.why	Limits diagnostic data to the minimum Windows needs to stay secure and up to date. Turning it off entirely is only honoured on Enterprise and Education.	Tanılama verilerini Windows'un güvenli ve güncel kalması için gereken en aza indirir. Tamamen kapatma yalnızca Enterprise ve Education sürümlerinde uygulanır.
+privacy.policy.feedback.title	Do not ask for feedback	Geri bildirim isteme
+privacy.policy.feedback.why	Windows stops showing feedback prompts.	Windows geri bildirim sorularını göstermez.
+privacy.policy.activity-history.title	Turn off activity history	Etkinlik geçmişini kapat
+privacy.policy.activity-history.why	Windows stops collecting and uploading the list of apps, files and sites you used.	Windows kullandığınız uygulama, dosya ve sitelerin listesini toplamayı ve yüklemeyi durdurur.
+privacy.policy.advertising-id.title	Turn off the advertising ID	Reklam kimliğini kapat
+privacy.policy.advertising-id.why	Apps can no longer use a shared ID to show personalised ads.	Uygulamalar kişiselleştirilmiş reklam için ortak bir kimlik kullanamaz.
+privacy.policy.handwriting.title	Do not share handwriting data	El yazısı verilerini paylaşma
+privacy.policy.handwriting.why	Handwriting samples and recognition errors are not sent to Microsoft.	El yazısı örnekleri ve tanıma hataları Microsoft'a gönderilmez.
+privacy.policy.diagnostic-logs.title	Limit diagnostic logs and memory dumps	Tanılama günlüklerini ve bellek dökümlerini sınırla
+privacy.policy.diagnostic-logs.why	Less detailed data is sent with problem reports. Microsoft support may find it harder to diagnose a problem.	Sorun raporlarıyla daha az ayrıntı gönderilir. Microsoft desteğinin sorunu teşhis etmesi zorlaşabilir.
+privacy.policy.online-speech.title	Turn off online speech recognition and typing personalisation	Çevrimiçi konuşma tanımayı ve yazma kişiselleştirmesini kapat
+privacy.policy.online-speech.why	Voice typing and dictation that use Microsoft's online service stop working.	Microsoft'un çevrimiçi hizmetini kullanan sesle yazma ve dikte çalışmaz.
+privacy.policy.error-reporting.title	Turn off Windows Error Reporting	Windows Hata Bildirimi'ni kapat
+privacy.policy.error-reporting.why	Crash reports are not sent, and Windows can no longer offer known solutions for crashes.	Çökme raporları gönderilmez ve Windows bilinen çözümleri öneremez.
+privacy.policy.cloud-clipboard.title	Do not sync the clipboard across devices	Panoyu cihazlar arasında eşitleme
+privacy.policy.cloud-clipboard.why	Copied content is not uploaded to sync with your other devices. Local clipboard history still works.	Kopyalanan içerik diğer cihazlarla eşitlenmek için yüklenmez. Yerel pano geçmişi çalışmaya devam eder.
+privacy.policy.location.title	Turn off location for the whole PC	Konumu tüm bilgisayar için kapat
+privacy.policy.location.why	No app or Windows feature can use location: Find my device, automatic time zone and weather stop working. Prefer per-app permissions in Settings.	Hiçbir uygulama ya da Windows özelliği konumu kullanamaz: Cihazımı bul, otomatik saat dilimi ve hava durumu çalışmaz. Ayarlar'daki uygulama başına izinleri tercih edin.
+privacy.policy.tailored-experiences.title	Do not use diagnostic data for tailored experiences	Kişiye özel deneyimler için tanılama verilerini kullanma
+privacy.policy.tailored-experiences.why	Microsoft does not use your diagnostic data to personalise tips, ads and recommendations.	Microsoft tanılama verilerinizi ipuçlarını, reklamları ve önerileri kişiselleştirmek için kullanmaz.

@@ -880,4 +880,157 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="report-status.Bad" xml:space="preserve">
     <value>Action needed</value>
   </data>
+  <data name="privacy.traces.recent-items.title" xml:space="preserve">
+    <value>Recent items</value>
+  </data>
+  <data name="privacy.traces.recent-items.description" xml:space="preserve">
+    <value>Shortcuts to recently opened files in your profile. Windows creates them again as you work.</value>
+  </data>
+  <data name="privacy.traces.jump-lists.title" xml:space="preserve">
+    <value>Jump lists</value>
+  </data>
+  <data name="privacy.traces.jump-lists.description" xml:space="preserve">
+    <value>Recent and pinned items in taskbar and Start jump lists. Moved to quarantine because pinned items are lost too; the content is removed for good after 7 days.</value>
+  </data>
+  <data name="privacy.traces.registry.title" xml:space="preserve">
+    <value>Usage history</value>
+  </data>
+  <data name="privacy.traces.registry.description" xml:space="preserve">
+    <value>Run box, address bar and File Explorer search history, and Office recent file lists. Only the history values are removed; every value can be restored.</value>
+  </data>
+  <data name="privacy.policies.user.title" xml:space="preserve">
+    <value>Privacy settings (your account)</value>
+  </data>
+  <data name="privacy.policies.user.description" xml:space="preserve">
+    <value>Documented Windows policies for your account. Every change can be undone.</value>
+  </data>
+  <data name="privacy.policies.machine.title" xml:space="preserve">
+    <value>Privacy settings (this PC)</value>
+  </data>
+  <data name="privacy.policies.machine.description" xml:space="preserve">
+    <value>Documented Windows policies that limit diagnostic data, activity history and advertising. Recommended items are selected; every change can be undone.</value>
+  </data>
+  <data name="privacy.policies.restrictive.title" xml:space="preserve">
+    <value>Restrictive privacy settings</value>
+  </data>
+  <data name="privacy.policies.restrictive.description" xml:space="preserve">
+    <value>Settings that also break Windows features (for example turning off location). Not recommended; a restore point is created first.</value>
+  </data>
+  <data name="cleaning.finding.recent-items" xml:space="preserve">
+    <value>Recent item shortcuts</value>
+  </data>
+  <data name="cleaning.why.recent-items" xml:space="preserve">
+    <value>Show which files you opened. Removing them does not touch the files themselves.</value>
+  </data>
+  <data name="cleaning.finding.jump-lists" xml:space="preserve">
+    <value>Jump list data</value>
+  </data>
+  <data name="cleaning.why.jump-lists" xml:space="preserve">
+    <value>Show recently and frequently used files per app. Pinned items are removed too: select only if you accept that.</value>
+  </data>
+  <data name="privacy.traces.finding.run-history" xml:space="preserve">
+    <value>Run box history</value>
+  </data>
+  <data name="privacy.traces.why.run-history" xml:space="preserve">
+    <value>Commands typed into Win+R.</value>
+  </data>
+  <data name="privacy.traces.finding.typed-paths" xml:space="preserve">
+    <value>File Explorer address bar history</value>
+  </data>
+  <data name="privacy.traces.why.typed-paths" xml:space="preserve">
+    <value>Folders and addresses typed into the File Explorer address bar.</value>
+  </data>
+  <data name="privacy.traces.finding.explorer-search" xml:space="preserve">
+    <value>File Explorer search history</value>
+  </data>
+  <data name="privacy.traces.why.explorer-search" xml:space="preserve">
+    <value>Terms searched for in File Explorer.</value>
+  </data>
+  <data name="privacy.traces.finding.office-recent" xml:space="preserve">
+    <value>Office recent files and places</value>
+  </data>
+  <data name="privacy.traces.why.office-recent" xml:space="preserve">
+    <value>Recent document lists of Word, Excel and PowerPoint. The documents are not touched.</value>
+  </data>
+  <data name="privacy.traces.evidence.values" xml:space="preserve">
+    <value>{0} values</value>
+  </data>
+  <data name="privacy.policy.finding" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="privacy.badge.Recommended" xml:space="preserve">
+    <value>recommended</value>
+  </data>
+  <data name="privacy.badge.Partial" xml:space="preserve">
+    <value>partly recommended</value>
+  </data>
+  <data name="privacy.badge.NotRecommended" xml:space="preserve">
+    <value>not recommended</value>
+  </data>
+  <data name="privacy.policy.telemetry.title" xml:space="preserve">
+    <value>Send only required diagnostic data</value>
+  </data>
+  <data name="privacy.policy.telemetry.why" xml:space="preserve">
+    <value>Limits diagnostic data to the minimum Windows needs to stay secure and up to date. Turning it off entirely is only honoured on Enterprise and Education.</value>
+  </data>
+  <data name="privacy.policy.feedback.title" xml:space="preserve">
+    <value>Do not ask for feedback</value>
+  </data>
+  <data name="privacy.policy.feedback.why" xml:space="preserve">
+    <value>Windows stops showing feedback prompts.</value>
+  </data>
+  <data name="privacy.policy.activity-history.title" xml:space="preserve">
+    <value>Turn off activity history</value>
+  </data>
+  <data name="privacy.policy.activity-history.why" xml:space="preserve">
+    <value>Windows stops collecting and uploading the list of apps, files and sites you used.</value>
+  </data>
+  <data name="privacy.policy.advertising-id.title" xml:space="preserve">
+    <value>Turn off the advertising ID</value>
+  </data>
+  <data name="privacy.policy.advertising-id.why" xml:space="preserve">
+    <value>Apps can no longer use a shared ID to show personalised ads.</value>
+  </data>
+  <data name="privacy.policy.handwriting.title" xml:space="preserve">
+    <value>Do not share handwriting data</value>
+  </data>
+  <data name="privacy.policy.handwriting.why" xml:space="preserve">
+    <value>Handwriting samples and recognition errors are not sent to Microsoft.</value>
+  </data>
+  <data name="privacy.policy.diagnostic-logs.title" xml:space="preserve">
+    <value>Limit diagnostic logs and memory dumps</value>
+  </data>
+  <data name="privacy.policy.diagnostic-logs.why" xml:space="preserve">
+    <value>Less detailed data is sent with problem reports. Microsoft support may find it harder to diagnose a problem.</value>
+  </data>
+  <data name="privacy.policy.online-speech.title" xml:space="preserve">
+    <value>Turn off online speech recognition and typing personalisation</value>
+  </data>
+  <data name="privacy.policy.online-speech.why" xml:space="preserve">
+    <value>Voice typing and dictation that use Microsoft's online service stop working.</value>
+  </data>
+  <data name="privacy.policy.error-reporting.title" xml:space="preserve">
+    <value>Turn off Windows Error Reporting</value>
+  </data>
+  <data name="privacy.policy.error-reporting.why" xml:space="preserve">
+    <value>Crash reports are not sent, and Windows can no longer offer known solutions for crashes.</value>
+  </data>
+  <data name="privacy.policy.cloud-clipboard.title" xml:space="preserve">
+    <value>Do not sync the clipboard across devices</value>
+  </data>
+  <data name="privacy.policy.cloud-clipboard.why" xml:space="preserve">
+    <value>Copied content is not uploaded to sync with your other devices. Local clipboard history still works.</value>
+  </data>
+  <data name="privacy.policy.location.title" xml:space="preserve">
+    <value>Turn off location for the whole PC</value>
+  </data>
+  <data name="privacy.policy.location.why" xml:space="preserve">
+    <value>No app or Windows feature can use location: Find my device, automatic time zone and weather stop working. Prefer per-app permissions in Settings.</value>
+  </data>
+  <data name="privacy.policy.tailored-experiences.title" xml:space="preserve">
+    <value>Do not use diagnostic data for tailored experiences</value>
+  </data>
+  <data name="privacy.policy.tailored-experiences.why" xml:space="preserve">
+    <value>Microsoft does not use your diagnostic data to personalise tips, ads and recommendations.</value>
+  </data>
 </root>

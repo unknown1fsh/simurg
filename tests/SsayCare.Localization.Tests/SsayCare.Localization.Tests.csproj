@@ -3,5 +3,7 @@
     <ProjectReference Include="../../src/SsayCare.Localization/SsayCare.Localization.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Optimization/SsayCare.Modules.Optimization.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Modules.Privacy/SsayCare.Modules.Privacy.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
   </ItemGroup>
 </Project>

@@ -7,6 +7,8 @@ using SsayCare.Modules.Cleaning;
 using SsayCare.Modules.Optimization;
 using SsayCare.Modules.Optimization.Services;
 using SsayCare.Modules.Optimization.Tweaks;
+using SsayCare.Modules.Privacy;
+using SsayCare.Modules.Privacy.Policies;
 using SsayCare.Testing;
 
 namespace SsayCare.Localization.Tests;
@@ -14,13 +16,31 @@ namespace SsayCare.Localization.Tests;
 /// <summary>Engine'in üretebileceği her metin anahtarı TR ve EN'de bulunmalıdır (CLAUDE.md §13: "TR/EN arayüz eksiksiz").</summary>
 public sealed class LocalizationCoverageTests
 {
+    private static readonly string[] RegistryTraceKeys = ["run-history", "typed-paths", "explorer-search", "office-recent"];
+    private static readonly string[] FileTraceKeys = ["recent-items", "jump-lists"];
+
     public static TheoryData<string> Cultures() => ["en", "tr"];
 
     [Theory]
     [MemberData(nameof(Cultures))]
     public void Every_action_title_and_description_is_translated(string culture) =>
-        MissingIn(culture, CleaningModule.Providers.Concat(OptimizationModule.Providers).SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
+        MissingIn(culture, CleaningModule.Providers.Concat(OptimizationModule.Providers).Concat(PrivacyModule.Providers).SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
             .Should().BeEmpty();
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_privacy_text_policy_and_badge_is_translated(string culture)
+    {
+        var keys = typeof(PrivacyText).GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Where(static f => f.IsLiteral)
+            .Select(static f => (string)f.GetRawConstantValue()!)
+            .Concat(PolicyCatalog.All.SelectMany(static p => new[] { PrivacyText.PolicyTitle(p.Key), PrivacyText.PolicyWhy(p.Key) }))
+            .Concat(Enum.GetValues<PolicyBadge>().Select(static b => PrivacyText.Badge(b)[LocalizedText.ResourceArg(string.Empty).Length..]))
+            .Concat(RegistryTraceKeys.SelectMany(static k => new[] { PrivacyText.TraceFinding(k), PrivacyText.TraceWhy(k) }))
+            .Concat(FileTraceKeys.SelectMany(static k => new[] { "cleaning.finding." + k, "cleaning.why." + k }));
+
+        MissingIn(culture, keys).Should().BeEmpty();
+    }
 
     [Theory]
     [MemberData(nameof(Cultures))]

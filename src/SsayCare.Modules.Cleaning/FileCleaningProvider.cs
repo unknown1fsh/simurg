@@ -11,13 +11,13 @@ internal sealed class FileCleaningProvider : IActionProvider
     private readonly Func<ActionEnvironment, IReadOnlyFileSystem, IReadOnlyList<CleaningTarget>> _targets;
     private readonly CleanupMode _mode;
 
-    public FileCleaningProvider(string id, ActionScope scope, RiskLevel risk, CleanupMode mode, Func<ActionEnvironment, IReadOnlyFileSystem, IReadOnlyList<CleaningTarget>> targets)
+    public FileCleaningProvider(string id, ActionScope scope, RiskLevel risk, CleanupMode mode, Func<ActionEnvironment, IReadOnlyFileSystem, IReadOnlyList<CleaningTarget>> targets, ActionCategory category = ActionCategory.Cleaning)
     {
         _targets = targets;
         _mode = mode;
         Descriptor = new ActionDescriptor(
             new ActionId(id),
-            ActionCategory.Cleaning,
+            category,
             new LocalizedText(CleaningText.Title(id)),
             new LocalizedText(CleaningText.Description(id)),
             risk,

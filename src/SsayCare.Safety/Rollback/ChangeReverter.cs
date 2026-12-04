@@ -46,7 +46,9 @@ public sealed class ChangeReverter(
                 break;
 
             case RegistryKeyCreated created:
-                EnsureRegistryAllowed(created.Key, null);
+                // Yalnızca boş kalmış anahtar silinir; korunan bir değer etkilenemez. Bu yüzden alt ağaç kuralı değil,
+                // anahtarın kendi konumu denetlenir (oluştururken olduğu gibi).
+                EnsureRegistryAllowed(created.Key, string.Empty);
                 if (registry.KeyExists(created.Key) && !HasAnyValue(created.Key))
                 {
                     registry.DeleteKeyTree(created.Key);
