@@ -204,10 +204,10 @@ optimization.services.balanced.title	Services: balanced profile	Servisler: denge
 optimization.services.balanced.description	Safe profile plus background services that Windows can start on demand. Security, update, audio and networking services are locked.	Güvenli profil ve Windows'un gerektiğinde başlatabileceği arka plan servisleri. Güvenlik, güncelleme, ses ve ağ servisleri kilitlidir.
 optimization.disk.optimize.title	Optimize drives	Sürücüleri iyileştir
 optimization.disk.optimize.description	Runs Windows' own drive optimizer: defragmentation on hard disks, TRIM on SSDs. SSDs are never defragmented.	Windows'un kendi sürücü iyileştiricisini çalıştırır: sabit diskte birleştirme, SSD'de TRIM. SSD'ler asla birleştirilmez.
-optimization.result.policy-denied	Blocked by the safety policy: {0}	Güvenlik politikası engelledi: {0}
-optimization.result.changed	Changed since the scan; left as it is. Scan again.	Taramadan sonra değişmiş; olduğu gibi bırakıldı. Yeniden tarayın.
-optimization.result.write-failed	Could not be changed: {0}	Değiştirilemedi: {0}
-optimization.verify.not-persisted	The change did not persist (another program or policy may have reverted it).	Değişiklik kalıcı olmadı (başka bir program ya da politika geri almış olabilir).
+action.result.policy-denied	Blocked by the safety policy: {0}	Güvenlik politikası engelledi: {0}
+action.result.changed	Changed since the scan; left as it is. Scan again.	Taramadan sonra değişmiş; olduğu gibi bırakıldı. Yeniden tarayın.
+action.result.write-failed	Could not be changed: {0}	Değiştirilemedi: {0}
+action.verify.not-persisted	The change did not persist (another program or policy may have reverted it).	Değişiklik kalıcı olmadı (başka bir program ya da politika geri almış olabilir).
 optimization.result.service-protected	Windows protects this service; it was not changed.	Windows bu servisi koruyor; değiştirilmedi.
 optimization.result.service-locked	This service is locked and is never changed.	Bu servis kilitli ve asla değiştirilmez.
 optimization.result.tool-failed	Windows' tool ended with exit code {0}.	Windows aracı {0} çıkış koduyla sonlandı.

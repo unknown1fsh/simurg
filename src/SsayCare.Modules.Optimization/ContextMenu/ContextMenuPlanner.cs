@@ -4,7 +4,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Findings;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Registry;
-using SsayCare.Modules.Optimization.Registry;
+using SsayCare.Core.Actions.Registry;
 
 namespace SsayCare.Modules.Optimization.ContextMenu;
 

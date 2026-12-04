@@ -3,10 +3,10 @@ namespace SsayCare.Modules.Optimization;
 /// <summary>Sunum katmanındaki .resx anahtarları. Engine dil bağımsızdır.</summary>
 internal static class OptimizationText
 {
-    public const string PolicyDenied = "optimization.result.policy-denied";
-    public const string ChangedSinceAnalysis = "optimization.result.changed";
-    public const string WriteFailed = "optimization.result.write-failed";
-    public const string NotPersisted = "optimization.verify.not-persisted";
+    public const string PolicyDenied = Core.Actions.Registry.RegistryActionText.PolicyDenied;
+    public const string ChangedSinceAnalysis = Core.Actions.Registry.RegistryActionText.ChangedSinceAnalysis;
+    public const string WriteFailed = Core.Actions.Registry.RegistryActionText.WriteFailed;
+    public const string NotPersisted = Core.Actions.Registry.RegistryActionText.NotPersisted;
     public const string ServiceProtected = "optimization.result.service-protected";
     public const string ServiceLocked = "optimization.result.service-locked";
     public const string ToolFailed = "optimization.result.tool-failed";

@@ -1,28 +1,41 @@
-using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Findings;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Registry;
 
-namespace SsayCare.Modules.Optimization.Registry;
+namespace SsayCare.Core.Actions.Registry;
 
 /// <param name="Before">Analizde okunan değer (<c>null</c> = yoktu). Apply anında farklıysa değişiklik atlanır.</param>
-internal sealed record RegistryEdit(RegistryValuePath Path, RegistryValue? Before, RegistryValue After);
+/// <param name="After">Yazılacak değer; <c>null</c> değerin silinmesi demektir (<see cref="RegistryValueDeleted"/>).</param>
+public sealed record RegistryEdit(RegistryValuePath Path, RegistryValue? Before, RegistryValue? After)
+{
+    public bool IsDelete => After is null;
+}
 
 /// <summary>Bir bulgu ve onu gerçekleştiren registry değişiklikleri. Bulgunun tüm değişiklikleri birlikte uygulanır.</summary>
-internal sealed record PlannedChange(Finding Finding, IReadOnlyList<RegistryEdit> Edits);
+public sealed record PlannedChange(Finding Finding, IReadOnlyList<RegistryEdit> Edits);
 
 /// <summary>Bir registry eyleminin hedeflerini salt okuma bağlamından üretir. Hedefler kodda tanımlıdır (ADR-0018).</summary>
-internal interface IRegistryPlanner
+public interface IRegistryPlanner
 {
     IReadOnlyList<PlannedChange> Plan(AnalysisContext context, ActionEnvironment environment, ICollection<AnalysisWarning> warnings, CancellationToken ct);
 }
 
+/// <summary>Registry eylemlerinin ortak sonuç metinleri (.resx anahtarları).</summary>
+public static class RegistryActionText
+{
+    public const string PolicyDenied = "action.result.policy-denied";
+    public const string ChangedSinceAnalysis = "action.result.changed";
+    public const string WriteFailed = "action.result.write-failed";
+    public const string NotPersisted = "action.verify.not-persisted";
+}
+
 /// <summary>
-/// Registry değeri yazan eylemlerin ortak yaşam döngüsü. Her yazma, yazma politikasından geçer ve önce-değeriyle journal'a
-/// girer; uygulama sırasında oluşturulan anahtarlar da kaydedilir. Geri alma Engine'in genel RollbackService'idir.
+/// Registry değeri yazan ya da silen eylemlerin ortak yaşam döngüsü. Her değişiklik yazma politikasından geçer ve
+/// önce-değeriyle journal'a girer; uygulama sırasında oluşturulan anahtarlar da kaydedilir. Geri alma Engine'in genel
+/// RollbackService'idir.
 /// </summary>
-internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEnvironment environment, IRegistryPlanner planner) : IMaintenanceAction
+public sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEnvironment environment, IRegistryPlanner planner) : IMaintenanceAction
 {
     private readonly Dictionary<FindingId, PlannedChange> _planned = [];
     private readonly List<RegistryEdit> _applied = [];
@@ -43,7 +56,7 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
         var planned = planner.Plan(context, environment, warnings, ct);
         foreach (var change in planned)
         {
-            EnsureWithinScope(change);
+            EnsureWellFormed(change);
             _planned.Add(change.Finding.Id, change);
         }
 
@@ -57,7 +70,11 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
         ArgumentNullException.ThrowIfNull(selection);
         var items = selection
             .Where(_planned.ContainsKey)
-            .SelectMany(id => _planned[id].Edits.Select(e => new PreviewItem(id, PreviewOperation.SetRegistryValue, e.Path.ToString(), _planned[id].Finding.Risk)))
+            .SelectMany(id => _planned[id].Edits.Select(e => new PreviewItem(
+                id,
+                e.IsDelete ? PreviewOperation.DeleteRegistryValue : PreviewOperation.SetRegistryValue,
+                e.Path.ToString(),
+                _planned[id].Finding.Risk)))
             .ToList();
         return Task.FromResult(new PreviewResult(analysis.Id, items, items.Count, Descriptor.RequiresRestorePoint, Descriptor.RequiresReboot));
     }
@@ -80,13 +97,13 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
             // Bulgunun tüm değişiklikleri önce denetlenir: biri reddedilirse ya da değişmişse hiçbiri yazılmaz.
             if (change.Edits.Select(e => controls.RegistryPolicy.Evaluate(e.Path.Key, e.Path.Name)).FirstOrDefault(static r => r is not null) is { } denied)
             {
-                outcomes.Add(new ItemOutcome(change.Finding.Id, ItemStatus.Failed, target, new LocalizedText(OptimizationText.PolicyDenied, [denied])));
+                outcomes.Add(new ItemOutcome(change.Finding.Id, ItemStatus.Failed, target, new LocalizedText(RegistryActionText.PolicyDenied, [denied])));
                 continue;
             }
 
             if (change.Edits.Any(e => !Equals(controls.Registry.GetValue(e.Path), e.Before)))
             {
-                outcomes.Add(new ItemOutcome(change.Finding.Id, ItemStatus.Skipped, target, new LocalizedText(OptimizationText.ChangedSinceAnalysis)));
+                outcomes.Add(new ItemOutcome(change.Finding.Id, ItemStatus.Skipped, target, new LocalizedText(RegistryActionText.ChangedSinceAnalysis)));
                 continue;
             }
 
@@ -103,7 +120,7 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
         var registry = environment.RequiredControls.Registry;
         var mismatches = _applied
             .Where(e => !Equals(registry.GetValue(e.Path), e.After))
-            .Select(static e => new ItemOutcome(new FindingId("verify"), ItemStatus.Failed, e.Path.ToString(), new LocalizedText(OptimizationText.NotPersisted)))
+            .Select(static e => new ItemOutcome(new FindingId("verify"), ItemStatus.Failed, e.Path.ToString(), new LocalizedText(RegistryActionText.NotPersisted)))
             .ToList();
         return Task.FromResult(new VerifyResult(result.Changeset, mismatches.Count == 0, mismatches));
     }
@@ -118,39 +135,74 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
         {
             try
             {
-                if (TopmostMissingKey(edit.Path.Key) is { } created)
+                var failure = edit.After is { } after
+                    ? await SetAsync(changeset, journal, edit, after, ct).ConfigureAwait(false)
+                    : await DeleteAsync(changeset, journal, edit, ct).ConfigureAwait(false);
+                if (failure is not null)
                 {
-                    if (controls.RegistryPolicy.Evaluate(created, null) is { } denied)
-                    {
-                        return new ItemOutcome(change.Finding.Id, ItemStatus.Failed, edit.Path.ToString(), new LocalizedText(OptimizationText.PolicyDenied, [denied]));
-                    }
-
-                    await using var keyChange = await journal.PrepareAsync(changeset, new RegistryKeyCreated(created), ct).ConfigureAwait(false);
-                    controls.Registry.CreateKey(edit.Path.Key);
-                    await keyChange.CommitAsync(CancellationToken.None).ConfigureAwait(false);
+                    return new ItemOutcome(change.Finding.Id, ItemStatus.Failed, edit.Path.ToString(), failure);
                 }
 
-                await using var valueChange = await journal.PrepareAsync(changeset, new RegistryValueSet(edit.Path, edit.Before, edit.After), ct).ConfigureAwait(false);
-                try
-                {
-                    controls.Registry.SetValue(edit.Path, edit.After);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    await valueChange.FailAsync(ex.Message, CancellationToken.None).ConfigureAwait(false);
-                    return new ItemOutcome(change.Finding.Id, ItemStatus.Failed, edit.Path.ToString(), new LocalizedText(OptimizationText.WriteFailed, [ex.Message]));
-                }
-
-                await valueChange.CommitAsync(CancellationToken.None).ConfigureAwait(false);
                 _applied.Add(edit);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                return new ItemOutcome(change.Finding.Id, ItemStatus.Failed, edit.Path.ToString(), new LocalizedText(OptimizationText.WriteFailed, [ex.Message]));
+                return new ItemOutcome(change.Finding.Id, ItemStatus.Failed, edit.Path.ToString(), new LocalizedText(RegistryActionText.WriteFailed, [ex.Message]));
             }
         }
 
         return new ItemOutcome(change.Finding.Id, ItemStatus.Applied, change.Edits[0].Path.ToString());
+
+        async Task<LocalizedText?> SetAsync(ChangesetId id, IChangeJournal j, RegistryEdit edit, RegistryValue after, CancellationToken token)
+        {
+            if (TopmostMissingKey(edit.Path.Key) is { } created)
+            {
+                if (controls.RegistryPolicy.Evaluate(created, null) is { } denied)
+                {
+                    return new LocalizedText(RegistryActionText.PolicyDenied, [denied]);
+                }
+
+                var keyChange = await j.PrepareAsync(id, new RegistryKeyCreated(created), token).ConfigureAwait(false);
+                await using (keyChange.ConfigureAwait(false))
+                {
+                    controls.Registry.CreateKey(edit.Path.Key);
+                    await keyChange.CommitAsync(CancellationToken.None).ConfigureAwait(false);
+                }
+            }
+
+            var valueChange = await j.PrepareAsync(id, new RegistryValueSet(edit.Path, edit.Before, after), token).ConfigureAwait(false);
+            await using (valueChange.ConfigureAwait(false))
+            {
+                return await RunAsync(valueChange, () => controls.Registry.SetValue(edit.Path, after)).ConfigureAwait(false);
+            }
+        }
+
+        async Task<LocalizedText?> DeleteAsync(ChangesetId id, IChangeJournal j, RegistryEdit edit, CancellationToken token)
+        {
+            // Planlayıcı yalnızca var olan değerin silinmesini planlar; Before analizde okunan değerdir ve az önce yeniden doğrulandı.
+            var before = edit.Before ?? throw new InvalidOperationException($"{Descriptor.Id}: delete of a missing value '{edit.Path}'.");
+            var valueChange = await j.PrepareAsync(id, new RegistryValueDeleted(edit.Path, before), token).ConfigureAwait(false);
+            await using (valueChange.ConfigureAwait(false))
+            {
+                return await RunAsync(valueChange, () => controls.Registry.DeleteValue(edit.Path)).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static async Task<LocalizedText?> RunAsync(IPreparedChange prepared, Action write)
+    {
+        try
+        {
+            write();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            await prepared.FailAsync(ex.Message, CancellationToken.None).ConfigureAwait(false);
+            return new LocalizedText(RegistryActionText.WriteFailed, [ex.Message]);
+        }
+
+        await prepared.CommitAsync(CancellationToken.None).ConfigureAwait(false);
+        return null;
     }
 
     private RegistryKeyPath? TopmostMissingKey(RegistryKeyPath key)
@@ -173,13 +225,21 @@ internal sealed class RegistryChangeAction(ActionDescriptor descriptor, ActionEn
         return missing;
     }
 
-    /// <summary>Kullanıcı kapsamlı eylem yalnızca çağıranın hive'ına, makine eylemi yalnızca HKLM'ye yazar (ADR-0011).</summary>
-    private void EnsureWithinScope(PlannedChange change)
+    /// <summary>
+    /// Kullanıcı kapsamlı eylem yalnızca çağıranın hive'ına, makine eylemi yalnızca HKLM'ye yazar (ADR-0011). Silme yalnızca
+    /// analizde var olan bir değer için planlanabilir.
+    /// </summary>
+    private void EnsureWellFormed(PlannedChange change)
     {
         var expected = Descriptor.Scope == ActionScope.CurrentUser ? RegistryRoot.CurrentUser : RegistryRoot.LocalMachine;
         if (change.Edits.Count == 0 || change.Edits.Any(e => e.Path.Key.Root != expected))
         {
             throw new InvalidOperationException($"{Descriptor.Id}: finding '{change.Finding.Id}' writes outside the action's scope.");
+        }
+
+        if (change.Edits.Any(static e => e.IsDelete && e.Before is null))
+        {
+            throw new InvalidOperationException($"{Descriptor.Id}: finding '{change.Finding.Id}' deletes a value that does not exist.");
         }
     }
 }

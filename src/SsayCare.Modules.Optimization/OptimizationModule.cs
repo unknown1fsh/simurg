@@ -1,7 +1,8 @@
 using SsayCare.Core.Actions;
+using SsayCare.Core.Primitives;
 using SsayCare.Modules.Optimization.ContextMenu;
 using SsayCare.Modules.Optimization.Disk;
-using SsayCare.Modules.Optimization.Registry;
+using SsayCare.Core.Actions.Registry;
 using SsayCare.Modules.Optimization.Services;
 using SsayCare.Modules.Optimization.Startup;
 using SsayCare.Modules.Optimization.Tweaks;
@@ -24,15 +25,18 @@ public static class OptimizationModule
 
     public static IReadOnlyList<IActionProvider> Providers { get; } =
     [
-        new RegistryActionProvider(StartupUser, ActionScope.CurrentUser, RiskLevel.Low, new StartupPlanner(ActionScope.CurrentUser)),
-        new RegistryActionProvider(StartupMachine, ActionScope.Machine, RiskLevel.Low, new StartupPlanner(ActionScope.Machine)),
-        new RegistryActionProvider(TweaksUser, ActionScope.CurrentUser, RiskLevel.Low, new TweakPlanner([.. TweakCatalog.All.Where(static t => t.Scope == ActionScope.CurrentUser)])),
-        new RegistryActionProvider(TweaksMachine, ActionScope.Machine, RiskLevel.Low, new TweakPlanner([.. TweakCatalog.All.Where(static t => t.Scope == ActionScope.Machine)])),
-        new RegistryActionProvider(GpuScheduling, ActionScope.Machine, RiskLevel.Low, new TweakPlanner([TweakCatalog.GpuScheduling]), requiresReboot: true),
-        new RegistryActionProvider(ContextMenuUser, ActionScope.CurrentUser, RiskLevel.Low, new ContextMenuPlanner(ActionScope.CurrentUser)),
-        new RegistryActionProvider(ContextMenuMachine, ActionScope.Machine, RiskLevel.Low, new ContextMenuPlanner(ActionScope.Machine)),
+        Registry(StartupUser, ActionScope.CurrentUser, RiskLevel.Low, new StartupPlanner(ActionScope.CurrentUser)),
+        Registry(StartupMachine, ActionScope.Machine, RiskLevel.Low, new StartupPlanner(ActionScope.Machine)),
+        Registry(TweaksUser, ActionScope.CurrentUser, RiskLevel.Low, new TweakPlanner([.. TweakCatalog.All.Where(static t => t.Scope == ActionScope.CurrentUser)])),
+        Registry(TweaksMachine, ActionScope.Machine, RiskLevel.Low, new TweakPlanner([.. TweakCatalog.All.Where(static t => t.Scope == ActionScope.Machine)])),
+        Registry(GpuScheduling, ActionScope.Machine, RiskLevel.Low, new TweakPlanner([TweakCatalog.GpuScheduling]), requiresReboot: true),
+        Registry(ContextMenuUser, ActionScope.CurrentUser, RiskLevel.Low, new ContextMenuPlanner(ActionScope.CurrentUser)),
+        Registry(ContextMenuMachine, ActionScope.Machine, RiskLevel.Low, new ContextMenuPlanner(ActionScope.Machine)),
         new ServiceProfileProvider(ServicesSafe, ServiceCatalog.Safe),
         new ServiceProfileProvider(ServicesBalanced, ServiceCatalog.Balanced),
         new DiskOptimizeProvider(DiskOptimize),
     ];
+
+    private static RegistryActionProvider Registry(string id, ActionScope scope, RiskLevel risk, IRegistryPlanner planner, bool requiresReboot = false) =>
+        new(new ActionId(id), ActionCategory.Optimization, new LocalizedText(OptimizationText.Title(id)), new LocalizedText(OptimizationText.Description(id)), scope, risk, planner, requiresReboot: requiresReboot);
 }

@@ -640,16 +640,16 @@ Komutlar:
   <data name="optimization.disk.optimize.description" xml:space="preserve">
     <value>Windows'un kendi sürücü iyileştiricisini çalıştırır: sabit diskte birleştirme, SSD'de TRIM. SSD'ler asla birleştirilmez.</value>
   </data>
-  <data name="optimization.result.policy-denied" xml:space="preserve">
+  <data name="action.result.policy-denied" xml:space="preserve">
     <value>Güvenlik politikası engelledi: {0}</value>
   </data>
-  <data name="optimization.result.changed" xml:space="preserve">
+  <data name="action.result.changed" xml:space="preserve">
     <value>Taramadan sonra değişmiş; olduğu gibi bırakıldı. Yeniden tarayın.</value>
   </data>
-  <data name="optimization.result.write-failed" xml:space="preserve">
+  <data name="action.result.write-failed" xml:space="preserve">
     <value>Değiştirilemedi: {0}</value>
   </data>
-  <data name="optimization.verify.not-persisted" xml:space="preserve">
+  <data name="action.verify.not-persisted" xml:space="preserve">
     <value>Değişiklik kalıcı olmadı (başka bir program ya da politika geri almış olabilir).</value>
   </data>
   <data name="optimization.result.service-protected" xml:space="preserve">
