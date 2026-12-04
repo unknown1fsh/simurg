@@ -34,6 +34,7 @@ public sealed record EventMessage(Guid CorrelationId, IpcEvent Event) : IpcMessa
 [JsonDerivedType(typeof(ApplyCommand), "action.apply")]
 [JsonDerivedType(typeof(RollbackCommand), "changeset.rollback")]
 [JsonDerivedType(typeof(GetCatalogCommand), "catalog.list")]
+[JsonDerivedType(typeof(QuickCleanCommand), "maintenance.quick-clean")]
 public abstract record IpcCommand;
 
 public sealed record HelloCommand(int ProtocolVersion, string ClientVersion) : IpcCommand;
@@ -59,6 +60,12 @@ public sealed record RollbackCommand(ChangesetId Changeset) : IpcCommand;
 /// <summary>Bu sistemde desteklenen eylemlerin tanımları (UI listeleri için).</summary>
 public sealed record GetCatalogCommand : IpcCommand;
 
+/// <summary>
+/// Tek tık hızlı temizlik (yüzen buton, tray). Hangi eylemlerin dahil olduğuna Engine karar verir; yalnızca
+/// Safe, geri yükleme noktası ve yeniden başlatma gerektirmeyen eylemlerin Safe + varsayılan seçili bulguları uygulanır.
+/// </summary>
+public sealed record QuickCleanCommand : IpcCommand;
+
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$result")]
 [JsonDerivedType(typeof(HelloResult), "hello")]
 [JsonDerivedType(typeof(EngineStatusResult), "engine.status")]
@@ -69,6 +76,7 @@ public sealed record GetCatalogCommand : IpcCommand;
 [JsonDerivedType(typeof(ApplyCommandResult), "action.apply")]
 [JsonDerivedType(typeof(RollbackCommandResult), "changeset.rollback")]
 [JsonDerivedType(typeof(CatalogResult), "catalog")]
+[JsonDerivedType(typeof(QuickCleanResult), "maintenance.quick-clean")]
 public abstract record IpcResult;
 
 public sealed record HelloResult(int ProtocolVersion, string EngineVersion, string UserName, bool IsAdministrator) : IpcResult;
@@ -88,6 +96,11 @@ public sealed record ApplyCommandResult(ApplyResult Result, RestorePointResult? 
 public sealed record RollbackCommandResult(RollbackResult Result) : IpcResult;
 
 public sealed record CatalogResult(IReadOnlyList<ActionDescriptor> Actions) : IpcResult;
+
+/// <param name="Changeset">Hiçbir şey uygulanmadıysa null.</param>
+public sealed record QuickCleanItem(ActionId Action, ChangesetId? Changeset, long BytesFreed, int FailedItems, IReadOnlyList<AnalysisWarning> Warnings);
+
+public sealed record QuickCleanResult(IReadOnlyList<QuickCleanItem> Items, long BytesFreed) : IpcResult;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$event")]
 [JsonDerivedType(typeof(ProgressEvent), "progress")]

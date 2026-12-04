@@ -1,6 +1,7 @@
 using System.Text;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Compatibility;
+using SsayCare.Core.Findings;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Safety;
 using SsayCare.Ipc.Protocol;
@@ -20,6 +21,8 @@ public sealed class MessageSerializationTests
         new PreviewCommand(AnalysisId.New(), [new FindingId("f1")]),
         new ApplyCommand(AnalysisId.New(), [new FindingId("f1"), new FindingId("f2")], new ApplyOptions(AcknowledgeIrreversible: true)),
         new RollbackCommand(ChangesetId.New()),
+        new GetCatalogCommand(),
+        new QuickCleanCommand(),
     ];
 
     [Theory]
@@ -54,6 +57,19 @@ public sealed class MessageSerializationTests
         [
             new CatalogResult([descriptor]),
             new RestorePointStatusResult(new RestorePointStatus(true, null, LatestKnown: false)),
+            new HelloResult(1, "1.0", "PC\\user", false),
+            new EngineStatusResult("1.0", 3, 0),
+            new ChangesetListResult([]),
+            new AnalyzeResult(new AnalysisResult(
+                AnalysisId.New(),
+                descriptor.Id,
+                DateTimeOffset.UnixEpoch,
+                [new Finding(new FindingId("f1"), new LocalizedText("t"), new LocalizedText("w", "x"), RiskLevel.Safe, new BytesGain(10, Certainty.Estimated), [new Evidence(EvidenceKind.Measurement, "2", new LocalizedText("n"))], true)],
+                [new AnalysisWarning(new LocalizedText("warn", "chrome"), "chrome")])),
+            new PreviewCommandResult(new PreviewResult(AnalysisId.New(), [new PreviewItem(new FindingId("f1"), PreviewOperation.DeleteFile, @"C:\x", RiskLevel.Safe)], 5, false, false)),
+            new ApplyCommandResult(new ApplyResult(ChangesetId.New(), [new ItemOutcome(new FindingId("f1"), ItemStatus.Applied, @"C:\x", new LocalizedText("m", "1"), 42)]), null),
+            new RollbackCommandResult(new RollbackResult(ChangesetId.New(), 1, 0, 0, [])),
+            new QuickCleanResult([new QuickCleanItem(descriptor.Id, null, 0, 0, [new AnalysisWarning(new LocalizedText("w"))])], 0),
         ];
 
         foreach (var result in results)

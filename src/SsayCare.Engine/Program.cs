@@ -6,6 +6,7 @@ using SsayCare.Core;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Ports;
+using SsayCare.Core.Primitives;
 using SsayCare.Core.Safety;
 using SsayCare.Engine.Commands;
 using SsayCare.Engine.Hosting;
@@ -59,6 +60,7 @@ internal static class Program
 
         // Whitelist: yalnızca modüllerin kaydettiği sağlayıcılar.
         builder.Services.AddSingleton<IActionCatalog>(_ => new ActionCatalog(CleaningModule.Providers));
+        builder.Services.AddSingleton(new QuickCleanPolicy(CleaningModule.QuickClean.Select(static id => new ActionId(id)).ToList()));
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
         builder.Services.AddSingleton<CommandDispatcher>();

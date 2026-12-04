@@ -211,6 +211,35 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
         ((ChangesetListResult)await Send(d, Caller("S-1-5-21-9", admin: true), new ListChangesetsCommand(10))).Changesets.Should().HaveCount(2);
     }
 
+    [Fact]
+    public async Task Quick_clean_applies_only_eligible_safe_actions_from_the_policy()
+    {
+        var safe = new RegistryTweakAction(Builders.Descriptor(id: "test.quick.safe"), _registry);
+        var risky = new RegistryTweakAction(Builders.Descriptor(id: "test.quick.risky", risk: RiskLevel.Moderate, requiresRestorePoint: true), _registry);
+        var machine = new RegistryTweakAction(Builders.Descriptor(id: "test.quick.machine", scope: ActionScope.Machine), _registry);
+        var notInPolicy = new RegistryTweakAction(Builders.Descriptor(id: "test.quick.other"), _registry);
+        var d = Dispatcher(new QuickCleanPolicy([safe.Descriptor.Id, risky.Descriptor.Id, machine.Descriptor.Id]), safe, risky, machine, notInPolicy);
+
+        var result = (QuickCleanResult)await Send(d, Caller(Alice), new QuickCleanCommand());
+
+        result.Items.Should().ContainSingle().Which.Action.Should().Be(safe.Descriptor.Id);
+        result.Items[0].Changeset.Should().NotBeNull();
+        _restorePoints.Created.Should().Be(0, "quick clean never runs actions that need a restore point");
+        (await _journal.ListChangesetsAsync(10, CancellationToken.None)).Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task Quick_clean_without_a_policy_does_nothing()
+    {
+        var d = Dispatcher(Action());
+
+        var result = (QuickCleanResult)await Send(d, Caller(Alice), new QuickCleanCommand());
+
+        result.Items.Should().BeEmpty();
+        (await _journal.ListChangesetsAsync(10, CancellationToken.None)).Should().BeEmpty();
+    }
+
+
     private static Task<IpcResult> Send(CommandDispatcher d, CallerContext c, IpcCommand cmd) =>
         d.DispatchAsync(c, cmd, new Progress<ActionProgress>(), CancellationToken.None);
 
@@ -224,14 +253,17 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
         return caller;
     }
 
-    private CommandDispatcher Dispatcher(params IMaintenanceAction[] actions) =>
+    private CommandDispatcher Dispatcher(params IMaintenanceAction[] actions) => Dispatcher(new QuickCleanPolicy([]), actions);
+
+    private CommandDispatcher Dispatcher(QuickCleanPolicy quickClean, params IMaintenanceAction[] actions) =>
         new(
             new ActionCatalog(actions.Select(static a => new SingletonProvider(a))),
             new AnalysisCache(_clock, TimeSpan.FromMinutes(15)),
             _journal,
             _restorePoints,
             new FakeOs(TestOs.Win11Pro24H2),
-            new FakeScopedFactory(_journal, _registry, _clock, _temp.Path));
+            new FakeScopedFactory(_journal, _registry, _clock, _temp.Path),
+            quickClean);
 
     private RegistryTweakAction Action(ActionScope scope = ActionScope.CurrentUser, RiskLevel risk = RiskLevel.Safe) =>
         new(Builders.Descriptor(id: "test.registry.tweak", scope: scope, risk: risk, requiresRestorePoint: risk >= RiskLevel.Moderate), _registry);

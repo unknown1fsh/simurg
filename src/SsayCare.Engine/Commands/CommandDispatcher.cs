@@ -22,7 +22,8 @@ internal sealed class CommandDispatcher(
     IChangeJournal journal,
     IRestorePointService restorePoints,
     IOsInfoProvider os,
-    ICallerScopedFactory scoped)
+    ICallerScopedFactory scoped,
+    QuickCleanPolicy quickClean)
 {
     private static readonly string EngineVersion = typeof(CommandDispatcher).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
 
@@ -42,6 +43,7 @@ internal sealed class CommandDispatcher(
             ApplyCommand apply => await ApplyAsync(caller, apply, progress, ct).ConfigureAwait(false),
             RollbackCommand rollback => await RollbackAsync(caller, rollback, progress, ct).ConfigureAwait(false),
             GetCatalogCommand => Catalog(),
+            QuickCleanCommand => await QuickCleanAsync(caller, progress, ct).ConfigureAwait(false),
             _ => throw new ActionNotFoundException(command.GetType().Name),
         };
     }
@@ -152,6 +154,45 @@ internal sealed class CommandDispatcher(
         var result = await service.RollbackAsync(command.Changeset, progress, ct).ConfigureAwait(false);
         return new RollbackCommandResult(result);
     }
+
+    private async Task<IpcResult> QuickCleanAsync(CallerContext caller, IProgress<ActionProgress> progress, CancellationToken ct)
+    {
+        var items = new List<QuickCleanItem>();
+        foreach (var id in quickClean.Actions)
+        {
+            if (catalog.Find(id) is not { } provider || !IsQuickCleanEligible(provider.Descriptor, caller))
+            {
+                continue;
+            }
+
+            var analysis = ((AnalyzeResult)await AnalyzeAsync(caller, new AnalyzeCommand(id, new AnalyzeOptions()), progress, ct).ConfigureAwait(false)).Analysis;
+            var selection = analysis.Findings.Where(static f => f.Risk == RiskLevel.Safe && f.SelectedByDefault).Select(static f => f.Id).ToList();
+            if (selection.Count == 0)
+            {
+                analyses.Take(analysis.Id, caller.Identity.Sid);
+                items.Add(new QuickCleanItem(id, null, 0, 0, analysis.Warnings));
+                continue;
+            }
+
+            // Onay, kullanıcının "Hızlı Temizlik" tıklamasıdır; kapsam yukarıda Safe ile sınırlandı (CLAUDE.md §7).
+            var applied = (ApplyCommandResult)await ApplyAsync(caller, new ApplyCommand(analysis.Id, selection, new ApplyOptions(AcknowledgeIrreversible: true)), progress, ct).ConfigureAwait(false);
+            items.Add(new QuickCleanItem(
+                id,
+                applied.Result.Changeset,
+                applied.Result.TotalBytesFreed,
+                applied.Result.Items.Count(static i => i.Status == ItemStatus.Failed),
+                analysis.Warnings));
+        }
+
+        return new QuickCleanResult(items, items.Sum(static i => i.BytesFreed));
+    }
+
+    private bool IsQuickCleanEligible(ActionDescriptor descriptor, CallerContext caller) =>
+        descriptor.Risk == RiskLevel.Safe
+        && !descriptor.RequiresRestorePoint
+        && !descriptor.RequiresReboot
+        && (descriptor.Scope == ActionScope.CurrentUser || caller.Identity.IsAdministrator)
+        && descriptor.Compatibility.Evaluate(os.GetOsInfo()) == CompatibilityStatus.Supported;
 
     private CatalogResult Catalog()
     {
