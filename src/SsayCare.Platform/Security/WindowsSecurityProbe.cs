@@ -53,7 +53,12 @@ public sealed partial class WindowsSecurityProbe : ISecurityProbe
                 }
             }
 
-            return (IReadOnlyList<AntivirusProduct>)products;
+            // SecurityCenter2 aynı ürünü birden çok kez kaydedebilir (yeniden kurulum, sürüm geçişi): en iyi durumdaki kayıt
+            // ürünün gerçek durumudur, eski kayıtlar sahte "kapalı" uyarısı üretmemeli.
+            return (IReadOnlyList<AntivirusProduct>)products
+                .GroupBy(static p => p.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(static g => g.OrderByDescending(static p => p.Enabled).ThenByDescending(static p => p.UpToDate).First())
+                .ToList();
         });
 
     /// <summary>Yönetici yetkisi gerektirir (Engine SYSTEM olarak çalışır); aksi hâlde <c>null</c>.</summary>
