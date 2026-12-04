@@ -1,0 +1,116 @@
+using SsayCare.Core.Compatibility;
+using SsayCare.Core.Registry;
+
+namespace SsayCare.Core.Ports;
+
+public interface IClock
+{
+    DateTimeOffset UtcNow { get; }
+}
+
+public interface IOsInfoProvider
+{
+    OsInfo GetOsInfo();
+}
+
+public sealed record FileSystemEntry(
+    string FullPath,
+    bool IsDirectory,
+    long Length,
+    FileAttributes Attributes,
+    DateTimeOffset LastWriteTimeUtc,
+    DateTimeOffset LastAccessTimeUtc)
+{
+    // Win32 FILE_ATTRIBUTE_RECALL_ON_OPEN / RECALL_ON_DATA_ACCESS: bulut yer tutucusu (OneDrive Files On-Demand).
+    public const FileAttributes RecallOnOpen = (FileAttributes)0x00040000;
+    public const FileAttributes RecallOnDataAccess = (FileAttributes)0x00400000;
+
+    public bool IsReparsePoint => Attributes.HasFlag(FileAttributes.ReparsePoint);
+
+    public bool IsCloudPlaceholder => (Attributes & (RecallOnOpen | RecallOnDataAccess)) != 0 || Attributes.HasFlag(FileAttributes.Offline);
+}
+
+/// <summary>Yalnızca okuma. Reparse point'ler izlenmez: girdi olarak döner, içine inilmez.</summary>
+public interface IReadOnlyFileSystem
+{
+    FileSystemEntry? GetEntry(string path);
+
+    /// <summary>Tek seviye listeler. Erişilemeyen girdiler atlanır.</summary>
+    IEnumerable<FileSystemEntry> EnumerateEntries(string directory);
+}
+
+public interface IReadOnlyRegistry
+{
+    bool KeyExists(RegistryKeyPath key);
+
+    RegistryValue? GetValue(RegistryValuePath path);
+
+    IReadOnlyList<string> GetValueNames(RegistryKeyPath key);
+
+    IReadOnlyList<string> GetSubKeyNames(RegistryKeyPath key);
+}
+
+/// <summary>Yazma yetenekli registry. Yalnızca Apply/Rollback yollarında ve Safety katmanında kullanılır.</summary>
+public interface IRegistry : IReadOnlyRegistry
+{
+    void CreateKey(RegistryKeyPath key);
+
+    void SetValue(RegistryValuePath path, RegistryValue value);
+
+    bool DeleteValue(RegistryValuePath path);
+
+    bool DeleteKeyTree(RegistryKeyPath key);
+}
+
+public enum FileOpStatus
+{
+    Success,
+    NotFound,
+    DeniedByPolicy,
+    ReparsePoint,
+    CloudPlaceholder,
+    Locked,
+    AccessDenied,
+    DestinationExists,
+    Failed,
+}
+
+public sealed record FileOpResult(FileOpStatus Status, string Path, int Win32Error = 0, string? Detail = null)
+{
+    public bool Succeeded => Status == FileOpStatus.Success;
+}
+
+/// <summary>Bir dosya işleminin izinli kökleri; işlem anında son yol bununla yeniden doğrulanır (TOCTOU).</summary>
+public sealed class PathAuthorization
+{
+    private readonly Safety.IPathPolicy _policy;
+
+    public PathAuthorization(Safety.IPathPolicy policy, IReadOnlyList<string> allowedRoots)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        ArgumentNullException.ThrowIfNull(allowedRoots);
+        if (allowedRoots.Count == 0)
+        {
+            throw new ArgumentException("At least one allowed root is required.", nameof(allowedRoots));
+        }
+
+        _policy = policy;
+        AllowedRoots = allowedRoots;
+    }
+
+    public IReadOnlyList<string> AllowedRoots { get; }
+
+    public Safety.PathDecision Check(string path) => _policy.Evaluate(path, AllowedRoots);
+}
+
+/// <summary>Yıkıcı dosya işlemleri: handle tabanlı, reparse point izlemez (ADR-0007).</summary>
+public interface ISecureFileOps
+{
+    FileOpResult DeleteFile(string path, PathAuthorization authorization);
+
+    /// <summary>Aynı birim içinde taşır (rename). Hedef varsa üzerine yazmaz.</summary>
+    FileOpResult MoveFile(string sourcePath, string destinationPath, PathAuthorization sourceAuthorization);
+
+    /// <summary>Boş dizini siler.</summary>
+    FileOpResult DeleteEmptyDirectory(string path, PathAuthorization authorization);
+}

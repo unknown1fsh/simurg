@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SsayCare.Core/SsayCare.Core.csproj" />
+    <Project Path="src/SsayCare.Engine/SsayCare.Engine.csproj" />
+    <Project Path="src/SsayCare.Ipc/SsayCare.Ipc.csproj" />
+    <Project Path="src/SsayCare.Platform/SsayCare.Platform.csproj" />
+    <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SsayCare.Core.Tests/SsayCare.Core.Tests.csproj" />
+    <Project Path="tests/SsayCare.Engine.Tests/SsayCare.Engine.Tests.csproj" />
+    <Project Path="tests/SsayCare.IntegrationTests/SsayCare.IntegrationTests.csproj" />
+    <Project Path="tests/SsayCare.Ipc.Tests/SsayCare.Ipc.Tests.csproj" />
+    <Project Path="tests/SsayCare.Platform.Tests/SsayCare.Platform.Tests.csproj" />
+    <Project Path="tests/SsayCare.Safety.Tests/SsayCare.Safety.Tests.csproj" />
+    <Project Path="tests/SsayCare.Testing/SsayCare.Testing.csproj" />
+  </Folder>
+</Solution>

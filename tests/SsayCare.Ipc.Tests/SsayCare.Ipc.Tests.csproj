@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/SsayCare.Ipc/SsayCare.Ipc.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <InternalsVisibleTo Include="SsayCare.Ipc.Tests" />
+  </ItemGroup>
+</Project>
