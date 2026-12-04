@@ -20,7 +20,22 @@ public sealed class RestorePointService(IReadOnlyRegistry registry) : IRestorePo
     private const int MaxDescriptionLength = 255;
 
     public Task<RestorePointStatus> GetStatusAsync(CancellationToken ct) =>
-        Task.Run(() => new RestorePointStatus(IsProtectionEnabled(), QueryLatest()), ct);
+        Task.Run(Status, ct);
+
+    // Durum sorgusu salt bilgidir: listeleme reddedilirse komut başarısız olmaz, "bilinmiyor" döner.
+    // Oluşturma yolu (Create) ise hatayı yukarı taşır; orada sessiz devam etmek yasak.
+    private RestorePointStatus Status()
+    {
+        var enabled = IsProtectionEnabled();
+        try
+        {
+            return new RestorePointStatus(enabled, QueryLatest());
+        }
+        catch (Exception ex) when (ex is RestorePointException or UnauthorizedAccessException)
+        {
+            return new RestorePointStatus(enabled, null, LatestKnown: false);
+        }
+    }
 
     public Task<RestorePointResult> CreateAsync(string description, CancellationToken ct)
     {

@@ -28,7 +28,8 @@ public interface IPathPolicy
 
 public sealed record RestorePointInfo(long SequenceNumber, string Description, DateTimeOffset CreatedAt);
 
-public sealed record RestorePointStatus(bool ProtectionEnabled, RestorePointInfo? Latest);
+/// <param name="LatestKnown">Noktalar listelenemediyse (ör. yetkisiz geliştirme Engine'i) false; <paramref name="Latest"/> o zaman "yok" değil "bilinmiyor" demektir.</param>
+public sealed record RestorePointStatus(bool ProtectionEnabled, RestorePointInfo? Latest, bool LatestKnown = true);
 
 public enum RestorePointOutcome
 {

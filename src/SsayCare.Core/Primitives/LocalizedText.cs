@@ -3,13 +3,9 @@ namespace SsayCare.Core.Primitives;
 /// <summary>
 /// Kullanıcıya gösterilecek metnin kaynak anahtarı. Engine dil bağımsızdır; çeviri sunum katmanında (.resx) yapılır.
 /// </summary>
-public sealed record LocalizedText(string Key, IReadOnlyList<string> Args)
+/// <remarks>Tek kurucu bilinçlidir: IPC JSON (source-gen) birden fazla public kurucuyla nesneyi geri okuyamaz.</remarks>
+public sealed record LocalizedText(string Key, params IReadOnlyList<string> Args)
 {
-    public LocalizedText(string key)
-        : this(key, [])
-    {
-    }
-
     public bool Equals(LocalizedText? other) =>
         other is not null && Key == other.Key && Args.SequenceEqual(other.Args);
 

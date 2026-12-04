@@ -1,6 +1,8 @@
 using System.Text;
 using SsayCare.Core.Actions;
+using SsayCare.Core.Compatibility;
 using SsayCare.Core.Primitives;
+using SsayCare.Core.Safety;
 using SsayCare.Ipc.Protocol;
 
 namespace SsayCare.Ipc.Tests;
@@ -31,6 +33,38 @@ public sealed class MessageSerializationTests
         back.CorrelationId.Should().Be(message.CorrelationId);
         back.Command.GetType().Should().Be(command.GetType());
         IpcJsonContext.Serialize(back).Should().Equal(IpcJsonContext.Serialize(message));
+    }
+
+    [Fact]
+    public void Results_carrying_localized_text_round_trip()
+    {
+        // Regresyon: LocalizedText iki public kurucuyla geri okunamıyordu; yalnızca istekler test edildiği için kaçmıştı.
+        var descriptor = new ActionDescriptor(
+            new ActionId("cleaning.system.user-temp"),
+            ActionCategory.Cleaning,
+            new LocalizedText("action.title"),
+            new LocalizedText("action.description", "a", "b"),
+            RiskLevel.Safe,
+            Reversibility.Irreversible,
+            ActionScope.CurrentUser,
+            requiresReboot: false,
+            requiresRestorePoint: false,
+            OsRequirement.Windows10V22H2OrLater);
+        IpcResult[] results =
+        [
+            new CatalogResult([descriptor]),
+            new RestorePointStatusResult(new RestorePointStatus(true, null, LatestKnown: false)),
+        ];
+
+        foreach (var result in results)
+        {
+            var message = new ResponseMessage(Guid.NewGuid(), result, null);
+            var back = (ResponseMessage)IpcJsonContext.Deserialize(IpcJsonContext.Serialize(message));
+            IpcJsonContext.Serialize(back).Should().Equal(IpcJsonContext.Serialize(message));
+        }
+
+        var catalog = (CatalogResult)((ResponseMessage)IpcJsonContext.Deserialize(IpcJsonContext.Serialize(new ResponseMessage(Guid.NewGuid(), results[0], null)))).Result!;
+        catalog.Actions.Single().Description.Should().Be(new LocalizedText("action.description", "a", "b"));
     }
 
     [Theory]
