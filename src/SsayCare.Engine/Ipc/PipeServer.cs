@@ -7,7 +7,11 @@ using SsayCare.Ipc.Protocol;
 
 namespace SsayCare.Engine.Ipc;
 
-internal sealed record PipeServerOptions(string PipeName, Func<PipeSecurity> Security, int MaxConnections = 8);
+/// <param name="HandshakeTimeout">Bağlanan istemci <c>hello</c>'yu bu süre içinde göndermezse bağlantı kapatılır (yuva tüketme saldırısı).</param>
+internal sealed record PipeServerOptions(string PipeName, Func<PipeSecurity> Security, int MaxConnections = 8, TimeSpan? HandshakeTimeout = null)
+{
+    public TimeSpan EffectiveHandshakeTimeout => HandshakeTimeout ?? TimeSpan.FromSeconds(10);
+}
 
 /// <summary>
 /// ACL'li pipe sunucusu. İlk örnek <c>FirstPipeInstance</c> ile açılır: aynı adla önceden açılmış bir pipe
@@ -21,15 +25,36 @@ internal sealed partial class PipeServer(PipeServerOptions options, ICallerVerif
         var first = true;
         while (!ct.IsCancellationRequested)
         {
-            var pipe = NamedPipeServerStreamAcl.Create(
-                options.PipeName,
-                PipeDirection.InOut,
-                options.MaxConnections,
-                PipeTransmissionMode.Byte,
-                PipeOptions.Asynchronous | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None),
-                inBufferSize: 64 * 1024,
-                outBufferSize: 64 * 1024,
-                options.Security());
+            NamedPipeServerStream pipe;
+            try
+            {
+                pipe = NamedPipeServerStreamAcl.Create(
+                    options.PipeName,
+                    PipeDirection.InOut,
+                    options.MaxConnections,
+                    PipeTransmissionMode.Byte,
+                    PipeOptions.Asynchronous | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None),
+                    inBufferSize: 64 * 1024,
+                    outBufferSize: 64 * 1024,
+                    options.Security());
+            }
+            catch (IOException) when (!first && connections.Exists(static t => !t.IsCompleted))
+            {
+                // Tüm örnekler meşgul: döngüyü düşürmek yerine bir bağlantının bitmesini bekle.
+                LogInstancesBusy(logger, options.MaxConnections);
+                try
+                {
+                    await Task.WhenAny(connections.Where(static t => !t.IsCompleted)).WaitAsync(ct).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+
+                connections.RemoveAll(static t => t.IsCompleted);
+                continue;
+            }
+
             first = false;
 
             try
@@ -91,7 +116,17 @@ internal sealed partial class PipeServer(PipeServerOptions options, ICallerVerif
         var greeted = false;
         while (!ct.IsCancellationRequested)
         {
-            var frame = await FrameCodec.ReadAsync(pipe, ct).ConfigureAwait(false);
+            byte[]? frame;
+            if (greeted)
+            {
+                frame = await FrameCodec.ReadAsync(pipe, ct).ConfigureAwait(false);
+            }
+            else
+            {
+                using var handshake = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                handshake.CancelAfter(options.EffectiveHandshakeTimeout);
+                frame = await FrameCodec.ReadAsync(pipe, handshake.Token).ConfigureAwait(false);
+            }
             if (frame is null)
             {
                 return;
@@ -151,6 +186,9 @@ internal sealed partial class PipeServer(PipeServerOptions options, ICallerVerif
             writeLock.Release();
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "All {MaxConnections} pipe instances are busy; waiting for a connection to close")]
+    private static partial void LogInstancesBusy(ILogger logger, int maxConnections);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Client connected: {User} pid={ProcessId} image={Image}")]
     private static partial void LogConnected(ILogger logger, string user, int processId, string image);

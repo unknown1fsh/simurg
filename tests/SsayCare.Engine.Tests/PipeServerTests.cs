@@ -22,23 +22,21 @@ public sealed class PipeServerTests : IAsyncLifetime
     private readonly string _pipeName = "SsayCare.Tests." + Guid.NewGuid().ToString("N");
     private readonly TempDirectory _temp = new();
     private readonly CancellationTokenSource _stop = new();
-    private Task _server = Task.CompletedTask;
+    private readonly List<Task> _servers = [];
+    private CommandDispatcher _dispatcher = null!;
 
     public async ValueTask InitializeAsync()
     {
         var clock = new FakeClock();
         var journal = await SqliteChangeJournal.OpenAsync(_temp.Combine("journal.db"), clock, CancellationToken.None);
-        var dispatcher = new CommandDispatcher(
+        _dispatcher = new CommandDispatcher(
             new ActionCatalog([]),
             new AnalysisCache(clock, TimeSpan.FromMinutes(15)),
             journal,
             new FakeRestorePoints(),
             new FakeOs(TestOs.Win11Pro24H2),
             new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path));
-        var verifier = new WindowsCallerVerifier(new ClientSignaturePolicy(false, new HashSet<string>()), new AuthenticodeVerifier());
-        var server = new PipeServer(new PipeServerOptions(_pipeName, PipeSecurityFactory.CreateCurrentUserSecurity), verifier, dispatcher, NullLogger<PipeServer>.Instance);
-        _server = Task.Run(() => server.RunAsync(_stop.Token));
-        await WaitForPipeAsync();
+        await StartServerAsync(new PipeServerOptions(_pipeName, PipeSecurityFactory.CreateCurrentUserSecurity));
     }
 
     public async ValueTask DisposeAsync()
@@ -46,7 +44,7 @@ public sealed class PipeServerTests : IAsyncLifetime
         await _stop.CancelAsync();
         try
         {
-            await _server;
+            await Task.WhenAll(_servers);
         }
         catch (OperationCanceledException)
         {
@@ -145,18 +143,56 @@ public sealed class PipeServerTests : IAsyncLifetime
         }
     }
 
-    private async Task<NamedPipeClientStream> RawConnectAsync()
+    [Fact]
+    public async Task Client_that_never_says_hello_is_disconnected_after_the_handshake_timeout()
     {
-        var pipe = new NamedPipeClientStream(".", _pipeName, PipeDirection.InOut, PipeOptions.Asynchronous, TokenImpersonationLevel.Impersonation);
-        await pipe.ConnectAsync(TimeSpan.FromSeconds(5), CancellationToken.None);
-        return pipe;
+        var name = await StartServerAsync(new PipeServerOptions(NewName(), PipeSecurityFactory.CreateCurrentUserSecurity, HandshakeTimeout: TimeSpan.FromMilliseconds(300)));
+        await using var idle = await RawConnectAsync(name);
+
+        (await ReadUntilClosedAsync(idle)).Should().BeTrue();
     }
 
-    private async Task WaitForPipeAsync()
+    [Fact]
+    public async Task Exhausted_instances_do_not_stop_the_server()
     {
-        for (var i = 0; i < 100 && !File.Exists($@"\\.\pipe\{_pipeName}"); i++)
+        var name = await StartServerAsync(new PipeServerOptions(NewName(), PipeSecurityFactory.CreateCurrentUserSecurity, MaxConnections: 1, HandshakeTimeout: TimeSpan.FromMilliseconds(500)));
+
+        // Tek yuva boşta bekleyen bir istemciyle doldurulur; el sıkışma zaman aşımı yuvayı geri kazanır.
+        await using (var squatter = await RawConnectAsync(name))
         {
-            await Task.Delay(50);
+            (await ReadUntilClosedAsync(squatter)).Should().BeTrue();
         }
+
+        var (client, hello) = await EngineClient.ConnectAsync(name, static _ => true, TimeSpan.FromSeconds(10), CancellationToken.None);
+        await using (client)
+        {
+            hello.ProtocolVersion.Should().Be(AppInfo.IpcProtocolVersion);
+        }
+    }
+
+    private static string NewName() => "SsayCare.Tests." + Guid.NewGuid().ToString("N");
+
+    private async Task<string> StartServerAsync(PipeServerOptions options)
+    {
+        var verifier = new WindowsCallerVerifier(new ClientSignaturePolicy(false, new HashSet<string>()), new AuthenticodeVerifier());
+        var server = new PipeServer(options, verifier, _dispatcher, NullLogger<PipeServer>.Instance);
+        _servers.Add(Task.Run(() => server.RunAsync(_stop.Token)));
+
+        // \\.\pipe\ dizinini listelemek pipe'a bağlanmaz (File.Exists bağlanıp bir dinleme örneğini tüketir).
+        for (var i = 0; i < 200 && !Directory.EnumerateFiles(@"\\.\pipe\").Any(p => p.EndsWith(options.PipeName, StringComparison.OrdinalIgnoreCase)); i++)
+        {
+            await Task.Delay(25);
+        }
+
+        return options.PipeName;
+    }
+
+    private Task<NamedPipeClientStream> RawConnectAsync() => RawConnectAsync(_pipeName);
+
+    private static async Task<NamedPipeClientStream> RawConnectAsync(string name)
+    {
+        var pipe = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous, TokenImpersonationLevel.Impersonation);
+        await pipe.ConnectAsync(TimeSpan.FromSeconds(10), CancellationToken.None);
+        return pipe;
     }
 }
