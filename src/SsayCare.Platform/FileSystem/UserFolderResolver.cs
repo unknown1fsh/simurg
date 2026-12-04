@@ -19,7 +19,9 @@ public static class UserFolderResolver
     public static SystemFolders ResolveSystem() =>
         new(
             Environment.GetFolderPath(Environment.SpecialFolder.Windows),
-            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData));
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86));
 
     internal static string? TryGet(Guid folderId, SafeAccessTokenHandle? userToken)
     {

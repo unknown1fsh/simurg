@@ -68,7 +68,17 @@ internal sealed class CommandDispatcher(
 
         // Her analiz kendi eylem örneğini alır; aynı örnek (ve topladığı dosya listesi) yalnızca bu analizin Apply'ında kullanılır.
         var action = provider.Create(scoped.CreateEnvironment(caller, descriptor.Scope));
+        if (command.Options.Hint is { } hint && !AnalysisHint.IsValid(hint))
+        {
+            throw new InvalidCommandOptionException("hint", "only 1-128 letters, digits, spaces and .-_ are allowed");
+        }
+
         var context = scoped.CreateAnalysisContext(caller);
+        if (command.Options.Hint is { } validHint)
+        {
+            context = new AnalysisContext(context.FileSystem, context.Registry, context.Os, context.Clock, context.Caller) { Hint = new AnalysisHint(validHint) };
+        }
+
         var result = await ScopeExecutor.RunAnalysisAsync(descriptor.Scope, caller, () => action.AnalyzeAsync(context, progress, ct)).ConfigureAwait(false);
         if (result.Action != action.Descriptor.Id)
         {

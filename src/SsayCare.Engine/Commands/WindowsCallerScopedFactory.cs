@@ -57,7 +57,10 @@ internal sealed class WindowsCallerScopedFactory(
             quarantine,
             processes,
             clock,
-            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools, repair, updates));
+            Controls(new WindowsRegistry(caller.Identity.Sid)));
+
+    private SystemControls Controls(WindowsRegistry registry) =>
+        new(registry, new RegistryWritePolicy(), services, signatures, storage, tools, repair, updates, new RegistryKeyBackup(registry, new RegistryBackupStore(paths.Changesets)));
 
     public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
         new(

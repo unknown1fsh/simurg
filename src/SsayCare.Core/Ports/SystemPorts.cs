@@ -72,8 +72,13 @@ public sealed record SystemControls(
     IStorageInfo Storage,
     ISystemTools Tools,
     IRepairTools? Repair = null,
-    IWindowsUpdateAgent? Updates = null)
+    IWindowsUpdateAgent? Updates = null,
+    IRegistryKeyBackup? KeyBackup = null)
 {
+    /// <summary>Registry anahtarı silen eylemler için zorunlu.</summary>
+    public IRegistryKeyBackup RequiredKeyBackup =>
+        KeyBackup ?? throw new InvalidOperationException("This action requires registry key backup; the engine did not provide it.");
+
     /// <summary>Sürücü güncelleme eylemi için zorunlu.</summary>
     public IWindowsUpdateAgent RequiredUpdates =>
         Updates ?? throw new InvalidOperationException("This action requires the Windows Update agent; the engine did not provide it.");

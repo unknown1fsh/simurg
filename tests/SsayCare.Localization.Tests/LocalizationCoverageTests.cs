@@ -90,7 +90,11 @@ public sealed class LocalizationCoverageTests
     [Theory]
     [MemberData(nameof(Cultures))]
     public void Every_toolbox_finding_and_reason_is_translated(string culture) =>
-        MissingIn(culture, ToolboxModule.Providers.SelectMany(static p => new[] { p.Descriptor.Id.Value + ".finding", p.Descriptor.Id.Value + ".why" }).Append("toolbox.result.tool-failed"))
+        MissingIn(culture, ToolboxModule.Providers
+                .Where(static p => p.Descriptor.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal))
+                .SelectMany(static p => new[] { p.Descriptor.Id.Value + ".finding", p.Descriptor.Id.Value + ".why" })
+                .Concat(typeof(ToolboxModule).Assembly.GetType("SsayCare.Modules.Toolbox.ToolboxText")!
+                    .GetFields(BindingFlags.Public | BindingFlags.Static).Where(static f => f.IsLiteral).Select(static f => (string)f.GetRawConstantValue()!)))
             .Should().BeEmpty();
 
     [Fact]

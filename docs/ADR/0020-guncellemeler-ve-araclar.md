@@ -111,8 +111,13 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
 - **Kaldırma istemcide, kullanıcı yetkisiyle yapılır.**
   - Registry'den okunan kaldırma komutu SYSTEM yetkisiyle çalıştırılırsa yerel yetki yükseltmesi (LPE) olur.
   - MSI ürünlerinde registry'deki metin yerine `msiexec.exe /x {ProductCode}` kurulur.
-  - Diğerlerinde komut satırı `CommandLineParser` ile çözülür ve `cmd.exe` olmadan, `UseShellExecute=false` ile
-    başlatılır.
+  - Diğerlerinde çalıştırılabilir dosya ayrıştırılır, argümanlar programın kendi tırnaklamasıyla geçer. `cmd.exe` yoktur;
+    `.exe` dışı hedef ve System32 dışına çözülen göreli yol reddedilir ("Windows Ayarlar'dan kaldırın").
+  - Önce `UseShellExecute=false` denenir. Kaldırıcı yönetici istiyorsa (ERROR_ELEVATION_REQUIRED) aynı dosya
+    ShellExecute ile açılır ve UAC'yi Windows sorar; reddedilirse sonuç "vazgeçildi" olur. Trade-off: ShellExecute de bir
+    komut yorumlayıcısı değildir, yalnızca bildirimdeki yükseltmeyi uygular.
+  - Kaldırıcılar kendini geçici klasöre kopyalayıp ilk süreci kapatabilir. Bu yüzden süreç bitince programın listeden
+    çıkması 2 dakikaya kadar beklenir. İptal yalnızca beklemeyi bırakır; kaldırıcı öldürülmez.
   - AppX: `PackageManager.RemovePackageAsync` (kullanıcı). Provisioned paketlere dokunulmaz.
 - **Artık tarama (`toolbox.leftovers.user` / `.machine`, Moderate, karantina + `.reg` yedeği):**
   - Engine adayları kendisi bulur: Program Files, ProgramData, AppData ve `Software\<Yayıncı>\<Ürün>` altında hiçbir
@@ -122,8 +127,19 @@ dosyalarına dokunur. Bu yüzden her biri için ayrıca şu iki soru yanıtlanı
   - İstemci kaldırılan uygulamanın adını ve yayıncısını `AnalyzeOptions.Hint` olarak gönderebilir. İpucu en fazla 128
     karakterdir ve harf/rakam/boşluk/`.-_` ile sınırlıdır. Yalnızca **sıralama ve ön seçim** için kullanılır: Engine'in
     kendi bulmadığı bir girdiyi aday yapamaz.
-  - Ön seçim yalnızca yüksek güvenli eşleşmelerdedir (ipucuyla tam ad eşleşmesi). Ötekiler gösterilir ama seçilmez.
-  - IPC protokolü v3.
+  - **Yalnızca ipucuyla eşleşen adaylar listelenir; ipucu yoksa bulgu yoktur.** Gerçek makinede hedefsiz "sahipsiz
+    klasör" taraması AppData'da onlarca aday getirdi: oyun kayıtları (ör. bir başlatıcının kurduğu oyunun verisi),
+    taşınabilir programlar, geliştirici önbellekleri, Store uygulamalarının verisi. Kurulu programlar listesiyle bunlar
+    güvenle ayırt edilemez; bu yüzden hedefsiz tarama yapılmaz (Revo'nun yaklaşımı: artık, az önce kaldırılan program için
+    aranır).
+  - Tam ad eşleşmesi Low risktir ve ön seçilir (Low üstü bulgu kendiliğinden seçilemez, Core kuralı). İçerme eşleşmesi
+    Moderate'tir; gösterilir ama seçilmez.
+  - "Kullanımda" kanıtı: kurulu programın adı/yayıncısı/kurulum yolu/kaldırıcı yolu, servis ImagePath'leri, başlangıç
+    girdileri ve çalışan süreçlerin yolları. 4 karakterden kısa adlar güvenilir eşleşmez ve "kullanımda" sayılır.
+  - Registry adayı ürün düzeyindedir (`SOFTWARE\Yayıncı\Ürün`); yayıncı anahtarı birden çok ürünü taşıyabilir.
+  - Klasördeki dosyalar tek tek karantinaya taşınır; boş klasör iskeleti yerinde kalır. Anahtar silinmeden önce
+    `IRegistryKeyBackup` (Safety) ile anlık görüntü ve `.reg` alınır. Geri alma, journal'dan RollbackService ile yapılır.
+  - IPC protokolü v3: `AnalyzeOptions.Hint`. Engine ipucunu `AnalysisHint` ile doğrular, geçersizse reddeder.
 
 ### 5. Disk haritası ve kopya dosya bulucu (istemci)
 

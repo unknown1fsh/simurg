@@ -4,6 +4,13 @@ namespace SsayCare.Modules.Toolbox;
 internal static class ToolboxText
 {
     public const string ToolFailed = "toolbox.result.tool-failed";
+    public const string LeftoverFolder = "toolbox.leftovers.finding.folder";
+    public const string LeftoverKey = "toolbox.leftovers.finding.key";
+    public const string LeftoverWhyMatch = "toolbox.leftovers.why.match";
+    public const string LeftoverWhyPartial = "toolbox.leftovers.why.partial";
+    public const string LeftoverMoved = "toolbox.leftovers.result.moved";
+    public const string LeftoverPartial = "toolbox.leftovers.result.partial";
+    public const string LeftoverDenied = "toolbox.leftovers.result.denied";
 
     public static string Title(string id) => id + ".title";
 

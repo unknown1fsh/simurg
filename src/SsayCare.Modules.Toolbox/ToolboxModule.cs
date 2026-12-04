@@ -1,5 +1,6 @@
 using SsayCare.Core.Actions;
 using SsayCare.Core.Ports;
+using SsayCare.Modules.Toolbox.Leftovers;
 using SsayCare.Modules.Toolbox.Repair;
 
 namespace SsayCare.Modules.Toolbox;
@@ -14,6 +15,8 @@ public static class ToolboxModule
     public const string WindowsUpdateReset = "toolbox.repair.windows-update";
     public const string NetworkReset = "toolbox.repair.network";
     public const string PrintQueue = "toolbox.repair.print-queue";
+    public const string LeftoversUser = "toolbox.leftovers.user";
+    public const string LeftoversMachine = "toolbox.leftovers.machine";
 
     internal static IReadOnlyList<RepairDefinition> Repairs { get; } =
     [
@@ -26,5 +29,10 @@ public static class ToolboxModule
         new(PrintQueue, RepairTool.PrintQueueClear, RiskLevel.Low, Reversibility.Irreversible, RequiresReboot: false),
     ];
 
-    public static IReadOnlyList<IActionProvider> Providers { get; } = [.. Repairs.Select(static r => new RepairProvider(r))];
+    public static IReadOnlyList<IActionProvider> Providers { get; } =
+    [
+        .. Repairs.Select(static r => new RepairProvider(r)),
+        new LeftoverProvider(LeftoversUser, ActionScope.CurrentUser),
+        new LeftoverProvider(LeftoversMachine, ActionScope.Machine),
+    ];
 }

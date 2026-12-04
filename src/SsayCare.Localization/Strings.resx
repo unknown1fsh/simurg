@@ -511,6 +511,7 @@ Commands:
   clean &lt;action...&gt;        Clean the default selection
       --dry-run            Show what would change, change nothing
       --include &lt;finding&gt;  Also clean a finding that is not selected by default
+      --hint &lt;text&gt;        Name of the program you removed (leftover scan)
       --yes                Skip the confirmation prompt
   history                  Recent changesets
   rollback &lt;changeset&gt;     Undo a changeset
@@ -1812,5 +1813,41 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   </data>
   <data name="updates.drivers.why-firmware" xml:space="preserve">
     <value>Firmware update from {0}. A restore point cannot undo it, and an interruption (power loss) can leave the device unable to start. Install only on mains power.</value>
+  </data>
+  <data name="toolbox.leftovers.user.title" xml:space="preserve">
+    <value>Leftovers in your profile</value>
+  </data>
+  <data name="toolbox.leftovers.user.description" xml:space="preserve">
+    <value>After you remove a program: folders in AppData and keys under HKCU\Software that match its name and that no installed program, service, startup entry or running process uses. Files go to quarantine and keys are backed up first.</value>
+  </data>
+  <data name="toolbox.leftovers.machine.title" xml:space="preserve">
+    <value>Leftovers on this PC</value>
+  </data>
+  <data name="toolbox.leftovers.machine.description" xml:space="preserve">
+    <value>After you remove a program: folders in Program Files and ProgramData and keys under HKLM\SOFTWARE that match its name and that nothing installed uses. Windows, Microsoft, driver and shared folders are never scanned.</value>
+  </data>
+  <data name="toolbox.leftovers.finding.folder" xml:space="preserve">
+    <value>Folder {0}</value>
+  </data>
+  <data name="toolbox.leftovers.finding.key" xml:space="preserve">
+    <value>Registry key {0}</value>
+  </data>
+  <data name="toolbox.leftovers.why.match" xml:space="preserve">
+    <value>The name matches "{0}", which you just removed, and nothing installed uses it.</value>
+  </data>
+  <data name="toolbox.leftovers.why.partial" xml:space="preserve">
+    <value>The name partly matches "{0}" and nothing installed uses it. It may belong to another program: check before removing.</value>
+  </data>
+  <data name="toolbox.leftovers.result.moved" xml:space="preserve">
+    <value>{0} of {1} files moved to quarantine.</value>
+  </data>
+  <data name="toolbox.leftovers.result.partial" xml:space="preserve">
+    <value>Only {0} of {1} files could be moved; the rest are in use or protected.</value>
+  </data>
+  <data name="toolbox.leftovers.result.denied" xml:space="preserve">
+    <value>Protected location: {0}</value>
+  </data>
+  <data name="error.command.option-invalid" xml:space="preserve">
+    <value>The request contained a value that is not allowed.</value>
   </data>
 </root>

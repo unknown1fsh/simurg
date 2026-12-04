@@ -511,6 +511,7 @@ Komutlar:
   clean &lt;işlem...&gt;         Varsayılan seçimi temizle
       --dry-run            Neyin değişeceğini göster, hiçbir şeyi değiştirme
       --include &lt;bulgu&gt;    Varsayılan seçili olmayan bir bulguyu da temizle
+      --hint &lt;metin&gt;       Kaldırdığınız programın adı (artık taraması)
       --yes                Onay sorusunu atla
   history                  Son değişiklik kümeleri
   rollback &lt;küme&gt;          Bir değişiklik kümesini geri al
@@ -1812,5 +1813,41 @@ Komutlar:
   </data>
   <data name="updates.drivers.why-firmware" xml:space="preserve">
     <value>{0} bellenim güncellemesi. Geri yükleme noktası bunu geri alamaz; yarıda kesilirse (elektrik kesintisi) cihaz açılmayabilir. Yalnızca prize takılıyken kurun.</value>
+  </data>
+  <data name="toolbox.leftovers.user.title" xml:space="preserve">
+    <value>Profilinizdeki artıklar</value>
+  </data>
+  <data name="toolbox.leftovers.user.description" xml:space="preserve">
+    <value>Bir programı kaldırdıktan sonra: AppData'da ve HKCU\Software altında adı onunla eşleşen, kurulu hiçbir program, servis, başlangıç girdisi ya da çalışan sürecin kullanmadığı klasör ve anahtarlar. Dosyalar karantinaya taşınır, anahtarlar önce yedeklenir.</value>
+  </data>
+  <data name="toolbox.leftovers.machine.title" xml:space="preserve">
+    <value>Bu bilgisayardaki artıklar</value>
+  </data>
+  <data name="toolbox.leftovers.machine.description" xml:space="preserve">
+    <value>Bir programı kaldırdıktan sonra: Program Files ve ProgramData'da ve HKLM\SOFTWARE altında adı onunla eşleşen, kurulu hiçbir şeyin kullanmadığı klasör ve anahtarlar. Windows, Microsoft, sürücü ve paylaşılan klasörler hiç taranmaz.</value>
+  </data>
+  <data name="toolbox.leftovers.finding.folder" xml:space="preserve">
+    <value>{0} klasörü</value>
+  </data>
+  <data name="toolbox.leftovers.finding.key" xml:space="preserve">
+    <value>{0} registry anahtarı</value>
+  </data>
+  <data name="toolbox.leftovers.why.match" xml:space="preserve">
+    <value>Adı az önce kaldırdığınız "{0}" ile eşleşiyor ve kurulu hiçbir şey kullanmıyor.</value>
+  </data>
+  <data name="toolbox.leftovers.why.partial" xml:space="preserve">
+    <value>Adı "{0}" ile kısmen eşleşiyor ve kurulu hiçbir şey kullanmıyor. Başka bir programa ait olabilir: kaldırmadan önce kontrol edin.</value>
+  </data>
+  <data name="toolbox.leftovers.result.moved" xml:space="preserve">
+    <value>{1} dosyadan {0} tanesi karantinaya taşındı.</value>
+  </data>
+  <data name="toolbox.leftovers.result.partial" xml:space="preserve">
+    <value>{1} dosyadan yalnızca {0} tanesi taşınabildi; kalanlar kullanımda ya da korumalı.</value>
+  </data>
+  <data name="toolbox.leftovers.result.denied" xml:space="preserve">
+    <value>Korumalı konum: {0}</value>
+  </data>
+  <data name="error.command.option-invalid" xml:space="preserve">
+    <value>İstek izin verilmeyen bir değer içeriyordu.</value>
   </data>
 </root>

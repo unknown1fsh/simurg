@@ -12,7 +12,8 @@ public sealed record UserFolders(string Profile, string LocalAppData, string Roa
     public string Temp => Path.Combine(LocalAppData, "Temp");
 }
 
-public sealed record SystemFolders(string Windows, string ProgramData);
+/// <param name="ProgramFiles">64-bit Program Files; bilinmiyorsa <c>null</c> (yalnızca artık taraması kullanır).</param>
+public sealed record SystemFolders(string Windows, string ProgramData, string? ProgramFiles = null, string? ProgramFilesX86 = null);
 
 /// <summary>
 /// Bir eylemin çağırana özgü bağımlılıkları. Engine her Analyze için yeni bir ortam ve eylem örneği oluşturur;

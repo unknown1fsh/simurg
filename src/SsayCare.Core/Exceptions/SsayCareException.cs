@@ -50,6 +50,10 @@ public sealed class ActionNotFoundException(string actionId)
 public sealed class UnauthorizedActionException(string actionId, string reason)
     : SsayCareException("action.unauthorized", $"Caller is not authorized for '{actionId}': {reason}.");
 
+/// <summary>İstemcinin gönderdiği bir seçenek (ör. analiz ipucu) doğrulamadan geçmedi.</summary>
+public sealed class InvalidCommandOptionException(string option, string reason)
+    : SsayCareException("command.option-invalid", $"Option '{option}' rejected: {reason}.");
+
 public sealed class AnalysisExpiredException(string analysisId)
     : SsayCareException("analysis.expired", $"Analysis '{analysisId}' is expired or unknown.");
 

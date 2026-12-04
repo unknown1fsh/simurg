@@ -45,6 +45,21 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
         await act.Should().ThrowAsync<ActionNotFoundException>();
     }
 
+    [Theory]
+    [InlineData(@"..\Windows")]
+    [InlineData("a;b")]
+    [InlineData("\"quoted\"")]
+    [InlineData("   ")]
+    public async Task An_analysis_hint_that_could_be_a_path_or_command_is_rejected(string hint)
+    {
+        var d = Dispatcher(Action(ActionScope.CurrentUser));
+
+        var act = () => Send(d, Caller(Alice), new AnalyzeCommand(new ActionId("test.registry.tweak"), new AnalyzeOptions(Hint: hint)));
+
+        await act.Should().ThrowAsync<InvalidCommandOptionException>().WithMessage("*hint*");
+        (await Send(d, Caller(Alice), new AnalyzeCommand(new ActionId("test.registry.tweak"), new AnalyzeOptions(Hint: "Contoso App 2.0")))).Should().BeOfType<AnalyzeResult>();
+    }
+
     [Fact]
     public async Task Machine_scope_requires_administrator()
     {

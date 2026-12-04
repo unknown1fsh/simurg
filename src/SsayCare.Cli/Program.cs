@@ -84,7 +84,7 @@ internal static class ExitCodes
     public const int CompletedWithErrors = 4;
 }
 
-internal sealed record CliArguments(string Command, IReadOnlyList<string> Operands, bool DryRun, bool Yes, IReadOnlyList<string> Include, bool Json = false)
+internal sealed record CliArguments(string Command, IReadOnlyList<string> Operands, bool DryRun, bool Yes, IReadOnlyList<string> Include, bool Json = false, string? Hint = null)
 {
     private static readonly HashSet<string> Known = ["status", "list", "scan", "clean", "history", "rollback", "reports", "report", "drift"];
 
@@ -98,6 +98,7 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
         var operands = new List<string>();
         var include = new List<string>();
         bool dryRun = false, yes = false, json = false;
+        string? hint = null;
         for (var i = 1; i < args.Count; i++)
         {
             switch (args[i])
@@ -114,6 +115,9 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
                 case "--include" when i + 1 < args.Count:
                     include.Add(args[++i]);
                     break;
+                case "--hint" when i + 1 < args.Count && hint is null:
+                    hint = args[++i];
+                    break;
                 case var flag when flag.StartsWith("--", StringComparison.Ordinal):
                     return null;
                 default:
@@ -128,7 +132,7 @@ internal sealed record CliArguments(string Command, IReadOnlyList<string> Operan
             "rollback" or "report" => operands.Count == 1,
             _ => true,
         };
-        return valid ? new CliArguments(args[0], operands, dryRun, yes, include, json) : null;
+        return valid ? new CliArguments(args[0], operands, dryRun, yes, include, json, hint) : null;
     }
 }
 
@@ -250,7 +254,7 @@ internal sealed class Commands(EngineClient client, TextWriter output, Cancellat
     {
         foreach (var id in await ResolveActionsAsync(args.Operands).ConfigureAwait(false))
         {
-            var analysis = await AnalyzeAsync(id).ConfigureAwait(false);
+            var analysis = await AnalyzeAsync(id, args.Hint).ConfigureAwait(false);
             PrintAnalysis(analysis);
         }
 
@@ -262,7 +266,7 @@ internal sealed class Commands(EngineClient client, TextWriter output, Cancellat
         var exit = ExitCodes.Success;
         foreach (var id in await ResolveActionsAsync(args.Operands).ConfigureAwait(false))
         {
-            var analysis = await AnalyzeAsync(id).ConfigureAwait(false);
+            var analysis = await AnalyzeAsync(id, args.Hint).ConfigureAwait(false);
             PrintAnalysis(analysis);
             var selection = analysis.Findings
                 .Where(f => f.SelectedByDefault || args.Include.Contains(f.Id.Value, StringComparer.Ordinal))
@@ -358,8 +362,8 @@ internal sealed class Commands(EngineClient client, TextWriter output, Cancellat
         return result.Failed > 0 ? ExitCodes.CompletedWithErrors : ExitCodes.Success;
     }
 
-    private async Task<AnalysisResult> AnalyzeAsync(string id) =>
-        (await client.SendAsync<AnalyzeResult>(new AnalyzeCommand(new ActionId(id), new AnalyzeOptions()), null, ct).ConfigureAwait(false)).Analysis;
+    private async Task<AnalysisResult> AnalyzeAsync(string id, string? hint = null) =>
+        (await client.SendAsync<AnalyzeResult>(new AnalyzeCommand(new ActionId(id), new AnalyzeOptions(Hint: hint)), null, ct).ConfigureAwait(false)).Analysis;
 
     private async Task<IReadOnlyList<string>> ResolveActionsAsync(IReadOnlyList<string> requested)
     {

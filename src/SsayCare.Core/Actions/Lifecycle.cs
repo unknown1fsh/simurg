@@ -41,6 +41,12 @@ public sealed class AnalysisContext
 
     public CallerIdentity Caller { get; }
 
+    /// <summary>
+    /// İstemcinin isteğe bağlı ipucu (ADR-0020 §4): doğrulanmış kısa metin, örn. kaldırılan programın adı. Eylem bunu
+    /// yalnızca sıralama ve ön seçim için kullanabilir; ipucu kendi başına bulgu ya da yol üretemez.
+    /// </summary>
+    public AnalysisHint? Hint { get; init; }
+
     private sealed class ReadOnlyFileSystemView(IReadOnlyFileSystem inner) : IReadOnlyFileSystem
     {
         public FileSystemEntry? GetEntry(string path) => inner.GetEntry(path);

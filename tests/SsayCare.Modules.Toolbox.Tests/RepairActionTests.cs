@@ -28,7 +28,8 @@ public sealed class RepairActionTests : IAsyncLifetime
     [Fact]
     public void Every_repair_is_a_machine_action_and_risky_ones_need_a_restore_point()
     {
-        ToolboxModule.Providers.Should().OnlyContain(static p => p.Descriptor.Scope == ActionScope.Machine && p.Descriptor.Category == ActionCategory.Toolbox);
+        ToolboxModule.Providers.Where(static p => p.Descriptor.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal))
+            .Should().HaveCount(7).And.OnlyContain(static p => p.Descriptor.Scope == ActionScope.Machine && p.Descriptor.Category == ActionCategory.Toolbox);
         ToolboxModule.Providers.Where(static p => p.Descriptor.Risk > RiskLevel.Safe).Should().OnlyContain(static p => p.Descriptor.RequiresRestorePoint);
         Descriptor(ToolboxModule.NetworkReset).RequiresReboot.Should().BeTrue();
         Descriptor(ToolboxModule.WindowsUpdateReset).Risk.Should().Be(RiskLevel.Moderate);

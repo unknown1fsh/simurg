@@ -51,7 +51,8 @@ public sealed record ListChangesetsCommand(int Limit) : IpcCommand;
 
 public sealed record ListInterruptedCommand : IpcCommand;
 
-public sealed record AnalyzeOptions(bool IncludeModerateAndAbove = false);
+/// <param name="Hint">Protokol v3: isteğe bağlı kısa ipucu (bkz. <c>AnalysisHint</c>); Engine doğrular, geçersizse reddeder.</param>
+public sealed record AnalyzeOptions(bool IncludeModerateAndAbove = false, string? Hint = null);
 
 public sealed record AnalyzeCommand(ActionId Action, AnalyzeOptions Options) : IpcCommand;
 

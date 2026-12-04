@@ -116,6 +116,15 @@ public interface IQuarantine
     Task<IReadOnlyList<QuarantineManifest>> PurgeExpiredAsync(CancellationToken ct);
 }
 
+/// <summary>
+/// Silinecek registry anahtar ağacının yedeği: geri alma için anlık görüntü ve insan okunur <c>.reg</c> (SAFETY.md §2).
+/// Dönen yollar changeset klasörüne görelidir ve <c>RegistryKeyDeleted</c> kaydına yazılır.
+/// </summary>
+public interface IRegistryKeyBackup
+{
+    Task<(string SnapshotFile, string AuditRegFile)> BackupAsync(ChangesetId changeset, Registry.RegistryKeyPath key, CancellationToken ct);
+}
+
 /// <summary>Registry yazma politikası: COM anahtarları ve güvenliği zayıflatabilecek konumlar yazmaya kapalıdır.</summary>
 public interface IRegistryWritePolicy
 {

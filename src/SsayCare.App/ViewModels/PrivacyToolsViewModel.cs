@@ -96,8 +96,24 @@ public sealed partial class PrivacyToolsViewModel(PrivacyTools tools, IDialogSer
         }
 
         var method = (SelectedMethod ?? Methods[0]).Method;
-        var progress = new Progress<ShredProgress>(p => Output = Loc.Format("privacy.shred.progress", p.FileIndex + 1, p.FileCount, p.Pass, p.PassCount, Path.GetFileName(p.Path)));
+        // Progress<T> bağlam yoksa iş parçacığı havuzuna dağıtır; geciken bir ilerleme iletisi son sonucu ezmemeli.
+        var gate = new Lock();
+        var finished = false;
+        var progress = new Progress<ShredProgress>(p =>
+        {
+            lock (gate)
+            {
+                if (!finished)
+                {
+                    Output = Loc.Format("privacy.shred.progress", p.FileIndex + 1, p.FileCount, p.Pass, p.PassCount, Path.GetFileName(p.Path));
+                }
+            }
+        });
         var results = await tools.Shredder.ShredAsync([.. Files], method, progress, ct);
+        lock (gate)
+        {
+            finished = true;
+        }
 
         Results.Clear();
         foreach (var result in results.Where(static r => r.Outcome != ShredOutcome.Shredded))
@@ -132,7 +148,24 @@ public sealed partial class PrivacyToolsViewModel(PrivacyTools tools, IDialogSer
             return;
         }
 
-        var result = await tools.Wiper.WipeAsync(drive.Root, new Progress<string>(line => Output = line), ct);
+        var gate = new Lock();
+        var finished = false;
+        var progress = new Progress<string>(line =>
+        {
+            lock (gate)
+            {
+                if (!finished)
+                {
+                    Output = line;
+                }
+            }
+        });
+        var result = await tools.Wiper.WipeAsync(drive.Root, progress, ct);
+        lock (gate)
+        {
+            finished = true;
+        }
+
         Output = result.Outcome switch
         {
             WipeOutcome.Completed => Loc.Format("privacy.wipe.done", drive.Root),
