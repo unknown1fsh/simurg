@@ -1,4 +1,4 @@
-# strings.tsv (key<TAB>en<TAB>tr) → Strings.resx + Strings.tr.resx
+﻿# strings.tsv (key<TAB>en<TAB>tr) → Strings.resx + Strings.tr.resx
 # TSV tek doğruluk kaynağıdır; .resx dosyaları elle düzenlenmez. "\n" dizisi satır sonuna çevrilir.
 param(
     [string]$Source = (Join-Path $PSScriptRoot '..\src\SsayCare.Localization\strings.tsv')
