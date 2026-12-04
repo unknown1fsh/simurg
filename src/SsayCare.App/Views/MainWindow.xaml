@@ -11,7 +11,7 @@
                  WindowBackdropType="Mica">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
-        <DataTemplate DataType="{x:Type vm:CleaningViewModel}"><views:CleaningView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MaintenancePageViewModel}"><views:MaintenanceView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><views:HistoryView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ComingSoonViewModel}"><views:ComingSoonView /></DataTemplate>

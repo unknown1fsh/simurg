@@ -13,32 +13,37 @@ using SsayCare.Localization;
 namespace SsayCare.App.ViewModels;
 
 /// <summary>
-/// Temizlik sayfası: Analiz → Önizle → Uygula. Hangi dosyanın silineceğine, riskine ve geri alınabilirliğine Engine
-/// karar verir; burada yalnızca kullanıcının seçimi toplanır ve sunulur.
+/// Bir bakım kategorisinin sayfası (Temizlik, Optimizasyon): Analiz → Önizle → Uygula. Neyin değişeceğine, riskine ve
+/// geri alınabilirliğine Engine karar verir; burada yalnızca kullanıcının seçimi toplanır ve sunulur.
 /// </summary>
-public sealed partial class CleaningViewModel : PageViewModel, IDisposable
+public sealed partial class MaintenancePageViewModel : PageViewModel, IDisposable
 {
     private readonly IEngineGateway _engine;
     private readonly IDialogService _dialogs;
     private readonly ISettingsStore _settings;
+    private readonly MaintenancePage _page;
     private CancellationTokenSource? _cancel;
 
-    public CleaningViewModel(IEngineGateway engine, IDialogService dialogs, ISettingsStore settings)
-        : base("nav.cleaning")
+    public MaintenancePageViewModel(IEngineGateway engine, IDialogService dialogs, ISettingsStore settings, MaintenancePage? page = null)
+        : base((page ?? MaintenancePage.Cleaning).TitleKey)
     {
+        _page = page ?? MaintenancePage.Cleaning;
+        FooterNote = _page.FooterNoteKey is { } note ? Loc.Get(note) : null;
         _engine = engine;
         _dialogs = dialogs;
         _settings = settings;
         _settings.Changed += (_, _) => ApplyVisibility();
     }
 
-    public ObservableCollection<CleaningActionViewModel> Actions { get; } = [];
+    public ObservableCollection<MaintenanceActionViewModel> Actions { get; } = [];
 
     public ObservableCollection<string> Warnings { get; } = [];
 
     public ObservableCollection<string> PreviewLines { get; } = [];
 
     public ObservableCollection<string> Results { get; } = [];
+
+    public string? FooterNote { get; }
 
     [ObservableProperty]
     public partial string? HiddenNotice { get; set; }
@@ -67,9 +72,9 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
         var catalog = await _engine.SendAsync<CatalogResult>(new GetCatalogCommand(), null, CancellationToken.None);
         Actions.Clear();
         var isAdmin = _engine.Session?.IsAdministrator ?? false;
-        foreach (var descriptor in catalog.Actions.Where(static d => d.Category == ActionCategory.Cleaning))
+        foreach (var descriptor in catalog.Actions.Where(d => d.Category == _page.Category))
         {
-            var action = new CleaningActionViewModel(descriptor, isAdmin);
+            var action = new MaintenanceActionViewModel(descriptor, isAdmin, _page.IncludedByDefault(descriptor));
             action.SelectionChanged += (_, _) => UpdateSelection();
             Actions.Add(action);
         }
@@ -96,7 +101,7 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
         UpdateSelection();
         if (!HasFindings)
         {
-            StatusText = Loc.Get("cleaning.nothing-found");
+            StatusText = Loc.Get(_page.NothingFoundKey);
         }
     }, "cleaning.analyzing");
 
@@ -124,17 +129,22 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
         StatusText = Loc.Get("cleaning.applying");
         Results.Clear();
         long freed = 0;
+        int applied = 0;
+        var reboot = false;
         foreach (var action in Actions.Where(static a => a.Analysis is not null && a.SelectedFindingIds.Count > 0).ToList())
         {
             var irreversible = action.Descriptor.Reversibility == Reversibility.Irreversible;
             try
             {
-                var applied = await _engine.SendAsync<ApplyCommandResult>(
+                var result = await _engine.SendAsync<ApplyCommandResult>(
                     new ApplyCommand(action.Analysis!.Id, action.SelectedFindingIds, new ApplyOptions(AcknowledgeIrreversible: irreversible)),
                     Progress(),
                     cancel.Token);
-                freed += applied.Result.TotalBytesFreed;
-                foreach (var item in applied.Result.Items.Where(static i => i.Message is not null))
+                freed += result.Result.TotalBytesFreed;
+                var count = result.Result.Items.Count(static i => i.Status == ItemStatus.Applied);
+                applied += count;
+                reboot |= count > 0 && action.Descriptor.RequiresReboot;
+                foreach (var item in result.Result.Items.Where(static i => i.Message is not null))
                 {
                     Results.Add($"{action.Title}: {Loc.Text(item.Message!)}");
                 }
@@ -151,7 +161,9 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
         UpdateSelection();
         PreviewLines.Clear();
         PreviewTitle = null;
-        StatusText = Loc.Format("cleaning.freed", Loc.Bytes(freed));
+        StatusText = _page.ShowsBytes
+            ? Loc.Format("cleaning.freed", Loc.Bytes(freed))
+            : Loc.Format("optimization.page.applied", applied) + (reboot ? " " + Loc.Get("optimization.page.reboot") : string.Empty);
     });
 
     [RelayCommand]
@@ -216,16 +228,19 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
     {
         var findings = Actions.Where(static a => a.IsVisible).SelectMany(static a => a.Findings).ToList();
         HasFindings = findings.Any(static f => f.IsSelected);
+        var selected = findings.Where(static f => f.IsSelected).ToList();
         SelectionSummary = findings.Count == 0
             ? null
-            : Loc.Format("cleaning.total-selected", Loc.Bytes(findings.Where(static f => f.IsSelected).Sum(static f => f.Bytes)));
+            : _page.ShowsBytes
+                ? Loc.Format("cleaning.total-selected", Loc.Bytes(selected.Sum(static f => f.Bytes)))
+                : Loc.Format("optimization.page.selected", selected.Count);
     }
 }
 
-/// <summary>Katalogdaki bir temizlik eylemi ve son analizinin bulguları.</summary>
-public sealed partial class CleaningActionViewModel : ObservableObject
+/// <summary>Katalogdaki bir bakım eylemi ve son analizinin bulguları.</summary>
+public sealed partial class MaintenanceActionViewModel : ObservableObject
 {
-    public CleaningActionViewModel(ActionDescriptor descriptor, bool callerIsAdministrator)
+    public MaintenanceActionViewModel(ActionDescriptor descriptor, bool callerIsAdministrator, bool includedByDefault)
     {
         Descriptor = descriptor;
         Title = Loc.Text(descriptor.Title);
@@ -233,7 +248,7 @@ public sealed partial class CleaningActionViewModel : ObservableObject
         Badges = $"{Presentation.Risk(descriptor.Risk)} · {Presentation.Scope(descriptor.Scope)} · {Presentation.Reversibility(descriptor.Reversibility)}";
         CanRun = descriptor.Scope == ActionScope.CurrentUser || callerIsAdministrator;
         RequiresAdminNotice = CanRun ? null : Loc.Get("cleaning.requires-admin");
-        IsIncluded = CanRun && descriptor.Risk == RiskLevel.Safe;
+        IsIncluded = CanRun && includedByDefault;
     }
 
     public event EventHandler? SelectionChanged;
@@ -299,4 +314,23 @@ public sealed partial class FindingViewModel(Finding finding) : ObservableObject
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; } = finding.SelectedByDefault;
+}
+
+/// <summary>Bir bakım sayfasının kategoriye özgü sunum farkları; akış ve güvenlik kuralları ortaktır.</summary>
+/// <param name="IncludedByDefault">Analize varsayılan dahil edilen eylemler. Analiz yan etkisizdir; uygulama yine seçim ister.</param>
+/// <param name="ShowsBytes">Kazanç disk alanıysa bayt, değilse değişiklik sayısı gösterilir.</param>
+public sealed record MaintenancePage(
+    ActionCategory Category,
+    string TitleKey,
+    string NothingFoundKey,
+    bool ShowsBytes,
+    string? FooterNoteKey,
+    Func<ActionDescriptor, bool> IncludedByDefault)
+{
+    public static MaintenancePage Cleaning { get; } =
+        new(ActionCategory.Cleaning, "nav.cleaning", "cleaning.nothing-found", true, "cleaning.estimate-note", static d => d.Risk == RiskLevel.Safe);
+
+    /// <summary>Servis profilleri (Moderate) birbirinin üst kümesidir; varsayılan analize alınmaz, kullanıcı birini seçer.</summary>
+    public static MaintenancePage Optimization { get; } =
+        new(ActionCategory.Optimization, "nav.optimization", "optimization.page.nothing-found", false, "optimization.page.note", static d => d.Risk <= RiskLevel.Low);
 }

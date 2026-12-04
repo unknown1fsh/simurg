@@ -11,7 +11,7 @@
 > - Pipe sunucusu ve çağıran doğrulaması `SsayCare.Engine/Ipc` içinde; `SsayCare.Ipc` yalnızca protokol + istemci (UI sürecine yüklenir, üçüncü parti bağımlılığı yok — test ile kanıtlı).
 > - Karantinadan geri yükleme: hedef dizin `FILE_SHARE_DELETE` olmadan açılıp "sabitlenir", sonra tam yolla rename (RootDirectory'li rename hata 87 döndüğü için). Sabitlemenin yeniden adlandırmayı engellediği testle kanıtlı.
 > - `FileQuarantined` kaydı hash taşımaz (write-ahead: kayıt taşımadan önce yazılır); SHA-256 taşıma sonrası manifest'e yazılır.
-> - `IServiceManager`/`IScheduledTaskManager` gerçek implementasyonları Faz 2'ye ertelendi (Engine'de `NotSupported`).
+> - `IServiceManager` Faz 2'de SCM ile uygulandı (`WindowsServiceManager`). `IScheduledTaskManager` Faz 3'e ertelendi (Engine'de `NotSupported`).
 > - IPC protokolü ayrıntıları: `docs/IPC-PROTOCOL.md`.
 >
 > Etiketler: **VARSAYIM:** doğrulanmamış kabul · **DOĞRULA:** Faz 0'da küçük deneyle/Microsoft Learn ile teyit edilecek davranış · **AÇIK SORU:** senin kararın gerekiyor.
@@ -207,6 +207,8 @@ Planned ──(önce-durum yakalandı, fsync)──► Prepared ──(değişik
 
 `FileDeleted` (doğrudan, sadece `Safe`), `FileQuarantined`, `RegistryValueChanged`, `RegistryValueDeleted`, `RegistryKeyDeleted`, `ServiceStartTypeChanged`, `ScheduledTaskStateChanged`, `RestorePointCreated` (bilgi kaydı). Diğerleri (AppX, StartupApproved, DNS…) ilgili fazda eklenir.
 
+Faz 2 (ADR-0018): `RegistryKeyCreated` (Apply sırasında oluşturulan en üst anahtar; geri almada altında değer kalmadıysa silinir) ve `MaintenanceRun` (bilgi kaydı: Windows bakım aracı çalıştı, ör. `defrag /O`). StartupApproved ayrı bir tip değildir: `RegistryValueSet` ile kaydedilir.
+
 ### 6.3 Registry yedeği
 
 - **Otorite yapılandırılmış veridir:** journal'da önce-durum (tip + ham bayt) tutulur; geri alma bundan yapılır, `.reg` dosyasından değil.
@@ -372,6 +374,7 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 | 0013 | Yürütme ve taklit (impersonation) modeli | Faz 1'de yazıldı (`docs/ADR/0013-yurutme-ve-taklit-modeli.md`) |
 | 0016 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Faz 5'te yazılır (önceki 0013 numarası yürütme modeline verildi) |
 | 0017 | UI süreç ayrımı: hafif tray/yüzen buton süreci + isteğe bağlı WPF ana pencere | Faz 1'de yazıldı (`docs/ADR/0017-ui-surec-ayrimi.md`) |
+| 0018 | Optimizasyon modülü: kodda tanımlı kataloglar, Windows'un kendi mekanizmaları | Faz 2'de yazıldı (`docs/ADR/0018-optimizasyon-modulu.md`) |
 | 0014 | Donanım sensörleri ayrı süreçte, WinRing0 yasak | Faz 4'te yazılır |
 | 0015 | Test stratejisi: okuma/yazma ayrılmış soyutlamalar, Sandbox entegrasyonu | |
 
@@ -430,3 +433,29 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 
   Private bytes'ın ~53 MB'ı (tahmini) pencere açan her sürece enjekte edilen üçüncü taraf kancadan gelir (RivaTuner,
   `RTSSHooks64.dll`). Kancasız süreç payı tahminen ~10 MB. DOĞRULA: temiz ortamda (Windows Sandbox / VM) ölçüm.
+
+## 13. Faz 2 — Optimizasyon (ADR-0018)
+
+- **Modül:** `SsayCare.Modules.Optimization` (yalnızca Core). Eylemler:
+
+  | ActionId | Kapsam | Risk | Mekanizma |
+  |---|---|---|---|
+  | `optimization.startup.user` / `.machine` | Kullanıcı / Makine | Low | `StartupApproved` (Görev Yöneticisi ile aynı) |
+  | `optimization.tweaks.user` / `.machine` | Kullanıcı / Makine | Low | Belgelenmiş politika ya da Ayarlar değeri |
+  | `optimization.tweaks.gpu-scheduling` | Makine | Low | `HwSchMode`; yeniden başlatma gerekir |
+  | `optimization.context-menu.user` / `.machine` | Kullanıcı / Makine | Low | `LegacyDisable` |
+  | `optimization.services.safe` / `.balanced` | Makine | Moderate | SCM; restore point zorunlu |
+  | `optimization.disk.optimize` | Makine | Safe | `defrag X: /O` (HDD birleştirme, SSD TRIM) |
+
+- **Ortak registry eylemi:** `RegistryChangeAction` her bulgunun değişikliklerini önce politikadan ve "analizden beri
+  değişmedi" denetiminden geçirir. Biri tutmazsa bulgunun hiçbir değişikliği yazılmaz. Kullanıcı kapsamlı eylem yalnızca
+  çağıranın hive'ına, makine eylemi yalnızca HKLM'ye yazabilir (analizde zorlanır).
+- **Bağımlılıklar:** `ActionEnvironment.Controls` (`SystemControls`): yazma yetenekli registry (çağıran SID'i), yazma
+  politikası, servis yöneticisi, imza doğrulayıcı, depolama bilgisi, kapalı sistem araçları.
+- **Oyun Modu (tray):** `SsayCare.Client/GameMode`. Yalnızca güç planı; önceki plan ayarlarda tutulur ve kapatma, tray
+  çıkışı ya da çökme sonrası açılışta geri yüklenir.
+- **UI:** Temizlik ve Optimizasyon aynı sayfa modelini (`MaintenancePageViewModel` + `MaintenancePage` tanımı) kullanır.
+  Optimizasyonda bayt yerine değişiklik sayısı gösterilir, hızlanma yüzdesi gösterilmez.
+- **Gerçek sistemde salt okuma doğrulaması (bu makine):** analiz 5 başlangıç öğesi, 3 ayar, 4 bağlam menüsü girdisi ve
+  C: (SSD) / D: (HDD) birimlerini buldu. Medya tipi bilinmeyen G: uyarıyla atlandı. Apply bu makinede çalıştırılmadı
+  (CLAUDE.md §10.2).

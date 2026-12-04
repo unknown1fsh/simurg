@@ -196,6 +196,13 @@ public sealed class RegistryActionTests : IAsyncLifetime
         CommandLineParser.ExecutablePath(command, new UserFolders(@"C:\Users\u", @"C:\Users\u\AppData\Local", @"C:\Users\u\AppData\Roaming"), new SystemFolders(@"C:\Windows", @"C:\ProgramData"))
             .Should().Be(expected);
 
+    [Theory]
+    [InlineData("G&rok ile aç", "Grok ile aç")]
+    [InlineData("Save && Run", "Save & Run")]
+    [InlineData("Plain", "Plain")]
+    public void Menu_accelerator_marks_are_removed_from_labels(string label, string expected) =>
+        ContextMenu.ContextMenuPlanner.StripAccelerator(label).Should().Be(expected);
+
     private void SeedStartup(string executable, bool exists = true)
     {
         _f.SetString(RegistryRoot.CurrentUser, Run, "Tool", $"\"{executable}\" --background");

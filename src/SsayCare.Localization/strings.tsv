@@ -272,3 +272,8 @@ gamemode.enabled-battery	Game mode is on, but this PC is on battery: the high-pe
 gamemode.disabled	Game mode is off: your previous power plan is active again.	Oyun modu kapalı: önceki güç planınız yeniden etkin.
 gamemode.unavailable	Game mode is not available: Windows offers no high-performance power plan on this PC.	Oyun modu kullanılamıyor: Windows bu bilgisayarda yüksek performans güç planı sunmuyor.
 gamemode.restore-failed	Game mode is off, but your previous power plan could not be restored. Choose a plan in Windows Settings > Power.	Oyun modu kapalı, ancak önceki güç planınız geri yüklenemedi. Windows Ayarları > Güç bölümünden bir plan seçin.
+optimization.page.nothing-found	Nothing to change: these settings are already optimal or not available on this PC.	Değiştirilecek bir şey yok: bu ayarlar zaten uygun ya da bu bilgisayarda kullanılamıyor.
+optimization.page.selected	Selected: {0} changes	Seçili: {0} değişiklik
+optimization.page.applied	{0} changes applied. You can undo them from History.	{0} değişiklik uygulandı. Geçmiş bölümünden geri alabilirsiniz.
+optimization.page.reboot	Some changes take effect after a restart.	Bazı değişiklikler yeniden başlatmadan sonra etkili olur.
+optimization.page.note	No speed-up percentages are shown: only what is measured is reported. Service profiles need expert mode and create a restore point first.	Hızlanma yüzdesi gösterilmez: yalnızca ölçülen raporlanır. Servis profilleri uzman modu gerektirir ve önce geri yükleme noktası oluşturur.

@@ -4,6 +4,24 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Faz 2 — Optimizasyon
+- Yeni modül `SsayCare.Modules.Optimization` (ADR-0018). 10 eylem; hedefler kodda tanımlı kataloglardır.
+  - Başlangıç Yöneticisi (kullanıcı/makine): Run, Run32, Başlangıç klasörleri. Devre dışı bırakma `StartupApproved` ile;
+    girdi silinmez. Kanıt: komut, dosya, Authenticode durumu. Oturum açma etkisi henüz ölçülmüyor ve bu açıkça yazılıyor.
+  - Windows ayarları: web araması, öneriler, Copilot (22H2/23H2), Oyun Modu, klasik bağlam menüsü, Recall, pencere öğeleri,
+    tüketici deneyimleri (Ent/Edu). HAGS ayrı eylem (yeniden başlatma; yalnızca Windows destek bildiriyorsa).
+  - Bağlam menüsü: üçüncü taraf statik girdiler `LegacyDisable` ile gizlenir.
+  - Servis profilleri Güvenli / Dengeli (SCM, kilitli kritik servisler, hiçbir servis açılmaz). "Oyun" profili placebo
+    olduğu için yok.
+  - Sürücü iyileştirme: `defrag /O` (HDD birleştirme, SSD TRIM). Bilinmeyen medya ve sağlıksız disk atlanır; sağlık
+    `MSFT_StorageReliabilityCounter`'dan.
+- Oyun Modu (tray ve yüzen buton): performans güç planı; önceki plan kapatınca, çıkışta ve çökme sonrasında geri gelir.
+- Core: `SystemControls`, imza/depolama/araç portları, `RegistryKeyCreated` ve `MaintenanceRun` kayıtları, çevrilecek
+  argümanlar (`LocalizedText.ResourceArg`).
+- Güvenlik: registry yazma politikasına tek COM istisnası (yalnızca HKCU, yalnızca klasik menü CLSID'i), testle sınırlı.
+- UI: Optimizasyon sayfası; Temizlik ile aynı Analiz → Önizle → Uygula modeli (`MaintenancePageViewModel`).
+- Lokalizasyon: 278 metin (TR/EN).
+
 ### Faz 1 — MVP
 - Engine: Windows servisi + geliştirme konsol modu, ADR-0013 yürütme/taklit modeli, `catalog.list` ve Engine tarafından belirlenen `maintenance.quick-clean` komutları.
 - Temizlik (10 eylem): kullanıcı/Windows Temp, thumbnail ve shader önbelleği, kullanıcı/sistem WER raporları, bellek dökümleri; tarayıcı önbelleği, geçmişi, çerezleri (çoklu profil). Önizleme → Uygula → Geri Al uçtan uca.

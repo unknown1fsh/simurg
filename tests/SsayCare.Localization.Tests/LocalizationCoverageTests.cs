@@ -81,6 +81,7 @@ public sealed class LocalizationCoverageTests
             .Concat(Enum.GetNames<ActionScope>().Select(static n => "scope." + n))
             .Concat(Enum.GetNames<ChangesetOutcome>().Select(static n => "outcome." + n))
             .Concat(Enum.GetNames<SsayCare.Core.Registry.ServiceStartType>().Select(static n => "service-start." + n))
+            .Concat(Enum.GetNames<PreviewOperation>().Select(static n => "preview." + n))
             .Concat(Enum.GetValues<SsayCare.Core.Ports.SignatureState>().Select(OptimizationText.Signature));
 
         MissingIn(culture, keys).Should().BeEmpty();

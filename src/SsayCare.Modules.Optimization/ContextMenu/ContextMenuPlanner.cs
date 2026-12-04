@@ -61,7 +61,7 @@ internal sealed class ContextMenuPlanner(ActionScope scope) : IRegistryPlanner
                 var label = ReadString(context, new RegistryValuePath(key, "MUIVerb")) ?? ReadString(context, new RegistryValuePath(key, string.Empty)) ?? verb;
                 var finding = new Finding(
                     new FindingId($"context-menu:{Hash(cls + "\\" + verb)}"),
-                    new LocalizedText(OptimizationText.ContextMenuFinding, [label.StartsWith('@') ? verb : label, cls]),
+                    new LocalizedText(OptimizationText.ContextMenuFinding, [label.StartsWith('@') ? verb : StripAccelerator(label), cls]),
                     new LocalizedText(OptimizationText.ContextMenuWhy),
                     RiskLevel.Low,
                     new NoGain(),
@@ -73,6 +73,10 @@ internal sealed class ContextMenuPlanner(ActionScope scope) : IRegistryPlanner
 
         return changes;
     }
+
+    /// <summary>Menü etiketindeki klavye kısayolu işareti ("G&amp;rok" → "Grok"; "&amp;&amp;" gerçek "&amp;" karakteridir).</summary>
+    internal static string StripAccelerator(string label) =>
+        label.Replace("&&", "\u0001", StringComparison.Ordinal).Replace("&", string.Empty, StringComparison.Ordinal).Replace('\u0001', '&');
 
     private static bool IsWindowsCommand(string command, string windowsDir)
     {

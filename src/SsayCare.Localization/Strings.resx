@@ -844,4 +844,19 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="gamemode.restore-failed" xml:space="preserve">
     <value>Game mode is off, but your previous power plan could not be restored. Choose a plan in Windows Settings &gt; Power.</value>
   </data>
+  <data name="optimization.page.nothing-found" xml:space="preserve">
+    <value>Nothing to change: these settings are already optimal or not available on this PC.</value>
+  </data>
+  <data name="optimization.page.selected" xml:space="preserve">
+    <value>Selected: {0} changes</value>
+  </data>
+  <data name="optimization.page.applied" xml:space="preserve">
+    <value>{0} changes applied. You can undo them from History.</value>
+  </data>
+  <data name="optimization.page.reboot" xml:space="preserve">
+    <value>Some changes take effect after a restart.</value>
+  </data>
+  <data name="optimization.page.note" xml:space="preserve">
+    <value>No speed-up percentages are shown: only what is measured is reported. Service profiles need expert mode and create a restore point first.</value>
+  </data>
 </root>

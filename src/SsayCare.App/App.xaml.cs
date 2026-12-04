@@ -64,7 +64,8 @@ public partial class App
         _shell = new ShellViewModel(
             engine,
             new DashboardViewModel(engine, quickClean),
-            new CleaningViewModel(engine, dialogs, _settings),
+            new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
+            new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Optimization),
             new HistoryViewModel(engine, dialogs),
             _settingsPage);
 

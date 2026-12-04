@@ -844,4 +844,19 @@ Komutlar:
   <data name="gamemode.restore-failed" xml:space="preserve">
     <value>Oyun modu kapalı, ancak önceki güç planınız geri yüklenemedi. Windows Ayarları &gt; Güç bölümünden bir plan seçin.</value>
   </data>
+  <data name="optimization.page.nothing-found" xml:space="preserve">
+    <value>Değiştirilecek bir şey yok: bu ayarlar zaten uygun ya da bu bilgisayarda kullanılamıyor.</value>
+  </data>
+  <data name="optimization.page.selected" xml:space="preserve">
+    <value>Seçili: {0} değişiklik</value>
+  </data>
+  <data name="optimization.page.applied" xml:space="preserve">
+    <value>{0} değişiklik uygulandı. Geçmiş bölümünden geri alabilirsiniz.</value>
+  </data>
+  <data name="optimization.page.reboot" xml:space="preserve">
+    <value>Bazı değişiklikler yeniden başlatmadan sonra etkili olur.</value>
+  </data>
+  <data name="optimization.page.note" xml:space="preserve">
+    <value>Hızlanma yüzdesi gösterilmez: yalnızca ölçülen raporlanır. Servis profilleri uzman modu gerektirir ve önce geri yükleme noktası oluşturur.</value>
+  </data>
 </root>

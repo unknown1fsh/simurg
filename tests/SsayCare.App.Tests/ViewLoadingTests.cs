@@ -16,7 +16,7 @@ public sealed class ViewLoadingTests
     // Application tek örneklidir ve oluşturulduğu iş parçacığına bağlıdır: tüm sayfa testleri aynı STA iş parçacığında koşar.
     private static readonly Lazy<StaWorker> Worker = new(() => new StaWorker());
 
-    public static TheoryData<Type> Views() => [typeof(DashboardView), typeof(CleaningView), typeof(HistoryView), typeof(SettingsView), typeof(ComingSoonView)];
+    public static TheoryData<Type> Views() => [typeof(DashboardView), typeof(MaintenanceView), typeof(HistoryView), typeof(SettingsView), typeof(ComingSoonView)];
 
     [Theory]
     [MemberData(nameof(Views))]

@@ -18,7 +18,8 @@ public sealed partial class ShellViewModel : ObservableObject
     public ShellViewModel(
         IEngineGateway engine,
         DashboardViewModel dashboard,
-        CleaningViewModel cleaning,
+        MaintenancePageViewModel cleaning,
+        MaintenancePageViewModel optimization,
         HistoryViewModel history,
         SettingsViewModel settings)
     {
@@ -27,7 +28,7 @@ public sealed partial class ShellViewModel : ObservableObject
         [
             new(dashboard.Title, "Home24", dashboard),
             new(cleaning.Title, "Broom24", cleaning),
-            Soon("nav.optimization", "Rocket24"),
+            new(optimization.Title, "Rocket24", optimization),
             Soon("nav.privacy", "ShieldLock24"),
             Soon("nav.security", "Shield24"),
             Soon("nav.updates", "ArrowSync24"),

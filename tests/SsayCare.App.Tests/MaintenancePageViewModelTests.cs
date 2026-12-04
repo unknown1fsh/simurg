@@ -9,7 +9,7 @@ using SsayCare.Testing;
 
 namespace SsayCare.App.Tests;
 
-public sealed class CleaningViewModelTests : IDisposable
+public sealed class MaintenancePageViewModelTests : IDisposable
 {
     private static readonly ActionDescriptor Cache = Builders.Descriptor("cleaning.test.cache", reversibility: Reversibility.Irreversible);
     private static readonly ActionDescriptor Cookies = Builders.Descriptor("cleaning.test.cookies", RiskLevel.Low, Reversibility.ReversibleViaQuarantine);
@@ -21,7 +21,7 @@ public sealed class CleaningViewModelTests : IDisposable
     private readonly FakeDialogs _dialogs = new();
     private readonly SettingsStore _settings;
 
-    public CleaningViewModelTests() => _settings = new SettingsStore(_temp.Combine("settings.json"));
+    public MaintenancePageViewModelTests() => _settings = new SettingsStore(_temp.Combine("settings.json"));
 
     public void Dispose()
     {
@@ -86,7 +86,7 @@ public sealed class CleaningViewModelTests : IDisposable
     [Fact]
     public async Task Engine_errors_become_user_text_instead_of_exceptions()
     {
-        var vm = new CleaningViewModel(new FakeEngine([]) { Fail = true }, _dialogs, _settings);
+        var vm = new MaintenancePageViewModel(new FakeEngine([]) { Fail = true }, _dialogs, _settings);
 
         await vm.LoadCatalogCommand.ExecuteAsync(null);
 
@@ -94,14 +94,51 @@ public sealed class CleaningViewModelTests : IDisposable
         vm.IsBusy.Should().BeFalse();
     }
 
-    private async Task<CleaningViewModel> LoadedAsync()
+    [Fact]
+    public async Task Optimization_page_shows_its_category_counts_changes_and_reports_restart()
     {
-        var vm = new CleaningViewModel(_engine, _dialogs, _settings);
+        var tweaks = Optimization("optimization.test.tweaks", RiskLevel.Low, reboot: true);
+        var services = Optimization("optimization.test.services", RiskLevel.Moderate);
+        var engine = new FakeEngine([Cache, tweaks, services]);
+        _settings.Update(s => s with { ExpertMode = true });
+        var vm = new MaintenancePageViewModel(engine, _dialogs, _settings, MaintenancePage.Optimization);
+        await vm.LoadCatalogCommand.ExecuteAsync(null);
+
+        vm.Actions.Select(a => a.Descriptor).Should().Equal(tweaks, services);
+        vm.FooterNote.Should().NotBeNullOrEmpty();
+
+        await vm.AnalyzeCommand.ExecuteAsync(null);
+
+        engine.Analyzed.Should().Equal(tweaks.Id);
+        vm.SelectionSummary.Should().Be(Localization.Loc.Format("optimization.page.selected", 2));
+
+        await vm.ApplyCommand.ExecuteAsync(null);
+
+        _dialogs.Asked.Should().BeEmpty("registry changes are reversible and need no permanent-delete confirmation");
+        vm.StatusText.Should().Be(Localization.Loc.Format("optimization.page.applied", 2) + " " + Localization.Loc.Get("optimization.page.reboot"));
+    }
+
+    private static ActionDescriptor Optimization(string id, RiskLevel risk, bool reboot = false) =>
+        new(
+            new ActionId(id),
+            ActionCategory.Optimization,
+            new LocalizedText("test.title"),
+            new LocalizedText("test.description"),
+            risk,
+            Reversibility.FullyReversible,
+            ActionScope.CurrentUser,
+            reboot,
+            risk >= RiskLevel.Moderate,
+            Core.Compatibility.OsRequirement.Windows10V22H2OrLater);
+
+    private async Task<MaintenancePageViewModel> LoadedAsync()
+    {
+        var vm = new MaintenancePageViewModel(_engine, _dialogs, _settings);
         await vm.LoadCatalogCommand.ExecuteAsync(null);
         return vm;
     }
 
-    private async Task<CleaningViewModel> AnalyzedAsync()
+    private async Task<MaintenancePageViewModel> AnalyzedAsync()
     {
         var vm = await LoadedAsync();
         await vm.AnalyzeCommand.ExecuteAsync(null);
@@ -155,7 +192,7 @@ public sealed class CleaningViewModelTests : IDisposable
                 AnalyzeCommand analyze => Analyze(analyze),
                 PreviewCommand preview => new PreviewCommandResult(new PreviewResult(
                     preview.Analysis,
-                    preview.Selection.Select(f => new PreviewItem(f, PreviewOperation.DeleteFile, @"C:\temp\" + f.Value, RiskLevel.Safe)).ToList(),
+                    preview.Selection.Select(f => new PreviewItem(f, _analyses[preview.Analysis].Category == ActionCategory.Optimization ? PreviewOperation.SetRegistryValue : PreviewOperation.DeleteFile, @"C:\temp\" + f.Value, RiskLevel.Safe)).ToList(),
                     preview.Selection.Count,
                     false,
                     false)),
