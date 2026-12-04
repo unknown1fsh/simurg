@@ -70,4 +70,10 @@ public sealed record SystemControls(
     IServiceManager Services,
     ISignatureVerifier Signatures,
     IStorageInfo Storage,
-    ISystemTools Tools);
+    ISystemTools Tools,
+    IRepairTools? Repair = null)
+{
+    /// <summary>Onarım eylemleri için zorunlu.</summary>
+    public IRepairTools RequiredRepair =>
+        Repair ?? throw new InvalidOperationException("This action requires repair tools; the engine did not provide them.");
+}

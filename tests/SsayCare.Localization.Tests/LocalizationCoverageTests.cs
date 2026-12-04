@@ -9,6 +9,7 @@ using SsayCare.Modules.Optimization.Services;
 using SsayCare.Modules.Optimization.Tweaks;
 using SsayCare.Modules.Privacy;
 using SsayCare.Modules.Privacy.Policies;
+using SsayCare.Modules.Toolbox;
 using SsayCare.Testing;
 
 namespace SsayCare.Localization.Tests;
@@ -24,7 +25,7 @@ public sealed class LocalizationCoverageTests
     [Theory]
     [MemberData(nameof(Cultures))]
     public void Every_action_title_and_description_is_translated(string culture) =>
-        MissingIn(culture, CleaningModule.Providers.Concat(OptimizationModule.Providers).Concat(PrivacyModule.Providers).SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
+        MissingIn(culture, CleaningModule.Providers.Concat(OptimizationModule.Providers).Concat(PrivacyModule.Providers).Concat(ToolboxModule.Providers).SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
             .Should().BeEmpty();
 
     [Theory]
@@ -82,6 +83,12 @@ public sealed class LocalizationCoverageTests
 
         MissingIn(culture, keys).Should().BeEmpty();
     }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_toolbox_finding_and_reason_is_translated(string culture) =>
+        MissingIn(culture, ToolboxModule.Providers.SelectMany(static p => new[] { p.Descriptor.Id.Value + ".finding", p.Descriptor.Id.Value + ".why" }).Append("toolbox.result.tool-failed"))
+            .Should().BeEmpty();
 
     [Fact]
     public void Resource_arguments_are_translated_and_plain_arguments_are_not()

@@ -1573,4 +1573,91 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="privacy.clipboard.failed" xml:space="preserve">
     <value>The clipboard is in use by another program. Try again.</value>
   </data>
+  <data name="toolbox.result.tool-failed" xml:space="preserve">
+    <value>The tool ended with code {0}. Its output is in the Engine log.</value>
+  </data>
+  <data name="toolbox.repair.sfc.title" xml:space="preserve">
+    <value>System file check</value>
+  </data>
+  <data name="toolbox.repair.sfc.description" xml:space="preserve">
+    <value>Runs Windows' System File Checker (sfc /scannow): damaged system files are replaced from Windows' own store.</value>
+  </data>
+  <data name="toolbox.repair.sfc.finding" xml:space="preserve">
+    <value>Scan and repair system files</value>
+  </data>
+  <data name="toolbox.repair.sfc.why" xml:space="preserve">
+    <value>Use it when Windows components crash or behave oddly. Takes 10–30 minutes.</value>
+  </data>
+  <data name="toolbox.repair.dism.title" xml:space="preserve">
+    <value>Repair the component store</value>
+  </data>
+  <data name="toolbox.repair.dism.description" xml:space="preserve">
+    <value>DISM /RestoreHealth repairs the store that System file check uses. Downloads clean files from Windows Update.</value>
+  </data>
+  <data name="toolbox.repair.dism.finding" xml:space="preserve">
+    <value>Check and repair the component store</value>
+  </data>
+  <data name="toolbox.repair.dism.why" xml:space="preserve">
+    <value>Run it if System file check cannot fix everything. Needs an internet connection.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.title" xml:space="preserve">
+    <value>Scan disk for errors</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.description" xml:space="preserve">
+    <value>Online file system scan (chkdsk /scan). The drive stays usable.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.finding" xml:space="preserve">
+    <value>Scan {0}</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.why" xml:space="preserve">
+    <value>Finds file system errors without restarting.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.title" xml:space="preserve">
+    <value>Check disk at next restart</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.description" xml:space="preserve">
+    <value>Marks the drive so Windows checks and repairs it on the next restart. The restart can take a long time.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.finding" xml:space="preserve">
+    <value>Check {0} at next restart</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.why" xml:space="preserve">
+    <value>Use it if the scan found errors it cannot fix while Windows runs.</value>
+  </data>
+  <data name="toolbox.repair.windows-update.title" xml:space="preserve">
+    <value>Reset Windows Update components</value>
+  </data>
+  <data name="toolbox.repair.windows-update.description" xml:space="preserve">
+    <value>Stops the update services, renames the download and catalog folders (they are kept as .bak) and starts the services again.</value>
+  </data>
+  <data name="toolbox.repair.windows-update.finding" xml:space="preserve">
+    <value>Reset Windows Update components</value>
+  </data>
+  <data name="toolbox.repair.windows-update.why" xml:space="preserve">
+    <value>Use it when updates keep failing to download or install. Update history is not lost.</value>
+  </data>
+  <data name="toolbox.repair.network.title" xml:space="preserve">
+    <value>Reset network stack</value>
+  </data>
+  <data name="toolbox.repair.network.description" xml:space="preserve">
+    <value>netsh winsock reset and netsh int ip reset. Custom network settings (static IP, proxy software hooks) may need to be set again. Needs a restart.</value>
+  </data>
+  <data name="toolbox.repair.network.finding" xml:space="preserve">
+    <value>Reset Winsock and TCP/IP</value>
+  </data>
+  <data name="toolbox.repair.network.why" xml:space="preserve">
+    <value>Use it when no program can connect although the network is up.</value>
+  </data>
+  <data name="toolbox.repair.print-queue.title" xml:space="preserve">
+    <value>Clear print queue</value>
+  </data>
+  <data name="toolbox.repair.print-queue.description" xml:space="preserve">
+    <value>Stops the print spooler, deletes stuck print jobs and starts it again. Pending jobs are lost.</value>
+  </data>
+  <data name="toolbox.repair.print-queue.finding" xml:space="preserve">
+    <value>Delete all pending print jobs</value>
+  </data>
+  <data name="toolbox.repair.print-queue.why" xml:space="preserve">
+    <value>Use it when a job is stuck and blocks the printer.</value>
+  </data>
 </root>

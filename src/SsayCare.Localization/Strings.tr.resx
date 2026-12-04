@@ -1573,4 +1573,91 @@ Komutlar:
   <data name="privacy.clipboard.failed" xml:space="preserve">
     <value>Pano başka bir program tarafından kullanılıyor. Tekrar deneyin.</value>
   </data>
+  <data name="toolbox.result.tool-failed" xml:space="preserve">
+    <value>Araç {0} koduyla bitti. Çıktısı Engine log'unda.</value>
+  </data>
+  <data name="toolbox.repair.sfc.title" xml:space="preserve">
+    <value>Sistem dosyası denetimi</value>
+  </data>
+  <data name="toolbox.repair.sfc.description" xml:space="preserve">
+    <value>Windows Sistem Dosyası Denetleyicisi'ni çalıştırır (sfc /scannow): bozuk sistem dosyaları Windows'un kendi deposundan yenilenir.</value>
+  </data>
+  <data name="toolbox.repair.sfc.finding" xml:space="preserve">
+    <value>Sistem dosyalarını tara ve onar</value>
+  </data>
+  <data name="toolbox.repair.sfc.why" xml:space="preserve">
+    <value>Windows bileşenleri çöküyor ya da tuhaf davranıyorsa kullanın. 10–30 dakika sürer.</value>
+  </data>
+  <data name="toolbox.repair.dism.title" xml:space="preserve">
+    <value>Bileşen deposunu onar</value>
+  </data>
+  <data name="toolbox.repair.dism.description" xml:space="preserve">
+    <value>DISM /RestoreHealth, sistem dosyası denetiminin kullandığı depoyu onarır. Temiz dosyaları Windows Update'ten indirir.</value>
+  </data>
+  <data name="toolbox.repair.dism.finding" xml:space="preserve">
+    <value>Bileşen deposunu denetle ve onar</value>
+  </data>
+  <data name="toolbox.repair.dism.why" xml:space="preserve">
+    <value>Sistem dosyası denetimi her şeyi onaramazsa çalıştırın. İnternet bağlantısı gerekir.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.title" xml:space="preserve">
+    <value>Diskte hata tara</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.description" xml:space="preserve">
+    <value>Çevrimiçi dosya sistemi taraması (chkdsk /scan). Sürücü kullanılabilir kalır.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.finding" xml:space="preserve">
+    <value>{0} birimini tara</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-scan.why" xml:space="preserve">
+    <value>Yeniden başlatmadan dosya sistemi hatalarını bulur.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.title" xml:space="preserve">
+    <value>Sonraki açılışta diski denetle</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.description" xml:space="preserve">
+    <value>Sürücüyü işaretler; Windows sonraki açılışta denetleyip onarır. Açılış uzun sürebilir.</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.finding" xml:space="preserve">
+    <value>{0} birimini sonraki açılışta denetle</value>
+  </data>
+  <data name="toolbox.repair.chkdsk-schedule.why" xml:space="preserve">
+    <value>Tarama, Windows çalışırken düzeltilemeyen hatalar bulduysa kullanın.</value>
+  </data>
+  <data name="toolbox.repair.windows-update.title" xml:space="preserve">
+    <value>Windows Update bileşenlerini sıfırla</value>
+  </data>
+  <data name="toolbox.repair.windows-update.description" xml:space="preserve">
+    <value>Güncelleme servislerini durdurur, indirme ve katalog klasörlerini yeniden adlandırır (.bak olarak saklanır) ve servisleri yeniden başlatır.</value>
+  </data>
+  <data name="toolbox.repair.windows-update.finding" xml:space="preserve">
+    <value>Windows Update bileşenlerini sıfırla</value>
+  </data>
+  <data name="toolbox.repair.windows-update.why" xml:space="preserve">
+    <value>Güncellemeler indirilemiyor ya da kurulamıyorsa kullanın. Güncelleme geçmişi kaybolmaz.</value>
+  </data>
+  <data name="toolbox.repair.network.title" xml:space="preserve">
+    <value>Ağ yığınını sıfırla</value>
+  </data>
+  <data name="toolbox.repair.network.description" xml:space="preserve">
+    <value>netsh winsock reset ve netsh int ip reset. Özel ağ ayarlarının (sabit IP, proxy yazılımı bağlantıları) yeniden yapılması gerekebilir. Yeniden başlatma gerekir.</value>
+  </data>
+  <data name="toolbox.repair.network.finding" xml:space="preserve">
+    <value>Winsock ve TCP/IP'yi sıfırla</value>
+  </data>
+  <data name="toolbox.repair.network.why" xml:space="preserve">
+    <value>Ağ çalıştığı hâlde hiçbir program bağlanamıyorsa kullanın.</value>
+  </data>
+  <data name="toolbox.repair.print-queue.title" xml:space="preserve">
+    <value>Yazdırma kuyruğunu temizle</value>
+  </data>
+  <data name="toolbox.repair.print-queue.description" xml:space="preserve">
+    <value>Yazdırma biriktiricisini durdurur, takılan işleri siler ve yeniden başlatır. Bekleyen işler kaybolur.</value>
+  </data>
+  <data name="toolbox.repair.print-queue.finding" xml:space="preserve">
+    <value>Bekleyen tüm yazdırma işlerini sil</value>
+  </data>
+  <data name="toolbox.repair.print-queue.why" xml:space="preserve">
+    <value>Takılan bir iş yazıcıyı kilitliyorsa kullanın.</value>
+  </data>
 </root>

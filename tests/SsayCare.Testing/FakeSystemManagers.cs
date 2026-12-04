@@ -86,7 +86,9 @@ public sealed class FakeSystemControls
 
     public FakeSystemTools Tools { get; } = new();
 
-    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools);
+    public FakeRepairTools Repair { get; } = new();
+
+    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools, Repair);
 }
 
 /// <summary>Güvenlik sorguları; her alan ayrı ayarlanır, varsayılan "okunamadı" (<c>null</c>).</summary>
@@ -119,4 +121,24 @@ public sealed class FakeSecurityProbe : ISecurityProbe
     public IReadOnlyList<string>? GetLocalAdministrators() => Administrators;
 
     public IReadOnlyList<ListeningPort>? GetListeningPorts() => Ports;
+}
+
+public sealed class FakeRepairTools : IRepairTools
+{
+    public List<(RepairTool Tool, char? Drive)> Runs { get; } = [];
+
+    public int ExitCode { get; set; }
+
+    public IReadOnlyList<string> OutputLines { get; set; } = ["line 1", "line 2"];
+
+    public Task<ToolRunResult> RunAsync(RepairTool tool, char? drive, IProgress<string>? output, CancellationToken ct)
+    {
+        Runs.Add((tool, drive));
+        foreach (var line in OutputLines)
+        {
+            output?.Report(line);
+        }
+
+        return Task.FromResult(new ToolRunResult(ExitCode, string.Join("\n", OutputLines)));
+    }
 }

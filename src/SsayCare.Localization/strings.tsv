@@ -514,3 +514,32 @@ privacy.clipboard.run	Clear clipboard	Panoyu temizle
 privacy.clipboard.done	Clipboard cleared (history is off).	Pano temizlendi (geçmiş kapalı).
 privacy.clipboard.done-history	Clipboard and history cleared.	Pano ve geçmiş temizlendi.
 privacy.clipboard.failed	The clipboard is in use by another program. Try again.	Pano başka bir program tarafından kullanılıyor. Tekrar deneyin.
+toolbox.result.tool-failed	The tool ended with code {0}. Its output is in the Engine log.	Araç {0} koduyla bitti. Çıktısı Engine log'unda.
+toolbox.repair.sfc.title	System file check	Sistem dosyası denetimi
+toolbox.repair.sfc.description	Runs Windows' System File Checker (sfc /scannow): damaged system files are replaced from Windows' own store.	Windows Sistem Dosyası Denetleyicisi'ni çalıştırır (sfc /scannow): bozuk sistem dosyaları Windows'un kendi deposundan yenilenir.
+toolbox.repair.sfc.finding	Scan and repair system files	Sistem dosyalarını tara ve onar
+toolbox.repair.sfc.why	Use it when Windows components crash or behave oddly. Takes 10–30 minutes.	Windows bileşenleri çöküyor ya da tuhaf davranıyorsa kullanın. 10–30 dakika sürer.
+toolbox.repair.dism.title	Repair the component store	Bileşen deposunu onar
+toolbox.repair.dism.description	DISM /RestoreHealth repairs the store that System file check uses. Downloads clean files from Windows Update.	DISM /RestoreHealth, sistem dosyası denetiminin kullandığı depoyu onarır. Temiz dosyaları Windows Update'ten indirir.
+toolbox.repair.dism.finding	Check and repair the component store	Bileşen deposunu denetle ve onar
+toolbox.repair.dism.why	Run it if System file check cannot fix everything. Needs an internet connection.	Sistem dosyası denetimi her şeyi onaramazsa çalıştırın. İnternet bağlantısı gerekir.
+toolbox.repair.chkdsk-scan.title	Scan disk for errors	Diskte hata tara
+toolbox.repair.chkdsk-scan.description	Online file system scan (chkdsk /scan). The drive stays usable.	Çevrimiçi dosya sistemi taraması (chkdsk /scan). Sürücü kullanılabilir kalır.
+toolbox.repair.chkdsk-scan.finding	Scan {0}	{0} birimini tara
+toolbox.repair.chkdsk-scan.why	Finds file system errors without restarting.	Yeniden başlatmadan dosya sistemi hatalarını bulur.
+toolbox.repair.chkdsk-schedule.title	Check disk at next restart	Sonraki açılışta diski denetle
+toolbox.repair.chkdsk-schedule.description	Marks the drive so Windows checks and repairs it on the next restart. The restart can take a long time.	Sürücüyü işaretler; Windows sonraki açılışta denetleyip onarır. Açılış uzun sürebilir.
+toolbox.repair.chkdsk-schedule.finding	Check {0} at next restart	{0} birimini sonraki açılışta denetle
+toolbox.repair.chkdsk-schedule.why	Use it if the scan found errors it cannot fix while Windows runs.	Tarama, Windows çalışırken düzeltilemeyen hatalar bulduysa kullanın.
+toolbox.repair.windows-update.title	Reset Windows Update components	Windows Update bileşenlerini sıfırla
+toolbox.repair.windows-update.description	Stops the update services, renames the download and catalog folders (they are kept as .bak) and starts the services again.	Güncelleme servislerini durdurur, indirme ve katalog klasörlerini yeniden adlandırır (.bak olarak saklanır) ve servisleri yeniden başlatır.
+toolbox.repair.windows-update.finding	Reset Windows Update components	Windows Update bileşenlerini sıfırla
+toolbox.repair.windows-update.why	Use it when updates keep failing to download or install. Update history is not lost.	Güncellemeler indirilemiyor ya da kurulamıyorsa kullanın. Güncelleme geçmişi kaybolmaz.
+toolbox.repair.network.title	Reset network stack	Ağ yığınını sıfırla
+toolbox.repair.network.description	netsh winsock reset and netsh int ip reset. Custom network settings (static IP, proxy software hooks) may need to be set again. Needs a restart.	netsh winsock reset ve netsh int ip reset. Özel ağ ayarlarının (sabit IP, proxy yazılımı bağlantıları) yeniden yapılması gerekebilir. Yeniden başlatma gerekir.
+toolbox.repair.network.finding	Reset Winsock and TCP/IP	Winsock ve TCP/IP'yi sıfırla
+toolbox.repair.network.why	Use it when no program can connect although the network is up.	Ağ çalıştığı hâlde hiçbir program bağlanamıyorsa kullanın.
+toolbox.repair.print-queue.title	Clear print queue	Yazdırma kuyruğunu temizle
+toolbox.repair.print-queue.description	Stops the print spooler, deletes stuck print jobs and starts it again. Pending jobs are lost.	Yazdırma biriktiricisini durdurur, takılan işleri siler ve yeniden başlatır. Bekleyen işler kaybolur.
+toolbox.repair.print-queue.finding	Delete all pending print jobs	Bekleyen tüm yazdırma işlerini sil
+toolbox.repair.print-queue.why	Use it when a job is stuck and blocks the printer.	Takılan bir iş yazıcıyı kilitliyorsa kullanın.

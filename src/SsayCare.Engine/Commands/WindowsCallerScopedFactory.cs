@@ -36,6 +36,7 @@ internal sealed class WindowsCallerScopedFactory(
     ISignatureVerifier signatures,
     IStorageInfo storage,
     ISystemTools tools,
+    IRepairTools repair,
     ISecurityProbe security,
     EngineDataPaths paths,
     ILoggerFactory loggers) : ICallerScopedFactory
@@ -54,7 +55,7 @@ internal sealed class WindowsCallerScopedFactory(
             quarantine,
             processes,
             clock,
-            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools));
+            new SystemControls(new WindowsRegistry(caller.Identity.Sid), new RegistryWritePolicy(), services, signatures, storage, tools, repair));
 
     public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
         new(
