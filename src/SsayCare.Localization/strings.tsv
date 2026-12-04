@@ -1,0 +1,172 @@
+key	en	tr
+app.name	SSAY Care	SSAY Care
+cleaning.system.user-temp.title	Temporary files (your account)	Geçici dosyalar (hesabınız)
+cleaning.system.user-temp.description	Files older than 24 hours in your temporary folder. Newer files may belong to running installers.	Geçici klasörünüzdeki 24 saatten eski dosyalar. Daha yeni dosyalar çalışan kurulumlara ait olabilir.
+cleaning.system.windows-temp.title	Windows temporary files	Windows geçici dosyaları
+cleaning.system.windows-temp.description	Files older than 24 hours in the Windows temporary folder. Requires an administrator.	Windows geçici klasöründeki 24 saatten eski dosyalar. Yönetici gerektirir.
+cleaning.system.thumbnail-cache.title	Thumbnail and icon cache	Küçük resim ve simge önbelleği
+cleaning.system.thumbnail-cache.description	Explorer rebuilds these automatically. Files in use by Explorer are skipped.	Explorer bunları otomatik olarak yeniden oluşturur. Explorer'ın kullandığı dosyalar atlanır.
+cleaning.system.shader-cache.title	Graphics shader caches	Grafik gölgelendirici önbellekleri
+cleaning.system.shader-cache.description	DirectX, NVIDIA and AMD shader caches. Games may stutter briefly while they are rebuilt.	DirectX, NVIDIA ve AMD gölgelendirici önbellekleri. Yeniden oluşturulurken oyunlarda kısa takılmalar olabilir.
+cleaning.system.user-error-reports.title	Error reports (your account)	Hata raporları (hesabınız)
+cleaning.system.user-error-reports.description	Windows Error Reporting archives and queued reports.	Windows Hata Raporlama arşivleri ve bekleyen raporlar.
+cleaning.system.error-reports.title	Error reports (system)	Hata raporları (sistem)
+cleaning.system.error-reports.description	System-wide Windows Error Reporting files. Requires an administrator.	Sistem genelindeki Windows Hata Raporlama dosyaları. Yönetici gerektirir.
+cleaning.system.memory-dumps.title	Crash dumps	Çökme dökümleri
+cleaning.system.memory-dumps.description	Small memory dumps written after crashes. They help diagnose crashes, so they are moved to quarantine instead of being deleted. Requires an administrator.	Çökmelerden sonra yazılan küçük bellek dökümleri. Çökme teşhisinde işe yaradıkları için silinmez, karantinaya taşınır. Yönetici gerektirir.
+cleaning.browser.cache.title	Browser cache	Tarayıcı önbelleği
+cleaning.browser.cache.description	Cached web content of Chrome, Edge, Brave, Opera, Vivaldi and Firefox profiles. Skipped while the browser is open.	Chrome, Edge, Brave, Opera, Vivaldi ve Firefox profillerinin önbelleği. Tarayıcı açıkken atlanır.
+cleaning.browser.history.title	Browser history	Tarayıcı geçmişi
+cleaning.browser.history.description	Browsing history of Chromium-based browsers, moved to quarantine. Firefox history is not offered because it shares a database with your bookmarks.	Chromium tabanlı tarayıcıların gezinme geçmişi; karantinaya taşınır. Firefox geçmişi yer imleriyle aynı veritabanında olduğu için sunulmaz.
+cleaning.browser.cookies.title	Browser cookies	Tarayıcı çerezleri
+cleaning.browser.cookies.description	Signs you out of websites. Moved to quarantine and restorable for 7 days.	Web sitelerindeki oturumlarınızı kapatır. Karantinaya taşınır, 7 gün boyunca geri yüklenebilir.
+cleaning.finding.user-temp	Temporary files	Geçici dosyalar
+cleaning.why.user-temp	Left behind by installers and applications; Windows does not always remove them.	Kurulumlar ve uygulamalar tarafından bırakılır; Windows bunları her zaman silmez.
+cleaning.finding.windows-temp	Windows temporary files	Windows geçici dosyaları
+cleaning.why.windows-temp	Left behind by updates, installers and services.	Güncellemeler, kurulumlar ve hizmetler tarafından bırakılır.
+cleaning.finding.thumbnail-cache	Thumbnail and icon cache	Küçük resim ve simge önbelleği
+cleaning.why.thumbnail-cache	Rebuilt on demand. Clearing it fixes wrong thumbnails and frees space.	İhtiyaç oldukça yeniden oluşturulur. Temizlemek hatalı küçük resimleri düzeltir ve yer açar.
+cleaning.finding.shader-cache.directx	DirectX shader cache	DirectX gölgelendirici önbelleği
+cleaning.why.shader-cache.directx	Compiled shaders, rebuilt when a game or app needs them.	Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.
+cleaning.finding.shader-cache.nvidia	NVIDIA shader cache	NVIDIA gölgelendirici önbelleği
+cleaning.why.shader-cache.nvidia	Compiled shaders, rebuilt when a game or app needs them.	Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.
+cleaning.finding.shader-cache.amd	AMD shader cache	AMD gölgelendirici önbelleği
+cleaning.why.shader-cache.amd	Compiled shaders, rebuilt when a game or app needs them.	Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.
+cleaning.finding.user-error-reports	Error reports	Hata raporları
+cleaning.why.user-error-reports	Reports that were already sent or are no longer needed.	Gönderilmiş ya da artık gerekmeyen raporlar.
+cleaning.finding.error-reports	System error reports	Sistem hata raporları
+cleaning.why.error-reports	Reports that were already sent or are no longer needed.	Gönderilmiş ya da artık gerekmeyen raporlar.
+cleaning.finding.memory-dumps	Small memory dumps	Küçük bellek dökümleri
+cleaning.why.memory-dumps	Keep them if you are troubleshooting crashes.	Çökme sorunu araştırıyorsanız saklayın.
+cleaning.finding.browser-cache	{0} cache ({1})	{0} önbelleği ({1})
+cleaning.why.browser-cache	Downloaded again when you revisit sites.	Siteleri yeniden ziyaret ettiğinizde tekrar indirilir.
+cleaning.finding.browser-history	{0} history ({1})	{0} geçmişi ({1})
+cleaning.why.browser-history	Removes visited pages and address bar suggestions. Restorable for 7 days.	Ziyaret edilen sayfaları ve adres çubuğu önerilerini kaldırır. 7 gün boyunca geri yüklenebilir.
+cleaning.finding.browser-cookies	{0} cookies ({1})	{0} çerezleri ({1})
+cleaning.why.browser-cookies	Signs you out of every website in this profile. Restorable for 7 days.	Bu profildeki tüm sitelerdeki oturumlarınızı kapatır. 7 gün boyunca geri yüklenebilir.
+cleaning.warning.process-running	{0} is running. Close it and analyze again; SSAY Care never force-closes applications.	{0} çalışıyor. Kapatıp yeniden analiz edin; SSAY Care uygulamaları asla zorla kapatmaz.
+cleaning.evidence.file-count	files	dosya
+cleaning.verify.still-present	The file is still present after cleaning.	Dosya temizlikten sonra hâlâ yerinde.
+cleaning.result.summary	{0} deleted, {1} quarantined, {2} in use, {3} changed or skipped, {4} failed	{0} silindi, {1} karantinaya alındı, {2} kullanımda, {3} değişmiş/atlandı, {4} başarısız
+risk.Safe	Safe	Güvenli
+risk.Low	Low	Düşük
+risk.Moderate	Moderate	Orta
+risk.High	High	Yüksek
+risk.Expert	Expert	Uzman
+reversibility.FullyReversible	Fully reversible	Tamamen geri alınabilir
+reversibility.ReversibleViaQuarantine	Reversible for 7 days (quarantine)	7 gün geri alınabilir (karantina)
+reversibility.ReversibleViaRestorePoint	Reversible with a restore point	Geri yükleme noktasıyla geri alınabilir
+reversibility.Irreversible	Permanent	Kalıcı
+scope.CurrentUser	Your account	Hesabınız
+scope.Machine	All users (administrator)	Tüm kullanıcılar (yönetici)
+outcome.Completed	Completed	Tamamlandı
+outcome.CompletedWithErrors	Completed with errors	Hatalarla tamamlandı
+outcome.Cancelled	Cancelled	İptal edildi
+outcome.Failed	Failed	Başarısız
+outcome.Interrupted	Interrupted	Yarıda kesildi
+outcome.RolledBack	Undone	Geri alındı
+outcome.PartiallyRolledBack	Partly undone	Kısmen geri alındı
+outcome.Running	In progress	Sürüyor
+error.action.not-found	This feature is not available.	Bu özellik kullanılamıyor.
+error.action.unauthorized	This needs an administrator account or is not supported on this PC.	Bu işlem yönetici hesabı gerektiriyor ya da bu bilgisayarda desteklenmiyor.
+error.analysis.expired	The analysis is out of date. Analyze again.	Analiz güncel değil. Yeniden analiz edin.
+error.apply.plan-invalid	The selection is not valid for this analysis.	Seçim bu analiz için geçerli değil.
+error.restore-point.skipped	Windows already created a restore point in the last 24 hours, so no new one was made. Continue with the existing one?	Windows son 24 saat içinde zaten bir geri yükleme noktası oluşturduğu için yenisi oluşturulmadı. Mevcut noktayla devam edilsin mi?
+error.restore-point.error	A restore point could not be created. Turn on System Protection and try again.	Geri yükleme noktası oluşturulamadı. Sistem Korumasını açıp tekrar deneyin.
+error.engine.internal	Something went wrong in the SSAY Care engine. Details are in the engine log.	SSAY Care motorunda bir hata oluştu. Ayrıntılar motor günlüğünde.
+error.engine.unavailable	The SSAY Care engine is not running.	SSAY Care motoru çalışmıyor.
+error.ipc.untrusted-server	The service that answered is not the genuine SSAY Care engine.	Yanıt veren hizmet gerçek SSAY Care motoru değil.
+error.ipc.disconnected	The connection to the SSAY Care engine was lost.	SSAY Care motoruyla bağlantı koptu.
+error.ipc.version-mismatch	The SSAY Care engine is a different version. Reinstall SSAY Care.	SSAY Care motoru farklı bir sürümde. SSAY Care'i yeniden kurun.
+error.journal.error	The change history could not be read or written.	Değişiklik geçmişi okunamadı ya da yazılamadı.
+error.unknown	Unexpected error: {0}	Beklenmeyen hata: {0}
+nav.dashboard	Dashboard	Kontrol Paneli
+nav.cleaning	Cleaning	Temizlik
+nav.optimization	Optimization	Optimizasyon
+nav.privacy	Privacy	Gizlilik
+nav.security	Security	Güvenlik
+nav.updates	Updates	Güncellemeler
+nav.monitoring	Monitoring	İzleme
+nav.toolbox	Toolbox	Araç Kutusu
+nav.history	History (Undo)	Geçmiş (Geri Al)
+nav.settings	Settings	Ayarlar
+page.coming-soon	This section arrives in a later version.	Bu bölüm sonraki bir sürümde gelecek.
+cleaning.analyze	Analyze	Analiz et
+cleaning.preview	Preview	Önizle
+cleaning.apply	Clean selected	Seçilenleri temizle
+cleaning.analyzing	Analyzing…	Analiz ediliyor…
+cleaning.applying	Cleaning…	Temizleniyor…
+cleaning.nothing-found	Nothing to clean.	Temizlenecek bir şey yok.
+cleaning.total-selected	Selected: {0} (estimated)	Seçili: {0} (tahmini)
+cleaning.why	Why?	Neden?
+cleaning.details	Details	Ayrıntılar
+cleaning.done	Freed {0}. {1} files moved to quarantine (their space is freed after 7 days).	{0} boşaltıldı. {1} dosya karantinaya alındı (alanları 7 gün sonra boşalır).
+cleaning.preview.title	Preview: {0} changes	Önizleme: {0} değişiklik
+cleaning.preview.truncated	Showing {0} of {1} items.	{1} öğenin {0} tanesi gösteriliyor.
+cleaning.requires-admin	Requires an administrator	Yönetici gerektirir
+cleaning.simple-mode-hidden	{0} items with Moderate or higher risk are hidden in simple mode.	Basit modda Orta ve üzeri riskli {0} öğe gizlendi.
+history.empty	No changes yet.	Henüz değişiklik yok.
+history.rollback	Undo	Geri al
+history.rolled-back	{0} changes undone, {1} failed, {2} cannot be undone (permanently deleted).	{0} değişiklik geri alındı, {1} başarısız, {2} geri alınamaz (kalıcı olarak silindi).
+history.irreversible	Deleted cache files cannot be restored; quarantined files and settings can.	Silinen önbellek dosyaları geri getirilemez; karantinadaki dosyalar ve ayarlar geri alınabilir.
+history.interrupted	An operation was interrupted (for example by a power cut). Review it and undo it if needed.	Bir işlem yarıda kesildi (örneğin elektrik kesintisi). Gözden geçirip gerekirse geri alın.
+history.entries	{0} changes	{0} değişiklik
+settings.language	Language	Dil
+settings.language.restart	Restart SSAY Care to apply the language.	Dili uygulamak için SSAY Care'i yeniden başlatın.
+settings.theme	Theme	Tema
+settings.theme.system	Use the Windows setting	Windows ayarını kullan
+settings.theme.light	Light	Açık
+settings.theme.dark	Dark	Koyu
+settings.mode	Expert mode	Uzman modu
+settings.mode.hint	Shows items with Moderate and higher risk.	Orta ve üzeri riskli öğeleri gösterir.
+settings.fab	Floating button	Yüzen buton
+settings.fab.visible	Show the floating button	Yüzen butonu göster
+settings.fab.size	Size	Boyut
+settings.fab.idle-opacity	Opacity when idle	Boştayken opaklık
+settings.fab.snap	Snap to screen edges	Ekran kenarlarına yapıştır
+settings.fab.peek	Half-hide at the screen edge	Ekran kenarında yarı gizle
+settings.fab.hide-fullscreen	Hide during full-screen apps and games	Tam ekran uygulama ve oyunlarda gizle
+settings.fab.hotkey	Show/hide shortcut: Ctrl+Alt+S	Göster/gizle kısayolu: Ctrl+Alt+S
+settings.startup	Start with Windows	Windows ile başlat
+fab.name	SSAY Care quick actions	SSAY Care hızlı işlemler
+fab.quick-clean	Quick clean	Hızlı temizlik
+fab.game-mode	Game mode (coming soon)	Oyun modu (yakında)
+fab.status	Status	Durum
+fab.open	Open SSAY Care	SSAY Care'i aç
+fab.hide	Hide for this session	Bu oturum için gizle
+fab.reset	Reset position	Konumu sıfırla
+fab.settings	Settings	Ayarlar
+fab.cpu	CPU	CPU
+fab.ram	Memory	Bellek
+fab.disk	System drive free	Sistem sürücüsünde boş
+fab.quick-clean.done	Quick clean freed {0}.	Hızlı temizlik {0} boşalttı.
+fab.quick-clean.none	Quick clean: nothing to remove.	Hızlı temizlik: silinecek bir şey yok.
+fab.quick-clean.running	Quick clean is running…	Hızlı temizlik çalışıyor…
+tray.open	Open	Aç
+tray.fab	Floating button	Yüzen buton
+tray.exit	Exit	Çıkış
+dashboard.engine	Engine	Motor
+dashboard.engine.connected	Connected (version {0})	Bağlı (sürüm {0})
+dashboard.engine.disconnected	Not connected	Bağlı değil
+dashboard.restore	System Protection	Sistem Koruması
+dashboard.restore.on	On. Last restore point: {0}	Açık. Son geri yükleme noktası: {0}
+dashboard.restore.off	Off. Turn it on so changes with Moderate risk can be made safely.	Kapalı. Orta riskli değişikliklerin güvenle yapılabilmesi için açın.
+dashboard.restore.none	none	yok
+dashboard.restore.unknown	unknown (needs the installed engine service)	bilinmiyor (kurulu motor servisi gerekir)
+dashboard.score.later	The explainable health score arrives with the PC check in a later version.	Açıklanabilir sağlık skoru, PC Kontrolü ile sonraki bir sürümde gelecek.
+dashboard.interrupted	{0} interrupted operations need review.	Gözden geçirilmesi gereken {0} yarıda kesilmiş işlem var.
+common.cancel	Cancel	İptal
+common.continue	Continue	Devam
+common.close	Close	Kapat
+common.retry	Retry	Tekrar dene
+common.yes	Yes	Evet
+common.no	No	Hayır
+dialog.irreversible	{0} files will be permanently deleted. Continue?	{0} dosya kalıcı olarak silinecek. Devam edilsin mi?
+cli.usage	Usage: scc <command> [options]\n\nCommands:\n  status                   Engine and System Protection status\n  list                     Actions available on this PC\n  scan [action...]         Analyze (no changes)\n  clean <action...>        Clean the default selection\n      --dry-run            Show what would change, change nothing\n      --include <finding>  Also clean a finding that is not selected by default\n      --yes                Skip the confirmation prompt\n  history                  Recent changesets\n  rollback <changeset>     Undo a changeset\n\nExit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 completed with errors	Kullanım: scc <komut> [seçenekler]\n\nKomutlar:\n  status                   Motor ve Sistem Koruması durumu\n  list                     Bu bilgisayarda kullanılabilen işlemler\n  scan [işlem...]          Analiz et (değişiklik yapmaz)\n  clean <işlem...>         Varsayılan seçimi temizle\n      --dry-run            Neyin değişeceğini göster, hiçbir şeyi değiştirme\n      --include <bulgu>    Varsayılan seçili olmayan bir bulguyu da temizle\n      --yes                Onay sorusunu atla\n  history                  Son değişiklik kümeleri\n  rollback <küme>          Bir değişiklik kümesini geri al\n\nÇıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız, 4 hatalarla tamamlandı
+cli.confirm	Apply these changes? [y/N]	Bu değişiklikler uygulansın mı? [e/H]
+cli.dry-run	Dry run: nothing was changed.	Deneme çalıştırması: hiçbir şey değiştirilmedi.
+cli.aborted	Cancelled.	İptal edildi.
+cli.no-selection	No findings selected for {0}.	{0} için seçili bulgu yok.
+cli.changeset	Changeset {0}: {1}	Değişiklik kümesi {0}: {1}
+cli.unknown-command	Unknown command: {0}	Bilinmeyen komut: {0}
+cli.freed	Freed {0} (quarantined files are not counted until they are purged).	{0} boşaltıldı (karantinadaki dosyalar silinene kadar sayılmaz).

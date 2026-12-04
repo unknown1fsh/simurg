@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>scc</AssemblyName>
+    <RootNamespace>SsayCare.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <ProjectReference Include="../SsayCare.Ipc/SsayCare.Ipc.csproj" />
+    <ProjectReference Include="../SsayCare.Localization/SsayCare.Localization.csproj" />
+  </ItemGroup>
+</Project>

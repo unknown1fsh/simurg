@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="app.name" xml:space="preserve">
+    <value>SSAY Care</value>
+  </data>
+  <data name="cleaning.system.user-temp.title" xml:space="preserve">
+    <value>Temporary files (your account)</value>
+  </data>
+  <data name="cleaning.system.user-temp.description" xml:space="preserve">
+    <value>Files older than 24 hours in your temporary folder. Newer files may belong to running installers.</value>
+  </data>
+  <data name="cleaning.system.windows-temp.title" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="cleaning.system.windows-temp.description" xml:space="preserve">
+    <value>Files older than 24 hours in the Windows temporary folder. Requires an administrator.</value>
+  </data>
+  <data name="cleaning.system.thumbnail-cache.title" xml:space="preserve">
+    <value>Thumbnail and icon cache</value>
+  </data>
+  <data name="cleaning.system.thumbnail-cache.description" xml:space="preserve">
+    <value>Explorer rebuilds these automatically. Files in use by Explorer are skipped.</value>
+  </data>
+  <data name="cleaning.system.shader-cache.title" xml:space="preserve">
+    <value>Graphics shader caches</value>
+  </data>
+  <data name="cleaning.system.shader-cache.description" xml:space="preserve">
+    <value>DirectX, NVIDIA and AMD shader caches. Games may stutter briefly while they are rebuilt.</value>
+  </data>
+  <data name="cleaning.system.user-error-reports.title" xml:space="preserve">
+    <value>Error reports (your account)</value>
+  </data>
+  <data name="cleaning.system.user-error-reports.description" xml:space="preserve">
+    <value>Windows Error Reporting archives and queued reports.</value>
+  </data>
+  <data name="cleaning.system.error-reports.title" xml:space="preserve">
+    <value>Error reports (system)</value>
+  </data>
+  <data name="cleaning.system.error-reports.description" xml:space="preserve">
+    <value>System-wide Windows Error Reporting files. Requires an administrator.</value>
+  </data>
+  <data name="cleaning.system.memory-dumps.title" xml:space="preserve">
+    <value>Crash dumps</value>
+  </data>
+  <data name="cleaning.system.memory-dumps.description" xml:space="preserve">
+    <value>Small memory dumps written after crashes. They help diagnose crashes, so they are moved to quarantine instead of being deleted. Requires an administrator.</value>
+  </data>
+  <data name="cleaning.browser.cache.title" xml:space="preserve">
+    <value>Browser cache</value>
+  </data>
+  <data name="cleaning.browser.cache.description" xml:space="preserve">
+    <value>Cached web content of Chrome, Edge, Brave, Opera, Vivaldi and Firefox profiles. Skipped while the browser is open.</value>
+  </data>
+  <data name="cleaning.browser.history.title" xml:space="preserve">
+    <value>Browser history</value>
+  </data>
+  <data name="cleaning.browser.history.description" xml:space="preserve">
+    <value>Browsing history of Chromium-based browsers, moved to quarantine. Firefox history is not offered because it shares a database with your bookmarks.</value>
+  </data>
+  <data name="cleaning.browser.cookies.title" xml:space="preserve">
+    <value>Browser cookies</value>
+  </data>
+  <data name="cleaning.browser.cookies.description" xml:space="preserve">
+    <value>Signs you out of websites. Moved to quarantine and restorable for 7 days.</value>
+  </data>
+  <data name="cleaning.finding.user-temp" xml:space="preserve">
+    <value>Temporary files</value>
+  </data>
+  <data name="cleaning.why.user-temp" xml:space="preserve">
+    <value>Left behind by installers and applications; Windows does not always remove them.</value>
+  </data>
+  <data name="cleaning.finding.windows-temp" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="cleaning.why.windows-temp" xml:space="preserve">
+    <value>Left behind by updates, installers and services.</value>
+  </data>
+  <data name="cleaning.finding.thumbnail-cache" xml:space="preserve">
+    <value>Thumbnail and icon cache</value>
+  </data>
+  <data name="cleaning.why.thumbnail-cache" xml:space="preserve">
+    <value>Rebuilt on demand. Clearing it fixes wrong thumbnails and frees space.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.directx" xml:space="preserve">
+    <value>DirectX shader cache</value>
+  </data>
+  <data name="cleaning.why.shader-cache.directx" xml:space="preserve">
+    <value>Compiled shaders, rebuilt when a game or app needs them.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.nvidia" xml:space="preserve">
+    <value>NVIDIA shader cache</value>
+  </data>
+  <data name="cleaning.why.shader-cache.nvidia" xml:space="preserve">
+    <value>Compiled shaders, rebuilt when a game or app needs them.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.amd" xml:space="preserve">
+    <value>AMD shader cache</value>
+  </data>
+  <data name="cleaning.why.shader-cache.amd" xml:space="preserve">
+    <value>Compiled shaders, rebuilt when a game or app needs them.</value>
+  </data>
+  <data name="cleaning.finding.user-error-reports" xml:space="preserve">
+    <value>Error reports</value>
+  </data>
+  <data name="cleaning.why.user-error-reports" xml:space="preserve">
+    <value>Reports that were already sent or are no longer needed.</value>
+  </data>
+  <data name="cleaning.finding.error-reports" xml:space="preserve">
+    <value>System error reports</value>
+  </data>
+  <data name="cleaning.why.error-reports" xml:space="preserve">
+    <value>Reports that were already sent or are no longer needed.</value>
+  </data>
+  <data name="cleaning.finding.memory-dumps" xml:space="preserve">
+    <value>Small memory dumps</value>
+  </data>
+  <data name="cleaning.why.memory-dumps" xml:space="preserve">
+    <value>Keep them if you are troubleshooting crashes.</value>
+  </data>
+  <data name="cleaning.finding.browser-cache" xml:space="preserve">
+    <value>{0} cache ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-cache" xml:space="preserve">
+    <value>Downloaded again when you revisit sites.</value>
+  </data>
+  <data name="cleaning.finding.browser-history" xml:space="preserve">
+    <value>{0} history ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-history" xml:space="preserve">
+    <value>Removes visited pages and address bar suggestions. Restorable for 7 days.</value>
+  </data>
+  <data name="cleaning.finding.browser-cookies" xml:space="preserve">
+    <value>{0} cookies ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-cookies" xml:space="preserve">
+    <value>Signs you out of every website in this profile. Restorable for 7 days.</value>
+  </data>
+  <data name="cleaning.warning.process-running" xml:space="preserve">
+    <value>{0} is running. Close it and analyze again; SSAY Care never force-closes applications.</value>
+  </data>
+  <data name="cleaning.evidence.file-count" xml:space="preserve">
+    <value>files</value>
+  </data>
+  <data name="cleaning.verify.still-present" xml:space="preserve">
+    <value>The file is still present after cleaning.</value>
+  </data>
+  <data name="cleaning.result.summary" xml:space="preserve">
+    <value>{0} deleted, {1} quarantined, {2} in use, {3} changed or skipped, {4} failed</value>
+  </data>
+  <data name="risk.Safe" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="risk.Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="risk.Moderate" xml:space="preserve">
+    <value>Moderate</value>
+  </data>
+  <data name="risk.High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="risk.Expert" xml:space="preserve">
+    <value>Expert</value>
+  </data>
+  <data name="reversibility.FullyReversible" xml:space="preserve">
+    <value>Fully reversible</value>
+  </data>
+  <data name="reversibility.ReversibleViaQuarantine" xml:space="preserve">
+    <value>Reversible for 7 days (quarantine)</value>
+  </data>
+  <data name="reversibility.ReversibleViaRestorePoint" xml:space="preserve">
+    <value>Reversible with a restore point</value>
+  </data>
+  <data name="reversibility.Irreversible" xml:space="preserve">
+    <value>Permanent</value>
+  </data>
+  <data name="scope.CurrentUser" xml:space="preserve">
+    <value>Your account</value>
+  </data>
+  <data name="scope.Machine" xml:space="preserve">
+    <value>All users (administrator)</value>
+  </data>
+  <data name="outcome.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="outcome.CompletedWithErrors" xml:space="preserve">
+    <value>Completed with errors</value>
+  </data>
+  <data name="outcome.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="outcome.Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="outcome.Interrupted" xml:space="preserve">
+    <value>Interrupted</value>
+  </data>
+  <data name="outcome.RolledBack" xml:space="preserve">
+    <value>Undone</value>
+  </data>
+  <data name="outcome.PartiallyRolledBack" xml:space="preserve">
+    <value>Partly undone</value>
+  </data>
+  <data name="outcome.Running" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="error.action.not-found" xml:space="preserve">
+    <value>This feature is not available.</value>
+  </data>
+  <data name="error.action.unauthorized" xml:space="preserve">
+    <value>This needs an administrator account or is not supported on this PC.</value>
+  </data>
+  <data name="error.analysis.expired" xml:space="preserve">
+    <value>The analysis is out of date. Analyze again.</value>
+  </data>
+  <data name="error.apply.plan-invalid" xml:space="preserve">
+    <value>The selection is not valid for this analysis.</value>
+  </data>
+  <data name="error.restore-point.skipped" xml:space="preserve">
+    <value>Windows already created a restore point in the last 24 hours, so no new one was made. Continue with the existing one?</value>
+  </data>
+  <data name="error.restore-point.error" xml:space="preserve">
+    <value>A restore point could not be created. Turn on System Protection and try again.</value>
+  </data>
+  <data name="error.engine.internal" xml:space="preserve">
+    <value>Something went wrong in the SSAY Care engine. Details are in the engine log.</value>
+  </data>
+  <data name="error.engine.unavailable" xml:space="preserve">
+    <value>The SSAY Care engine is not running.</value>
+  </data>
+  <data name="error.ipc.untrusted-server" xml:space="preserve">
+    <value>The service that answered is not the genuine SSAY Care engine.</value>
+  </data>
+  <data name="error.ipc.disconnected" xml:space="preserve">
+    <value>The connection to the SSAY Care engine was lost.</value>
+  </data>
+  <data name="error.ipc.version-mismatch" xml:space="preserve">
+    <value>The SSAY Care engine is a different version. Reinstall SSAY Care.</value>
+  </data>
+  <data name="error.journal.error" xml:space="preserve">
+    <value>The change history could not be read or written.</value>
+  </data>
+  <data name="error.unknown" xml:space="preserve">
+    <value>Unexpected error: {0}</value>
+  </data>
+  <data name="nav.dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="nav.cleaning" xml:space="preserve">
+    <value>Cleaning</value>
+  </data>
+  <data name="nav.optimization" xml:space="preserve">
+    <value>Optimization</value>
+  </data>
+  <data name="nav.privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="nav.security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="nav.updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="nav.monitoring" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="nav.toolbox" xml:space="preserve">
+    <value>Toolbox</value>
+  </data>
+  <data name="nav.history" xml:space="preserve">
+    <value>History (Undo)</value>
+  </data>
+  <data name="nav.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="page.coming-soon" xml:space="preserve">
+    <value>This section arrives in a later version.</value>
+  </data>
+  <data name="cleaning.analyze" xml:space="preserve">
+    <value>Analyze</value>
+  </data>
+  <data name="cleaning.preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="cleaning.apply" xml:space="preserve">
+    <value>Clean selected</value>
+  </data>
+  <data name="cleaning.analyzing" xml:space="preserve">
+    <value>Analyzing…</value>
+  </data>
+  <data name="cleaning.applying" xml:space="preserve">
+    <value>Cleaning…</value>
+  </data>
+  <data name="cleaning.nothing-found" xml:space="preserve">
+    <value>Nothing to clean.</value>
+  </data>
+  <data name="cleaning.total-selected" xml:space="preserve">
+    <value>Selected: {0} (estimated)</value>
+  </data>
+  <data name="cleaning.why" xml:space="preserve">
+    <value>Why?</value>
+  </data>
+  <data name="cleaning.details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="cleaning.done" xml:space="preserve">
+    <value>Freed {0}. {1} files moved to quarantine (their space is freed after 7 days).</value>
+  </data>
+  <data name="cleaning.preview.title" xml:space="preserve">
+    <value>Preview: {0} changes</value>
+  </data>
+  <data name="cleaning.preview.truncated" xml:space="preserve">
+    <value>Showing {0} of {1} items.</value>
+  </data>
+  <data name="cleaning.requires-admin" xml:space="preserve">
+    <value>Requires an administrator</value>
+  </data>
+  <data name="cleaning.simple-mode-hidden" xml:space="preserve">
+    <value>{0} items with Moderate or higher risk are hidden in simple mode.</value>
+  </data>
+  <data name="history.empty" xml:space="preserve">
+    <value>No changes yet.</value>
+  </data>
+  <data name="history.rollback" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="history.rolled-back" xml:space="preserve">
+    <value>{0} changes undone, {1} failed, {2} cannot be undone (permanently deleted).</value>
+  </data>
+  <data name="history.irreversible" xml:space="preserve">
+    <value>Deleted cache files cannot be restored; quarantined files and settings can.</value>
+  </data>
+  <data name="history.interrupted" xml:space="preserve">
+    <value>An operation was interrupted (for example by a power cut). Review it and undo it if needed.</value>
+  </data>
+  <data name="history.entries" xml:space="preserve">
+    <value>{0} changes</value>
+  </data>
+  <data name="settings.language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="settings.language.restart" xml:space="preserve">
+    <value>Restart SSAY Care to apply the language.</value>
+  </data>
+  <data name="settings.theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="settings.theme.system" xml:space="preserve">
+    <value>Use the Windows setting</value>
+  </data>
+  <data name="settings.theme.light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="settings.theme.dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="settings.mode" xml:space="preserve">
+    <value>Expert mode</value>
+  </data>
+  <data name="settings.mode.hint" xml:space="preserve">
+    <value>Shows items with Moderate and higher risk.</value>
+  </data>
+  <data name="settings.fab" xml:space="preserve">
+    <value>Floating button</value>
+  </data>
+  <data name="settings.fab.visible" xml:space="preserve">
+    <value>Show the floating button</value>
+  </data>
+  <data name="settings.fab.size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="settings.fab.idle-opacity" xml:space="preserve">
+    <value>Opacity when idle</value>
+  </data>
+  <data name="settings.fab.snap" xml:space="preserve">
+    <value>Snap to screen edges</value>
+  </data>
+  <data name="settings.fab.peek" xml:space="preserve">
+    <value>Half-hide at the screen edge</value>
+  </data>
+  <data name="settings.fab.hide-fullscreen" xml:space="preserve">
+    <value>Hide during full-screen apps and games</value>
+  </data>
+  <data name="settings.fab.hotkey" xml:space="preserve">
+    <value>Show/hide shortcut: Ctrl+Alt+S</value>
+  </data>
+  <data name="settings.startup" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="fab.name" xml:space="preserve">
+    <value>SSAY Care quick actions</value>
+  </data>
+  <data name="fab.quick-clean" xml:space="preserve">
+    <value>Quick clean</value>
+  </data>
+  <data name="fab.game-mode" xml:space="preserve">
+    <value>Game mode (coming soon)</value>
+  </data>
+  <data name="fab.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="fab.open" xml:space="preserve">
+    <value>Open SSAY Care</value>
+  </data>
+  <data name="fab.hide" xml:space="preserve">
+    <value>Hide for this session</value>
+  </data>
+  <data name="fab.reset" xml:space="preserve">
+    <value>Reset position</value>
+  </data>
+  <data name="fab.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="fab.cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="fab.ram" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="fab.disk" xml:space="preserve">
+    <value>System drive free</value>
+  </data>
+  <data name="fab.quick-clean.done" xml:space="preserve">
+    <value>Quick clean freed {0}.</value>
+  </data>
+  <data name="fab.quick-clean.none" xml:space="preserve">
+    <value>Quick clean: nothing to remove.</value>
+  </data>
+  <data name="fab.quick-clean.running" xml:space="preserve">
+    <value>Quick clean is running…</value>
+  </data>
+  <data name="tray.open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="tray.fab" xml:space="preserve">
+    <value>Floating button</value>
+  </data>
+  <data name="tray.exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="dashboard.engine" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="dashboard.engine.connected" xml:space="preserve">
+    <value>Connected (version {0})</value>
+  </data>
+  <data name="dashboard.engine.disconnected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="dashboard.restore" xml:space="preserve">
+    <value>System Protection</value>
+  </data>
+  <data name="dashboard.restore.on" xml:space="preserve">
+    <value>On. Last restore point: {0}</value>
+  </data>
+  <data name="dashboard.restore.off" xml:space="preserve">
+    <value>Off. Turn it on so changes with Moderate risk can be made safely.</value>
+  </data>
+  <data name="dashboard.restore.none" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="dashboard.restore.unknown" xml:space="preserve">
+    <value>unknown (needs the installed engine service)</value>
+  </data>
+  <data name="dashboard.score.later" xml:space="preserve">
+    <value>The explainable health score arrives with the PC check in a later version.</value>
+  </data>
+  <data name="dashboard.interrupted" xml:space="preserve">
+    <value>{0} interrupted operations need review.</value>
+  </data>
+  <data name="common.cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="common.continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="common.close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="common.retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="common.yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="common.no" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="dialog.irreversible" xml:space="preserve">
+    <value>{0} files will be permanently deleted. Continue?</value>
+  </data>
+  <data name="cli.usage" xml:space="preserve">
+    <value>Usage: scc &lt;command&gt; [options]
+
+Commands:
+  status                   Engine and System Protection status
+  list                     Actions available on this PC
+  scan [action...]         Analyze (no changes)
+  clean &lt;action...&gt;        Clean the default selection
+      --dry-run            Show what would change, change nothing
+      --include &lt;finding&gt;  Also clean a finding that is not selected by default
+      --yes                Skip the confirmation prompt
+  history                  Recent changesets
+  rollback &lt;changeset&gt;     Undo a changeset
+
+Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 completed with errors</value>
+  </data>
+  <data name="cli.confirm" xml:space="preserve">
+    <value>Apply these changes? [y/N]</value>
+  </data>
+  <data name="cli.dry-run" xml:space="preserve">
+    <value>Dry run: nothing was changed.</value>
+  </data>
+  <data name="cli.aborted" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="cli.no-selection" xml:space="preserve">
+    <value>No findings selected for {0}.</value>
+  </data>
+  <data name="cli.changeset" xml:space="preserve">
+    <value>Changeset {0}: {1}</value>
+  </data>
+  <data name="cli.unknown-command" xml:space="preserve">
+    <value>Unknown command: {0}</value>
+  </data>
+  <data name="cli.freed" xml:space="preserve">
+    <value>Freed {0} (quarantined files are not counted until they are purged).</value>
+  </data>
+</root>

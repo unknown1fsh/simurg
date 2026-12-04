@@ -1,0 +1,122 @@
+using System.Globalization;
+using System.Reflection;
+using SsayCare.Core.Actions;
+using SsayCare.Core.Changes;
+using SsayCare.Core.Primitives;
+using SsayCare.Modules.Cleaning;
+using SsayCare.Testing;
+
+namespace SsayCare.Localization.Tests;
+
+/// <summary>Engine'in üretebileceği her metin anahtarı TR ve EN'de bulunmalıdır (CLAUDE.md §13: "TR/EN arayüz eksiksiz").</summary>
+public sealed class LocalizationCoverageTests
+{
+    public static TheoryData<string> Cultures() => ["en", "tr"];
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_action_title_and_description_is_translated(string culture) =>
+        MissingIn(culture, CleaningModule.Providers.SelectMany(static p => new[] { p.Descriptor.Title.Key, p.Descriptor.Description.Key }))
+            .Should().BeEmpty();
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_cleaning_finding_and_reason_is_translated(string culture)
+    {
+        var env = new ActionEnvironment(
+            TestOs.StandardUser,
+            new UserFolders(@"C:\Users\u", @"C:\Users\u\AppData\Local", @"C:\Users\u\AppData\Roaming"),
+            new SystemFolders(@"C:\Windows", @"C:\ProgramData"),
+            new InMemoryFileSystem(),
+            null!,
+            new RecordingFileOps(),
+            null!,
+            new FakeProcessQuery(),
+            new FakeClock());
+        var targets = new[]
+        {
+            SystemTargets.UserTemp(env), SystemTargets.WindowsTemp(env), SystemTargets.ThumbnailCache(env), SystemTargets.ShaderCache(env),
+            SystemTargets.UserErrorReports(env), SystemTargets.SystemErrorReports(env), SystemTargets.MemoryDumps(env),
+        }.SelectMany(static t => t).ToList();
+
+        var keys = targets.SelectMany(static t => new[] { t.Title.Key, t.Why.Key })
+            .Concat(["cleaning.finding.browser-cache", "cleaning.why.browser-cache", "cleaning.finding.browser-history", "cleaning.why.browser-history", "cleaning.finding.browser-cookies", "cleaning.why.browser-cookies"])
+            .Concat(typeof(CleaningModule).Assembly.GetType("SsayCare.Modules.Cleaning.CleaningText")!
+                .GetFields(BindingFlags.Public | BindingFlags.Static).Where(static f => f.IsLiteral).Select(static f => (string)f.GetRawConstantValue()!));
+
+        MissingIn(culture, keys).Should().BeEmpty();
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_enum_shown_to_users_is_translated(string culture)
+    {
+        var keys = Enum.GetNames<RiskLevel>().Select(static n => "risk." + n)
+            .Concat(Enum.GetNames<Reversibility>().Select(static n => "reversibility." + n))
+            .Concat(Enum.GetNames<ActionScope>().Select(static n => "scope." + n))
+            .Concat(Enum.GetNames<ChangesetOutcome>().Select(static n => "outcome." + n));
+
+        MissingIn(culture, keys).Should().BeEmpty();
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Every_engine_error_code_is_translated(string culture)
+    {
+        // Engine'in IPC üzerinden döndürebileceği kodlar (SsayCareException türevleri + IPC katmanı).
+        string[] codes =
+        [
+            "action.not-found", "action.unauthorized", "analysis.expired", "apply.plan-invalid", "restore-point.skipped",
+            "restore-point.error", "engine.internal", "engine.unavailable", "ipc.untrusted-server", "ipc.disconnected",
+            "ipc.version-mismatch", "journal.error",
+        ];
+        MissingIn(culture, codes.Select(static c => "error." + c)).Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Placeholders_match_between_languages()
+    {
+        var en = new CultureInfo("en");
+        var tr = new CultureInfo("tr");
+        var mismatched = AllKeys()
+            .Where(k => Placeholders(Loc.Get(k, en)) != Placeholders(Loc.Get(k, tr)))
+            .ToList();
+
+        mismatched.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Localized_text_is_formatted_with_arguments()
+    {
+        var text = new LocalizedText("cleaning.warning.process-running", ["chrome"]);
+
+        Loc.Text(text, new CultureInfo("tr")).Should().StartWith("chrome çalışıyor");
+        Loc.Text(text, new CultureInfo("en")).Should().StartWith("chrome is running");
+    }
+
+    [Theory]
+    [InlineData(512, "en", "512 B")]
+    [InlineData(1536, "en", "1.5 KB")]
+    [InlineData(1932735283, "tr", "1,8 GB")]
+    public void Bytes_are_formatted_in_the_user_culture(long bytes, string culture, string expected) =>
+        Loc.Bytes(bytes, new CultureInfo(culture)).Should().Be(expected);
+
+    private static List<string> MissingIn(string culture, IEnumerable<string> keys)
+    {
+        var info = new CultureInfo(culture);
+        return keys.Distinct().Where(k => !Loc.Has(k, culture == "en" ? CultureInfo.InvariantCulture : info)).ToList();
+    }
+
+    private static IEnumerable<string> AllKeys()
+    {
+        var manager = new System.Resources.ResourceManager("SsayCare.Localization.Strings", typeof(Loc).Assembly);
+        using var resources = manager.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
+        foreach (System.Collections.DictionaryEntry entry in resources)
+        {
+            yield return (string)entry.Key;
+        }
+    }
+
+    private static int Placeholders(string text) =>
+        Enumerable.Range(0, 10).Count(i => text.Contains("{" + i.ToString(CultureInfo.InvariantCulture) + "}", StringComparison.Ordinal));
+}

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/SsayCare.Localization/SsayCare.Localization.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
+  </ItemGroup>
+</Project>

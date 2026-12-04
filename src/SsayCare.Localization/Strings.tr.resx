@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="app.name" xml:space="preserve">
+    <value>SSAY Care</value>
+  </data>
+  <data name="cleaning.system.user-temp.title" xml:space="preserve">
+    <value>Geçici dosyalar (hesabınız)</value>
+  </data>
+  <data name="cleaning.system.user-temp.description" xml:space="preserve">
+    <value>Geçici klasörünüzdeki 24 saatten eski dosyalar. Daha yeni dosyalar çalışan kurulumlara ait olabilir.</value>
+  </data>
+  <data name="cleaning.system.windows-temp.title" xml:space="preserve">
+    <value>Windows geçici dosyaları</value>
+  </data>
+  <data name="cleaning.system.windows-temp.description" xml:space="preserve">
+    <value>Windows geçici klasöründeki 24 saatten eski dosyalar. Yönetici gerektirir.</value>
+  </data>
+  <data name="cleaning.system.thumbnail-cache.title" xml:space="preserve">
+    <value>Küçük resim ve simge önbelleği</value>
+  </data>
+  <data name="cleaning.system.thumbnail-cache.description" xml:space="preserve">
+    <value>Explorer bunları otomatik olarak yeniden oluşturur. Explorer'ın kullandığı dosyalar atlanır.</value>
+  </data>
+  <data name="cleaning.system.shader-cache.title" xml:space="preserve">
+    <value>Grafik gölgelendirici önbellekleri</value>
+  </data>
+  <data name="cleaning.system.shader-cache.description" xml:space="preserve">
+    <value>DirectX, NVIDIA ve AMD gölgelendirici önbellekleri. Yeniden oluşturulurken oyunlarda kısa takılmalar olabilir.</value>
+  </data>
+  <data name="cleaning.system.user-error-reports.title" xml:space="preserve">
+    <value>Hata raporları (hesabınız)</value>
+  </data>
+  <data name="cleaning.system.user-error-reports.description" xml:space="preserve">
+    <value>Windows Hata Raporlama arşivleri ve bekleyen raporlar.</value>
+  </data>
+  <data name="cleaning.system.error-reports.title" xml:space="preserve">
+    <value>Hata raporları (sistem)</value>
+  </data>
+  <data name="cleaning.system.error-reports.description" xml:space="preserve">
+    <value>Sistem genelindeki Windows Hata Raporlama dosyaları. Yönetici gerektirir.</value>
+  </data>
+  <data name="cleaning.system.memory-dumps.title" xml:space="preserve">
+    <value>Çökme dökümleri</value>
+  </data>
+  <data name="cleaning.system.memory-dumps.description" xml:space="preserve">
+    <value>Çökmelerden sonra yazılan küçük bellek dökümleri. Çökme teşhisinde işe yaradıkları için silinmez, karantinaya taşınır. Yönetici gerektirir.</value>
+  </data>
+  <data name="cleaning.browser.cache.title" xml:space="preserve">
+    <value>Tarayıcı önbelleği</value>
+  </data>
+  <data name="cleaning.browser.cache.description" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Opera, Vivaldi ve Firefox profillerinin önbelleği. Tarayıcı açıkken atlanır.</value>
+  </data>
+  <data name="cleaning.browser.history.title" xml:space="preserve">
+    <value>Tarayıcı geçmişi</value>
+  </data>
+  <data name="cleaning.browser.history.description" xml:space="preserve">
+    <value>Chromium tabanlı tarayıcıların gezinme geçmişi; karantinaya taşınır. Firefox geçmişi yer imleriyle aynı veritabanında olduğu için sunulmaz.</value>
+  </data>
+  <data name="cleaning.browser.cookies.title" xml:space="preserve">
+    <value>Tarayıcı çerezleri</value>
+  </data>
+  <data name="cleaning.browser.cookies.description" xml:space="preserve">
+    <value>Web sitelerindeki oturumlarınızı kapatır. Karantinaya taşınır, 7 gün boyunca geri yüklenebilir.</value>
+  </data>
+  <data name="cleaning.finding.user-temp" xml:space="preserve">
+    <value>Geçici dosyalar</value>
+  </data>
+  <data name="cleaning.why.user-temp" xml:space="preserve">
+    <value>Kurulumlar ve uygulamalar tarafından bırakılır; Windows bunları her zaman silmez.</value>
+  </data>
+  <data name="cleaning.finding.windows-temp" xml:space="preserve">
+    <value>Windows geçici dosyaları</value>
+  </data>
+  <data name="cleaning.why.windows-temp" xml:space="preserve">
+    <value>Güncellemeler, kurulumlar ve hizmetler tarafından bırakılır.</value>
+  </data>
+  <data name="cleaning.finding.thumbnail-cache" xml:space="preserve">
+    <value>Küçük resim ve simge önbelleği</value>
+  </data>
+  <data name="cleaning.why.thumbnail-cache" xml:space="preserve">
+    <value>İhtiyaç oldukça yeniden oluşturulur. Temizlemek hatalı küçük resimleri düzeltir ve yer açar.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.directx" xml:space="preserve">
+    <value>DirectX gölgelendirici önbelleği</value>
+  </data>
+  <data name="cleaning.why.shader-cache.directx" xml:space="preserve">
+    <value>Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.nvidia" xml:space="preserve">
+    <value>NVIDIA gölgelendirici önbelleği</value>
+  </data>
+  <data name="cleaning.why.shader-cache.nvidia" xml:space="preserve">
+    <value>Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.</value>
+  </data>
+  <data name="cleaning.finding.shader-cache.amd" xml:space="preserve">
+    <value>AMD gölgelendirici önbelleği</value>
+  </data>
+  <data name="cleaning.why.shader-cache.amd" xml:space="preserve">
+    <value>Derlenmiş gölgelendiriciler; bir oyun ya da uygulama ihtiyaç duyduğunda yeniden oluşturulur.</value>
+  </data>
+  <data name="cleaning.finding.user-error-reports" xml:space="preserve">
+    <value>Hata raporları</value>
+  </data>
+  <data name="cleaning.why.user-error-reports" xml:space="preserve">
+    <value>Gönderilmiş ya da artık gerekmeyen raporlar.</value>
+  </data>
+  <data name="cleaning.finding.error-reports" xml:space="preserve">
+    <value>Sistem hata raporları</value>
+  </data>
+  <data name="cleaning.why.error-reports" xml:space="preserve">
+    <value>Gönderilmiş ya da artık gerekmeyen raporlar.</value>
+  </data>
+  <data name="cleaning.finding.memory-dumps" xml:space="preserve">
+    <value>Küçük bellek dökümleri</value>
+  </data>
+  <data name="cleaning.why.memory-dumps" xml:space="preserve">
+    <value>Çökme sorunu araştırıyorsanız saklayın.</value>
+  </data>
+  <data name="cleaning.finding.browser-cache" xml:space="preserve">
+    <value>{0} önbelleği ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-cache" xml:space="preserve">
+    <value>Siteleri yeniden ziyaret ettiğinizde tekrar indirilir.</value>
+  </data>
+  <data name="cleaning.finding.browser-history" xml:space="preserve">
+    <value>{0} geçmişi ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-history" xml:space="preserve">
+    <value>Ziyaret edilen sayfaları ve adres çubuğu önerilerini kaldırır. 7 gün boyunca geri yüklenebilir.</value>
+  </data>
+  <data name="cleaning.finding.browser-cookies" xml:space="preserve">
+    <value>{0} çerezleri ({1})</value>
+  </data>
+  <data name="cleaning.why.browser-cookies" xml:space="preserve">
+    <value>Bu profildeki tüm sitelerdeki oturumlarınızı kapatır. 7 gün boyunca geri yüklenebilir.</value>
+  </data>
+  <data name="cleaning.warning.process-running" xml:space="preserve">
+    <value>{0} çalışıyor. Kapatıp yeniden analiz edin; SSAY Care uygulamaları asla zorla kapatmaz.</value>
+  </data>
+  <data name="cleaning.evidence.file-count" xml:space="preserve">
+    <value>dosya</value>
+  </data>
+  <data name="cleaning.verify.still-present" xml:space="preserve">
+    <value>Dosya temizlikten sonra hâlâ yerinde.</value>
+  </data>
+  <data name="cleaning.result.summary" xml:space="preserve">
+    <value>{0} silindi, {1} karantinaya alındı, {2} kullanımda, {3} değişmiş/atlandı, {4} başarısız</value>
+  </data>
+  <data name="risk.Safe" xml:space="preserve">
+    <value>Güvenli</value>
+  </data>
+  <data name="risk.Low" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="risk.Moderate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="risk.High" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="risk.Expert" xml:space="preserve">
+    <value>Uzman</value>
+  </data>
+  <data name="reversibility.FullyReversible" xml:space="preserve">
+    <value>Tamamen geri alınabilir</value>
+  </data>
+  <data name="reversibility.ReversibleViaQuarantine" xml:space="preserve">
+    <value>7 gün geri alınabilir (karantina)</value>
+  </data>
+  <data name="reversibility.ReversibleViaRestorePoint" xml:space="preserve">
+    <value>Geri yükleme noktasıyla geri alınabilir</value>
+  </data>
+  <data name="reversibility.Irreversible" xml:space="preserve">
+    <value>Kalıcı</value>
+  </data>
+  <data name="scope.CurrentUser" xml:space="preserve">
+    <value>Hesabınız</value>
+  </data>
+  <data name="scope.Machine" xml:space="preserve">
+    <value>Tüm kullanıcılar (yönetici)</value>
+  </data>
+  <data name="outcome.Completed" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="outcome.CompletedWithErrors" xml:space="preserve">
+    <value>Hatalarla tamamlandı</value>
+  </data>
+  <data name="outcome.Cancelled" xml:space="preserve">
+    <value>İptal edildi</value>
+  </data>
+  <data name="outcome.Failed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="outcome.Interrupted" xml:space="preserve">
+    <value>Yarıda kesildi</value>
+  </data>
+  <data name="outcome.RolledBack" xml:space="preserve">
+    <value>Geri alındı</value>
+  </data>
+  <data name="outcome.PartiallyRolledBack" xml:space="preserve">
+    <value>Kısmen geri alındı</value>
+  </data>
+  <data name="outcome.Running" xml:space="preserve">
+    <value>Sürüyor</value>
+  </data>
+  <data name="error.action.not-found" xml:space="preserve">
+    <value>Bu özellik kullanılamıyor.</value>
+  </data>
+  <data name="error.action.unauthorized" xml:space="preserve">
+    <value>Bu işlem yönetici hesabı gerektiriyor ya da bu bilgisayarda desteklenmiyor.</value>
+  </data>
+  <data name="error.analysis.expired" xml:space="preserve">
+    <value>Analiz güncel değil. Yeniden analiz edin.</value>
+  </data>
+  <data name="error.apply.plan-invalid" xml:space="preserve">
+    <value>Seçim bu analiz için geçerli değil.</value>
+  </data>
+  <data name="error.restore-point.skipped" xml:space="preserve">
+    <value>Windows son 24 saat içinde zaten bir geri yükleme noktası oluşturduğu için yenisi oluşturulmadı. Mevcut noktayla devam edilsin mi?</value>
+  </data>
+  <data name="error.restore-point.error" xml:space="preserve">
+    <value>Geri yükleme noktası oluşturulamadı. Sistem Korumasını açıp tekrar deneyin.</value>
+  </data>
+  <data name="error.engine.internal" xml:space="preserve">
+    <value>SSAY Care motorunda bir hata oluştu. Ayrıntılar motor günlüğünde.</value>
+  </data>
+  <data name="error.engine.unavailable" xml:space="preserve">
+    <value>SSAY Care motoru çalışmıyor.</value>
+  </data>
+  <data name="error.ipc.untrusted-server" xml:space="preserve">
+    <value>Yanıt veren hizmet gerçek SSAY Care motoru değil.</value>
+  </data>
+  <data name="error.ipc.disconnected" xml:space="preserve">
+    <value>SSAY Care motoruyla bağlantı koptu.</value>
+  </data>
+  <data name="error.ipc.version-mismatch" xml:space="preserve">
+    <value>SSAY Care motoru farklı bir sürümde. SSAY Care'i yeniden kurun.</value>
+  </data>
+  <data name="error.journal.error" xml:space="preserve">
+    <value>Değişiklik geçmişi okunamadı ya da yazılamadı.</value>
+  </data>
+  <data name="error.unknown" xml:space="preserve">
+    <value>Beklenmeyen hata: {0}</value>
+  </data>
+  <data name="nav.dashboard" xml:space="preserve">
+    <value>Kontrol Paneli</value>
+  </data>
+  <data name="nav.cleaning" xml:space="preserve">
+    <value>Temizlik</value>
+  </data>
+  <data name="nav.optimization" xml:space="preserve">
+    <value>Optimizasyon</value>
+  </data>
+  <data name="nav.privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="nav.security" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="nav.updates" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="nav.monitoring" xml:space="preserve">
+    <value>İzleme</value>
+  </data>
+  <data name="nav.toolbox" xml:space="preserve">
+    <value>Araç Kutusu</value>
+  </data>
+  <data name="nav.history" xml:space="preserve">
+    <value>Geçmiş (Geri Al)</value>
+  </data>
+  <data name="nav.settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="page.coming-soon" xml:space="preserve">
+    <value>Bu bölüm sonraki bir sürümde gelecek.</value>
+  </data>
+  <data name="cleaning.analyze" xml:space="preserve">
+    <value>Analiz et</value>
+  </data>
+  <data name="cleaning.preview" xml:space="preserve">
+    <value>Önizle</value>
+  </data>
+  <data name="cleaning.apply" xml:space="preserve">
+    <value>Seçilenleri temizle</value>
+  </data>
+  <data name="cleaning.analyzing" xml:space="preserve">
+    <value>Analiz ediliyor…</value>
+  </data>
+  <data name="cleaning.applying" xml:space="preserve">
+    <value>Temizleniyor…</value>
+  </data>
+  <data name="cleaning.nothing-found" xml:space="preserve">
+    <value>Temizlenecek bir şey yok.</value>
+  </data>
+  <data name="cleaning.total-selected" xml:space="preserve">
+    <value>Seçili: {0} (tahmini)</value>
+  </data>
+  <data name="cleaning.why" xml:space="preserve">
+    <value>Neden?</value>
+  </data>
+  <data name="cleaning.details" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="cleaning.done" xml:space="preserve">
+    <value>{0} boşaltıldı. {1} dosya karantinaya alındı (alanları 7 gün sonra boşalır).</value>
+  </data>
+  <data name="cleaning.preview.title" xml:space="preserve">
+    <value>Önizleme: {0} değişiklik</value>
+  </data>
+  <data name="cleaning.preview.truncated" xml:space="preserve">
+    <value>{1} öğenin {0} tanesi gösteriliyor.</value>
+  </data>
+  <data name="cleaning.requires-admin" xml:space="preserve">
+    <value>Yönetici gerektirir</value>
+  </data>
+  <data name="cleaning.simple-mode-hidden" xml:space="preserve">
+    <value>Basit modda Orta ve üzeri riskli {0} öğe gizlendi.</value>
+  </data>
+  <data name="history.empty" xml:space="preserve">
+    <value>Henüz değişiklik yok.</value>
+  </data>
+  <data name="history.rollback" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="history.rolled-back" xml:space="preserve">
+    <value>{0} değişiklik geri alındı, {1} başarısız, {2} geri alınamaz (kalıcı olarak silindi).</value>
+  </data>
+  <data name="history.irreversible" xml:space="preserve">
+    <value>Silinen önbellek dosyaları geri getirilemez; karantinadaki dosyalar ve ayarlar geri alınabilir.</value>
+  </data>
+  <data name="history.interrupted" xml:space="preserve">
+    <value>Bir işlem yarıda kesildi (örneğin elektrik kesintisi). Gözden geçirip gerekirse geri alın.</value>
+  </data>
+  <data name="history.entries" xml:space="preserve">
+    <value>{0} değişiklik</value>
+  </data>
+  <data name="settings.language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="settings.language.restart" xml:space="preserve">
+    <value>Dili uygulamak için SSAY Care'i yeniden başlatın.</value>
+  </data>
+  <data name="settings.theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="settings.theme.system" xml:space="preserve">
+    <value>Windows ayarını kullan</value>
+  </data>
+  <data name="settings.theme.light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="settings.theme.dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="settings.mode" xml:space="preserve">
+    <value>Uzman modu</value>
+  </data>
+  <data name="settings.mode.hint" xml:space="preserve">
+    <value>Orta ve üzeri riskli öğeleri gösterir.</value>
+  </data>
+  <data name="settings.fab" xml:space="preserve">
+    <value>Yüzen buton</value>
+  </data>
+  <data name="settings.fab.visible" xml:space="preserve">
+    <value>Yüzen butonu göster</value>
+  </data>
+  <data name="settings.fab.size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="settings.fab.idle-opacity" xml:space="preserve">
+    <value>Boştayken opaklık</value>
+  </data>
+  <data name="settings.fab.snap" xml:space="preserve">
+    <value>Ekran kenarlarına yapıştır</value>
+  </data>
+  <data name="settings.fab.peek" xml:space="preserve">
+    <value>Ekran kenarında yarı gizle</value>
+  </data>
+  <data name="settings.fab.hide-fullscreen" xml:space="preserve">
+    <value>Tam ekran uygulama ve oyunlarda gizle</value>
+  </data>
+  <data name="settings.fab.hotkey" xml:space="preserve">
+    <value>Göster/gizle kısayolu: Ctrl+Alt+S</value>
+  </data>
+  <data name="settings.startup" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="fab.name" xml:space="preserve">
+    <value>SSAY Care hızlı işlemler</value>
+  </data>
+  <data name="fab.quick-clean" xml:space="preserve">
+    <value>Hızlı temizlik</value>
+  </data>
+  <data name="fab.game-mode" xml:space="preserve">
+    <value>Oyun modu (yakında)</value>
+  </data>
+  <data name="fab.status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="fab.open" xml:space="preserve">
+    <value>SSAY Care'i aç</value>
+  </data>
+  <data name="fab.hide" xml:space="preserve">
+    <value>Bu oturum için gizle</value>
+  </data>
+  <data name="fab.reset" xml:space="preserve">
+    <value>Konumu sıfırla</value>
+  </data>
+  <data name="fab.settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="fab.cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="fab.ram" xml:space="preserve">
+    <value>Bellek</value>
+  </data>
+  <data name="fab.disk" xml:space="preserve">
+    <value>Sistem sürücüsünde boş</value>
+  </data>
+  <data name="fab.quick-clean.done" xml:space="preserve">
+    <value>Hızlı temizlik {0} boşalttı.</value>
+  </data>
+  <data name="fab.quick-clean.none" xml:space="preserve">
+    <value>Hızlı temizlik: silinecek bir şey yok.</value>
+  </data>
+  <data name="fab.quick-clean.running" xml:space="preserve">
+    <value>Hızlı temizlik çalışıyor…</value>
+  </data>
+  <data name="tray.open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="tray.fab" xml:space="preserve">
+    <value>Yüzen buton</value>
+  </data>
+  <data name="tray.exit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="dashboard.engine" xml:space="preserve">
+    <value>Motor</value>
+  </data>
+  <data name="dashboard.engine.connected" xml:space="preserve">
+    <value>Bağlı (sürüm {0})</value>
+  </data>
+  <data name="dashboard.engine.disconnected" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="dashboard.restore" xml:space="preserve">
+    <value>Sistem Koruması</value>
+  </data>
+  <data name="dashboard.restore.on" xml:space="preserve">
+    <value>Açık. Son geri yükleme noktası: {0}</value>
+  </data>
+  <data name="dashboard.restore.off" xml:space="preserve">
+    <value>Kapalı. Orta riskli değişikliklerin güvenle yapılabilmesi için açın.</value>
+  </data>
+  <data name="dashboard.restore.none" xml:space="preserve">
+    <value>yok</value>
+  </data>
+  <data name="dashboard.restore.unknown" xml:space="preserve">
+    <value>bilinmiyor (kurulu motor servisi gerekir)</value>
+  </data>
+  <data name="dashboard.score.later" xml:space="preserve">
+    <value>Açıklanabilir sağlık skoru, PC Kontrolü ile sonraki bir sürümde gelecek.</value>
+  </data>
+  <data name="dashboard.interrupted" xml:space="preserve">
+    <value>Gözden geçirilmesi gereken {0} yarıda kesilmiş işlem var.</value>
+  </data>
+  <data name="common.cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="common.continue" xml:space="preserve">
+    <value>Devam</value>
+  </data>
+  <data name="common.close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="common.retry" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="common.yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="common.no" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="dialog.irreversible" xml:space="preserve">
+    <value>{0} dosya kalıcı olarak silinecek. Devam edilsin mi?</value>
+  </data>
+  <data name="cli.usage" xml:space="preserve">
+    <value>Kullanım: scc &lt;komut&gt; [seçenekler]
+
+Komutlar:
+  status                   Motor ve Sistem Koruması durumu
+  list                     Bu bilgisayarda kullanılabilen işlemler
+  scan [işlem...]          Analiz et (değişiklik yapmaz)
+  clean &lt;işlem...&gt;         Varsayılan seçimi temizle
+      --dry-run            Neyin değişeceğini göster, hiçbir şeyi değiştirme
+      --include &lt;bulgu&gt;    Varsayılan seçili olmayan bir bulguyu da temizle
+      --yes                Onay sorusunu atla
+  history                  Son değişiklik kümeleri
+  rollback &lt;küme&gt;          Bir değişiklik kümesini geri al
+
+Çıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız, 4 hatalarla tamamlandı</value>
+  </data>
+  <data name="cli.confirm" xml:space="preserve">
+    <value>Bu değişiklikler uygulansın mı? [e/H]</value>
+  </data>
+  <data name="cli.dry-run" xml:space="preserve">
+    <value>Deneme çalıştırması: hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="cli.aborted" xml:space="preserve">
+    <value>İptal edildi.</value>
+  </data>
+  <data name="cli.no-selection" xml:space="preserve">
+    <value>{0} için seçili bulgu yok.</value>
+  </data>
+  <data name="cli.changeset" xml:space="preserve">
+    <value>Değişiklik kümesi {0}: {1}</value>
+  </data>
+  <data name="cli.unknown-command" xml:space="preserve">
+    <value>Bilinmeyen komut: {0}</value>
+  </data>
+  <data name="cli.freed" xml:space="preserve">
+    <value>{0} boşaltıldı (karantinadaki dosyalar silinene kadar sayılmaz).</value>
+  </data>
+</root>

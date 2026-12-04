@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Strings.resx, strings.tsv'den scripts/gen-resx.ps1 ile üretilir; elle düzenlemeyin. -->
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <InternalsVisibleTo Include="SsayCare.Localization.Tests" />
+  </ItemGroup>
+</Project>
