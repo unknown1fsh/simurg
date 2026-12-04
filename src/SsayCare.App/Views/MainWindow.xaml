@@ -18,6 +18,12 @@
         <DataTemplate DataType="{x:Type vm:ReportPageViewModel}"><views:ReportView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:TabbedPageViewModel}"><views:TabbedPageView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:PrivacyToolsViewModel}"><views:PrivacyToolsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:WingetViewModel}"><views:WingetView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UserRepairsViewModel}"><views:UserRepairsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UninstallerViewModel}"><views:UninstallerView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DiskMapViewModel}"><views:DiskMapView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DuplicatesViewModel}"><views:DuplicatesView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FileCheckViewModel}"><views:FileCheckView /></DataTemplate>
 
         <DataTemplate x:Key="NavItemTemplate" DataType="{x:Type vm:NavItem}">
             <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">

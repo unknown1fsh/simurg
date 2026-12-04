@@ -1850,4 +1850,316 @@ Komutlar:
   <data name="error.command.option-invalid" xml:space="preserve">
     <value>İstek izin verilmeyen bir değer içeriyordu.</value>
   </data>
+  <data name="updates.tab.status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="updates.tab.apps" xml:space="preserve">
+    <value>Uygulama güncellemeleri</value>
+  </data>
+  <data name="updates.tab.drivers" xml:space="preserve">
+    <value>Sürücü güncellemeleri</value>
+  </data>
+  <data name="updates.page.nothing-found" xml:space="preserve">
+    <value>Windows Update bu bilgisayar için isteğe bağlı sürücü sunmuyor.</value>
+  </data>
+  <data name="updates.page.note" xml:space="preserve">
+    <value>Sürücüler yalnızca Windows Update'ten (Microsoft onaylı) gelir. Kurulumdan önce geri yükleme noktası oluşturulur. Ekran kartı sürücüleri için üreticinin resmi sayfasını kullanın.</value>
+  </data>
+  <data name="updates.apps.description" xml:space="preserve">
+    <value>Windows'a yerleşik paket yöneticisi winget kullanılır. Denetle'ye basmadan hiçbir şey sorgulanmaz; sizin yerinize hiçbir paket seçilmez.</value>
+  </data>
+  <data name="updates.apps.unavailable" xml:space="preserve">
+    <value>winget (Uygulama Yükleyici) kurulu değil. Bu sayfayı kullanmak için Microsoft Store'dan Uygulama Yükleyici'yi kurun.</value>
+  </data>
+  <data name="updates.apps.check" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="updates.apps.upgrade" xml:space="preserve">
+    <value>Seçilenleri güncelle</value>
+  </data>
+  <data name="updates.apps.checking" xml:space="preserve">
+    <value>winget'e mevcut güncellemeler soruluyor…</value>
+  </data>
+  <data name="updates.apps.none" xml:space="preserve">
+    <value>winget'in bildiği tüm uygulamalar güncel.</value>
+  </data>
+  <data name="updates.apps.count" xml:space="preserve">
+    <value>{0} güncelleme var.</value>
+  </data>
+  <data name="updates.apps.select-first" xml:space="preserve">
+    <value>Güncellemek için en az bir uygulama seçin.</value>
+  </data>
+  <data name="updates.apps.confirm" xml:space="preserve">
+    <value>{0} uygulama sessizce güncellenecek. Bazı kurulumlar yönetici onayı isteyebilir. Devam edilsin mi?</value>
+  </data>
+  <data name="updates.apps.upgrading" xml:space="preserve">
+    <value>{0} güncelleniyor…</value>
+  </data>
+  <data name="updates.apps.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="updates.apps.done" xml:space="preserve">
+    <value>Bitti.</value>
+  </data>
+  <data name="updates.apps.outcome.Updated" xml:space="preserve">
+    <value>güncellendi</value>
+  </data>
+  <data name="updates.apps.outcome.RebootRequired" xml:space="preserve">
+    <value>güncellendi; yeniden başlatma gerekiyor</value>
+  </data>
+  <data name="updates.apps.outcome.NotApplicable" xml:space="preserve">
+    <value>artık güncelleme gerektirmiyor</value>
+  </data>
+  <data name="updates.apps.outcome.Failed" xml:space="preserve">
+    <value>güncelleme başarısız</value>
+  </data>
+  <data name="updates.apps.exclude" xml:space="preserve">
+    <value>Hiç güncelleme</value>
+  </data>
+  <data name="updates.apps.excluded" xml:space="preserve">
+    <value>{0} bundan sonra atlanacak.</value>
+  </data>
+  <data name="updates.apps.exclusions" xml:space="preserve">
+    <value>Atlananlar: {0}</value>
+  </data>
+  <data name="updates.apps.clear-exclusions" xml:space="preserve">
+    <value>Atlananlar listesini temizle</value>
+  </data>
+  <data name="toolbox.tab.repair" xml:space="preserve">
+    <value>Onarım merkezi</value>
+  </data>
+  <data name="toolbox.tab.quick-repairs" xml:space="preserve">
+    <value>Hızlı onarımlar</value>
+  </data>
+  <data name="toolbox.tab.uninstall" xml:space="preserve">
+    <value>Kaldırıcı</value>
+  </data>
+  <data name="toolbox.tab.disk-map" xml:space="preserve">
+    <value>Disk haritası</value>
+  </data>
+  <data name="toolbox.tab.duplicates" xml:space="preserve">
+    <value>Kopya dosyalar</value>
+  </data>
+  <data name="toolbox.tab.file-check" xml:space="preserve">
+    <value>Dosya denetimi</value>
+  </data>
+  <data name="toolbox.page.nothing-found" xml:space="preserve">
+    <value>Çalıştırılacak onarımları seçin, sonra Analiz et'e basın.</value>
+  </data>
+  <data name="toolbox.page.note" xml:space="preserve">
+    <value>Her onarım bir Windows aracını (SFC, DISM, chkdsk…) çalıştırır ve günlüğünü gösterir. Bazıları yeniden başlatma ister.</value>
+  </data>
+  <data name="toolbox.pick-folder" xml:space="preserve">
+    <value>Klasör seç…</value>
+  </data>
+  <data name="toolbox.user-repair.run" xml:space="preserve">
+    <value>Çalıştır</value>
+  </data>
+  <data name="toolbox.user-repair.done" xml:space="preserve">
+    <value>{0}: tamamlandı.</value>
+  </data>
+  <data name="toolbox.user-repair.failed" xml:space="preserve">
+    <value>{0}: araç {1} koduyla çıktı.</value>
+  </data>
+  <data name="toolbox.user-repair.DnsFlush.title" xml:space="preserve">
+    <value>DNS önbelleğini temizle</value>
+  </data>
+  <data name="toolbox.user-repair.DnsFlush.description" xml:space="preserve">
+    <value>ipconfig /flushdns çalıştırır. Bir site yeni adrese taşındığında işe yarar.</value>
+  </data>
+  <data name="toolbox.user-repair.IconCache.title" xml:space="preserve">
+    <value>Simge önbelleğini yenile</value>
+  </data>
+  <data name="toolbox.user-repair.IconCache.description" xml:space="preserve">
+    <value>Boş ya da eski görünen simgeleri Windows'un yeniden oluşturmasını ister.</value>
+  </data>
+  <data name="toolbox.user-repair.StoreReset.title" xml:space="preserve">
+    <value>Microsoft Store önbelleğini sıfırla</value>
+  </data>
+  <data name="toolbox.user-repair.StoreReset.description" xml:space="preserve">
+    <value>wsreset çalıştırır. Uygulamalarınız ve oturumunuz korunur.</value>
+  </data>
+  <data name="toolbox.uninstall.description" xml:space="preserve">
+    <value>Programın kendi kaldırıcısını başlatır. Program gidince SSAY Care o adla artık arar; neyin kaldırılacağını siz seçersiniz.</value>
+  </data>
+  <data name="toolbox.uninstall.filter" xml:space="preserve">
+    <value>Program ara</value>
+  </data>
+  <data name="toolbox.uninstall.refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="toolbox.uninstall.run" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="toolbox.uninstall.confirm" xml:space="preserve">
+    <value>{0} kaldırıcısı başlatılsın mı?</value>
+  </data>
+  <data name="toolbox.uninstall.running" xml:space="preserve">
+    <value>{0} kaldırıcısı bekleniyor…</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Removed" xml:space="preserve">
+    <value>{0} kaldırıldı.</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.StillInstalled" xml:space="preserve">
+    <value>{0} hâlâ kurulu (kaldırıcı iptal edildi ya da hâlâ çalışıyor).</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Unsupported" xml:space="preserve">
+    <value>{0} buradan güvenle kaldırılamıyor. Windows Ayarlar &gt; Uygulamalar'ı kullanın.</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Declined" xml:space="preserve">
+    <value>Yönetici onayı verilmedi; {0} değiştirilmedi.</value>
+  </data>
+  <data name="toolbox.uninstall.scope.Machine" xml:space="preserve">
+    <value>tüm kullanıcılar</value>
+  </data>
+  <data name="toolbox.uninstall.scope.Machine32" xml:space="preserve">
+    <value>tüm kullanıcılar (32 bit)</value>
+  </data>
+  <data name="toolbox.uninstall.scope.User" xml:space="preserve">
+    <value>bu kullanıcı</value>
+  </data>
+  <data name="toolbox.leftovers.page" xml:space="preserve">
+    <value>Artıklar</value>
+  </data>
+  <data name="toolbox.leftovers.hint" xml:space="preserve">
+    <value>Program adı</value>
+  </data>
+  <data name="toolbox.leftovers.nothing-found" xml:space="preserve">
+    <value>Bu ad için artık bulunamadı.</value>
+  </data>
+  <data name="toolbox.leftovers.note" xml:space="preserve">
+    <value>Yalnızca adla eşleşen ve hiçbir kurulu programın kullanmadığı klasör ve registry anahtarları listelenir. Dosyalar karantinaya gider; anahtarlar yedeklenir.</value>
+  </data>
+  <data name="toolbox.disk-map.description" xml:space="preserve">
+    <value>Yeri neyin kapladığını gösterir. Salt okuma: burada hiçbir şey silinmez. Boyutlar mantıksal dosya boyutudur.</value>
+  </data>
+  <data name="toolbox.disk-map.root" xml:space="preserve">
+    <value>Sürücü ya da klasör</value>
+  </data>
+  <data name="toolbox.disk-map.scan" xml:space="preserve">
+    <value>Tara</value>
+  </data>
+  <data name="toolbox.disk-map.up" xml:space="preserve">
+    <value>Yukarı</value>
+  </data>
+  <data name="toolbox.disk-map.scanning" xml:space="preserve">
+    <value>Taranıyor: {0}</value>
+  </data>
+  <data name="toolbox.disk-map.done" xml:space="preserve">
+    <value>{1:N0} dosyada {0}, {2:N1} sn'de tarandı. Okunamayan klasör: {3}; izlenmeyen bağlantı: {4}.</value>
+  </data>
+  <data name="toolbox.disk-map.location" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="toolbox.disk-map.files-here" xml:space="preserve">
+    <value>(bu klasördeki dosyalar)</value>
+  </data>
+  <data name="toolbox.disk-map.largest" xml:space="preserve">
+    <value>En büyük dosyalar</value>
+  </data>
+  <data name="toolbox.duplicates.description" xml:space="preserve">
+    <value>Aynı içerikli dosyaları bulur. Sizin yerinize hiçbir şey seçilmez; her zaman en az bir kopya kalır ve kaldırılanlar Geri Dönüşüm Kutusu'na gider.</value>
+  </data>
+  <data name="toolbox.duplicates.clear-folders" xml:space="preserve">
+    <value>Klasörleri temizle</value>
+  </data>
+  <data name="toolbox.duplicates.minimum" xml:space="preserve">
+    <value>En küçük boyut (MB)</value>
+  </data>
+  <data name="toolbox.duplicates.scan" xml:space="preserve">
+    <value>Kopyaları bul</value>
+  </data>
+  <data name="toolbox.duplicates.scanning" xml:space="preserve">
+    <value>Denetleniyor: {0}</value>
+  </data>
+  <data name="toolbox.duplicates.done" xml:space="preserve">
+    <value>{0} grup, kazanılabilir {1}. Taranan dosya: {2:N0}; okunamayan: {3}.</value>
+  </data>
+  <data name="toolbox.duplicates.group" xml:space="preserve">
+    <value>{0} kopya × {1} (kazanılabilir {2})</value>
+  </data>
+  <data name="toolbox.duplicates.select-extra" xml:space="preserve">
+    <value>İlk kopya dışındakileri seç</value>
+  </data>
+  <data name="toolbox.duplicates.clear-selection" xml:space="preserve">
+    <value>Seçimi temizle</value>
+  </data>
+  <data name="toolbox.duplicates.remove" xml:space="preserve">
+    <value>Seçilenleri Geri Dönüşüm Kutusu'na taşı</value>
+  </data>
+  <data name="toolbox.duplicates.select-first" xml:space="preserve">
+    <value>Önce kaldırılacak kopyaları seçin.</value>
+  </data>
+  <data name="toolbox.duplicates.keep-one" xml:space="preserve">
+    <value>{0}: tüm kopyalar seçilmişti; bir kopya kalsın diye bu grup atlandı.</value>
+  </data>
+  <data name="toolbox.duplicates.confirm" xml:space="preserve">
+    <value>{0} dosya Geri Dönüşüm Kutusu'na taşınacak. Her biri taşınmadan önce yeniden denetlenir. Devam edilsin mi?</value>
+  </data>
+  <data name="toolbox.duplicates.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="toolbox.duplicates.outcome.Changed" xml:space="preserve">
+    <value>taramadan sonra değişmiş; dokunulmadı</value>
+  </data>
+  <data name="toolbox.duplicates.outcome.NotRecycled" xml:space="preserve">
+    <value>Windows Geri Dönüşüm Kutusu'na taşıyamadı</value>
+  </data>
+  <data name="toolbox.duplicates.removed" xml:space="preserve">
+    <value>{0} dosya Geri Dönüşüm Kutusu'na taşındı, {1} dosyaya dokunulmadı.</value>
+  </data>
+  <data name="toolbox.file-check.description" xml:space="preserve">
+    <value>Dosyanın SHA-256 değerini bu bilgisayarda hesaplar. Kendi VirusTotal API anahtarınızı eklerseniz bu karmayı VirusTotal'a sorabilirsiniz. Dosyanın kendisi asla yüklenmez.</value>
+  </data>
+  <data name="toolbox.file-check.key-title" xml:space="preserve">
+    <value>VirusTotal API anahtarı</value>
+  </data>
+  <data name="toolbox.file-check.key-description" xml:space="preserve">
+    <value>Yalnızca Windows hesabınız için şifreli saklanır. Ücretsiz anahtarlar dakikada 4 sorguya izin verir.</value>
+  </data>
+  <data name="toolbox.file-check.key-present" xml:space="preserve">
+    <value>Kayıtlı bir anahtar var.</value>
+  </data>
+  <data name="toolbox.file-check.key-save" xml:space="preserve">
+    <value>Anahtarı kaydet</value>
+  </data>
+  <data name="toolbox.file-check.key-clear" xml:space="preserve">
+    <value>Anahtarı sil</value>
+  </data>
+  <data name="toolbox.file-check.key-saved" xml:space="preserve">
+    <value>Anahtar kaydedildi.</value>
+  </data>
+  <data name="toolbox.file-check.key-cleared" xml:space="preserve">
+    <value>Anahtar silindi.</value>
+  </data>
+  <data name="toolbox.file-check.key-invalid" xml:space="preserve">
+    <value>VirusTotal API anahtarı 64 harf ve rakamdır (0–9, a–f).</value>
+  </data>
+  <data name="toolbox.file-check.pick" xml:space="preserve">
+    <value>Dosya seç…</value>
+  </data>
+  <data name="toolbox.file-check.lookup" xml:space="preserve">
+    <value>VirusTotal'da denetle</value>
+  </data>
+  <data name="toolbox.file-check.hashing" xml:space="preserve">
+    <value>SHA-256 hesaplanıyor…</value>
+  </data>
+  <data name="toolbox.file-check.consent" xml:space="preserve">
+    <value>virustotal.com'a API anahtarınızla birlikte yalnızca dosyanın SHA-256 karması gönderilecek. Dosya, dosya adı ya da yol gönderilmez. Devam edilsin mi?</value>
+  </data>
+  <data name="toolbox.file-check.found" xml:space="preserve">
+    <value>{2} motordan {0} tanesi kötü amaçlı, {1} tanesi şüpheli buldu. Son analiz: {3}.</value>
+  </data>
+  <data name="toolbox.file-check.NotFound" xml:space="preserve">
+    <value>VirusTotal bu dosyayı hiç görmemiş. Bu, güvenli olduğu anlamına gelmez.</value>
+  </data>
+  <data name="toolbox.file-check.InvalidKey" xml:space="preserve">
+    <value>VirusTotal API anahtarını reddetti. Denetleyip yeniden kaydedin.</value>
+  </data>
+  <data name="toolbox.file-check.Failed" xml:space="preserve">
+    <value>VirusTotal'a ulaşılamadı ya da beklenmeyen bir yanıt verdi. Daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="toolbox.file-check.rate-limited" xml:space="preserve">
+    <value>Dakikada 4 sorguluk ücretsiz sınır doldu. {0} sn sonra yeniden deneyin.</value>
+  </data>
 </root>

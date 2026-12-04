@@ -1,4 +1,4 @@
-# SSAY Care — IPC Protokolü (v2)
+# SSAY Care — IPC Protokolü (v3)
 
 UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek iletişim kanalı.
 
@@ -34,7 +34,7 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 | `restore-point.status` | — | herkes |
 | `changesets.list` | Limit (1–500) | standart kullanıcı yalnızca kendininkileri görür |
 | `changesets.interrupted` | — | aynı filtre |
-| `action.analyze` | ActionId, Options | Machine kapsamı → Administrators; OS uyumluluğu kontrol edilir |
+| `action.analyze` | ActionId, Options (`IncludeModerateAndAbove`, `Hint`) | Machine kapsamı → Administrators; OS uyumluluğu kontrol edilir. `Hint` yalnızca harf/rakam/boşluk/`.`/`_`/`-`, 1–128; aksi `command.option-invalid` (v3) |
 | `action.preview` | AnalysisId, Selection | yalnızca analizin sahibi |
 | `action.apply` | AnalysisId, Selection, Options | sahibi; analiz bir kez uygulanır; seçim analizdeki bulgularla sınırlı; Moderate+ → restore point |
 | `changeset.rollback` | ChangesetId | sahibi veya admin; Machine kapsamı → admin |
@@ -44,7 +44,7 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 | `report.get` | Report (ActionId) | herkes; rapor çağıranın kimliğiyle üretilir, okunamayan alanlar `Unknown` döner; hiçbir şey değiştirmez. Çözüm bağlantıları yalnızca `ms-settings:` / `windowsdefender:` (`RemedyLinks`) (v2) |
 | `settings.drift` | — | çağıranın görebildiği, geri alınmamış gizlilik/optimizasyon changeset'lerinde uygulanan değer bugün farklı mı; yalnızca bildirir (v2) |
 
-Sürüm geçmişi: v2 (Faz 3) rapor ve sapma komutlarını ekledi; v1 istemcisi `ipc.version-mismatch` alır.
+Sürüm geçmişi: v3 (Faz 4) `AnalyzeOptions.Hint` ekledi (artık taraması); v2 (Faz 3) rapor ve sapma komutlarını ekledi. Eski sürüm istemcisi `ipc.version-mismatch` alır.
 
 Analizler Engine belleğinde, sahip SID başına tutulur (TTL 15 dk). İstemci bulgu içeriğini geri göndermez — Engine kendi analizine güvenir.
 

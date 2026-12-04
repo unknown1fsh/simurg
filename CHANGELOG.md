@@ -4,6 +4,28 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Faz 4 — Güncellemeler ve Araçlar
+- Yeni modül `SsayCare.Modules.Updates` (ADR-0020):
+  - Sürücü güncellemeleri yalnızca Windows Update Agent API'den (`updates.drivers`, Moderate, geri yükleme noktası;
+    firmware High). Üçüncü taraf sürücü sitesi yok.
+  - Güncelleme durumu raporu: bekleyenler, yeniden başlatma, son başarısızlar, ekran kartı sürücüsü sürümü.
+- Araç Kutusu:
+  - Onarım merkezi: SFC, DISM, chkdsk, Windows Update bileşen sıfırlama, ağ yığını, yazdırma kuyruğu (kapalı liste).
+  - Hızlı onarımlar (kullanıcı oturumu): DNS önbelleği, simge önbelleği, Microsoft Store.
+  - Kaldırıcı + artık taraması: programın kendi kaldırıcısı; artıklar yalnızca program adıyla aranır, kullanılan hiçbir
+    şey önerilmez; dosyalar karantinaya, anahtarlar yedekli.
+  - Disk haritası (treemap, en büyük dosyalar; salt okuma).
+  - Kopya dosya bulucu (boyut → kenar karması → tam XxHash3; sabit bağlantı farkındalığı; Geri Dönüşüm Kutusu; en az bir
+    kopya hep kalır).
+  - Dosya denetimi: yerel SHA-256 + isteğe bağlı VirusTotal karma sorgusu (kendi anahtarınız, DPAPI ile şifreli; dosya
+    yüklenmez; dakikada 4 istek).
+- Temizlik: geliştirici önbellekleri (Safe) ve eski derleme çıktıları (Low, karantina).
+- Uygulama güncellemeleri: winget (seçimli, sessiz, hariç tutma listesi).
+- IPC protokolü v3: `AnalyzeOptions.Hint`, `command.option-invalid`.
+- UI: Güncellemeler ve Araç Kutusu sayfaları. CLI: `scan`/`clean` için `--hint`.
+- Yeni bağımlılık: `System.IO.Hashing` (Microsoft; XxHash3).
+- Lokalizasyon: 711 metin (TR/EN).
+
 ### Faz 3 — Gizlilik ve Güvenlik
 - Core: ortak registry eylemi (`Actions.Registry`, değer silme dâhil), salt okuma rapor sözleşmesi (`Reports`,
   `RemedyLinks` izin listesi), `ISecurityProbe`, başlangıç envanteri Core'a taşındı (ADR-0019).

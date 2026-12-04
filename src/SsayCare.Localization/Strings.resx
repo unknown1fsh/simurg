@@ -1850,4 +1850,316 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="error.command.option-invalid" xml:space="preserve">
     <value>The request contained a value that is not allowed.</value>
   </data>
+  <data name="updates.tab.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="updates.tab.apps" xml:space="preserve">
+    <value>App updates</value>
+  </data>
+  <data name="updates.tab.drivers" xml:space="preserve">
+    <value>Driver updates</value>
+  </data>
+  <data name="updates.page.nothing-found" xml:space="preserve">
+    <value>Windows Update offers no optional drivers for this PC.</value>
+  </data>
+  <data name="updates.page.note" xml:space="preserve">
+    <value>Drivers come only from Windows Update (Microsoft-approved). A restore point is created before installing. For graphics drivers, use the manufacturer's official page.</value>
+  </data>
+  <data name="updates.apps.description" xml:space="preserve">
+    <value>Uses winget, the package manager built into Windows. Nothing is checked until you press Check; nothing is selected for you.</value>
+  </data>
+  <data name="updates.apps.unavailable" xml:space="preserve">
+    <value>winget (App Installer) is not installed. Install App Installer from the Microsoft Store to use this page.</value>
+  </data>
+  <data name="updates.apps.check" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="updates.apps.upgrade" xml:space="preserve">
+    <value>Update selected</value>
+  </data>
+  <data name="updates.apps.checking" xml:space="preserve">
+    <value>Asking winget for available updates…</value>
+  </data>
+  <data name="updates.apps.none" xml:space="preserve">
+    <value>All apps known to winget are up to date.</value>
+  </data>
+  <data name="updates.apps.count" xml:space="preserve">
+    <value>{0} update(s) available.</value>
+  </data>
+  <data name="updates.apps.select-first" xml:space="preserve">
+    <value>Select at least one app to update.</value>
+  </data>
+  <data name="updates.apps.confirm" xml:space="preserve">
+    <value>{0} app(s) will be updated silently. Some installers may ask for administrator approval. Continue?</value>
+  </data>
+  <data name="updates.apps.upgrading" xml:space="preserve">
+    <value>Updating {0}…</value>
+  </data>
+  <data name="updates.apps.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="updates.apps.done" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="updates.apps.outcome.Updated" xml:space="preserve">
+    <value>updated</value>
+  </data>
+  <data name="updates.apps.outcome.RebootRequired" xml:space="preserve">
+    <value>updated; restart required</value>
+  </data>
+  <data name="updates.apps.outcome.NotApplicable" xml:space="preserve">
+    <value>no longer needs an update</value>
+  </data>
+  <data name="updates.apps.outcome.Failed" xml:space="preserve">
+    <value>update failed</value>
+  </data>
+  <data name="updates.apps.exclude" xml:space="preserve">
+    <value>Never update</value>
+  </data>
+  <data name="updates.apps.excluded" xml:space="preserve">
+    <value>{0} will be skipped from now on.</value>
+  </data>
+  <data name="updates.apps.exclusions" xml:space="preserve">
+    <value>Skipped: {0}</value>
+  </data>
+  <data name="updates.apps.clear-exclusions" xml:space="preserve">
+    <value>Clear skipped list</value>
+  </data>
+  <data name="toolbox.tab.repair" xml:space="preserve">
+    <value>Repair center</value>
+  </data>
+  <data name="toolbox.tab.quick-repairs" xml:space="preserve">
+    <value>Quick repairs</value>
+  </data>
+  <data name="toolbox.tab.uninstall" xml:space="preserve">
+    <value>Uninstaller</value>
+  </data>
+  <data name="toolbox.tab.disk-map" xml:space="preserve">
+    <value>Disk map</value>
+  </data>
+  <data name="toolbox.tab.duplicates" xml:space="preserve">
+    <value>Duplicate files</value>
+  </data>
+  <data name="toolbox.tab.file-check" xml:space="preserve">
+    <value>File check</value>
+  </data>
+  <data name="toolbox.page.nothing-found" xml:space="preserve">
+    <value>Select the repairs to run, then press Analyze.</value>
+  </data>
+  <data name="toolbox.page.note" xml:space="preserve">
+    <value>Each repair runs a Windows tool (SFC, DISM, chkdsk…) and shows its log. Some need a restart.</value>
+  </data>
+  <data name="toolbox.pick-folder" xml:space="preserve">
+    <value>Choose folder…</value>
+  </data>
+  <data name="toolbox.user-repair.run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="toolbox.user-repair.done" xml:space="preserve">
+    <value>{0}: completed.</value>
+  </data>
+  <data name="toolbox.user-repair.failed" xml:space="preserve">
+    <value>{0}: the tool exited with code {1}.</value>
+  </data>
+  <data name="toolbox.user-repair.DnsFlush.title" xml:space="preserve">
+    <value>Clear DNS cache</value>
+  </data>
+  <data name="toolbox.user-repair.DnsFlush.description" xml:space="preserve">
+    <value>Runs ipconfig /flushdns. Helps when a site moved to a new address.</value>
+  </data>
+  <data name="toolbox.user-repair.IconCache.title" xml:space="preserve">
+    <value>Refresh icon cache</value>
+  </data>
+  <data name="toolbox.user-repair.IconCache.description" xml:space="preserve">
+    <value>Asks Windows to rebuild icons that show blank or outdated.</value>
+  </data>
+  <data name="toolbox.user-repair.StoreReset.title" xml:space="preserve">
+    <value>Reset Microsoft Store cache</value>
+  </data>
+  <data name="toolbox.user-repair.StoreReset.description" xml:space="preserve">
+    <value>Runs wsreset. Your apps and sign-in are kept.</value>
+  </data>
+  <data name="toolbox.uninstall.description" xml:space="preserve">
+    <value>Starts the program's own uninstaller. After it is gone, SSAY Care looks for leftovers under that name; you choose what to remove.</value>
+  </data>
+  <data name="toolbox.uninstall.filter" xml:space="preserve">
+    <value>Search programs</value>
+  </data>
+  <data name="toolbox.uninstall.refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="toolbox.uninstall.run" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="toolbox.uninstall.confirm" xml:space="preserve">
+    <value>Start the uninstaller of {0}?</value>
+  </data>
+  <data name="toolbox.uninstall.running" xml:space="preserve">
+    <value>Waiting for the uninstaller of {0}…</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Removed" xml:space="preserve">
+    <value>{0} was removed.</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.StillInstalled" xml:space="preserve">
+    <value>{0} is still installed (the uninstaller was cancelled or is still running).</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Unsupported" xml:space="preserve">
+    <value>{0} cannot be uninstalled safely from here. Use Windows Settings &gt; Apps.</value>
+  </data>
+  <data name="toolbox.uninstall.outcome.Declined" xml:space="preserve">
+    <value>Administrator approval was not given; {0} was not changed.</value>
+  </data>
+  <data name="toolbox.uninstall.scope.Machine" xml:space="preserve">
+    <value>all users</value>
+  </data>
+  <data name="toolbox.uninstall.scope.Machine32" xml:space="preserve">
+    <value>all users (32-bit)</value>
+  </data>
+  <data name="toolbox.uninstall.scope.User" xml:space="preserve">
+    <value>this user</value>
+  </data>
+  <data name="toolbox.leftovers.page" xml:space="preserve">
+    <value>Leftovers</value>
+  </data>
+  <data name="toolbox.leftovers.hint" xml:space="preserve">
+    <value>Program name</value>
+  </data>
+  <data name="toolbox.leftovers.nothing-found" xml:space="preserve">
+    <value>No leftovers found for this name.</value>
+  </data>
+  <data name="toolbox.leftovers.note" xml:space="preserve">
+    <value>Only folders and registry keys matching the name and not used by any installed program are listed. Files go to quarantine; keys are backed up.</value>
+  </data>
+  <data name="toolbox.disk-map.description" xml:space="preserve">
+    <value>Shows what takes up space. Read-only: nothing is deleted here. Sizes are logical file sizes.</value>
+  </data>
+  <data name="toolbox.disk-map.root" xml:space="preserve">
+    <value>Drive or folder</value>
+  </data>
+  <data name="toolbox.disk-map.scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="toolbox.disk-map.up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="toolbox.disk-map.scanning" xml:space="preserve">
+    <value>Scanning {0}</value>
+  </data>
+  <data name="toolbox.disk-map.done" xml:space="preserve">
+    <value>{0} in {1:N0} files, scanned in {2:N1} s. Unreadable folders: {3}; links not followed: {4}.</value>
+  </data>
+  <data name="toolbox.disk-map.location" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="toolbox.disk-map.files-here" xml:space="preserve">
+    <value>(files in this folder)</value>
+  </data>
+  <data name="toolbox.disk-map.largest" xml:space="preserve">
+    <value>Largest files</value>
+  </data>
+  <data name="toolbox.duplicates.description" xml:space="preserve">
+    <value>Finds files with identical content. Nothing is selected for you; at least one copy is always kept and removed copies go to the Recycle Bin.</value>
+  </data>
+  <data name="toolbox.duplicates.clear-folders" xml:space="preserve">
+    <value>Clear folders</value>
+  </data>
+  <data name="toolbox.duplicates.minimum" xml:space="preserve">
+    <value>Minimum size (MB)</value>
+  </data>
+  <data name="toolbox.duplicates.scan" xml:space="preserve">
+    <value>Find duplicates</value>
+  </data>
+  <data name="toolbox.duplicates.scanning" xml:space="preserve">
+    <value>Checking {0}</value>
+  </data>
+  <data name="toolbox.duplicates.done" xml:space="preserve">
+    <value>{0} group(s), {1} reclaimable. Files scanned: {2:N0}; unreadable: {3}.</value>
+  </data>
+  <data name="toolbox.duplicates.group" xml:space="preserve">
+    <value>{0} copies × {1} (reclaimable {2})</value>
+  </data>
+  <data name="toolbox.duplicates.select-extra" xml:space="preserve">
+    <value>Select all but the first copy</value>
+  </data>
+  <data name="toolbox.duplicates.clear-selection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="toolbox.duplicates.remove" xml:space="preserve">
+    <value>Move selected to Recycle Bin</value>
+  </data>
+  <data name="toolbox.duplicates.select-first" xml:space="preserve">
+    <value>Select the copies to remove first.</value>
+  </data>
+  <data name="toolbox.duplicates.keep-one" xml:space="preserve">
+    <value>{0}: every copy was selected; this group was skipped so one copy stays.</value>
+  </data>
+  <data name="toolbox.duplicates.confirm" xml:space="preserve">
+    <value>{0} file(s) will be moved to the Recycle Bin. Each is checked again before moving. Continue?</value>
+  </data>
+  <data name="toolbox.duplicates.line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="toolbox.duplicates.outcome.Changed" xml:space="preserve">
+    <value>changed since the scan; left alone</value>
+  </data>
+  <data name="toolbox.duplicates.outcome.NotRecycled" xml:space="preserve">
+    <value>Windows could not move it to the Recycle Bin</value>
+  </data>
+  <data name="toolbox.duplicates.removed" xml:space="preserve">
+    <value>{0} file(s) moved to the Recycle Bin, {1} left alone.</value>
+  </data>
+  <data name="toolbox.file-check.description" xml:space="preserve">
+    <value>Computes a file's SHA-256 on this PC. If you add your own VirusTotal API key, you can ask VirusTotal about that hash. The file itself is never uploaded.</value>
+  </data>
+  <data name="toolbox.file-check.key-title" xml:space="preserve">
+    <value>VirusTotal API key</value>
+  </data>
+  <data name="toolbox.file-check.key-description" xml:space="preserve">
+    <value>Stored encrypted for your Windows account only. Free keys allow 4 lookups per minute.</value>
+  </data>
+  <data name="toolbox.file-check.key-present" xml:space="preserve">
+    <value>A key is saved.</value>
+  </data>
+  <data name="toolbox.file-check.key-save" xml:space="preserve">
+    <value>Save key</value>
+  </data>
+  <data name="toolbox.file-check.key-clear" xml:space="preserve">
+    <value>Remove key</value>
+  </data>
+  <data name="toolbox.file-check.key-saved" xml:space="preserve">
+    <value>The key was saved.</value>
+  </data>
+  <data name="toolbox.file-check.key-cleared" xml:space="preserve">
+    <value>The key was removed.</value>
+  </data>
+  <data name="toolbox.file-check.key-invalid" xml:space="preserve">
+    <value>A VirusTotal API key is 64 letters and digits (0–9, a–f).</value>
+  </data>
+  <data name="toolbox.file-check.pick" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="toolbox.file-check.lookup" xml:space="preserve">
+    <value>Check on VirusTotal</value>
+  </data>
+  <data name="toolbox.file-check.hashing" xml:space="preserve">
+    <value>Computing SHA-256…</value>
+  </data>
+  <data name="toolbox.file-check.consent" xml:space="preserve">
+    <value>Only the file's SHA-256 hash will be sent to virustotal.com together with your API key. No file, file name or path is sent. Continue?</value>
+  </data>
+  <data name="toolbox.file-check.found" xml:space="preserve">
+    <value>{0} engine(s) flagged it as malicious and {1} as suspicious, out of {2}. Last analysis: {3}.</value>
+  </data>
+  <data name="toolbox.file-check.NotFound" xml:space="preserve">
+    <value>VirusTotal has never seen this file. That does not mean it is safe.</value>
+  </data>
+  <data name="toolbox.file-check.InvalidKey" xml:space="preserve">
+    <value>VirusTotal rejected the API key. Check it and save it again.</value>
+  </data>
+  <data name="toolbox.file-check.Failed" xml:space="preserve">
+    <value>VirusTotal could not be reached or answered unexpectedly. Try again later.</value>
+  </data>
+  <data name="toolbox.file-check.rate-limited" xml:space="preserve">
+    <value>The free limit of 4 lookups per minute was reached. Try again in {0} s.</value>
+  </data>
 </root>

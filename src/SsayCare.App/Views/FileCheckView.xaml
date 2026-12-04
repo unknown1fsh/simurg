@@ -1,0 +1,52 @@
+<UserControl x:Class="SsayCare.App.Views.FileCheckView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding Output, Converter={StaticResource NullToCollapsed}}">
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}"
+                           Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Text="{l:Loc toolbox.file-check.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="{l:Loc toolbox.file-check.key-title}" Style="{StaticResource SectionTitle}" />
+                <TextBlock Text="{l:Loc toolbox.file-check.key-description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <TextBlock Text="{l:Loc toolbox.file-check.key-present}" Style="{StaticResource BodyText}" Margin="0,0,0,8"
+                           Visibility="{Binding HasKey, Converter={StaticResource BoolToVisibility}}" />
+                <DockPanel>
+                    <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.file-check.key-clear}" Command="{Binding ClearKeyCommand}" Margin="8,0,0,0" />
+                    <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.file-check.key-save}" Command="{Binding SaveKeyCommand}" Margin="8,0,0,0" />
+                    <ui:PasswordBox Password="{Binding KeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="{l:Loc toolbox.file-check.key-title}" AutomationProperties.Name="{l:Loc toolbox.file-check.key-title}" />
+                </DockPanel>
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card>
+            <StackPanel>
+                <WrapPanel>
+                    <ui:Button Content="{l:Loc toolbox.file-check.pick}" Command="{Binding PickFileCommand}" Margin="0,0,8,8" />
+                    <ui:Button Content="{l:Loc toolbox.file-check.lookup}" Appearance="Primary" Command="{Binding LookupCommand}" Margin="0,0,8,8" />
+                </WrapPanel>
+                <TextBlock Text="{Binding FilePath}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" />
+                <TextBox Text="{Binding Sha256, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" FontFamily="Consolas"
+                         Visibility="{Binding Sha256, Converter={StaticResource NullToCollapsed}}" AutomationProperties.Name="SHA-256" />
+                <TextBlock Text="{Binding Verdict}" Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                           Visibility="{Binding Verdict, Converter={StaticResource NullToCollapsed}}" />
+                <TextBox Text="{Binding Permalink, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                         Visibility="{Binding Permalink, Converter={StaticResource NullToCollapsed}}" AutomationProperties.Name="VirusTotal" />
+            </StackPanel>
+        </ui:Card>
+    </StackPanel>
+</UserControl>

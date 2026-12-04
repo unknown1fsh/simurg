@@ -1,0 +1,50 @@
+<UserControl x:Class="SsayCare.App.Views.UninstallerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding Output, Converter={StaticResource NullToCollapsed}}">
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}"
+                           Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Text="{l:Loc toolbox.uninstall.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <DockPanel Margin="0,0,0,8">
+            <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.uninstall.run}" Appearance="Danger" Command="{Binding UninstallCommand}" Margin="8,0,0,0" />
+            <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.uninstall.refresh}" Command="{Binding LoadCommand}" Margin="8,0,0,0" />
+            <ui:TextBox Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{l:Loc toolbox.uninstall.filter}"
+                        AutomationProperties.Name="{l:Loc toolbox.uninstall.filter}" />
+        </DockPanel>
+        <ListBox ItemsSource="{Binding Programs}" SelectedItem="{Binding SelectedProgram}" MaxHeight="360"
+                 AutomationProperties.Name="{l:Loc toolbox.tab.uninstall}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel AutomationProperties.Name="{Binding Name}">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" />
+                        <TextBlock Text="{Binding Details}" Style="{StaticResource SecondaryText}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Artık taraması: Engine'deki bakım sayfası, ipucu (program adı) ile. -->
+        <ui:Card Margin="0,12,0,0">
+            <StackPanel>
+                <TextBlock Text="{l:Loc toolbox.leftovers.page}" Style="{StaticResource SectionTitle}" />
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Left" Text="{l:Loc toolbox.leftovers.hint}" Style="{StaticResource BodyText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ui:TextBox Text="{Binding Leftovers.Hint, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Loc toolbox.leftovers.hint}" />
+                </DockPanel>
+                <ContentControl Content="{Binding Leftovers}" />
+            </StackPanel>
+        </ui:Card>
+    </StackPanel>
+</UserControl>

@@ -22,6 +22,8 @@ public sealed partial class ShellViewModel : ObservableObject
         MaintenancePageViewModel optimization,
         PageViewModel privacy,
         PageViewModel security,
+        PageViewModel updates,
+        PageViewModel toolbox,
         HistoryViewModel history,
         SettingsViewModel settings)
     {
@@ -33,9 +35,9 @@ public sealed partial class ShellViewModel : ObservableObject
             new(optimization.Title, "Rocket24", optimization),
             new(privacy.Title, "ShieldLock24", privacy),
             new(security.Title, "Shield24", security),
-            Soon("nav.updates", "ArrowSync24"),
+            new(updates.Title, "ArrowSync24", updates),
             Soon("nav.monitoring", "DataLine24"),
-            Soon("nav.toolbox", "Toolbox24"),
+            new(toolbox.Title, "Toolbox24", toolbox),
             new(history.Title, "History24", history),
         ];
         FooterItems = [new(settings.Title, "Settings24", settings)];

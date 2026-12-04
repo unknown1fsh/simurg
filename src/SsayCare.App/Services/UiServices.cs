@@ -7,6 +7,9 @@ public interface IDialogService
 
     /// <summary>Kullanıcının seçtiği dosyalar; vazgeçerse boş.</summary>
     IReadOnlyList<string> PickFiles() => [];
+
+    /// <summary>Kullanıcının seçtiği klasör; vazgeçerse <c>null</c>.</summary>
+    string? PickFolder() => null;
 }
 
 /// <summary>Windows ayar sayfası bağlantılarını açar. Yalnızca <see cref="Core.Reports.RemedyLinks"/> izin verdiyse çağrılır.</summary>

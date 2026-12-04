@@ -1,0 +1,73 @@
+<UserControl x:Class="SsayCare.App.Views.DiskMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure"
+             xmlns:vm="clr-namespace:SsayCare.App.ViewModels">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding Output, Converter={StaticResource NullToCollapsed}}">
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}"
+                           Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Text="{l:Loc toolbox.disk-map.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <WrapPanel Margin="0,0,0,8">
+            <ComboBox ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedRoot}" MinWidth="220" Margin="0,0,8,8"
+                      AutomationProperties.Name="{l:Loc toolbox.disk-map.root}" />
+            <ui:Button Content="{l:Loc toolbox.pick-folder}" Command="{Binding PickFolderCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc toolbox.disk-map.scan}" Appearance="Primary" Command="{Binding ScanCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc toolbox.disk-map.up}" Command="{Binding UpCommand}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <TextBlock Text="{Binding Location}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" Margin="0,0,0,4" />
+
+        <ItemsControl ItemsSource="{Binding Tiles}" Width="{x:Static vm:DiskMapViewModel.MapWidth}" Height="{x:Static vm:DiskMapViewModel.MapHeight}" HorizontalAlignment="Left"
+                      AutomationProperties.Name="{l:Loc toolbox.tab.disk-map}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Width="{Binding Width}" Height="{Binding Height}" Padding="2" ToolTip="{Binding ToolTip}"
+                            AutomationProperties.Name="{Binding ToolTip}" Focusable="True"
+                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                            CommandParameter="{Binding}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid>
+                                    <Rectangle Fill="{DynamicResource AccentFillColorDefaultBrush}" Opacity="{Binding Shade}" />
+                                    <ContentPresenter />
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="{Binding Label}" Style="{StaticResource SecondaryText}" TextTrimming="CharacterEllipsis"
+                                   Visibility="{Binding ShowsLabel, Converter={StaticResource BoolToVisibility}}" />
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text="{l:Loc toolbox.disk-map.largest}" Style="{StaticResource SectionTitle}" Margin="0,12,0,4" />
+        <ItemsControl ItemsSource="{Binding LargestFiles}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" FontFamily="Consolas" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

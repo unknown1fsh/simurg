@@ -480,4 +480,32 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 - **Parçalayıcı / boş alan / pano:** `SsayCare.Client/Shredding`, kullanıcı sürecinde. Engine'e yol gönderilmez (LPE
   kapısı olurdu). Ayrıntı: ADR-0019 §8.
 - **UI:** Gizlilik sayfası `TabbedPageViewModel` (izler ve ayarlar = `MaintenancePage.Privacy`, iki rapor, araçlar);
-  Güvenlik sayfası `ReportPageViewModel`. Kalan bölümler (Güncellemeler, İzleme, Araç Kutusu) Faz 4'te.
+  Güvenlik sayfası `ReportPageViewModel`. Kalan bölümler (Güncellemeler, Araç Kutusu) Faz 4'te geldi; İzleme Faz 5'te.
+
+## 15. Faz 4 — Güncellemeler ve Araçlar (ADR-0020)
+
+- **Yeni modül:** `SsayCare.Modules.Updates` (yalnızca Core). Araç Kutusu eylemleri `SsayCare.Modules.Toolbox`'ta.
+
+  | Kimlik | Tür | Kapsam | Risk | Mekanizma |
+  |---|---|---|---|---|
+  | `updates.drivers` | Eylem | Makine | Moderate (firmware: High) | Windows Update Agent API, `Type='Driver'`; geri yükleme noktası |
+  | `updates.status` | Rapor | Kullanıcı | — | WUA çevrimdışı arama, geçmiş, `RebootRequired`, `Win32_VideoController` |
+  | `toolbox.repair.*` | Eylem | Makine | — | Kapalı liste: SFC, DISM, chkdsk, WU bileşen sıfırlama, ağ yığını, yazdırma kuyruğu |
+  | `toolbox.leftovers.user` / `.machine` | Eylem | Kullanıcı / Makine | Moderate (tam eşleşme bulgusu Low) | Yalnızca ipucuyla; dosyalar karantinaya, anahtarlar yedekli |
+  | `cleaning.developer.caches` / `.artifacts` | Eylem | Kullanıcı | Safe / Low | Paket önbellekleri; 90 gün dokunulmamış derleme çıktıları karantinaya |
+
+- **İpucu (IPC v3):** `AnalyzeOptions.Hint` yalnızca harf, rakam, boşluk, `.`, `_`, `-` (1–128). Engine `AnalysisHint` ile
+  doğrular; serbest yol ya da desen değildir. Artık taraması ipucu yoksa hiçbir bulgu üretmez.
+- **İstemci tarafı (kullanıcı yetkisi, Engine'e yol gönderilmez):**
+  - `Client/Updates`: winget (`upgrade` çıktısı sütun konumlarıyla ayrıştırılır; kimlik doğrulanır, kabuk yok).
+  - `Client/Uninstall`: programın kendi kaldırıcısı; MSI için `msiexec /x {kod}`; kaldırma, kaydın listeden çıkmasıyla doğrulanır.
+  - `Client/Repair`: kullanıcı oturumuna ait onarımlar (DNS, simge önbelleği, Store).
+  - `Client/DiskMap`: paralel salt okuma taraması + kareleştirilmiş treemap; reparse point izlenmez.
+  - `Client/Duplicates`: boyut → kenar karması → tam XxHash3; sabit bağlantılar tek dosya; Geri Dönüşüm Kutusu.
+  - `Client/VirusTotal`: yalnızca SHA-256, kullanıcı tıklamasıyla, dakikada 4 istek; anahtar DPAPI ile şifreli.
+- **UI:** Güncellemeler sekmeli sayfa (durum raporu, uygulamalar = `WingetViewModel`, sürücüler = `MaintenancePage.Drivers`);
+  Araç Kutusu sekmeli sayfa (onarım merkezi = `MaintenancePage.Repairs`, hızlı onarımlar, kaldırıcı + artıklar
+  = `MaintenancePage.Leftovers`, disk haritası, kopya dosyalar, dosya denetimi). Araç sekmeleri `ToolViewModel` tabanını
+  paylaşır (tek iş, iptal, geç gelen ilerleme iletisini bırakan `GuardedProgress<T>`).
+- **Ertelenenler:** MFT doğrudan okuma, süreç yöneticisi, dosya kilit çözücü, Sandbox başlatıcı, hosts düzenleyici,
+  kaldırıcıda Store (AppX) paketleri listesi (istemci kodu hazır, UI'da yok).

@@ -1,0 +1,58 @@
+<UserControl x:Class="SsayCare.App.Views.WingetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding Output, Converter={StaticResource NullToCollapsed}}">
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}"
+                           Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Text="{l:Loc updates.apps.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <WrapPanel Margin="0,0,0,8">
+            <ui:Button Content="{l:Loc updates.apps.check}" Appearance="Primary" Command="{Binding CheckCommand}" Margin="0,0,8,8" />
+            <ui:Button Content="{l:Loc updates.apps.upgrade}" Command="{Binding UpgradeCommand}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <DockPanel Visibility="{Binding ExclusionSummary, Converter={StaticResource NullToCollapsed}}" Margin="0,0,0,8">
+            <ui:Button DockPanel.Dock="Right" Content="{l:Loc updates.apps.clear-exclusions}" Command="{Binding ClearExclusionsCommand}" />
+            <TextBlock Text="{Binding ExclusionSummary}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <ItemsControl ItemsSource="{Binding Packages}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,0,0,4">
+                        <DockPanel>
+                            <ui:Button DockPanel.Dock="Right" Content="{l:Loc updates.apps.exclude}"
+                                       Command="{Binding DataContext.ExcludeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                       CommandParameter="{Binding}" />
+                            <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Name}" VerticalAlignment="Center">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" />
+                                    <TextBlock Style="{StaticResource SecondaryText}">
+                                        <Run Text="{Binding Id, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Versions, Mode=OneWay}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </CheckBox>
+                        </DockPanel>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Results}" Margin="0,8,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

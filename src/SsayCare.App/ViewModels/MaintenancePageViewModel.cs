@@ -45,6 +45,10 @@ public sealed partial class MaintenancePageViewModel : PageViewModel, IDisposabl
 
     public string? FooterNote { get; }
 
+    /// <summary>Analize iletilen ipucu (ör. kaldırılan programın adı); Engine doğrular, geçersizse reddeder.</summary>
+    [ObservableProperty]
+    public partial string? Hint { get; set; }
+
     [ObservableProperty]
     public partial string? HiddenNotice { get; set; }
 
@@ -72,7 +76,7 @@ public sealed partial class MaintenancePageViewModel : PageViewModel, IDisposabl
         var catalog = await _engine.SendAsync<CatalogResult>(new GetCatalogCommand(), null, CancellationToken.None);
         Actions.Clear();
         var isAdmin = _engine.Session?.IsAdministrator ?? false;
-        foreach (var descriptor in catalog.Actions.Where(d => d.Category == _page.Category))
+        foreach (var descriptor in catalog.Actions.Where(d => d.Category == _page.Category && (_page.Filter?.Invoke(d) ?? true)))
         {
             var action = new MaintenanceActionViewModel(descriptor, isAdmin, _page.IncludedByDefault(descriptor));
             action.SelectionChanged += (_, _) => UpdateSelection();
@@ -90,7 +94,7 @@ public sealed partial class MaintenancePageViewModel : PageViewModel, IDisposabl
         foreach (var action in Actions.Where(static a => a.IsVisible && a.IsIncluded && a.CanRun))
         {
             action.SetAnalysis(null);
-            var result = await _engine.SendAsync<AnalyzeResult>(new AnalyzeCommand(action.Descriptor.Id, new AnalyzeOptions()), Progress(), cancel.Token);
+            var result = await _engine.SendAsync<AnalyzeResult>(new AnalyzeCommand(action.Descriptor.Id, new AnalyzeOptions(Hint: Hint)), Progress(), cancel.Token);
             action.SetAnalysis(result.Analysis);
             foreach (var warning in result.Analysis.Warnings)
             {
@@ -325,7 +329,8 @@ public sealed record MaintenancePage(
     string NothingFoundKey,
     bool ShowsBytes,
     string? FooterNoteKey,
-    Func<ActionDescriptor, bool> IncludedByDefault)
+    Func<ActionDescriptor, bool> IncludedByDefault,
+    Func<ActionDescriptor, bool>? Filter = null)
 {
     public static MaintenancePage Cleaning { get; } =
         new(ActionCategory.Cleaning, "nav.cleaning", "cleaning.nothing-found", true, "cleaning.estimate-note", static d => d.Risk == RiskLevel.Safe);
@@ -337,4 +342,18 @@ public sealed record MaintenancePage(
     /// <summary>İz silme ve gizlilik politikaları. Kısıtlayıcı politika (Moderate) varsayılan analize alınmaz.</summary>
     public static MaintenancePage Privacy { get; } =
         new(ActionCategory.Privacy, "privacy.tab.cleanup", "privacy.page.nothing-found", false, "privacy.page.note", static d => d.Risk <= RiskLevel.Low);
+
+    /// <summary>Sürücü güncellemeleri. Tarama Windows Update'e sorar; yalnızca kullanıcı "Analiz et" dediğinde çalışır.</summary>
+    public static MaintenancePage Drivers { get; } =
+        new(ActionCategory.Updates, "updates.tab.drivers", "updates.page.nothing-found", false, "updates.page.note", static _ => true);
+
+    /// <summary>Onarım merkezi. Hiçbiri varsayılan analize alınmaz: her biri ayrı bir Windows aracını çalıştırır.</summary>
+    public static MaintenancePage Repairs { get; } =
+        new(ActionCategory.Toolbox, "toolbox.tab.repair", "toolbox.page.nothing-found", false, "toolbox.page.note", static _ => false,
+            static d => d.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal));
+
+    /// <summary>Kaldırma artıkları: yalnızca bir ipucuyla (program adı) bulgu üretir.</summary>
+    public static MaintenancePage Leftovers { get; } =
+        new(ActionCategory.Toolbox, "toolbox.leftovers.page", "toolbox.leftovers.nothing-found", true, "toolbox.leftovers.note", static _ => true,
+            static d => d.Id.Value.StartsWith("toolbox.leftovers.", StringComparison.Ordinal));
 }

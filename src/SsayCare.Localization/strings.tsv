@@ -606,3 +606,107 @@ toolbox.leftovers.result.moved	{0} of {1} files moved to quarantine.	{1} dosyada
 toolbox.leftovers.result.partial	Only {0} of {1} files could be moved; the rest are in use or protected.	{1} dosyadan yalnızca {0} tanesi taşınabildi; kalanlar kullanımda ya da korumalı.
 toolbox.leftovers.result.denied	Protected location: {0}	Korumalı konum: {0}
 error.command.option-invalid	The request contained a value that is not allowed.	İstek izin verilmeyen bir değer içeriyordu.
+updates.tab.status	Status	Durum
+updates.tab.apps	App updates	Uygulama güncellemeleri
+updates.tab.drivers	Driver updates	Sürücü güncellemeleri
+updates.page.nothing-found	Windows Update offers no optional drivers for this PC.	Windows Update bu bilgisayar için isteğe bağlı sürücü sunmuyor.
+updates.page.note	Drivers come only from Windows Update (Microsoft-approved). A restore point is created before installing. For graphics drivers, use the manufacturer's official page.	Sürücüler yalnızca Windows Update'ten (Microsoft onaylı) gelir. Kurulumdan önce geri yükleme noktası oluşturulur. Ekran kartı sürücüleri için üreticinin resmi sayfasını kullanın.
+updates.apps.description	Uses winget, the package manager built into Windows. Nothing is checked until you press Check; nothing is selected for you.	Windows'a yerleşik paket yöneticisi winget kullanılır. Denetle'ye basmadan hiçbir şey sorgulanmaz; sizin yerinize hiçbir paket seçilmez.
+updates.apps.unavailable	winget (App Installer) is not installed. Install App Installer from the Microsoft Store to use this page.	winget (Uygulama Yükleyici) kurulu değil. Bu sayfayı kullanmak için Microsoft Store'dan Uygulama Yükleyici'yi kurun.
+updates.apps.check	Check for updates	Güncellemeleri denetle
+updates.apps.upgrade	Update selected	Seçilenleri güncelle
+updates.apps.checking	Asking winget for available updates…	winget'e mevcut güncellemeler soruluyor…
+updates.apps.none	All apps known to winget are up to date.	winget'in bildiği tüm uygulamalar güncel.
+updates.apps.count	{0} update(s) available.	{0} güncelleme var.
+updates.apps.select-first	Select at least one app to update.	Güncellemek için en az bir uygulama seçin.
+updates.apps.confirm	{0} app(s) will be updated silently. Some installers may ask for administrator approval. Continue?	{0} uygulama sessizce güncellenecek. Bazı kurulumlar yönetici onayı isteyebilir. Devam edilsin mi?
+updates.apps.upgrading	Updating {0}…	{0} güncelleniyor…
+updates.apps.line	{0}: {1}	{0}: {1}
+updates.apps.done	Done.	Bitti.
+updates.apps.outcome.Updated	updated	güncellendi
+updates.apps.outcome.RebootRequired	updated; restart required	güncellendi; yeniden başlatma gerekiyor
+updates.apps.outcome.NotApplicable	no longer needs an update	artık güncelleme gerektirmiyor
+updates.apps.outcome.Failed	update failed	güncelleme başarısız
+updates.apps.exclude	Never update	Hiç güncelleme
+updates.apps.excluded	{0} will be skipped from now on.	{0} bundan sonra atlanacak.
+updates.apps.exclusions	Skipped: {0}	Atlananlar: {0}
+updates.apps.clear-exclusions	Clear skipped list	Atlananlar listesini temizle
+toolbox.tab.repair	Repair center	Onarım merkezi
+toolbox.tab.quick-repairs	Quick repairs	Hızlı onarımlar
+toolbox.tab.uninstall	Uninstaller	Kaldırıcı
+toolbox.tab.disk-map	Disk map	Disk haritası
+toolbox.tab.duplicates	Duplicate files	Kopya dosyalar
+toolbox.tab.file-check	File check	Dosya denetimi
+toolbox.page.nothing-found	Select the repairs to run, then press Analyze.	Çalıştırılacak onarımları seçin, sonra Analiz et'e basın.
+toolbox.page.note	Each repair runs a Windows tool (SFC, DISM, chkdsk…) and shows its log. Some need a restart.	Her onarım bir Windows aracını (SFC, DISM, chkdsk…) çalıştırır ve günlüğünü gösterir. Bazıları yeniden başlatma ister.
+toolbox.pick-folder	Choose folder…	Klasör seç…
+toolbox.user-repair.run	Run	Çalıştır
+toolbox.user-repair.done	{0}: completed.	{0}: tamamlandı.
+toolbox.user-repair.failed	{0}: the tool exited with code {1}.	{0}: araç {1} koduyla çıktı.
+toolbox.user-repair.DnsFlush.title	Clear DNS cache	DNS önbelleğini temizle
+toolbox.user-repair.DnsFlush.description	Runs ipconfig /flushdns. Helps when a site moved to a new address.	ipconfig /flushdns çalıştırır. Bir site yeni adrese taşındığında işe yarar.
+toolbox.user-repair.IconCache.title	Refresh icon cache	Simge önbelleğini yenile
+toolbox.user-repair.IconCache.description	Asks Windows to rebuild icons that show blank or outdated.	Boş ya da eski görünen simgeleri Windows'un yeniden oluşturmasını ister.
+toolbox.user-repair.StoreReset.title	Reset Microsoft Store cache	Microsoft Store önbelleğini sıfırla
+toolbox.user-repair.StoreReset.description	Runs wsreset. Your apps and sign-in are kept.	wsreset çalıştırır. Uygulamalarınız ve oturumunuz korunur.
+toolbox.uninstall.description	Starts the program's own uninstaller. After it is gone, SSAY Care looks for leftovers under that name; you choose what to remove.	Programın kendi kaldırıcısını başlatır. Program gidince SSAY Care o adla artık arar; neyin kaldırılacağını siz seçersiniz.
+toolbox.uninstall.filter	Search programs	Program ara
+toolbox.uninstall.refresh	Refresh	Yenile
+toolbox.uninstall.run	Uninstall	Kaldır
+toolbox.uninstall.confirm	Start the uninstaller of {0}?	{0} kaldırıcısı başlatılsın mı?
+toolbox.uninstall.running	Waiting for the uninstaller of {0}…	{0} kaldırıcısı bekleniyor…
+toolbox.uninstall.outcome.Removed	{0} was removed.	{0} kaldırıldı.
+toolbox.uninstall.outcome.StillInstalled	{0} is still installed (the uninstaller was cancelled or is still running).	{0} hâlâ kurulu (kaldırıcı iptal edildi ya da hâlâ çalışıyor).
+toolbox.uninstall.outcome.Unsupported	{0} cannot be uninstalled safely from here. Use Windows Settings > Apps.	{0} buradan güvenle kaldırılamıyor. Windows Ayarlar > Uygulamalar'ı kullanın.
+toolbox.uninstall.outcome.Declined	Administrator approval was not given; {0} was not changed.	Yönetici onayı verilmedi; {0} değiştirilmedi.
+toolbox.uninstall.scope.Machine	all users	tüm kullanıcılar
+toolbox.uninstall.scope.Machine32	all users (32-bit)	tüm kullanıcılar (32 bit)
+toolbox.uninstall.scope.User	this user	bu kullanıcı
+toolbox.leftovers.page	Leftovers	Artıklar
+toolbox.leftovers.hint	Program name	Program adı
+toolbox.leftovers.nothing-found	No leftovers found for this name.	Bu ad için artık bulunamadı.
+toolbox.leftovers.note	Only folders and registry keys matching the name and not used by any installed program are listed. Files go to quarantine; keys are backed up.	Yalnızca adla eşleşen ve hiçbir kurulu programın kullanmadığı klasör ve registry anahtarları listelenir. Dosyalar karantinaya gider; anahtarlar yedeklenir.
+toolbox.disk-map.description	Shows what takes up space. Read-only: nothing is deleted here. Sizes are logical file sizes.	Yeri neyin kapladığını gösterir. Salt okuma: burada hiçbir şey silinmez. Boyutlar mantıksal dosya boyutudur.
+toolbox.disk-map.root	Drive or folder	Sürücü ya da klasör
+toolbox.disk-map.scan	Scan	Tara
+toolbox.disk-map.up	Up	Yukarı
+toolbox.disk-map.scanning	Scanning {0}	Taranıyor: {0}
+toolbox.disk-map.done	{0} in {1:N0} files, scanned in {2:N1} s. Unreadable folders: {3}; links not followed: {4}.	{1:N0} dosyada {0}, {2:N1} sn'de tarandı. Okunamayan klasör: {3}; izlenmeyen bağlantı: {4}.
+toolbox.disk-map.location	{0} — {1}	{0} — {1}
+toolbox.disk-map.files-here	(files in this folder)	(bu klasördeki dosyalar)
+toolbox.disk-map.largest	Largest files	En büyük dosyalar
+toolbox.duplicates.description	Finds files with identical content. Nothing is selected for you; at least one copy is always kept and removed copies go to the Recycle Bin.	Aynı içerikli dosyaları bulur. Sizin yerinize hiçbir şey seçilmez; her zaman en az bir kopya kalır ve kaldırılanlar Geri Dönüşüm Kutusu'na gider.
+toolbox.duplicates.clear-folders	Clear folders	Klasörleri temizle
+toolbox.duplicates.minimum	Minimum size (MB)	En küçük boyut (MB)
+toolbox.duplicates.scan	Find duplicates	Kopyaları bul
+toolbox.duplicates.scanning	Checking {0}	Denetleniyor: {0}
+toolbox.duplicates.done	{0} group(s), {1} reclaimable. Files scanned: {2:N0}; unreadable: {3}.	{0} grup, kazanılabilir {1}. Taranan dosya: {2:N0}; okunamayan: {3}.
+toolbox.duplicates.group	{0} copies × {1} (reclaimable {2})	{0} kopya × {1} (kazanılabilir {2})
+toolbox.duplicates.select-extra	Select all but the first copy	İlk kopya dışındakileri seç
+toolbox.duplicates.clear-selection	Clear selection	Seçimi temizle
+toolbox.duplicates.remove	Move selected to Recycle Bin	Seçilenleri Geri Dönüşüm Kutusu'na taşı
+toolbox.duplicates.select-first	Select the copies to remove first.	Önce kaldırılacak kopyaları seçin.
+toolbox.duplicates.keep-one	{0}: every copy was selected; this group was skipped so one copy stays.	{0}: tüm kopyalar seçilmişti; bir kopya kalsın diye bu grup atlandı.
+toolbox.duplicates.confirm	{0} file(s) will be moved to the Recycle Bin. Each is checked again before moving. Continue?	{0} dosya Geri Dönüşüm Kutusu'na taşınacak. Her biri taşınmadan önce yeniden denetlenir. Devam edilsin mi?
+toolbox.duplicates.line	{0}: {1}	{0}: {1}
+toolbox.duplicates.outcome.Changed	changed since the scan; left alone	taramadan sonra değişmiş; dokunulmadı
+toolbox.duplicates.outcome.NotRecycled	Windows could not move it to the Recycle Bin	Windows Geri Dönüşüm Kutusu'na taşıyamadı
+toolbox.duplicates.removed	{0} file(s) moved to the Recycle Bin, {1} left alone.	{0} dosya Geri Dönüşüm Kutusu'na taşındı, {1} dosyaya dokunulmadı.
+toolbox.file-check.description	Computes a file's SHA-256 on this PC. If you add your own VirusTotal API key, you can ask VirusTotal about that hash. The file itself is never uploaded.	Dosyanın SHA-256 değerini bu bilgisayarda hesaplar. Kendi VirusTotal API anahtarınızı eklerseniz bu karmayı VirusTotal'a sorabilirsiniz. Dosyanın kendisi asla yüklenmez.
+toolbox.file-check.key-title	VirusTotal API key	VirusTotal API anahtarı
+toolbox.file-check.key-description	Stored encrypted for your Windows account only. Free keys allow 4 lookups per minute.	Yalnızca Windows hesabınız için şifreli saklanır. Ücretsiz anahtarlar dakikada 4 sorguya izin verir.
+toolbox.file-check.key-present	A key is saved.	Kayıtlı bir anahtar var.
+toolbox.file-check.key-save	Save key	Anahtarı kaydet
+toolbox.file-check.key-clear	Remove key	Anahtarı sil
+toolbox.file-check.key-saved	The key was saved.	Anahtar kaydedildi.
+toolbox.file-check.key-cleared	The key was removed.	Anahtar silindi.
+toolbox.file-check.key-invalid	A VirusTotal API key is 64 letters and digits (0–9, a–f).	VirusTotal API anahtarı 64 harf ve rakamdır (0–9, a–f).
+toolbox.file-check.pick	Choose file…	Dosya seç…
+toolbox.file-check.lookup	Check on VirusTotal	VirusTotal'da denetle
+toolbox.file-check.hashing	Computing SHA-256…	SHA-256 hesaplanıyor…
+toolbox.file-check.consent	Only the file's SHA-256 hash will be sent to virustotal.com together with your API key. No file, file name or path is sent. Continue?	virustotal.com'a API anahtarınızla birlikte yalnızca dosyanın SHA-256 karması gönderilecek. Dosya, dosya adı ya da yol gönderilmez. Devam edilsin mi?
+toolbox.file-check.found	{0} engine(s) flagged it as malicious and {1} as suspicious, out of {2}. Last analysis: {3}.	{2} motordan {0} tanesi kötü amaçlı, {1} tanesi şüpheli buldu. Son analiz: {3}.
+toolbox.file-check.NotFound	VirusTotal has never seen this file. That does not mean it is safe.	VirusTotal bu dosyayı hiç görmemiş. Bu, güvenli olduğu anlamına gelmez.
+toolbox.file-check.InvalidKey	VirusTotal rejected the API key. Check it and save it again.	VirusTotal API anahtarını reddetti. Denetleyip yeniden kaydedin.
+toolbox.file-check.Failed	VirusTotal could not be reached or answered unexpectedly. Try again later.	VirusTotal'a ulaşılamadı ya da beklenmeyen bir yanıt verdi. Daha sonra yeniden deneyin.
+toolbox.file-check.rate-limited	The free limit of 4 lookups per minute was reached. Try again in {0} s.	Dakikada 4 sorguluk ücretsiz sınır doldu. {0} sn sonra yeniden deneyin.

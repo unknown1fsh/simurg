@@ -8,7 +8,13 @@ using SsayCare.App.ViewModels;
 using SsayCare.App.Views;
 using SsayCare.Client;
 using SsayCare.Client.Settings;
+using SsayCare.Client.DiskMap;
+using SsayCare.Client.Duplicates;
+using SsayCare.Client.Repair;
 using SsayCare.Client.Shredding;
+using SsayCare.Client.Uninstall;
+using SsayCare.Client.Updates;
+using SsayCare.Client.VirusTotal;
 using Wpf.Ui.Appearance;
 
 namespace SsayCare.App;
@@ -70,6 +76,8 @@ public partial class App
             new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Optimization),
             PrivacyPage(engine, dialogs, links),
             new ReportPageViewModel(engine, links, "nav.security", "security.status"),
+            UpdatesPage(engine, dialogs, links),
+            ToolboxPage(engine, dialogs),
             new HistoryViewModel(engine, dialogs),
             _settingsPage);
 
@@ -124,7 +132,7 @@ public partial class App
             new FileShredder(new WindowsShredFileSystem(), FileShredder.DefaultProtectedRoots()),
             FreeSpaceWiper.ForThisPc(new WindowsWipeEnvironment(), media),
             media,
-            static () => [.. DriveInfo.GetDrives().Where(static d => d.DriveType == DriveType.Fixed).Select(static d => d.Name)],
+            FixedDrives,
             ClipboardCleaner.Clear);
         return new TabbedPageViewModel(
             "nav.privacy",
@@ -135,6 +143,37 @@ public partial class App
                 new PrivacyToolsViewModel(tools, dialogs),
             ]);
     }
+
+    private TabbedPageViewModel UpdatesPage(IEngineGateway engine, IDialogService dialogs, ISettingsLinkLauncher links) => new(
+        "nav.updates",
+        [
+            new ReportPageViewModel(engine, links, "updates.tab.status", "updates.status"),
+            new WingetViewModel(WingetUpdater.ForThisUser(), _settings!, dialogs),
+            new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Drivers),
+        ]);
+
+    private TabbedPageViewModel ToolboxPage(IEngineGateway engine, IDialogService dialogs)
+    {
+        var duplicates = new DuplicateFinder(new WindowsDuplicateFileSystem());
+        // VirusTotal'a yalnızca kullanıcı tıklayınca gidilir; tek istemci, kısa zaman aşımı.
+        var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        return new TabbedPageViewModel(
+            "nav.toolbox",
+            [
+                new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Repairs),
+                new UserRepairsViewModel(UserRepairs.ForThisPc()),
+                new UninstallerViewModel(
+                    ProgramUninstaller.ForThisUser(),
+                    new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Leftovers),
+                    dialogs),
+                new DiskMapViewModel(DiskScanner.ForThisUser(), FixedDrives, dialogs),
+                new DuplicatesViewModel(duplicates, new DuplicateRemover(duplicates, new ShellRecycleBin()), dialogs),
+                new FileCheckViewModel(new VirusTotalClient(http, TimeProvider.System), new DpapiApiKeyVault(DpapiApiKeyVault.DefaultPath), dialogs),
+            ]);
+    }
+
+    private static IReadOnlyList<string> FixedDrives() =>
+        [.. DriveInfo.GetDrives().Where(static d => d.DriveType == DriveType.Fixed).Select(static d => d.Name)];
 
     private static void EnsureTrayRunning()
     {
@@ -219,6 +258,12 @@ internal sealed class DialogService : IDialogService
     {
         var dialog = new Microsoft.Win32.OpenFileDialog { Multiselect = true, CheckFileExists = true, DereferenceLinks = false };
         return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FileNames : [];
+    }
+
+    public string? PickFolder()
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Multiselect = false, DereferenceLinks = false };
+        return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FolderName : null;
     }
 
     public bool Confirm(string message)

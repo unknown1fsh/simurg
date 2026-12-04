@@ -25,6 +25,18 @@ public sealed record AppSettings
     public FloatingButtonSettings FloatingButton { get; init; } = new();
 
     public GameModeSettings GameMode { get; init; } = new();
+
+    /// <summary>
+    /// winget ile güncellenmeyecek paket kimlikleri (CLAUDE.md §6.7), ';' ile ayrılmış. Liste yerine dize: kayıt eşitliği
+    /// değerle karşılaştırır (ayar dosyası yeniden okunduğunda sahte "değişti" olayı çıkmaz). winget kimliği ';' içeremez.
+    /// </summary>
+    public string WingetExcluded { get; init; } = string.Empty;
+
+    [JsonIgnore]
+    public IReadOnlyList<string> WingetExclusions => WingetExcluded.Split(';', StringSplitOptions.RemoveEmptyEntries);
+
+    public AppSettings WithWingetExclusions(IEnumerable<string> ids) =>
+        this with { WingetExcluded = string.Join(';', ids.Where(static id => !id.Contains(';', StringComparison.Ordinal)).Distinct(StringComparer.OrdinalIgnoreCase)) };
 }
 
 /// <summary>Oyun Modu çökme kurtarma durumu: açıkken önceki güç planı burada tutulur.</summary>
