@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.Localization;
 
 namespace SsayCare.App.ViewModels;

@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace SsayCare.App.Services;
+namespace SsayCare.Client.Settings;
 
 public interface IStartupRegistration
 {
@@ -11,15 +11,15 @@ public interface IStartupRegistration
 
 /// <summary>
 /// "Windows ile başlat": kullanıcının kendi HKCU Run anahtarı (yükseltme gerekmez). Görev Yöneticisi'nin
-/// Başlangıç sekmesi bu girdiyi gösterir ve kullanıcı oradan da kapatabilir.
+/// Başlangıç sekmesi bu girdiyi gösterir ve kullanıcı oradan da kapatabilir. Kaydedilen süreç hafif tray sürecidir
+/// (<see cref="UiProcesses.TrayExecutable"/>); WPF ana pencere oturum açılışında yüklenmez (ADR-0017).
 /// </summary>
 public sealed class StartupRegistration(string executablePath) : IStartupRegistration
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "SsayCare";
 
-    /// <summary>Windows ile başlarken ana pencere açılmaz; yalnızca tray ve yüzen buton.</summary>
-    public const string BackgroundArgument = "--background";
+    public static StartupRegistration ForTray() => new(UiProcesses.PathOf(UiProcesses.TrayExecutable));
 
     public bool IsEnabled
     {
@@ -35,7 +35,7 @@ public sealed class StartupRegistration(string executablePath) : IStartupRegistr
         using var key = Registry.CurrentUser.CreateSubKey(RunKey, writable: true);
         if (enabled)
         {
-            key.SetValue(ValueName, $"\"{executablePath}\" {BackgroundArgument}", RegistryValueKind.String);
+            key.SetValue(ValueName, $"\"{executablePath}\"", RegistryValueKind.String);
         }
         else
         {

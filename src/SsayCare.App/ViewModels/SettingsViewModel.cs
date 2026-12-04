@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.Localization;
 
 namespace SsayCare.App.ViewModels;
@@ -22,7 +23,15 @@ public sealed partial class SettingsViewModel : PageViewModel
         _startup = startup;
         _languageAtStart = store.Current.Language;
         Load(store.Current);
+
+        // Tray süreci de yazar (yüzen buton aç/kapa, konum): sayfa güncel değeri gösterir.
+        store.Changed += (_, s) => Load(s);
     }
+
+    /// <summary>Kaydırıcı sınırları <c>double</c> olmalı: <c>x:Static</c> ile int sabit verilirse WPF şablonu yüklerken reddeder.</summary>
+    public static double FabMinSize => FloatingButtonSettings.MinSize;
+
+    public static double FabMaxSize => FloatingButtonSettings.MaxSize;
 
     public IReadOnlyList<Choice<string>> Languages { get; } =
     [
@@ -73,7 +82,7 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     [RelayCommand]
     private void ResetButtonPosition() =>
-        _store.Save(_store.Current with { FloatingButton = _store.Current.FloatingButton with { Position = null } });
+        _store.Update(s => s with { FloatingButton = s.FloatingButton with { Position = null } });
 
     protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -92,7 +101,7 @@ public sealed partial class SettingsViewModel : PageViewModel
             }
             catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or System.IO.IOException)
             {
-                ErrorText = Services.ErrorText.For(ex);
+                ErrorText = Client.ErrorText.For(ex);
                 _loading = true;
                 StartWithWindows = _startup.IsEnabled;
                 _loading = false;
@@ -100,13 +109,13 @@ public sealed partial class SettingsViewModel : PageViewModel
         }
 
         LanguageNotice = Language != _languageAtStart ? Loc.Get("settings.language.restart") : null;
-        _store.Save(_store.Current with
+        _store.Update(s => s with
         {
             Language = Language,
             Theme = Theme,
             ExpertMode = ExpertMode,
             StartWithWindows = StartWithWindows,
-            FloatingButton = _store.Current.FloatingButton with
+            FloatingButton = s.FloatingButton with
             {
                 Visible = FabVisible,
                 Size = FabSize,

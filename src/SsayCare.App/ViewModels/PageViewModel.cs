@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.Localization;
 
 namespace SsayCare.App.ViewModels;
@@ -38,7 +40,7 @@ public abstract partial class PageViewModel(string titleKey) : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            ErrorText = Services.ErrorText.For(ex);
+            ErrorText = Client.ErrorText.For(ex);
         }
         finally
         {

@@ -577,4 +577,7 @@ Komutlar:
   <data name="app.already-running" xml:space="preserve">
     <value>SSAY Care zaten çalışıyor.</value>
   </data>
+  <data name="tray.app-unavailable" xml:space="preserve">
+    <value>SSAY Care penceresi başlatılamadı. Kurulumu onarmak sorunu giderebilir.</value>
+  </data>
 </root>

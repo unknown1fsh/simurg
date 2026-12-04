@@ -2,6 +2,8 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Findings;
 using SsayCare.Core.Primitives;
@@ -140,7 +142,7 @@ public sealed partial class CleaningViewModel : PageViewModel, IDisposable
             catch (Ipc.Client.EngineCommandException ex)
             {
                 // Bir eylemin reddi (ör. geri yükleme noktası alınamadı) diğerlerini durdurmaz; her biri ayrı changeset.
-                Results.Add($"{action.Title}: {Services.ErrorText.For(ex)}");
+                Results.Add($"{action.Title}: {Client.ErrorText.For(ex)}");
             }
 
             action.SetAnalysis(null);

@@ -4,33 +4,28 @@ using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using SsayCare.App.Services;
-using SsayCare.App.Tray;
 using SsayCare.App.ViewModels;
 using SsayCare.App.Views;
-using SsayCare.Localization;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using Wpf.Ui.Appearance;
 
 namespace SsayCare.App;
 
 /// <summary>
-/// Kompozisyon kökü. DI kapsayıcısı yerine elle kurulum (VARSAYIM: UI'da bir avuç servis var; kapsayıcı paketi
-/// yüzen butonun bellek bütçesine katkı yapmadan aynı test edilebilirliği sağlamaz — tüm bağımlılıklar kurucudan gelir).
+/// Ana pencere sürecinin kompozisyon kökü. DI kapsayıcısı yerine elle kurulum (VARSAYIM: bir avuç servis var; tüm bağımlılıklar
+/// kurucudan gelir). Tray ve yüzen buton ayrı, hafif süreçtedir (ADR-0017): bu süreç yalnızca pencere açıkken yaşar.
 /// </summary>
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001", Justification = "Ömür süreç ömrüdür; kaynaklar ExitApplication/OnExit içinde bırakılır.")]
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001", Justification = "Ömür süreç ömrüdür; kaynaklar OnExit içinde bırakılır.")]
 public partial class App
 {
-    private const string InstanceMutexName = @"Local\SsayCare.App";
-    private const string ShowSignalName = @"Local\SsayCare.App.Show";
-
+    private readonly List<RegisteredWaitHandle> _signalWaits = [];
+    private readonly List<EventWaitHandle> _signals = [];
     private Mutex? _instance;
-    private EventWaitHandle? _showSignal;
-    private RegisteredWaitHandle? _showWait;
-    private EngineGateway? _engine;
-    private TrayIcon? _tray;
+    private SettingsStore? _settings;
+    private ShellViewModel? _shell;
+    private SettingsViewModel? _settingsPage;
     private MainWindow? _main;
-    private Func<MainWindow>? _createMain;
-    private SettingsStore? _settingsStore;
-    private FloatingButtonWindow? _fab;
     private bool _watchingSystemTheme;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -38,64 +33,62 @@ public partial class App
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
 
-        // Oturum başına tek örnek; ikinci başlatma mevcut pencereyi öne getirir.
-        _instance = new Mutex(initiallyOwned: true, InstanceMutexName, out var created);
-        if (!created)
-        {
-            if (EventWaitHandle.TryOpenExisting(ShowSignalName, out var existing))
-            {
-                using (existing)
-                {
-                    existing.Set();
-                }
-            }
+        var background = e.Args.Contains(UiProcesses.LegacyBackgroundArgument, StringComparer.OrdinalIgnoreCase);
+        var openSettings = e.Args.Contains(UiProcesses.SettingsArgument, StringComparer.OrdinalIgnoreCase);
 
+        // Eski "Windows ile başlat" girdisi: pencere açılmaz, yalnızca hafif tray süreci başlatılır.
+        if (background)
+        {
+            EnsureTrayRunning();
             Shutdown();
             return;
         }
 
-        _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ShowSignalName);
-        _showWait = ThreadPool.RegisterWaitForSingleObject(_showSignal, (_, _) => Dispatcher.BeginInvoke(ShowMain), null, Timeout.Infinite, executeOnlyOnce: false);
+        // Oturum başına tek pencere süreci; ikinci başlatma mevcut pencereyi öne getirir.
+        _instance = new Mutex(initiallyOwned: true, UiProcesses.AppInstanceName, out var created);
+        if (!created)
+        {
+            UiProcesses.TrySignal(openSettings ? UiProcesses.ShowSettingsSignal : UiProcesses.ShowMainSignal);
+            Shutdown();
+            return;
+        }
 
-        var settings = new SettingsStore(SettingsStore.DefaultPath);
-        _settingsStore = settings;
-        ApplyLanguage(settings.Current.Language);
+        _settings = new SettingsStore(SettingsStore.DefaultPath);
+        _settings.WatchForExternalChanges();
+        ApplyLanguage(_settings.Current.Language);
 
-        _engine = new EngineGateway();
-        QuickCleanService? quickClean = null;
-        _tray = new TrayIcon(settings, ShowMain, () => quickClean!.RunAsync(), ExitApplication);
-        quickClean = new QuickCleanService(_engine, _tray);
-
+        var engine = new EngineGateway();
+        var quickClean = new QuickCleanService(engine);
         var dialogs = new DialogService();
-        var settingsPage = new SettingsViewModel(settings, new StartupRegistration(Environment.ProcessPath!));
-        var shell = new ShellViewModel(
-            _engine,
-            new DashboardViewModel(_engine, quickClean),
-            new CleaningViewModel(_engine, dialogs, settings),
-            new HistoryViewModel(_engine, dialogs),
-            settingsPage);
-        // Ana pencere ilk gösterimde kurulur: "Windows ile başlat" (yalnızca tray + yüzen buton) modunda FluentWindow,
-        // Mica ve sayfa şablonları belleğe alınmaz (yüzen buton bellek bütçesi, CLAUDE.md §7).
-        _createMain = () => new MainWindow(shell);
-        ApplyTheme(settings.Current.Theme);
-        settings.Changed += (_, s) => ApplyTheme(s.Theme);
+        _settingsPage = new SettingsViewModel(_settings, StartupRegistration.ForTray());
+        _shell = new ShellViewModel(
+            engine,
+            new DashboardViewModel(engine, quickClean),
+            new CleaningViewModel(engine, dialogs, _settings),
+            new HistoryViewModel(engine, dialogs),
+            _settingsPage);
 
-        var fab = new FloatingButtonViewModel(
-            _engine,
-            quickClean,
-            new SystemSnapshot(),
-            ShowMain,
-            () =>
-            {
-                shell.Navigate(settingsPage);
-                ShowMain();
-            },
-            () => _fab?.HideForSession(),
-            () => _fab?.ResetPosition());
-        _fab = new FloatingButtonWindow(fab, settings, _tray);
-        _fab.UpdateVisibility();
+        _main = new MainWindow(_shell);
+        MainWindow = _main;
+        // Pencere kapanınca süreç biter: WPF'in GPU/D3D belleği boşta tutulmaz (tray ayrı süreçte kalır).
+        _main.Closed += async (_, _) =>
+        {
+            await engine.DisposeAsync();
+            Shutdown();
+        };
+        ApplyTheme(_settings.Current.Theme);
+        _settings.Changed += (_, s) => ApplyTheme(s.Theme);
 
-        if (!e.Args.Contains(StartupRegistration.BackgroundArgument, StringComparer.OrdinalIgnoreCase))
+        Listen(UiProcesses.ShowMainSignal, ShowMain);
+        Listen(UiProcesses.ShowSettingsSignal, ShowSettings);
+        Listen(UiProcesses.ExitSignal, () => _main.Close());
+
+        EnsureTrayRunning();
+        if (openSettings)
+        {
+            ShowSettings();
+        }
+        else
         {
             ShowMain();
         }
@@ -103,52 +96,53 @@ public partial class App
 
     protected override void OnExit(ExitEventArgs e)
     {
-        _showWait?.Unregister(null);
-        _showSignal?.Dispose();
+        foreach (var wait in _signalWaits)
+        {
+            wait.Unregister(null);
+        }
+
+        foreach (var signal in _signals)
+        {
+            signal.Dispose();
+        }
+
+        _settings?.Dispose();
         _instance?.Dispose();
         base.OnExit(e);
     }
 
-    private void ShowMain()
+    /// <summary>Tray süreci kapalıysa (ör. kullanıcı tray'den çıktı ya da Windows ile başlatma kapalı) yeniden başlatılır.</summary>
+    private static void EnsureTrayRunning()
     {
-        if (_main is null && _createMain is not null)
+        if (!UiProcesses.IsRunning(UiProcesses.TrayInstanceName))
         {
-            _main = _createMain();
-            MainWindow = _main;
-            ApplyTheme(_settingsStore!.Current.Theme);
+            UiProcesses.TryStart(UiProcesses.TrayExecutable);
         }
-
-        _main?.ShowAndActivate();
     }
 
-    private async void ExitApplication()
+    private void Listen(string name, Action action)
     {
-        if (_main is not null)
+        var signal = new EventWaitHandle(false, EventResetMode.AutoReset, name);
+        _signals.Add(signal);
+        _signalWaits.Add(ThreadPool.RegisterWaitForSingleObject(signal, (_, _) => Dispatcher.BeginInvoke(action), null, Timeout.Infinite, executeOnlyOnce: false));
+    }
+
+    private void ShowMain() => _main?.ShowAndActivate();
+
+    private void ShowSettings()
+    {
+        if (_settingsPage is not null)
         {
-            _main.AllowClose = true;
-            _main.Close();
+            _shell?.Navigate(_settingsPage);
         }
 
-        _fab?.Close();
-        _tray?.Dispose();
-        if (_engine is not null)
-        {
-            await _engine.DisposeAsync();
-        }
-
-        Shutdown();
+        ShowMain();
     }
 
     /// <summary>Yalnızca arayüz dili değişir; tarih/sayı biçimi kullanıcının bölge ayarında kalır (CLAUDE.md §8).</summary>
     private static void ApplyLanguage(string language)
     {
-        var culture = Loc.SupportedCultures.FirstOrDefault(c => string.Equals(c.Name, language, StringComparison.OrdinalIgnoreCase));
-        if (culture is not null)
-        {
-            CultureInfo.DefaultThreadCurrentUICulture = culture;
-            CultureInfo.CurrentUICulture = culture;
-        }
-
+        UiCulture.Apply(language);
         FrameworkElement.LanguageProperty.OverrideMetadata(
             typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
@@ -174,11 +168,9 @@ public partial class App
 
                 break;
         }
-
-        FloatingButton.FabPalette.Apply(Resources, ApplicationThemeManager.GetAppTheme() != ApplicationTheme.Light);
     }
 
-    /// <summary>Beklenmeyen UI hatası: yerel log'a yazılır, kullanıcıya kendi dilinde gösterilir; tray uygulaması düşmez.</summary>
+    /// <summary>Beklenmeyen UI hatası: yerel log'a yazılır, kullanıcıya kendi dilinde gösterilir; pencere düşmez.</summary>
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         try

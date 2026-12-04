@@ -9,16 +9,11 @@
     <SolidColorBrush x:Key="Risk.High" Color="#D84315" />
     <SolidColorBrush x:Key="Risk.Expert" Color="#C62828" />
 
-    <SolidColorBrush x:Key="Ring.Unknown" Color="#8A8A8A" />
-    <SolidColorBrush x:Key="Ring.Good" Color="#43A047" />
-    <SolidColorBrush x:Key="Ring.Attention" Color="#F9A825" />
-
     <SolidColorBrush x:Key="Notice.Warning.Background" Color="#33F9A825" />
     <SolidColorBrush x:Key="Notice.Error.Background" Color="#33C62828" />
 
     <infra:SymbolConverter x:Key="SymbolConverter" />
     <infra:RiskBrushConverter x:Key="RiskBrushConverter" />
-    <infra:RingBrushConverter x:Key="RingBrushConverter" />
     <infra:NullToCollapsedConverter x:Key="NullToCollapsed" />
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
@@ -75,21 +70,4 @@
         <Setter Property="LastChildFill" Value="True" />
     </Style>
 
-    <!-- Yüzen buton paleti. Mica fırçaları (ApplicationBackgroundBrush) katmanlı pencerede saydam olduğundan kullanılmaz;
-         değerler FabPalette.Apply ile temaya göre (açık/koyu) değiştirilir. Buradakiler koyu varsayılan. -->
-    <SolidColorBrush x:Key="Fab.Surface" Color="#F2202020" />
-    <SolidColorBrush x:Key="Fab.Card" Color="#FF2D2D2D" />
-    <SolidColorBrush x:Key="Fab.Stroke" Color="#40FFFFFF" />
-    <SolidColorBrush x:Key="Fab.Foreground" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="Fab.SecondaryForeground" Color="#B3FFFFFF" />
-
-    <Style x:Key="FabText" TargetType="TextBlock">
-        <Setter Property="TextWrapping" Value="Wrap" />
-        <Setter Property="Foreground" Value="{DynamicResource Fab.Foreground}" />
-    </Style>
-
-    <Style x:Key="FabSecondaryText" TargetType="TextBlock" BasedOn="{StaticResource FabText}">
-        <Setter Property="Foreground" Value="{DynamicResource Fab.SecondaryForeground}" />
-        <Setter Property="FontSize" Value="12" />
-    </Style>
 </ResourceDictionary>

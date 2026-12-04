@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SsayCare.App.Services;
+namespace SsayCare.Client.Settings;
 
 public enum ThemePreference
 {

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Hafif sürekli süreç: tray simgesi + yüzen buton (ADR-0017). WPF yok: GDI ile çizilir, Direct3D cihazı ve GPU sürücüsü
+    yüklenmez (performans bütçesi CLAUDE.md §7). Tüm türler internal: ana pencere projesi bu projeye yalnızca birlikte
+    dağıtım için başvurur.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SsayCare.Tray</AssemblyName>
+    <RootNamespace>SsayCare.Tray</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Boşta bellek: tek çekirdekli, eşzamanlı olmayan GC yeterli; arka plan GC iş parçacığı ve yığınları ayrılmaz. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Client/SsayCare.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SsayCare.Tray.Tests" />
+  </ItemGroup>
+</Project>

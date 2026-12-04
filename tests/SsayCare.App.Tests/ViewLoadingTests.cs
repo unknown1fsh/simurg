@@ -1,0 +1,85 @@
+using System.Runtime.ExceptionServices;
+using System.Windows;
+using System.Windows.Controls;
+using SsayCare.App.Views;
+using Wpf.Ui.Appearance;
+using Wpf.Ui.Markup;
+
+namespace SsayCare.App.Tests;
+
+/// <summary>
+/// XAML hataları (yanlış türde <c>x:Static</c>, eksik kaynak anahtarı) derlemede değil, sayfa ilk açıldığında patlar.
+/// Her sayfa uygulamanın gerçek kaynaklarıyla STA iş parçacığında kurulur ve yerleştirilir.
+/// </summary>
+public sealed class ViewLoadingTests
+{
+    // Application tek örneklidir ve oluşturulduğu iş parçacığına bağlıdır: tüm sayfa testleri aynı STA iş parçacığında koşar.
+    private static readonly Lazy<StaWorker> Worker = new(() => new StaWorker());
+
+    public static TheoryData<Type> Views() => [typeof(DashboardView), typeof(CleaningView), typeof(HistoryView), typeof(SettingsView), typeof(ComingSoonView)];
+
+    [Theory]
+    [MemberData(nameof(Views))]
+    public void Page_xaml_loads_with_application_resources(Type viewType) => Worker.Value.Run(() =>
+    {
+        EnsureApplicationResources();
+        var view = (UserControl)Activator.CreateInstance(viewType)!;
+        view.Measure(new Size(1000, 800));
+        view.Arrange(new Rect(0, 0, 1000, 800));
+        view.UpdateLayout();
+    });
+
+    private static void EnsureApplicationResources()
+    {
+        if (Application.Current is not null)
+        {
+            return;
+        }
+
+        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        app.Resources.MergedDictionaries.Add(new ThemesDictionary { Theme = ApplicationTheme.Dark });
+        app.Resources.MergedDictionaries.Add(new ControlsDictionary());
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/SsayCare;component/Themes/Styles.xaml") });
+    }
+
+    private sealed class StaWorker
+    {
+        private readonly System.Collections.Concurrent.BlockingCollection<(Action Action, TaskCompletionSource Done)> _queue = [];
+
+        public StaWorker()
+        {
+            var thread = new Thread(() =>
+            {
+                foreach (var (action, done) in _queue.GetConsumingEnumerable())
+                {
+                    try
+                    {
+                        action();
+                        done.SetResult();
+                    }
+                    catch (Exception ex)
+                    {
+                        done.SetException(ex);
+                    }
+                }
+            })
+            { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        public void Run(Action action)
+        {
+            var done = new TaskCompletionSource();
+            _queue.Add((action, done));
+            try
+            {
+                done.Task.GetAwaiter().GetResult();
+            }
+            catch (AggregateException ex) when (ex.InnerException is not null)
+            {
+                ExceptionDispatchInfo.Capture(ex.InnerException).Throw();
+            }
+        }
+    }
+}

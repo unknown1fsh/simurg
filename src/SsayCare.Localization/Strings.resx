@@ -577,4 +577,7 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="app.already-running" xml:space="preserve">
     <value>SSAY Care is already running.</value>
   </data>
+  <data name="tray.app-unavailable" xml:space="preserve">
+    <value>The SSAY Care window could not be started. Repairing the installation may help.</value>
+  </data>
 </root>

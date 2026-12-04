@@ -1,59 +1,48 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Windows.Forms;
-using SsayCare.App.Infrastructure;
-using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.Localization;
+using SsayCare.Tray.Interop;
 
-namespace SsayCare.App.Tray;
+namespace SsayCare.Tray;
+
+/// <summary>Tray menüsünün dışarıya açtığı eylemler.</summary>
+internal sealed record TrayActions(Action OpenMain, Func<Task> QuickClean, Action Exit);
 
 /// <summary>
-/// Bildirim alanı simgesi: ana pencere, yüzen buton aç/kapa, hızlı temizlik, çıkış. Yüzen butonun tüm eylemleri burada da
+/// Bildirim alanı simgesi: ana pencere, hızlı temizlik, yüzen buton aç/kapa, çıkış. Yüzen butonun tüm eylemleri burada da
 /// bulunur; böylece klavyeyle (Win+B → simge → menü) erişilebilir ve buton kapalıyken de kullanılabilir.
 /// Aynı zamanda <see cref="IUserNotifier"/>: kısa sonuç bildirimleri balon olarak gösterilir.
 /// </summary>
-public sealed class TrayIcon : IUserNotifier, IDisposable
+internal sealed class TrayIcon : IUserNotifier, IDisposable
 {
     private readonly NotifyIcon _icon;
     private readonly Icon _image;
-    private readonly ToolStripMenuItem _fabItem;
     private readonly ISettingsStore _settings;
+    private readonly TrayActions _actions;
+    private ToolStripMenuItem? _fabItem;
 
-    public TrayIcon(ISettingsStore settings, Action openMain, Func<Task> quickClean, Action exit)
+    public TrayIcon(ISettingsStore settings, TrayActions actions)
     {
         _settings = settings;
+        _actions = actions;
         _image = CreateIcon();
-        _fabItem = new ToolStripMenuItem(Loc.Get("tray.fab")) { CheckOnClick = true, Checked = settings.Current.FloatingButton.Visible };
-        _fabItem.CheckedChanged += (_, _) =>
-        {
-            if (_settings.Current.FloatingButton.Visible != _fabItem.Checked)
-            {
-                _settings.Save(_settings.Current with { FloatingButton = _settings.Current.FloatingButton with { Visible = _fabItem.Checked } });
-            }
-        };
-        settings.Changed += OnSettingsChanged;
-
-        var menu = new ContextMenuStrip();
-        menu.Items.Add(Loc.Get("tray.open"), null, (_, _) => openMain());
-        menu.Items.Add(Loc.Get("tray.quick-clean"), null, async (_, _) => await quickClean());
-        menu.Items.Add(_fabItem);
-        menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(Loc.Get("tray.exit"), null, (_, _) => exit());
-
         _icon = new NotifyIcon
         {
             Icon = _image,
             Text = "SSAY Care",
-            ContextMenuStrip = menu,
+            ContextMenuStrip = BuildMenu(),
             Visible = true,
         };
         _icon.MouseClick += (_, e) =>
         {
             if (e.Button == MouseButtons.Left)
             {
-                openMain();
+                _actions.OpenMain();
             }
         };
+        settings.Changed += OnSettingsChanged;
     }
 
     public void Notify(string message)
@@ -62,6 +51,14 @@ public sealed class TrayIcon : IUserNotifier, IDisposable
         {
             _icon.ShowBalloonTip(4000, "SSAY Care", message, ToolTipIcon.None);
         }
+    }
+
+    /// <summary>Dil değişince menü metinleri yeniden kurulur.</summary>
+    public void RefreshTexts()
+    {
+        var old = _icon.ContextMenuStrip;
+        _icon.ContextMenuStrip = BuildMenu();
+        old?.Dispose();
     }
 
     public void Dispose()
@@ -73,7 +70,35 @@ public sealed class TrayIcon : IUserNotifier, IDisposable
         _image.Dispose();
     }
 
-    private void OnSettingsChanged(object? sender, AppSettings settings) => _fabItem.Checked = settings.FloatingButton.Visible;
+    private ContextMenuStrip BuildMenu()
+    {
+        var fabItem = new ToolStripMenuItem(Loc.Get("tray.fab")) { CheckOnClick = true, Checked = _settings.Current.FloatingButton.Visible };
+        fabItem.CheckedChanged += (_, _) =>
+        {
+            var visible = fabItem.Checked;
+            if (_settings.Current.FloatingButton.Visible != visible)
+            {
+                _settings.Update(s => s with { FloatingButton = s.FloatingButton with { Visible = visible } });
+            }
+        };
+        _fabItem = fabItem;
+
+        var menu = new ContextMenuStrip();
+        menu.Items.Add(Loc.Get("tray.open"), null, (_, _) => _actions.OpenMain());
+        menu.Items.Add(Loc.Get("tray.quick-clean"), null, async (_, _) => await _actions.QuickClean());
+        menu.Items.Add(fabItem);
+        menu.Items.Add(new ToolStripSeparator());
+        menu.Items.Add(Loc.Get("tray.exit"), null, (_, _) => _actions.Exit());
+        return menu;
+    }
+
+    private void OnSettingsChanged(object? sender, AppSettings settings)
+    {
+        if (_fabItem is not null)
+        {
+            _fabItem.Checked = settings.FloatingButton.Visible;
+        }
+    }
 
     // Paket ikonu (MSIX/WiX) Faz 5'te; o zamana kadar kod ile çizilen, sistem ölçeğine uygun basit simge.
     private static Icon CreateIcon()

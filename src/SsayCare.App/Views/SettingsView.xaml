@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:l="clr-namespace:SsayCare.App.Infrastructure"
-             xmlns:svc="clr-namespace:SsayCare.App.Services">
+             xmlns:vm="clr-namespace:SsayCare.App.ViewModels">
     <StackPanel MaxWidth="720" HorizontalAlignment="Left">
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
         <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
@@ -46,7 +46,7 @@
                     <TextBlock Text="{l:Loc settings.fab.visible}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
                 </DockPanel>
                 <DockPanel Style="{StaticResource SettingRow}">
-                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static svc:FloatingButtonSettings.MinSize}" Maximum="{x:Static svc:FloatingButtonSettings.MaxSize}"
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static vm:SettingsViewModel.FabMinSize}" Maximum="{x:Static vm:SettingsViewModel.FabMaxSize}"
                             TickFrequency="4" IsSnapToTickEnabled="True" Value="{Binding FabSize}" AutomationProperties.Name="{l:Loc settings.fab.size}" />
                     <TextBlock Text="{l:Loc settings.fab.size}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
                 </DockPanel>

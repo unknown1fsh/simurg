@@ -1,4 +1,6 @@
 using SsayCare.App.Services;
+using SsayCare.Client;
+using SsayCare.Client.Settings;
 using SsayCare.App.ViewModels;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Primitives;
@@ -21,7 +23,11 @@ public sealed class CleaningViewModelTests : IDisposable
 
     public CleaningViewModelTests() => _settings = new SettingsStore(_temp.Combine("settings.json"));
 
-    public void Dispose() => _temp.Dispose();
+    public void Dispose()
+    {
+        _settings.Dispose();
+        _temp.Dispose();
+    }
 
     [Fact]
     public async Task Simple_mode_hides_moderate_and_higher_actions()
@@ -31,7 +37,7 @@ public sealed class CleaningViewModelTests : IDisposable
         vm.Actions.Single(a => a.Descriptor == Registry).IsVisible.Should().BeFalse();
         vm.HiddenNotice.Should().NotBeNull();
 
-        _settings.Save(_settings.Current with { ExpertMode = true });
+        _settings.Update(s => s with { ExpertMode = true });
 
         vm.Actions.Should().OnlyContain(a => a.IsVisible);
         vm.HiddenNotice.Should().BeNull();

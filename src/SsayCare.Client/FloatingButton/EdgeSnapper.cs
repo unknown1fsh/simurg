@@ -1,6 +1,6 @@
-using SsayCare.App.Services;
+using SsayCare.Client.Settings;
 
-namespace SsayCare.App.FloatingButton;
+namespace SsayCare.Client.FloatingButton;
 
 /// <summary>Fiziksel piksel dikdörtgeni (monitör çalışma alanı ya da buton).</summary>
 public readonly record struct PixelRect(int Left, int Top, int Right, int Bottom)

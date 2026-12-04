@@ -1,10 +1,9 @@
-using System.IO;
 using SsayCare.Core;
 using SsayCare.Core.Actions;
 using SsayCare.Ipc.Client;
 using SsayCare.Ipc.Protocol;
 
-namespace SsayCare.App.Services;
+namespace SsayCare.Client;
 
 public enum EngineConnectionState
 {

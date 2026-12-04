@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/SsayCare.App/SsayCare.App.csproj" />
     <Project Path="src/SsayCare.Cli/SsayCare.Cli.csproj" />
+    <Project Path="src/SsayCare.Client/SsayCare.Client.csproj" />
     <Project Path="src/SsayCare.Core/SsayCare.Core.csproj" />
     <Project Path="src/SsayCare.Engine/SsayCare.Engine.csproj" />
     <Project Path="src/SsayCare.Ipc/SsayCare.Ipc.csproj" />
@@ -9,9 +10,11 @@
     <Project Path="src/SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
     <Project Path="src/SsayCare.Platform/SsayCare.Platform.csproj" />
     <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
+    <Project Path="src/SsayCare.Tray/SsayCare.Tray.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SsayCare.App.Tests/SsayCare.App.Tests.csproj" />
+    <Project Path="tests/SsayCare.Client.Tests/SsayCare.Client.Tests.csproj" />
     <Project Path="tests/SsayCare.Core.Tests/SsayCare.Core.Tests.csproj" />
     <Project Path="tests/SsayCare.Engine.Tests/SsayCare.Engine.Tests.csproj" />
     <Project Path="tests/SsayCare.IntegrationTests/SsayCare.IntegrationTests.csproj" />

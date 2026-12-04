@@ -37,15 +37,6 @@ public sealed class RiskBrushConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
-/// <summary>Halka durumu → fırça (<c>Ring.*</c> kaynakları).</summary>
-public sealed class RingBrushConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-        value is HealthRing ring && Application.Current?.TryFindResource("Ring." + ring) is Brush brush ? brush : Brushes.Gray;
-
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
-}
-
 /// <summary>null / boş metin → Collapsed. Boş uyarı kutuları yer kaplamaz.</summary>
 public sealed class NullToCollapsedConverter : IValueConverter
 {

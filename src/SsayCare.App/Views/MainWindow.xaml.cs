@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using System.Windows.Controls;
 using SsayCare.App.ViewModels;
 
@@ -24,9 +23,6 @@ public partial class MainWindow
         };
     }
 
-    /// <summary>Kapatma düğmesi uygulamadan çıkmaz, tray'e gizler; çıkış tray menüsünden.</summary>
-    public bool AllowClose { get; set; }
-
     public void ShowAndActivate()
     {
         Show();
@@ -36,17 +32,6 @@ public partial class MainWindow
         }
 
         Activate();
-    }
-
-    protected override void OnClosing(CancelEventArgs e)
-    {
-        if (!AllowClose)
-        {
-            e.Cancel = true;
-            Hide();
-        }
-
-        base.OnClosing(e);
     }
 
     // İki liste (ana + Ayarlar) tek seçim gibi davranır; kaynak ShellViewModel.SelectedItem'dır.

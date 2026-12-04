@@ -19,8 +19,34 @@ public sealed class ProjectReferenceRulesTests
         ["SsayCare.Modules.*"] = ["SsayCare.Core"],
         ["SsayCare.Engine"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Platform", "SsayCare.Safety", "SsayCare.Modules.*"],
         ["SsayCare.Cli"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
-        ["SsayCare.App"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
+        ["SsayCare.Client"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
+        ["SsayCare.Tray"] = ["SsayCare.Client"],
+
+        // Tray'e başvuru yalnızca birlikte dağıtım içindir (ADR-0017); Tray türleri internal olduğundan kodda kullanılamaz.
+        ["SsayCare.App"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client", "SsayCare.Tray"],
     };
+
+    [Fact]
+    public void Tray_process_never_loads_wpf()
+    {
+        // WPF bir Direct3D cihazı açar ve GPU sürücülerini yükler; yüzen buton bellek bütçesi bunu taşıyamaz (ADR-0017).
+        var project = XDocument.Load(Path.Combine(RepoRoot(), "src", "SsayCare.Tray", "SsayCare.Tray.csproj"));
+
+        project.Descendants("UseWPF").Should().BeEmpty();
+        project.Descendants("PackageReference").Should().BeEmpty("the tray process stays dependency-free");
+    }
+
+    [Fact]
+    public void Tray_types_are_internal()
+    {
+        var publicTypes = Directory.EnumerateFiles(Path.Combine(RepoRoot(), "src", "SsayCare.Tray"), "*.cs", SearchOption.AllDirectories)
+            .Where(static f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(static f => File.ReadLines(f).Select(line => (File: f, Line: line.TrimStart())))
+            .Where(static x => System.Text.RegularExpressions.Regex.IsMatch(x.Line, @"^public\s+(sealed\s+|static\s+|abstract\s+|partial\s+)*(class|record|struct|interface|enum)\b"))
+            .Select(static x => $"{Path.GetFileName(x.File)}: {x.Line}");
+
+        publicTypes.Should().BeEmpty("the WPF app references the tray project only to deploy it side by side");
+    }
 
     public static TheoryData<string> SourceProjects()
     {

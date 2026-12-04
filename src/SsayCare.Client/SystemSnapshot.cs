@@ -1,8 +1,7 @@
-using System.IO;
 using System.Runtime.InteropServices;
-using SsayCare.App.Infrastructure;
+using SsayCare.Client.Interop;
 
-namespace SsayCare.App.Services;
+namespace SsayCare.Client;
 
 public sealed record SystemSample(double CpuPercent, double MemoryPercent, long SystemDriveFreeBytes);
 

@@ -1,0 +1,87 @@
+using SsayCare.Client;
+using SsayCare.Client.Settings;
+using SsayCare.Localization;
+using SsayCare.Tray.FloatingButton;
+
+namespace SsayCare.Tray;
+
+/// <summary>
+/// Tray sürecinin kompozisyon kökü (ADR-0017). Ana pencere ayrı süreçtir: açık değilse başlatılır, açıksa adlandırılmış olayla
+/// öne getirilir. Çıkış her iki süreci de kapatır.
+/// </summary>
+internal sealed class TrayContext : ApplicationContext
+{
+    private readonly SettingsStore _settings;
+    private readonly EngineGateway _engine;
+    private readonly TrayIcon _tray;
+    private readonly FabWindow _fab;
+    private string _language;
+    private bool _exiting;
+
+    public TrayContext(SettingsStore settings)
+    {
+        _settings = settings;
+        _language = settings.Current.Language;
+        _engine = new EngineGateway();
+        QuickCleanService? quickClean = null;
+        _tray = new TrayIcon(settings, new TrayActions(OpenMain, () => quickClean!.RunAsync(), Exit));
+        quickClean = new QuickCleanService(_engine, _tray);
+        _fab = new FabWindow(settings, _engine, quickClean, new SystemSnapshot(), _tray, new FabActions(OpenMain, OpenSettings));
+
+        settings.WatchForExternalChanges();
+        settings.Changed += OnSettingsChanged;
+        _fab.UpdateVisibility();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _settings.Changed -= OnSettingsChanged;
+            _fab.Dispose();
+            _tray.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OpenMain() => Launch(UiProcesses.ShowMainSignal, null);
+
+    private void OpenSettings() => Launch(UiProcesses.ShowSettingsSignal, UiProcesses.SettingsArgument);
+
+    private void Launch(string signal, string? arguments)
+    {
+        if (!UiProcesses.TrySignal(signal) && !UiProcesses.TryStart(UiProcesses.AppExecutable, arguments))
+        {
+            _tray.Notify(Loc.Get("tray.app-unavailable"));
+        }
+    }
+
+    private async void Exit()
+    {
+        if (_exiting)
+        {
+            return;
+        }
+
+        _exiting = true;
+        UiProcesses.TrySignal(UiProcesses.ExitSignal);
+        _fab.Close();
+        _tray.Dispose();
+        await _engine.DisposeAsync();
+        ExitThread();
+    }
+
+    private void OnSettingsChanged(object? sender, AppSettings settings)
+    {
+        if (settings.Language == _language)
+        {
+            return;
+        }
+
+        _language = settings.Language;
+        UiCulture.Apply(settings.Language);
+        _tray.RefreshTexts();
+        _fab.RefreshTexts();
+    }
+}

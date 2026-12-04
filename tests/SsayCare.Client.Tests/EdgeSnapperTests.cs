@@ -1,7 +1,7 @@
-using SsayCare.App.FloatingButton;
-using SsayCare.App.Services;
+using SsayCare.Client.FloatingButton;
+using SsayCare.Client.Settings;
 
-namespace SsayCare.App.Tests;
+namespace SsayCare.Client.Tests;
 
 public sealed class EdgeSnapperTests
 {
