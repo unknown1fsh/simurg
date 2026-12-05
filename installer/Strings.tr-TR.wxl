@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kurulum sihirbazının SSAY Care'e özgü metinleri; WixUI'nin kendi metinleri WixToolset.UI.wixext'ten gelir. -->
+<WixLocalization Culture="tr-TR" Codepage="1254" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="SsayOptionsDlg_Title" Value="[ProductName] Kurulumu" />
+  <String Id="SsayOptionsDlgTitle" Value="{\WixUI_Font_Title}Kurulum seçenekleri" />
+  <String Id="SsayOptionsDlgDescription" Value="Kurulumu kişiselleştirin." />
+  <String Id="SsayDesktopShortcut" Value="Masaüstüne simge ekle" />
+  <String Id="SsayLocationText" Value="SSAY Care şu klasöre kurulacak: [INSTALLFOLDER]&#xD;&#xA;&#xD;&#xA;Bakım motoru bir Windows servisi olarak çalıştığı için konum değiştirilemez; yalnızca yöneticilerin yazabildiği Program Files altında kalır." />
+  <String Id="SsayExitText" Value="SSAY Care'i Başlat menüsünden ya da (seçtiyseniz) masaüstündeki simgeden açabilirsiniz." />
+</WixLocalization>

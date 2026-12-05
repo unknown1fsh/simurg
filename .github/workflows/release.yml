@@ -1,6 +1,7 @@
 name: release
 
-# Sürüm etiketi (v1.2.3) ya da elle tetikleme: test → yayımla → (varsa) imzala → MSI → (varsa) MSI'ı imzala → taslak sürüm.
+# Sürüm etiketi (v1.2.3) ya da elle tetikleme: test → yayımla → (varsa) imzala → MSI → (varsa) MSI'ı imzala →
+# Setup.exe → (varsa) motorunu ve kendisini imzala → taslak sürüm.
 # İmzalama Azure Trusted Signing ile yapılır ve yalnızca depo değişkenleri tanımlıysa çalışır; sırlar repoda yoktur
 # (ADR-0021 §10). İmzasız derleme yine üretilir ama taslak sürüme "imzasız" diye yazılır.
 on:
@@ -90,7 +91,7 @@ jobs:
 
       - name: Build MSI
         shell: pwsh
-        run: ./scripts/build-installer.ps1 -Platform ${{ matrix.platform }} -Version ${{ steps.version.outputs.value }} -SkipPublish
+        run: ./scripts/build-installer.ps1 -Platform ${{ matrix.platform }} -Version ${{ steps.version.outputs.value }} -SkipPublish -SkipBundle
 
       - name: Sign MSI
         if: env.SIGNING_ENABLED == 'true'
@@ -101,6 +102,74 @@ jobs:
           certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
           files-folder: artifacts/installer/${{ matrix.platform }}
           files-folder-filter: msi
+          files-folder-recurse: true # MSI <kültür>\ alt klasöründedir.
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      # Setup.exe imzalı MSI'ı gömer; bu yüzden MSI imzalandıktan SONRA derlenir.
+      - name: Build Setup.exe
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Platform ${{ matrix.platform }} -Version ${{ steps.version.outputs.value }} -BundleOnly
+
+      # Burn paketinde önce gömülü motor imzalanıp geri takılır, sonra paketin kendisi imzalanır; aksi hâlde motor
+      # imzasızdır ve paket imzası takma sırasında bozulur. DOĞRULA: wix burn detach/reattach sözdizimi ilk imzalı sürümde.
+      - name: Detach Setup.exe engine
+        if: env.SIGNING_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 6.0.2
+          $exe = "artifacts/installer/${{ matrix.platform }}/SsayCare-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
+          New-Item -ItemType Directory -Force artifacts/engine | Out-Null
+          wix burn detach $exe -engine artifacts/engine/engine.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Motor ayrılamadı.' }
+
+      - name: Sign Setup.exe engine
+        if: env.SIGNING_ENABLED == 'true'
+        uses: azure/trusted-signing-action@v0
+        with:
+          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          files-folder: artifacts/engine
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Reattach Setup.exe engine
+        if: env.SIGNING_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          $exe = "artifacts/installer/${{ matrix.platform }}/SsayCare-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
+          wix burn reattach $exe -engine artifacts/engine/engine.exe -o $exe
+          if ($LASTEXITCODE -ne 0) { throw 'Motor geri takılamadı.' }
+
+      - name: Sign Setup.exe
+        if: env.SIGNING_ENABLED == 'true'
+        uses: azure/trusted-signing-action@v0
+        with:
+          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          files-folder: artifacts/installer/${{ matrix.platform }}
+          files-folder-filter: exe
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -116,14 +185,17 @@ jobs:
       - name: Checksums
         shell: pwsh
         run: |
-          Get-ChildItem artifacts/installer/${{ matrix.platform }} -Filter *.msi | ForEach-Object {
+          Get-ChildItem artifacts/installer/${{ matrix.platform }} -Recurse -Include *.msi, *.exe | ForEach-Object {
             "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
           } | Set-Content -Encoding utf8 "artifacts/installer/${{ matrix.platform }}/SHA256SUMS-${{ matrix.platform }}.txt"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: msi-${{ matrix.platform }}
-          path: artifacts/installer/${{ matrix.platform }}/*
+          name: installer-${{ matrix.platform }}
+          path: |
+            artifacts/installer/${{ matrix.platform }}/*.exe
+            artifacts/installer/${{ matrix.platform }}/*.txt
+            artifacts/installer/${{ matrix.platform }}/*/*.msi
           if-no-files-found: error
 
   draft-release:
@@ -143,4 +215,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $note = if ('${{ env.SIGNING_ENABLED }}' -eq 'true') { 'İmzalı derleme.' } else { 'İMZASIZ derleme: SmartScreen ve antivirüs uyarı verebilir.' }
-          gh release create '${{ github.ref_name }}' (Get-ChildItem dist -File).FullName --repo '${{ github.repository }}' --draft --title '${{ github.ref_name }}' --notes $note
+          gh release create '${{ github.ref_name }}' (Get-ChildItem dist -File -Recurse -Include *.exe, *.msi, *.txt).FullName --repo '${{ github.repository }}' --draft --title '${{ github.ref_name }}' --notes $note

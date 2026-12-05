@@ -6,7 +6,9 @@
     (scripts/dev-install-engine.ps1 ile aynı değerler).
   - Kaldırma: servis durdurulup silinir, zamanlanmış bakım görevi silinir. %ProgramData%\SsayCare (journal, geri alma
     kayıtları, karantina, günlükler) VARSAYILAN OLARAK KORUNUR; yalnızca kullanıcı açıkça REMOVEDATA=1 verirse silinir:
-      msiexec /x SsayCare-<sürüm>-x64.msi REMOVEDATA=1
+      Setup.exe ile kurulduysa:  SsayCare-Setup-<sürüm>-x64.exe /uninstall REMOVEDATA=1
+      MSI doğrudan kurulduysa:   msiexec /x {ÜrünKodu} REMOVEDATA=1
+    (Her derleme yeni bir ürün kodu alır; "msiexec /x <başka bir derlemenin .msi'si>" kurulu ürünü bulamaz.)
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
@@ -28,8 +30,13 @@
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/" />
     <!-- Veri silme yalnızca açık onayla (komut satırında REMOVEDATA=1). Varsayılan: koru. -->
     <Property Id="REMOVEDATA" Value="0" Secure="yes" />
-    <!-- Masaüstü kısayolu varsayılan olarak oluşturulur; istemeyen kullanıcı: msiexec /i SsayCare-<sürüm>-x64.msi DESKTOPSHORTCUT=0 -->
+    <!--
+      Masaüstü kısayolu: sihirbazdaki onay kutusu (varsayılan işaretli). Sessiz kurulumda kapatmak için:
+        msiexec /i SsayCare-<sürüm>-x64.msi /qn DESKTOPSHORTCUT=0
+    -->
     <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+
+    <UIRef Id="SsayCareUI" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="SSAY Care" />
@@ -125,6 +132,74 @@
         <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>
+  </Fragment>
+
+  <!--
+    Kurulum sihirbazı: WixUI_InstallDir (WiX v6.0.2) akışı; iki bilinçli fark:
+    - Klasör seçme adımı YOK. Engine SYSTEM olarak çalışır ve ikilisi INSTALLFOLDER'dadır; kullanıcının yazabildiği bir
+      klasör seçilirse servis ikilisi değiştirilebilir (yerel yetki yükseltme). Kurulum her zaman %ProgramFiles% altındadır.
+    - Lisans adımı yok (henüz lisans metni yok); yerine masaüstü kısayolu sorulan Seçenekler adımı var.
+  -->
+  <Fragment>
+    <UI Id="SsayCareUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="!(loc.SsayExitText)" />
+
+      <DialogRef Id="DiskCostDlg" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="SsayOptionsDlg" Condition="NOT Installed" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
+
+      <Publish Dialog="SsayOptionsDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" />
+      <Publish Dialog="SsayOptionsDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
+
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="SsayOptionsDlg" Order="1" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed AND NOT PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="Installed AND PATCH" />
+
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+    </UI>
+
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+
+  <Fragment>
+    <!-- WixUI iç iletişim kutularıyla aynı yerleşim (370x270, üst şerit, alt düğmeler). -->
+    <UI>
+      <Dialog Id="SsayOptionsDlg" Width="370" Height="270" Title="!(loc.SsayOptionsDlg_Title)">
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="!(loc.SsayOptionsDlgDescription)" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Transparent="yes" NoPrefix="yes" Text="!(loc.SsayOptionsDlgTitle)" />
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="!(loc.InstallDirDlgBannerBitmap)" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="373" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="373" Height="0" />
+
+        <Control Id="DesktopShortcutCheckBox" Type="CheckBox" X="20" Y="60" Width="330" Height="18"
+                 Property="DESKTOPSHORTCUT" CheckBoxValue="1" Text="!(loc.SsayDesktopShortcut)" />
+        <Control Id="LocationText" Type="Text" X="20" Y="90" Width="330" Height="60" NoPrefix="yes" Text="!(loc.SsayLocationText)" />
+      </Dialog>
+    </UI>
   </Fragment>
 
   <Fragment>

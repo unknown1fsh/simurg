@@ -14,8 +14,18 @@
       ICE61: MajorUpgrade AllowSameVersionUpgrades="yes" bilinçli olarak aynı sürümü de kaldırır (Package.wxs).
     -->
     <SuppressIces>ICE38;ICE43;ICE57;ICE60;ICE61</SuppressIces>
+    <!-- Sihirbaz dili. EN sürüm: -p:InstallerCulture=en-US (Strings.en-US.wxl hazır). -->
+    <InstallerCulture Condition="'$(InstallerCulture)' == ''">tr-TR</InstallerCulture>
+    <Cultures>$(InstallerCulture)</Cultures>
+    <!--
+      Setup.exe paketi (bundle/) ayrı projedir; MSI projesinin varsayılan .wxs taramasına girmemeli. "Compile Remove"
+      yetmez: SDK varsayılan öğeleri proje gövdesinden sonra ekler, dışlama listesi ise eklerken uygulanır.
+    -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bundle\**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+    <!-- Kurulum sihirbazı (WixUI_Common iletişim kutuları ve tr-TR/en-US metinleri). -->
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
 </Project>

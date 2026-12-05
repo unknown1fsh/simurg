@@ -20,6 +20,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 - Paketleme: WiX v6 MSI (x64/arm64), servis ayrıcalık budaması ve kurtarma; temiz kaldırma, veriler yalnızca
   `REMOVEDATA=1` ile silinir. `release.yml`: isteğe bağlı Azure Trusted Signing, SHA-256 özetleri, taslak sürüm.
   Ortak masaüstüne kısayol varsayılan olarak eklenir; `DESKTOPSHORTCUT=0` ile kapatılır, kaldırmada silinir.
+- Kurulum ürünü (ADR-0022): `SsayCare-Setup-<sürüm>-<platform>.exe` (WiX Burn) Türkçe kurulum sihirbazını gösterir:
+  Hoş geldiniz → Kurulum seçenekleri ("Masaüstüne simge ekle") → Kurulmaya hazır → İlerleme → Bitti. Kurulum klasörü
+  güvenlik nedeniyle değiştirilemez. Aynı sürümün yeniden kurulumu eskisinin yerine geçer. MSI `<kültür>\` alt
+  klasörüne taşındı; sürüm iş akışı Setup.exe'yi (gömülü motoru dahil) imzalar.
 - Performans: `scripts/measure-idle.ps1`; 1M girdili sentetik disk taraması testi.
 - IPC protokolü v4: `health.get`, `metrics.history`.
 - Lokalizasyon: 896 metin (TR/EN).

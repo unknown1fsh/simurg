@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SSAY Care Setup.exe (ADR-0022).
+  - Kendi arayüzü yoktur; MSI'ın Türkçe kurulum sihirbazını (Hoş geldiniz → Seçenekler → Hazır → İlerleme → Bitti) gösterir.
+  - Önkoşul yoktur: uygulamalar .NET çalışma zamanıyla birlikte (self-contained) gelir.
+  - Uygulamalar ve Özellikler'de tek "SSAY Care" girdisi bulunur (MSI'ın kendi girdisi paket içinde gizlidir); kaldırma
+    MSI'ın temiz kaldırma kurallarını uygular. Veriler korunur; silmek için açık istek gerekir:
+      SsayCare-Setup-<sürüm>-x64.exe /uninstall REMOVEDATA=1
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="SSAY Care"
+          Manufacturer="SSAY"
+          Version="$(var.ProductVersion)"
+          UpgradeCode="8684F058-2D65-4997-925B-6B09ADB505F3">
+    <BootstrapperApplication>
+      <bal:WixInternalUIBootstrapperApplication />
+    </BootstrapperApplication>
+
+    <!--
+      Yalnızca komut satırından değiştirilebilir; varsayılan: verileri koru (Package.wxs REMOVEDATA).
+      DOĞRULA (Sandbox): WixInternalUIBootstrapperApplication'ın bal:Overridable değişkenini MSI'a ilettiği.
+    -->
+    <Variable Name="REMOVEDATA" Value="0" bal:Overridable="yes" />
+
+    <Chain>
+      <MsiPackage SourceFile="$(var.MsiPath)" bal:PrimaryPackageType="default">
+        <MsiProperty Name="REMOVEDATA" Value="[REMOVEDATA]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>

@@ -1,0 +1,14 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!--
+    Setup.exe (ADR-0022): MSI'ı tek bir yürütülebilir dosyaya sarar ve MSI'ın kendi sihirbazını gösterir
+    (WixInternalUIBootstrapperApplication). Önce installer/SsayCare.Installer.wixproj derlenmelidir; MSI yolu MsiPath ile verilir.
+  -->
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <OutputName>SsayCare-Setup-$(ProductVersion)-$(InstallerPlatform)</OutputName>
+    <DefineConstants>ProductVersion=$(ProductVersion);MsiPath=$(MsiPath)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.BootstrapperApplications.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>

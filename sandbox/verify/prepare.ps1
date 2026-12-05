@@ -18,7 +18,8 @@ if (-not $SkipBuild) {
     & (Join-Path $root 'scripts\build-installer.ps1') -Platform $platform -Version $Version
 }
 
-$msi = Get-ChildItem (Join-Path $root "artifacts\installer\$platform") -Filter "SsayCare-$Version-$platform.msi" | Select-Object -First 1
+# MSI <kültür>\ alt klasöründedir (build-installer.ps1); sessiz kurulum için MSI doğrudan kullanılır.
+$msi = Get-ChildItem (Join-Path $root "artifacts\installer\$platform") -Recurse -Filter "SsayCare-$Version-$platform.msi" | Select-Object -First 1
 if ($null -eq $msi) { throw "MSI bulunamadı: artifacts\installer\$platform. -SkipBuild olmadan çalıştırın." }
 
 # Önceki çalıştırmanın sonuçları karışmasın.
