@@ -30,10 +30,11 @@ public sealed class ViewLoadingTests
     });
 
     [Fact]
-    public void Language_picker_window_loads_with_application_resources() => Worker.Value.Run(() =>
+    public void Setup_wizard_window_loads_with_application_resources() => Worker.Value.Run(() =>
     {
         EnsureApplicationResources();
-        var window = new LanguagePickerWindow(new SsayCare.App.ViewModels.LanguagePickerViewModel(new NullStore(), new System.Globalization.CultureInfo("tr-TR")));
+        var window = new SetupWizardWindow(new SsayCare.App.ViewModels.SetupWizardViewModel(
+            new NullStore(), new NullStartup(), new NullEngine(), static () => true, static _ => { }, new System.Globalization.CultureInfo("tr-TR")));
         var content = (FrameworkElement)window.Content;
         content.Measure(new Size(520, 800));
         content.Arrange(new Rect(0, 0, 520, 800));
@@ -50,6 +51,27 @@ public sealed class ViewLoadingTests
         public void Update(Func<SsayCare.Client.Settings.AppSettings, SsayCare.Client.Settings.AppSettings> change)
         {
         }
+    }
+
+    private sealed class NullStartup : SsayCare.Client.Settings.IStartupRegistration
+    {
+        public bool IsEnabled => false;
+
+        public void SetEnabled(bool enabled)
+        {
+        }
+    }
+
+    private sealed class NullEngine : SsayCare.Client.IEngineGateway
+    {
+        public SsayCare.Client.EngineConnectionState State => SsayCare.Client.EngineConnectionState.Unavailable;
+
+        public SsayCare.Ipc.Protocol.HelloResult? Session => null;
+
+        public event EventHandler? StateChanged { add { } remove { } }
+
+        public Task<TResult> SendAsync<TResult>(SsayCare.Ipc.Protocol.IpcCommand command, IProgress<SsayCare.Core.Actions.ActionProgress>? progress, CancellationToken ct)
+            where TResult : SsayCare.Ipc.Protocol.IpcResult => throw new NotSupportedException();
     }
 
     private static void EnsureApplicationResources()

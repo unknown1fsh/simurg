@@ -18,6 +18,9 @@ public sealed record AppSettings
     /// <summary>İlk açılıştaki dil sorusu yanıtlandı mı; yanıtlanmadıysa arayüz açılmadan önce sorulur.</summary>
     public bool LanguageChosen { get; init; }
 
+    /// <summary>İlk açılış kurulum sihirbazı (dil, tercihler, hazırlık) tamamlandı mı.</summary>
+    public bool SetupCompleted { get; init; }
+
     public ThemePreference Theme { get; init; } = ThemePreference.System;
 
     /// <summary>Basit modda Moderate ve üzeri riskli öğeler gizlenir (CLAUDE.md §8).</summary>

@@ -4,17 +4,17 @@ using SsayCare.App.ViewModels;
 
 namespace SsayCare.App.Views;
 
-public partial class LanguagePickerWindow
+public partial class SetupWizardWindow
 {
-    public LanguagePickerWindow(LanguagePickerViewModel viewModel)
+    public SetupWizardWindow(SetupWizardViewModel viewModel)
     {
         DataContext = viewModel;
         InitializeComponent();
-        viewModel.Completed += (_, _) => Close();
+        viewModel.Finished += (_, _) => Close();
     }
 
     /// <summary>Windows diline uyan seçenek klavye odağını alır: Enter ile doğrudan seçilir.</summary>
-    private void OnOptionLoaded(object sender, RoutedEventArgs e)
+    private void OnLanguageOptionLoaded(object sender, RoutedEventArgs e)
     {
         if (sender is Button { DataContext: LanguageOption { IsSuggested: true } } button)
         {

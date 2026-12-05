@@ -1,0 +1,150 @@
+<ui:FluentWindow x:Class="SsayCare.App.Views.SetupWizardWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:SsayCare.App.ViewModels"
+                 xmlns:core="clr-namespace:SsayCare.Core;assembly=SsayCare.Core"
+                 Title="{x:Static core:AppInfo.ProductName}"
+                 Width="600" Height="680"
+                 ResizeMode="NoResize"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="None"
+                 Background="{StaticResource Surface.WindowBrush}">
+    <DockPanel>
+        <ui:TitleBar DockPanel.Dock="Top" Title="" ShowHelp="False" ShowMinimize="False" ShowMaximize="False" Background="Transparent" />
+
+        <Grid Margin="44,0,44,32">
+            <!-- 1. Dil: kullanıcı henüz dil seçmedi, metinler iki dilde. -->
+            <StackPanel Visibility="{Binding IsLanguagePage, Converter={StaticResource BoolToVisibility}}" VerticalAlignment="Center">
+                <Image Source="{StaticResource Brand.LogoImage}" Style="{StaticResource SetupLogo}" AutomationProperties.Name="{x:Static core:AppInfo.ProductName}" />
+                <TextBlock Text="{Binding LanguageTitleEnglish}" Style="{StaticResource LanguagePickerTitle}" Margin="0,18,0,2" />
+                <TextBlock Text="{Binding LanguageTitleTurkish}" Style="{StaticResource LanguagePickerSubtitle}" />
+
+                <ItemsControl ItemsSource="{Binding LanguageOptions}" Margin="0,26,0,0" KeyboardNavigation.TabNavigation="Cycle">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:LanguageOption}">
+                            <Button Style="{StaticResource LanguageCard}"
+                                    Command="{Binding DataContext.ChooseLanguageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding Code}"
+                                    AutomationProperties.Name="{Binding NativeName}"
+                                    Loaded="OnLanguageOptionLoaded">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding NativeName}" Style="{StaticResource LanguageCardName}" />
+                                    <TextBlock Text="{Binding Action}" Style="{StaticResource LanguageCardAction}" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding LanguageHintEnglish}" Style="{StaticResource LanguageCardAction}" Margin="0,14,0,0" />
+                <TextBlock Text="{Binding LanguageHintTurkish}" Style="{StaticResource LanguageCardAction}" />
+            </StackPanel>
+
+            <!-- 2. Tercihler: seçilen dilde. -->
+            <DockPanel Visibility="{Binding IsPreferencesPage, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel DockPanel.Dock="Top">
+                    <Image Source="{StaticResource Brand.LogoImage}" Style="{StaticResource SetupLogoSmall}" />
+                    <TextBlock Text="{Binding Text[setup.prefs.title]}" Style="{StaticResource LanguagePickerTitle}" Margin="0,12,0,4" />
+                    <TextBlock Text="{Binding Text[setup.prefs.subtitle]}" Style="{StaticResource SetupSubtitle}" />
+                </StackPanel>
+
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+                    <Button DockPanel.Dock="Left" Content="{Binding Text[setup.back]}" Command="{Binding BackCommand}" Style="{StaticResource GhostButton}" />
+                    <Button DockPanel.Dock="Right" Content="{Binding Text[setup.continue]}" Command="{Binding ContinueCommand}" Style="{StaticResource FireButton}"
+                            HorizontalAlignment="Right" IsDefault="True" />
+                </DockPanel>
+
+                <StackPanel Margin="0,22,0,0">
+                    <Border Style="{StaticResource SetupOption}">
+                        <DockPanel>
+                            <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ShowFloatingButton}" AutomationProperties.Name="{Binding Text[setup.prefs.fab]}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text[setup.prefs.fab]}" Style="{StaticResource SetupOptionTitle}" />
+                                <TextBlock Text="{Binding Text[setup.prefs.fab.hint]}" Style="{StaticResource SecondaryText}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SetupOption}">
+                        <DockPanel>
+                            <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding StartWithWindows}" AutomationProperties.Name="{Binding Text[setup.prefs.startup]}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text[setup.prefs.startup]}" Style="{StaticResource SetupOptionTitle}" />
+                                <TextBlock Text="{Binding Text[setup.prefs.startup.hint]}" Style="{StaticResource SecondaryText}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SetupOption}">
+                        <DockPanel>
+                            <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ResourceAlerts}" AutomationProperties.Name="{Binding Text[setup.prefs.alerts]}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text[setup.prefs.alerts]}" Style="{StaticResource SetupOptionTitle}" />
+                                <TextBlock Text="{Binding Text[setup.prefs.alerts.hint]}" Style="{StaticResource SecondaryText}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SetupOption}">
+                        <DockPanel>
+                            <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ExpertMode}" AutomationProperties.Name="{Binding Text[setup.prefs.expert]}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text[setup.prefs.expert]}" Style="{StaticResource SetupOptionTitle}" />
+                                <TextBlock Text="{Binding Text[setup.prefs.expert.hint]}" Style="{StaticResource SecondaryText}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- 3. Hazırlık: adım adım ilerleme, sonra başlat. -->
+            <DockPanel Visibility="{Binding IsPreparingPage, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel DockPanel.Dock="Top">
+                    <Image Source="{StaticResource Brand.LogoImage}" Style="{StaticResource SetupLogoSmall}" />
+                    <TextBlock Text="{Binding PreparingTitle}" Style="{StaticResource LanguagePickerTitle}" Margin="0,12,0,4" />
+                    <TextBlock Text="{Binding Text[setup.prepare.subtitle]}" Style="{StaticResource SetupSubtitle}" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+                    <TextBlock Text="{Binding ReadyNote}" Style="{StaticResource SetupSubtitle}" Margin="0,0,0,12"
+                               Visibility="{Binding ReadyNote, Converter={StaticResource NullToCollapsed}}" />
+                    <Button Content="{Binding Text[setup.start]}" Command="{Binding StartCommand}" Style="{StaticResource FireButton}"
+                            HorizontalAlignment="Center" IsDefault="True"
+                            Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibility}}" />
+                    <ProgressBar IsIndeterminate="True" Visibility="{Binding IsWorking, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding Steps}" Margin="0,24,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:SetupStepViewModel}">
+                            <Border Style="{StaticResource SetupOption}">
+                                <DockPanel>
+                                    <Grid DockPanel.Dock="Left" Width="28" Margin="0,0,14,0" VerticalAlignment="Center">
+                                        <ui:ProgressRing x:Name="Running" IsIndeterminate="True" Width="22" Height="22" Visibility="Collapsed" />
+                                        <ui:SymbolIcon x:Name="Done" Symbol="CheckmarkCircle24" Filled="True" Style="{StaticResource SetupStepDone}" Visibility="Collapsed" />
+                                        <ui:SymbolIcon x:Name="Warning" Symbol="Warning24" Filled="True" Style="{StaticResource SetupStepWarning}" Visibility="Collapsed" />
+                                    </Grid>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource SetupOptionTitle}" />
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource SecondaryText}"
+                                                   Visibility="{Binding Detail, Converter={StaticResource NullToCollapsed}}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding State}" Value="{x:Static vm:SetupStepState.Running}">
+                                    <Setter TargetName="Running" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding State}" Value="{x:Static vm:SetupStepState.Done}">
+                                    <Setter TargetName="Done" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding State}" Value="{x:Static vm:SetupStepState.Warning}">
+                                    <Setter TargetName="Warning" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</ui:FluentWindow>

@@ -46,6 +46,7 @@ Most maintenance tools shout "1,247 problems found!", patch your registry, "free
 | RAM booster, registry defrag, defragging SSDs | **No placebo.** It says plainly why they are left out |
 | Ads, bundleware, telemetry | **None.** It goes online only for actions you start |
 | Everything runs as administrator | The UI **never** runs elevated; privileged work lives in a locked-down service |
+| Settings buried in menus | A **first-run wizard**: language, preferences, ready in seconds |
 | One language | **English and Turkish**, chosen on first launch |
 
 ## ✨ What it does
@@ -118,8 +119,10 @@ At Simurg's heart is a **safety layer** that every feature goes through ([SAFETY
 1. Download **`Simurg-Setup-<version>-x64.exe`** from the [Releases](https://github.com/unknown1fsh/simurg/releases/latest)
    page.
 2. Run it and follow the setup wizard; it asks whether you want a desktop icon.
-3. Open **Simurg** from the Start menu or the desktop. On first launch you pick **English** or **Türkçe**; you can
-   change it later in *Settings*.
+3. Open **Simurg** from the Start menu or the desktop. A short first-run wizard asks for your language (**English** or
+   **Türkçe**) and preferences (floating button, start with Windows, alerts, expert mode), then gets the app ready:
+   it connects to the engine, checks System Protection and runs the first PC check. Everything can be changed later
+   in *Settings*.
 
 > [!NOTE]
 > Early releases are not code-signed yet. Windows SmartScreen may say "Windows protected your PC":

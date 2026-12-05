@@ -2751,4 +2751,88 @@ Your history, quarantine and settings are kept.</value>
   <data name="language-picker.hint" xml:space="preserve">
     <value>You can change it later in Settings.</value>
   </data>
+  <data name="setup.prefs.title" xml:space="preserve">
+    <value>Set up Simurg</value>
+  </data>
+  <data name="setup.prefs.subtitle" xml:space="preserve">
+    <value>Choose how Simurg works for you. You can change all of this later in Settings.</value>
+  </data>
+  <data name="setup.prefs.fab" xml:space="preserve">
+    <value>Floating button on the desktop</value>
+  </data>
+  <data name="setup.prefs.fab.hint" xml:space="preserve">
+    <value>Quick clean, Game Mode and live status in one click. It hides itself during full-screen games.</value>
+  </data>
+  <data name="setup.prefs.startup" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="setup.prefs.startup.hint" xml:space="preserve">
+    <value>Only the lightweight tray icon and the floating button start; the main window stays closed.</value>
+  </data>
+  <data name="setup.prefs.alerts" xml:space="preserve">
+    <value>Warn me about resource-hungry apps</value>
+  </data>
+  <data name="setup.prefs.alerts.hint" xml:space="preserve">
+    <value>A notification when an app keeps using a lot of CPU or memory.</value>
+  </data>
+  <data name="setup.prefs.expert" xml:space="preserve">
+    <value>Expert mode</value>
+  </data>
+  <data name="setup.prefs.expert.hint" xml:space="preserve">
+    <value>Also show moderate- and higher-risk actions. Off is recommended.</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="setup.continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="setup.prepare.title" xml:space="preserve">
+    <value>Getting your app ready</value>
+  </data>
+  <data name="setup.prepare.subtitle" xml:space="preserve">
+    <value>This takes a few seconds. Nothing is cleaned or changed on your PC; it is only checked.</value>
+  </data>
+  <data name="setup.step.settings" xml:space="preserve">
+    <value>Saving your preferences</value>
+  </data>
+  <data name="setup.step.engine" xml:space="preserve">
+    <value>Connecting to the Simurg engine</value>
+  </data>
+  <data name="setup.step.engine.done" xml:space="preserve">
+    <value>Engine version {0}</value>
+  </data>
+  <data name="setup.step.protection" xml:space="preserve">
+    <value>Checking System Protection</value>
+  </data>
+  <data name="setup.step.protection.on" xml:space="preserve">
+    <value>On: restore points can be created before risky changes.</value>
+  </data>
+  <data name="setup.step.protection.off" xml:space="preserve">
+    <value>Off: you can turn it on from the Dashboard.</value>
+  </data>
+  <data name="setup.step.health" xml:space="preserve">
+    <value>Running the first PC check</value>
+  </data>
+  <data name="setup.step.health.done" xml:space="preserve">
+    <value>Health score: {0}/100</value>
+  </data>
+  <data name="setup.step.tray" xml:space="preserve">
+    <value>Starting the tray icon and floating button</value>
+  </data>
+  <data name="setup.step.tray.failed" xml:space="preserve">
+    <value>Could not be started; it starts again the next time you open Simurg.</value>
+  </data>
+  <data name="setup.step.failed" xml:space="preserve">
+    <value>Could not be completed: {0}</value>
+  </data>
+  <data name="setup.ready.title" xml:space="preserve">
+    <value>Simurg is ready</value>
+  </data>
+  <data name="setup.ready.warn" xml:space="preserve">
+    <value>Ready, with the warnings above. Simurg works; the affected features may be limited.</value>
+  </data>
+  <data name="setup.start" xml:space="preserve">
+    <value>Start Simurg</value>
+  </data>
 </root>

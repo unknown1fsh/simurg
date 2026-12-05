@@ -69,8 +69,13 @@ public partial class App
         _settings.WatchForExternalChanges();
         ApplyBrandTheme();
 
-        // İlk açılış: arayüz, kullanıcı dilini seçmeden açılmaz. Seçim yapılmadan kapatılırsa uygulama da kapanır.
-        if (LanguagePickerViewModel.IsNeeded(_settings.Current) && !PickLanguage(_settings))
+        var engine = new EngineGateway();
+        var startup = StartupRegistration.ForTray();
+        startup.MigrateLegacyEntry();
+
+        // İlk açılış: ana pencere kurulum sihirbazı (dil, tercihler, hazırlık) bitmeden açılmaz. Sihirbaz yarıda
+        // kapatılırsa hiçbir şey kaydedilmez ve uygulama kapanır; bir sonraki açılışta yeniden sorulur.
+        if (SetupWizardViewModel.IsNeeded(_settings.Current) && !RunSetup(_settings, startup, engine))
         {
             Shutdown();
             return;
@@ -78,12 +83,9 @@ public partial class App
 
         ApplyLanguage(_settings.Current.Language);
 
-        var engine = new EngineGateway();
         var quickClean = new QuickCleanService(engine);
         var dialogs = new DialogService();
         var links = new SettingsLinkLauncher();
-        var startup = StartupRegistration.ForTray();
-        startup.MigrateLegacyEntry();
         _settingsPage = new SettingsViewModel(_settings, startup);
         _shell = new ShellViewModel(
             engine,
@@ -212,13 +214,7 @@ public partial class App
     private static IReadOnlyList<string> FixedDrives() =>
         [.. DriveInfo.GetDrives().Where(static d => d.DriveType == DriveType.Fixed).Select(static d => d.Name)];
 
-    private static void EnsureTrayRunning()
-    {
-        if (!UiProcesses.IsRunning(UiProcesses.TrayInstanceName))
-        {
-            UiProcesses.TryStart(UiProcesses.TrayExecutable);
-        }
-    }
+    private static void EnsureTrayRunning() => StartTray();
 
     private void Listen(string name, Action action)
     {
@@ -239,12 +235,15 @@ public partial class App
         ShowMain();
     }
 
-    private static bool PickLanguage(SettingsStore settings)
+    private static bool RunSetup(SettingsStore settings, StartupRegistration startup, IEngineGateway engine)
     {
-        var picker = new LanguagePickerViewModel(settings, CultureInfo.CurrentUICulture);
-        new LanguagePickerWindow(picker).ShowDialog();
-        return picker.Chosen is not null;
+        var wizard = new SetupWizardViewModel(settings, startup, engine, StartTray, UiCulture.Apply, CultureInfo.CurrentUICulture);
+        new SetupWizardWindow(wizard).ShowDialog();
+        return wizard.Completed;
     }
+
+    private static bool StartTray() =>
+        UiProcesses.IsRunning(UiProcesses.TrayInstanceName) || UiProcesses.TryStart(UiProcesses.TrayExecutable);
 
     /// <summary>
     /// Yalnızca arayüz dili değişir; tarih/sayı biçimi kullanıcının bölge ayarında kalır (CLAUDE.md §8): kod bunları

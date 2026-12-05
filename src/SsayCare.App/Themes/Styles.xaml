@@ -258,6 +258,46 @@
         <Setter Property="Margin" Value="0,2,0,0" />
     </Style>
 
+    <!-- ================= İlk açılış sihirbazı ================= -->
+
+    <Style x:Key="SetupLogo" TargetType="Image">
+        <Setter Property="Width" Value="88" />
+        <Setter Property="Height" Value="88" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+    </Style>
+
+    <Style x:Key="SetupLogoSmall" TargetType="Image" BasedOn="{StaticResource SetupLogo}">
+        <Setter Property="Width" Value="56" />
+        <Setter Property="Height" Value="56" />
+    </Style>
+
+    <Style x:Key="SetupSubtitle" TargetType="TextBlock" BasedOn="{StaticResource SecondaryText}">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SetupOption" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+
+    <Style x:Key="SetupOptionTitle" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+    </Style>
+
+    <Style x:Key="SetupStepDone" TargetType="ui:SymbolIcon">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Foreground" Value="#22C55E" />
+    </Style>
+
+    <Style x:Key="SetupStepWarning" TargetType="ui:SymbolIcon">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Foreground" Value="{StaticResource Brand.AmberBrush}" />
+    </Style>
+
     <!-- ================= Gezinti ================= -->
 
     <!--

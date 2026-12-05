@@ -904,3 +904,31 @@ uninstaller.failed	The uninstaller could not be started: {0}	Kaldırıcı başla
 language-picker.title	Choose your language	Dilinizi seçin
 language-picker.continue	Continue in English	Türkçe ile devam et
 language-picker.hint	You can change it later in Settings.	Daha sonra Ayarlar'dan değiştirebilirsiniz.
+setup.prefs.title	Set up Simurg	Simurg'u ayarlayın
+setup.prefs.subtitle	Choose how Simurg works for you. You can change all of this later in Settings.	Simurg'un sizin için nasıl çalışacağını seçin. Hepsini daha sonra Ayarlar'dan değiştirebilirsiniz.
+setup.prefs.fab	Floating button on the desktop	Masaüstünde yüzen buton
+setup.prefs.fab.hint	Quick clean, Game Mode and live status in one click. It hides itself during full-screen games.	Tek tıkla hızlı temizlik, Oyun Modu ve anlık durum. Tam ekran oyunlarda kendini gizler.
+setup.prefs.startup	Start with Windows	Windows ile başlat
+setup.prefs.startup.hint	Only the lightweight tray icon and the floating button start; the main window stays closed.	Yalnızca hafif tray simgesi ve yüzen buton başlar; ana pencere kapalı kalır.
+setup.prefs.alerts	Warn me about resource-hungry apps	Kaynak sömüren uygulamalarda beni uyar
+setup.prefs.alerts.hint	A notification when an app keeps using a lot of CPU or memory.	Bir uygulama uzun süre çok CPU veya bellek kullanırsa bildirim gelir.
+setup.prefs.expert	Expert mode	Uzman modu
+setup.prefs.expert.hint	Also show moderate- and higher-risk actions. Off is recommended.	Orta ve üzeri riskli işlemleri de gösterir. Kapalı olması önerilir.
+setup.back	Back	Geri
+setup.continue	Continue	Devam
+setup.prepare.title	Getting your app ready	Uygulamanızı hazır hale getiriyoruz
+setup.prepare.subtitle	This takes a few seconds. Nothing is cleaned or changed on your PC; it is only checked.	Bu birkaç saniye sürer. Bilgisayarınızda hiçbir şey temizlenmez ya da değiştirilmez; yalnızca kontrol edilir.
+setup.step.settings	Saving your preferences	Tercihleriniz kaydediliyor
+setup.step.engine	Connecting to the Simurg engine	Simurg motoruna bağlanılıyor
+setup.step.engine.done	Engine version {0}	Motor sürümü {0}
+setup.step.protection	Checking System Protection	Sistem Koruması denetleniyor
+setup.step.protection.on	On: restore points can be created before risky changes.	Açık: riskli değişikliklerden önce geri yükleme noktası oluşturulabilir.
+setup.step.protection.off	Off: you can turn it on from the Dashboard.	Kapalı: Kontrol Paneli'nden açabilirsiniz.
+setup.step.health	Running the first PC check	İlk PC kontrolü yapılıyor
+setup.step.health.done	Health score: {0}/100	Sağlık skoru: {0}/100
+setup.step.tray	Starting the tray icon and floating button	Tray simgesi ve yüzen buton başlatılıyor
+setup.step.tray.failed	Could not be started; it starts again the next time you open Simurg.	Başlatılamadı; Simurg'u bir sonraki açışınızda yeniden başlatılır.
+setup.step.failed	Could not be completed: {0}	Tamamlanamadı: {0}
+setup.ready.title	Simurg is ready	Simurg hazır
+setup.ready.warn	Ready, with the warnings above. Simurg works; the affected features may be limited.	Hazır; yukarıda uyarılar var. Simurg çalışır, ilgili özellikler kısıtlı olabilir.
+setup.start	Start Simurg	Simurg'u başlat

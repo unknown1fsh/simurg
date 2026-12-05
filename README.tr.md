@@ -45,6 +45,7 @@ Piyasadaki bakım araçlarının çoğu "1.247 sorun bulundu!" diye bağırır, 
 | RAM booster, registry defrag, SSD'ye defrag | **Placebo yok.** Neden yapılmadığı açıkça yazılır |
 | Reklam, paket yazılım, telemetri | **Sıfır.** İnternete yalnızca senin başlattığın işlemlerde çıkar |
 | Her şey yönetici olarak | Arayüz **asla** yönetici değildir; yetkili işler kilitli bir servistedir |
+| Menülere gömülü ayarlar | **İlk açılış sihirbazı**: dil, tercihler, saniyeler içinde hazır |
 | Tek dil | **Türkçe ve İngilizce**, ilk açılışta seçilir |
 
 ## ✨ Neler yapar
@@ -118,8 +119,10 @@ Simurg'un kalbi bir **güvenlik katmanıdır**; her özellik buradan geçer ([SA
 1. [Sürümler](https://github.com/unknown1fsh/simurg/releases/latest) sayfasından **`Simurg-Setup-<sürüm>-x64.exe`**
    dosyasını indir.
 2. Çalıştır, Türkçe kurulum sihirbazını izle; masaüstü simgesini isteyip istemediğini sorar.
-3. Başlat menüsünden ya da masaüstünden **Simurg**'u aç. İlk açılışta **English** ya da **Türkçe** seçersin; dili daha
-   sonra *Ayarlar*'dan değiştirebilirsin.
+3. Başlat menüsünden ya da masaüstünden **Simurg**'u aç. Kısa bir ilk açılış sihirbazı dilini (**English** ya da
+   **Türkçe**) ve tercihlerini (yüzen buton, Windows ile başlat, uyarılar, uzman modu) sorar, sonra uygulamayı hazır
+   hale getirir: motora bağlanır, Sistem Korumasını denetler ve ilk PC kontrolünü yapar. Hepsini daha sonra
+   *Ayarlar*'dan değiştirebilirsin.
 
 > [!NOTE]
 > İlk sürümler henüz kod imzalı değil. Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir:

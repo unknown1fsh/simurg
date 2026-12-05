@@ -6,6 +6,17 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [0.1.2] - 2026-12-05
 
+### İlk açılış kurulum sihirbazı
+- Simurg ilk kez açıldığında ana pencereden önce üç adımlı bir sihirbaz gelir: **dil** (English / Türkçe) →
+  **tercihler** (masaüstünde yüzen buton, Windows ile başlat, kaynak uyarıları, uzman modu) → **"Uygulamanızı hazır
+  hale getiriyoruz"**: tercihler kaydedilir, motora bağlanılır, Sistem Koruması denetlenir, ilk PC kontrolü yapılır,
+  tray ve yüzen buton başlatılır. Her adım canlı işaretlenir; sonra "Simurg'u başlat".
+- Hazırlık yalnızca okur; temizlik ya da sistem değişikliği yapılmaz. Bir adım başarısız olursa (ör. motor yok)
+  uyarı olarak gösterilir ve kurulum yine biter.
+- Sihirbaz yarıda kapatılırsa hiçbir şey kaydedilmez, uygulama açılmaz ve bir sonraki açılışta yeniden sorulur.
+  Önceki sürümlerden yükseltenler de sihirbazı bir kez görür; mevcut tercihleri varsayılan olarak gelir.
+- 0.1.1'deki yalnızca dil soran pencere bu sihirbazın ilk adımı oldu.
+
 ### Düzeltildi
 - Bölge ayarı Türkçe iken İngilizce arayüzde küçük başlıklar "ENGİNE", "SYSTEM PROTECTİON" diye noktalı İ ile
   yazılıyordu. XAML metin dili artık arayüz dilidir; tarih ve sayı biçimi bölge ayarında kalır.

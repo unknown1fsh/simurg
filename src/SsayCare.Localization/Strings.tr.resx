@@ -2751,4 +2751,88 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
   <data name="language-picker.hint" xml:space="preserve">
     <value>Daha sonra Ayarlar'dan değiştirebilirsiniz.</value>
   </data>
+  <data name="setup.prefs.title" xml:space="preserve">
+    <value>Simurg'u ayarlayın</value>
+  </data>
+  <data name="setup.prefs.subtitle" xml:space="preserve">
+    <value>Simurg'un sizin için nasıl çalışacağını seçin. Hepsini daha sonra Ayarlar'dan değiştirebilirsiniz.</value>
+  </data>
+  <data name="setup.prefs.fab" xml:space="preserve">
+    <value>Masaüstünde yüzen buton</value>
+  </data>
+  <data name="setup.prefs.fab.hint" xml:space="preserve">
+    <value>Tek tıkla hızlı temizlik, Oyun Modu ve anlık durum. Tam ekran oyunlarda kendini gizler.</value>
+  </data>
+  <data name="setup.prefs.startup" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="setup.prefs.startup.hint" xml:space="preserve">
+    <value>Yalnızca hafif tray simgesi ve yüzen buton başlar; ana pencere kapalı kalır.</value>
+  </data>
+  <data name="setup.prefs.alerts" xml:space="preserve">
+    <value>Kaynak sömüren uygulamalarda beni uyar</value>
+  </data>
+  <data name="setup.prefs.alerts.hint" xml:space="preserve">
+    <value>Bir uygulama uzun süre çok CPU veya bellek kullanırsa bildirim gelir.</value>
+  </data>
+  <data name="setup.prefs.expert" xml:space="preserve">
+    <value>Uzman modu</value>
+  </data>
+  <data name="setup.prefs.expert.hint" xml:space="preserve">
+    <value>Orta ve üzeri riskli işlemleri de gösterir. Kapalı olması önerilir.</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="setup.continue" xml:space="preserve">
+    <value>Devam</value>
+  </data>
+  <data name="setup.prepare.title" xml:space="preserve">
+    <value>Uygulamanızı hazır hale getiriyoruz</value>
+  </data>
+  <data name="setup.prepare.subtitle" xml:space="preserve">
+    <value>Bu birkaç saniye sürer. Bilgisayarınızda hiçbir şey temizlenmez ya da değiştirilmez; yalnızca kontrol edilir.</value>
+  </data>
+  <data name="setup.step.settings" xml:space="preserve">
+    <value>Tercihleriniz kaydediliyor</value>
+  </data>
+  <data name="setup.step.engine" xml:space="preserve">
+    <value>Simurg motoruna bağlanılıyor</value>
+  </data>
+  <data name="setup.step.engine.done" xml:space="preserve">
+    <value>Motor sürümü {0}</value>
+  </data>
+  <data name="setup.step.protection" xml:space="preserve">
+    <value>Sistem Koruması denetleniyor</value>
+  </data>
+  <data name="setup.step.protection.on" xml:space="preserve">
+    <value>Açık: riskli değişikliklerden önce geri yükleme noktası oluşturulabilir.</value>
+  </data>
+  <data name="setup.step.protection.off" xml:space="preserve">
+    <value>Kapalı: Kontrol Paneli'nden açabilirsiniz.</value>
+  </data>
+  <data name="setup.step.health" xml:space="preserve">
+    <value>İlk PC kontrolü yapılıyor</value>
+  </data>
+  <data name="setup.step.health.done" xml:space="preserve">
+    <value>Sağlık skoru: {0}/100</value>
+  </data>
+  <data name="setup.step.tray" xml:space="preserve">
+    <value>Tray simgesi ve yüzen buton başlatılıyor</value>
+  </data>
+  <data name="setup.step.tray.failed" xml:space="preserve">
+    <value>Başlatılamadı; Simurg'u bir sonraki açışınızda yeniden başlatılır.</value>
+  </data>
+  <data name="setup.step.failed" xml:space="preserve">
+    <value>Tamamlanamadı: {0}</value>
+  </data>
+  <data name="setup.ready.title" xml:space="preserve">
+    <value>Simurg hazır</value>
+  </data>
+  <data name="setup.ready.warn" xml:space="preserve">
+    <value>Hazır; yukarıda uyarılar var. Simurg çalışır, ilgili özellikler kısıtlı olabilir.</value>
+  </data>
+  <data name="setup.start" xml:space="preserve">
+    <value>Simurg'u başlat</value>
+  </data>
 </root>
