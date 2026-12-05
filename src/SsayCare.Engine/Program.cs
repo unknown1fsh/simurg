@@ -28,6 +28,7 @@ using SsayCare.Platform.Services;
 using SsayCare.Platform.Storage;
 using SsayCare.Platform.Updates;
 using SsayCare.Safety.Journal;
+using SsayCare.Safety.Metrics;
 using SsayCare.Safety.Quarantine;
 
 namespace SsayCare.Engine;
@@ -75,6 +76,11 @@ internal static class Program
         builder.Services.AddSingleton(new DriftPolicy(new HashSet<ActionId>(
             PrivacyModule.PolicyActions.Concat(DriftTrackedOptimizations).Select(static id => new ActionId(id)))));
         builder.Services.AddSingleton<SettingsDriftDetector>();
+        builder.Services.AddSingleton<IMetricsProbe, WindowsMetricsProbe>();
+        builder.Services.AddSingleton<IMetricsStore>(sp =>
+            SqliteMetricsStore.OpenAsync(sp.GetRequiredService<EngineDataPaths>().Metrics, CancellationToken.None).GetAwaiter().GetResult());
+        builder.Services.AddSingleton(HealthPolicy.Default);
+        builder.Services.AddSingleton<HealthService>();
         builder.Services.AddSingleton(sp => new AnalysisCache(sp.GetRequiredService<IClock>(), TimeSpan.FromMinutes(15)));
         builder.Services.AddSingleton<ICallerScopedFactory, WindowsCallerScopedFactory>();
         builder.Services.AddSingleton<CommandDispatcher>();

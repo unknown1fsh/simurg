@@ -25,6 +25,7 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
     private readonly InMemoryRegistry _registry = new();
     private readonly FakeRestorePoints _restorePoints = new();
     private readonly List<CallerContext> _callers = [];
+    private readonly InMemoryMetricsStore _metrics = new();
     private SqliteChangeJournal _journal = null!;
 
     public async ValueTask InitializeAsync() =>
@@ -257,6 +258,31 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
 
 
     [Fact]
+    public async Task Health_scores_from_reports_analyzes_without_applying_and_records_at_most_hourly()
+    {
+        var report = new BadSecurityReport();
+        var safe = new RegistryTweakAction(Builders.Descriptor(id: "test.quick.safe"), _registry);
+        var d = Dispatcher(new QuickCleanPolicy([safe.Descriptor.Id]), [report], safe);
+        var alice = Caller(Alice);
+
+        var first = (HealthResult)await Send(d, alice, new GetHealthCommand());
+        _clock.Advance(TimeSpan.FromMinutes(30));
+        await Send(d, alice, new GetHealthCommand());
+        _clock.Advance(TimeSpan.FromMinutes(31));
+        await Send(d, alice, new GetHealthCommand());
+
+        first.Score.Value.Should().Be(85);
+        first.Score.Deductions.Should().ContainSingle().Which.Source.Should().Be("security.status/defender.realtime");
+        first.Current.ProcessCount.Should().Be(120);
+        (await _journal.ListChangesetsAsync(10, CancellationToken.None)).Should().BeEmpty("the health check never applies anything");
+        _metrics.Samples.Should().HaveCount(2);
+
+        var history = (MetricsHistoryResult)await Send(d, alice, new GetMetricsHistoryCommand(500));
+        history.Samples.Should().HaveCount(2);
+        ((MetricsHistoryResult)await Send(d, Caller(Bob), new GetMetricsHistoryCommand(30))).Samples.Should().BeEmpty("history is per user");
+    }
+
+    [Fact]
     public async Task Reports_are_listed_and_generated_read_only_and_unknown_ids_are_rejected()
     {
         var report = new StaticReport("security.test-status", ActionScope.Machine);
@@ -346,7 +372,8 @@ public sealed class CommandDispatcherTests : IAsyncLifetime
             new FakeScopedFactory(_journal, _registry, _clock, _temp.Path),
             quickClean,
             new ReportCatalog(reports ?? []),
-            Drift());
+            Drift(),
+            new HealthService(HealthPolicy.Default, new ReportCatalog(reports ?? []), new FakeScopedFactory(_journal, _registry, _clock, _temp.Path), _restorePoints, new FakeMetricsProbe(), _metrics, _clock));
 
     private SettingsDriftDetector Drift() =>
         new(_journal, new FakeScopedFactory(_journal, _registry, _clock, _temp.Path), new DriftPolicy(new HashSet<ActionId> { new("test.registry.tweak") }));
@@ -361,4 +388,12 @@ internal sealed class StaticReport(string id, ActionScope scope) : IReportProvid
 
     public Task<Report> GenerateAsync(ReportEnvironment environment, CancellationToken ct) =>
         Task.FromResult(new Report(Descriptor.Id, environment.Context.Clock.UtcNow, [new ReportSection("s", new LocalizedText("t"), [new ReportItem("i", new LocalizedText("t"), ReportStatus.Good)])]));
+}
+
+internal sealed class BadSecurityReport : IReportProvider
+{
+    public ReportDescriptor Descriptor { get; } = new(new ActionId("security.status"), ActionCategory.Security, new LocalizedText("t"), new LocalizedText("d"), ActionScope.Machine);
+
+    public Task<Report> GenerateAsync(ReportEnvironment environment, CancellationToken ct) =>
+        Task.FromResult(new Report(Descriptor.Id, environment.Context.Clock.UtcNow, [new ReportSection("defender", new LocalizedText("t"), [new ReportItem("defender.realtime", new LocalizedText("rt"), ReportStatus.Bad)])]));
 }

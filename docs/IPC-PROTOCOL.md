@@ -1,4 +1,4 @@
-# SSAY Care — IPC Protokolü (v3)
+# SSAY Care — IPC Protokolü (v4)
 
 UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek iletişim kanalı.
 
@@ -43,8 +43,10 @@ UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek 
 | `report.list` | — | herkes; çağıranın görebileceği salt okuma raporların tanımları (v2) |
 | `report.get` | Report (ActionId) | herkes; rapor çağıranın kimliğiyle üretilir, okunamayan alanlar `Unknown` döner; hiçbir şey değiştirmez. Çözüm bağlantıları yalnızca `ms-settings:` / `windowsdefender:` (`RemedyLinks`) (v2) |
 | `settings.drift` | — | çağıranın görebildiği, geri alınmamış gizlilik/optimizasyon changeset'lerinde uygulanan değer bugün farklı mı; yalnızca bildirir (v2) |
+| `health.get` | — | açıklanabilir sağlık skoru (docs/SCORING.md): `security.status` + `updates.status` raporları, geri yükleme koruması, çağıranın yarım changeset'leri, Hızlı Temizlik'e uygun eylemlerin **yalnızca analizi** (önbellekten hemen çıkarılır, Apply edilemez). Çağıran için en fazla saatte bir ölçüm örneği kaydedilir (v4) |
+| `metrics.history` | Days | çağıranın (SID) ölçüm geçmişi; `Days` 1–90 aralığına sıkıştırılır; başka kullanıcının geçmişi görünmez (v4) |
 
-Sürüm geçmişi: v3 (Faz 4) `AnalyzeOptions.Hint` ekledi (artık taraması); v2 (Faz 3) rapor ve sapma komutlarını ekledi. Eski sürüm istemcisi `ipc.version-mismatch` alır.
+Sürüm geçmişi: v4 (Faz 5) `health.get` ve `metrics.history` ekledi; v3 (Faz 4) `AnalyzeOptions.Hint` ekledi (artık taraması); v2 (Faz 3) rapor ve sapma komutlarını ekledi. Eski sürüm istemcisi `ipc.version-mismatch` alır.
 
 Analizler Engine belleğinde, sahip SID başına tutulur (TTL 15 dk). İstemci bulgu içeriğini geri göndermez — Engine kendi analizine güvenir.
 

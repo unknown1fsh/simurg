@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
+using SsayCare.Core.Health;
+using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Reports;
 using SsayCare.Core.Safety;
@@ -39,6 +41,8 @@ public sealed record EventMessage(Guid CorrelationId, IpcEvent Event) : IpcMessa
 [JsonDerivedType(typeof(ListReportsCommand), "report.list")]
 [JsonDerivedType(typeof(GetReportCommand), "report.get")]
 [JsonDerivedType(typeof(GetSettingsDriftCommand), "settings.drift")]
+[JsonDerivedType(typeof(GetHealthCommand), "health.get")]
+[JsonDerivedType(typeof(GetMetricsHistoryCommand), "metrics.history")]
 public abstract record IpcCommand;
 
 public sealed record HelloCommand(int ProtocolVersion, string ClientVersion) : IpcCommand;
@@ -83,6 +87,15 @@ public sealed record GetReportCommand(ActionId Report) : IpcCommand;
 /// </summary>
 public sealed record GetSettingsDriftCommand : IpcCommand;
 
+/// <summary>
+/// Protokol v4: açıklanabilir sağlık skoru (docs/SCORING.md). Güvenlik ve güncelleme raporlarını üretir, hızlı temizliğe
+/// uygun eylemleri yalnızca analiz eder (hiçbir şey uygulanmaz) ve ölçüm örneğini en fazla saatte bir kaydeder.
+/// </summary>
+public sealed record GetHealthCommand : IpcCommand;
+
+/// <summary>Protokol v4: çağıranın ölçüm geçmişi; <see cref="Days"/> Engine'de 1-90 aralığına sıkıştırılır.</summary>
+public sealed record GetMetricsHistoryCommand(int Days) : IpcCommand;
+
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$result")]
 [JsonDerivedType(typeof(HelloResult), "hello")]
 [JsonDerivedType(typeof(EngineStatusResult), "engine.status")]
@@ -97,6 +110,8 @@ public sealed record GetSettingsDriftCommand : IpcCommand;
 [JsonDerivedType(typeof(ReportCatalogResult), "report.list")]
 [JsonDerivedType(typeof(ReportResult), "report")]
 [JsonDerivedType(typeof(SettingsDriftResult), "settings.drift")]
+[JsonDerivedType(typeof(HealthResult), "health")]
+[JsonDerivedType(typeof(MetricsHistoryResult), "metrics.history")]
 public abstract record IpcResult;
 
 public sealed record HelloResult(int ProtocolVersion, string EngineVersion, string UserName, bool IsAdministrator) : IpcResult;
@@ -130,6 +145,10 @@ public sealed record ReportResult(Report Report) : IpcResult;
 public sealed record DriftItem(ChangesetId Changeset, ActionId Action, DateTimeOffset AppliedAt, string Target, string Expected, string? Current);
 
 public sealed record SettingsDriftResult(IReadOnlyList<DriftItem> Items, int CheckedValues) : IpcResult;
+
+public sealed record HealthResult(HealthScore Score, MetricSample Current) : IpcResult;
+
+public sealed record MetricsHistoryResult(IReadOnlyList<MetricSample> Samples) : IpcResult;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$event")]
 [JsonDerivedType(typeof(ProgressEvent), "progress")]

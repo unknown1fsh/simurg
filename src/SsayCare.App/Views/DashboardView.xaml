@@ -15,6 +15,82 @@
 
         <ui:Card Margin="0,0,0,8">
             <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <Border DockPanel.Dock="Left" Width="64" Height="64" CornerRadius="32" Margin="0,0,16,0"
+                            Background="{Binding ScoreStatus, Converter={StaticResource RiskBrushConverter}}"
+                            AutomationProperties.Name="{l:Loc dashboard.health}">
+                        <TextBlock Text="{Binding ScoreText}" Style="{StaticResource RiskBadgeText}" FontSize="22"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ui:Button DockPanel.Dock="Right" Content="{l:Loc dashboard.health.check}" Appearance="Primary"
+                               Command="{Binding CheckCommand}" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc dashboard.health}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding ScoreCaption}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Deductions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Unknown}" Margin="0,4,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Loc dashboard.health.explain}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,4">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <ui:Button Content="{l:Loc dashboard.trend.30}" Command="{Binding ShowRangeCommand}" CommandParameter="30" Margin="0,0,4,0" />
+                        <ui:Button Content="{l:Loc dashboard.trend.90}" Command="{Binding ShowRangeCommand}" CommandParameter="90" />
+                    </StackPanel>
+                    <TextBlock Text="{l:Loc dashboard.trend}" Style="{StaticResource SectionTitle}" />
+                </DockPanel>
+                <Border BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Width="360" Height="80"
+                        HorizontalAlignment="Left" Margin="0,4,0,4">
+                    <Polyline Points="{Binding TrendPoints}" Stroke="{DynamicResource AccentTextFillColorPrimaryBrush}" StrokeThickness="2" />
+                </Border>
+                <TextBlock Text="{Binding TrendCaption}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                <Grid Margin="0,8,0,0" Visibility="{Binding HasMetrics, Converter={StaticResource BoolToVisibility}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="140" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="1" Text="{l:Loc dashboard.metric.then}" Style="{StaticResource SecondaryText}" />
+                    <TextBlock Grid.Column="2" Text="{l:Loc dashboard.metric.now}" Style="{StaticResource SecondaryText}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Metrics}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220" />
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="140" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" Style="{StaticResource BodyText}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Then}" Style="{StaticResource BodyText}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Now}" Style="{StaticResource BodyText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card Margin="0,0,0,8">
+            <StackPanel>
                 <TextBlock Text="{l:Loc dashboard.engine}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
                 <TextBlock Text="{Binding EngineText}" Style="{StaticResource BodyText}" />
             </StackPanel>
@@ -38,7 +114,6 @@
             </StackPanel>
         </ui:Card>
 
-        <TextBlock Text="{Binding ScoreNotice}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
         <ui:Button Content="{l:Loc common.retry}" Command="{Binding RefreshCommand}" Margin="0,12,0,0"
                    Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}" />
     </StackPanel>

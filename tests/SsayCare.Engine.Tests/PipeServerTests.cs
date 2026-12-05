@@ -38,7 +38,8 @@ public sealed class PipeServerTests : IAsyncLifetime
             new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path),
             new QuickCleanPolicy([]),
             new ReportCatalog([]),
-            new SettingsDriftDetector(journal, new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path), new DriftPolicy(new HashSet<ActionId>())));
+            new SettingsDriftDetector(journal, new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path), new DriftPolicy(new HashSet<ActionId>())),
+            new HealthService(HealthPolicy.Default, new ReportCatalog([]), new FakeScopedFactory(journal, new InMemoryRegistry(), clock, _temp.Path), new FakeRestorePoints(), new FakeMetricsProbe(), new InMemoryMetricsStore(), clock));
         await StartServerAsync(new PipeServerOptions(_pipeName, PipeSecurityFactory.CreateCurrentUserSecurity));
     }
 

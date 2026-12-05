@@ -4,6 +4,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Compatibility;
 using SsayCare.Core.Exceptions;
+using SsayCare.Core.Findings;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Reports;
@@ -26,7 +27,8 @@ internal sealed class CommandDispatcher(
     ICallerScopedFactory scoped,
     QuickCleanPolicy quickClean,
     IReportCatalog reports,
-    SettingsDriftDetector drift)
+    SettingsDriftDetector drift,
+    HealthService health)
 {
     private static readonly string EngineVersion = typeof(CommandDispatcher).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
 
@@ -50,6 +52,8 @@ internal sealed class CommandDispatcher(
             ListReportsCommand => new ReportCatalogResult(reports.Providers.Select(static p => p.Descriptor).OrderBy(static d => d.Id.Value, StringComparer.Ordinal).ToList()),
             GetReportCommand report => await ReportAsync(caller, report, ct).ConfigureAwait(false),
             GetSettingsDriftCommand => await drift.DetectAsync(caller, ct).ConfigureAwait(false),
+            GetHealthCommand => await HealthAsync(caller, ct).ConfigureAwait(false),
+            GetMetricsHistoryCommand history => new MetricsHistoryResult(await health.HistoryAsync(caller, history.Days, ct).ConfigureAwait(false)),
             _ => throw new ActionNotFoundException(command.GetType().Name),
         };
     }
@@ -218,6 +222,44 @@ internal sealed class CommandDispatcher(
         }
 
         return new QuickCleanResult(items, items.Sum(static i => i.BytesFreed));
+    }
+
+    private async Task<IpcResult> HealthAsync(CallerContext caller, CancellationToken ct)
+    {
+        var interrupted = (await VisibleAsync(caller, journal.FindInterruptedAsync(ct)).ConfigureAwait(false)).Count;
+        var (score, sample) = await health.ComputeAsync(caller, interrupted, await SafeReclaimableAsync(caller, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+        return new HealthResult(score, sample);
+    }
+
+    /// <summary>
+    /// Hızlı temizliğin boşaltacağı alan: aynı uygunluk koşulları, yalnızca analiz. Analizler önbellekten hemen çıkarılır;
+    /// skor hesabı hiçbir zaman Apply'a dönüşemez. Bir eylem analiz edilemezse toplam bilinmiyor sayılır.
+    /// </summary>
+    private async Task<long?> SafeReclaimableAsync(CallerContext caller, CancellationToken ct)
+    {
+        long total = 0;
+        foreach (var id in quickClean.Actions)
+        {
+            if (catalog.Find(id) is not { } provider || !IsQuickCleanEligible(provider.Descriptor, caller))
+            {
+                continue;
+            }
+
+            try
+            {
+                var analysis = ((AnalyzeResult)await AnalyzeAsync(caller, new AnalyzeCommand(id, new AnalyzeOptions()), new Progress<ActionProgress>(), ct).ConfigureAwait(false)).Analysis;
+                analyses.Take(analysis.Id, caller.Identity.Sid);
+                total += analysis.Findings
+                    .Where(static f => f.Risk == RiskLevel.Safe && f.SelectedByDefault)
+                    .Sum(static f => f.Gain is BytesGain bytes ? bytes.Bytes : 0);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                return null;
+            }
+        }
+
+        return total;
     }
 
     private bool IsQuickCleanEligible(ActionDescriptor descriptor, CallerContext caller) =>

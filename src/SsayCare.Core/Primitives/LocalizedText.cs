@@ -8,6 +8,7 @@ public sealed record LocalizedText(string Key, params IReadOnlyList<string> Args
 {
     private const string ResourcePrefix = "res:";
     private const string TimePrefix = "time:";
+    private const string BytesPrefix = "bytes:";
 
     /// <summary>Kendisi de çevrilecek bir argüman (ör. servis başlangıç tipi adı). Sunum katmanı anahtarı çevirir.</summary>
     public static string ResourceArg(string key) => ResourcePrefix + key;
@@ -18,6 +19,17 @@ public sealed record LocalizedText(string Key, params IReadOnlyList<string> Args
         var isResource = arg.StartsWith(ResourcePrefix, StringComparison.Ordinal) && arg.Length > ResourcePrefix.Length;
         key = isResource ? arg[ResourcePrefix.Length..] : string.Empty;
         return isResource;
+    }
+
+    /// <summary>Kullanıcının kültüründe okunur boyut olarak gösterilecek bayt miktarı ("1,8 GB").</summary>
+    public static string BytesArg(long bytes) => BytesPrefix + bytes.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    public static bool TryGetBytes(string arg, out long bytes)
+    {
+        ArgumentNullException.ThrowIfNull(arg);
+        bytes = 0;
+        return arg.StartsWith(BytesPrefix, StringComparison.Ordinal)
+               && long.TryParse(arg.AsSpan(BytesPrefix.Length), System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out bytes);
     }
 
     /// <summary>Kullanıcının kültüründe ve yerel saatinde gösterilecek zaman (Engine dil ve saat dilimi bağımsızdır).</summary>

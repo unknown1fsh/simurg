@@ -20,6 +20,8 @@ internal sealed record EngineDataPaths(string DataRoot)
 {
     public string Journal => Path.Combine(DataRoot, "journal.db");
 
+    public string Metrics => Path.Combine(DataRoot, "metrics.db");
+
     public string Changesets => Path.Combine(DataRoot, "Changesets");
 
     public string Quarantine => Path.Combine(DataRoot, "Quarantine");

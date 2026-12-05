@@ -474,9 +474,6 @@
   <data name="dashboard.restore.unknown" xml:space="preserve">
     <value>unknown (needs the installed engine service)</value>
   </data>
-  <data name="dashboard.score.later" xml:space="preserve">
-    <value>The explainable health score arrives with the PC check in a later version.</value>
-  </data>
   <data name="dashboard.interrupted" xml:space="preserve">
     <value>{0} interrupted operations need review.</value>
   </data>
@@ -2269,5 +2266,86 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   </data>
   <data name="rules.skip.Limit" xml:space="preserve">
     <value>rule limit reached</value>
+  </data>
+  <data name="health.fact.restore-protection" xml:space="preserve">
+    <value>System Protection (restore points)</value>
+  </data>
+  <data name="health.fact.interrupted" xml:space="preserve">
+    <value>{0} interrupted operations need review</value>
+  </data>
+  <data name="health.fact.reclaimable-unknown" xml:space="preserve">
+    <value>Space Quick Clean can free</value>
+  </data>
+  <data name="health.fact.reclaimable" xml:space="preserve">
+    <value>Quick Clean can free {0}</value>
+  </data>
+  <data name="dashboard.health" xml:space="preserve">
+    <value>Health score</value>
+  </data>
+  <data name="dashboard.health.check" xml:space="preserve">
+    <value>Run PC check</value>
+  </data>
+  <data name="dashboard.health.checking" xml:space="preserve">
+    <value>Checking security, updates and cleanable space…</value>
+  </data>
+  <data name="dashboard.health.never" xml:space="preserve">
+    <value>Not checked yet. The check only reads; it changes nothing.</value>
+  </data>
+  <data name="dashboard.health.checked" xml:space="preserve">
+    <value>Checked {0}</value>
+  </data>
+  <data name="dashboard.health.stored" xml:space="preserve">
+    <value>Last recorded score ({0}). Run the PC check to see where the points went.</value>
+  </data>
+  <data name="dashboard.health.deduction" xml:space="preserve">
+    <value>−{0}: {1} ({2})</value>
+  </data>
+  <data name="dashboard.health.no-deductions" xml:space="preserve">
+    <value>No deductions: every scored item is in good shape.</value>
+  </data>
+  <data name="dashboard.health.unknown" xml:space="preserve">
+    <value>Not measured, no points deducted: {0}</value>
+  </data>
+  <data name="dashboard.health.explain" xml:space="preserve">
+    <value>The score starts at 100. Each deduction above names the item it comes from; the weights are listed in docs/SCORING.md.</value>
+  </data>
+  <data name="dashboard.trend" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="dashboard.trend.30" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="dashboard.trend.90" xml:space="preserve">
+    <value>90 days</value>
+  </data>
+  <data name="dashboard.trend.caption" xml:space="preserve">
+    <value>{0} recorded checks in the last {1} days (at most one per hour).</value>
+  </data>
+  <data name="dashboard.trend.empty" xml:space="preserve">
+    <value>The trend appears after two checks at least an hour apart.</value>
+  </data>
+  <data name="dashboard.metric.then" xml:space="preserve">
+    <value>First in range</value>
+  </data>
+  <data name="dashboard.metric.now" xml:space="preserve">
+    <value>Latest</value>
+  </data>
+  <data name="dashboard.metric.free" xml:space="preserve">
+    <value>Free space on the system drive</value>
+  </data>
+  <data name="dashboard.metric.startup" xml:space="preserve">
+    <value>Enabled startup items</value>
+  </data>
+  <data name="dashboard.metric.boot" xml:space="preserve">
+    <value>Last boot time (Event Log)</value>
+  </data>
+  <data name="dashboard.metric.seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="dashboard.metric.processes" xml:space="preserve">
+    <value>Running processes</value>
+  </data>
+  <data name="dashboard.metric.committed" xml:space="preserve">
+    <value>Committed memory</value>
   </data>
 </root>

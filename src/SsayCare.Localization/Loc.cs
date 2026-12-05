@@ -45,6 +45,7 @@ public static class Loc
     private static string Argument(string arg, CultureInfo culture) =>
         LocalizedText.TryGetResourceKey(arg, out var key) ? Get(key, culture)
         : LocalizedText.TryGetTime(arg, out var time) ? time.ToLocalTime().ToString("g", culture)
+        : LocalizedText.TryGetBytes(arg, out var bytes) ? Bytes(bytes, culture)
         : arg;
 
     /// <summary>Bayt miktarını kullanıcı kültüründe okunur biçime çevirir (1.024 tabanı, "1,8 GB").</summary>

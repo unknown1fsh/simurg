@@ -474,9 +474,6 @@
   <data name="dashboard.restore.unknown" xml:space="preserve">
     <value>bilinmiyor (kurulu motor servisi gerekir)</value>
   </data>
-  <data name="dashboard.score.later" xml:space="preserve">
-    <value>Açıklanabilir sağlık skoru, PC Kontrolü ile sonraki bir sürümde gelecek.</value>
-  </data>
   <data name="dashboard.interrupted" xml:space="preserve">
     <value>Gözden geçirilmesi gereken {0} yarıda kesilmiş işlem var.</value>
   </data>
@@ -2269,5 +2266,86 @@ Komutlar:
   </data>
   <data name="rules.skip.Limit" xml:space="preserve">
     <value>kural sınırı doldu</value>
+  </data>
+  <data name="health.fact.restore-protection" xml:space="preserve">
+    <value>Sistem Koruması (geri yükleme noktaları)</value>
+  </data>
+  <data name="health.fact.interrupted" xml:space="preserve">
+    <value>Gözden geçirilmesi gereken {0} yarıda kesilmiş işlem</value>
+  </data>
+  <data name="health.fact.reclaimable-unknown" xml:space="preserve">
+    <value>Hızlı Temizlik'in boşaltabileceği alan</value>
+  </data>
+  <data name="health.fact.reclaimable" xml:space="preserve">
+    <value>Hızlı Temizlik {0} boşaltabilir</value>
+  </data>
+  <data name="dashboard.health" xml:space="preserve">
+    <value>Sağlık skoru</value>
+  </data>
+  <data name="dashboard.health.check" xml:space="preserve">
+    <value>PC Kontrolü yap</value>
+  </data>
+  <data name="dashboard.health.checking" xml:space="preserve">
+    <value>Güvenlik, güncellemeler ve temizlenebilir alan denetleniyor…</value>
+  </data>
+  <data name="dashboard.health.never" xml:space="preserve">
+    <value>Henüz denetlenmedi. Denetim yalnızca okur; hiçbir şeyi değiştirmez.</value>
+  </data>
+  <data name="dashboard.health.checked" xml:space="preserve">
+    <value>Denetlendi: {0}</value>
+  </data>
+  <data name="dashboard.health.stored" xml:space="preserve">
+    <value>Son kaydedilen skor ({0}). Puanların nereye gittiğini görmek için PC Kontrolü yapın.</value>
+  </data>
+  <data name="dashboard.health.deduction" xml:space="preserve">
+    <value>−{0}: {1} ({2})</value>
+  </data>
+  <data name="dashboard.health.no-deductions" xml:space="preserve">
+    <value>Kesinti yok: puanlanan her öğe iyi durumda.</value>
+  </data>
+  <data name="dashboard.health.unknown" xml:space="preserve">
+    <value>Ölçülemedi, puan düşülmedi: {0}</value>
+  </data>
+  <data name="dashboard.health.explain" xml:space="preserve">
+    <value>Skor 100'den başlar. Yukarıdaki her kesinti geldiği öğeyi gösterir; ağırlıklar docs/SCORING.md dosyasında listelenir.</value>
+  </data>
+  <data name="dashboard.trend" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="dashboard.trend.30" xml:space="preserve">
+    <value>30 gün</value>
+  </data>
+  <data name="dashboard.trend.90" xml:space="preserve">
+    <value>90 gün</value>
+  </data>
+  <data name="dashboard.trend.caption" xml:space="preserve">
+    <value>Son {1} günde kaydedilen {0} denetim (saatte en fazla bir).</value>
+  </data>
+  <data name="dashboard.trend.empty" xml:space="preserve">
+    <value>Trend, aralarında en az bir saat olan iki denetimden sonra görünür.</value>
+  </data>
+  <data name="dashboard.metric.then" xml:space="preserve">
+    <value>Aralığın başı</value>
+  </data>
+  <data name="dashboard.metric.now" xml:space="preserve">
+    <value>En son</value>
+  </data>
+  <data name="dashboard.metric.free" xml:space="preserve">
+    <value>Sistem sürücüsünde boş alan</value>
+  </data>
+  <data name="dashboard.metric.startup" xml:space="preserve">
+    <value>Etkin başlangıç öğeleri</value>
+  </data>
+  <data name="dashboard.metric.boot" xml:space="preserve">
+    <value>Son açılış süresi (Olay Günlüğü)</value>
+  </data>
+  <data name="dashboard.metric.seconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="dashboard.metric.processes" xml:space="preserve">
+    <value>Çalışan süreçler</value>
+  </data>
+  <data name="dashboard.metric.committed" xml:space="preserve">
+    <value>Commit edilmiş bellek</value>
   </data>
 </root>

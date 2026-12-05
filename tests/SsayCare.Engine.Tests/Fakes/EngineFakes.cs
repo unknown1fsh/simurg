@@ -140,3 +140,33 @@ internal static class Callers
     public static CallerContext Create(string sid, bool admin) =>
         new(new CallerIdentity(sid, $"TEST\\{sid}", admin), WindowsIdentity.GetCurrent(), Environment.ProcessId, Environment.ProcessPath);
 }
+
+internal sealed class FakeMetricsProbe : IMetricsProbe
+{
+    public long? SystemDriveFreeBytes() => 50L * 1024 * 1024 * 1024;
+
+    public int? LastBootMs() => 21_000;
+
+    public int? ProcessCount() => 120;
+
+    public long? CommittedBytes() => 8L * 1024 * 1024 * 1024;
+}
+
+internal sealed class InMemoryMetricsStore : IMetricsStore
+{
+    public List<(string Sid, MetricSample Sample)> Samples { get; } = [];
+
+    public Task RecordAsync(string sid, MetricSample sample, CancellationToken ct)
+    {
+        Samples.Add((sid, sample));
+        return Task.CompletedTask;
+    }
+
+    public Task<MetricSample?> LatestAsync(string sid, CancellationToken ct) =>
+        Task.FromResult(Samples.Where(s => s.Sid == sid).Select(static s => s.Sample).OrderBy(static s => s.At).LastOrDefault());
+
+    public Task<IReadOnlyList<MetricSample>> ListAsync(string sid, DateTimeOffset from, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<MetricSample>>(Samples.Where(s => s.Sid == sid && s.Sample.At >= from).Select(static s => s.Sample).ToList());
+
+    public Task<int> PruneAsync(DateTimeOffset before, CancellationToken ct) => Task.FromResult(Samples.RemoveAll(s => s.Sample.At < before));
+}
