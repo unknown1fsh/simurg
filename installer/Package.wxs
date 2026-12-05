@@ -16,7 +16,12 @@
            UpgradeCode="CD603CB9-BAB9-4E5C-956D-9266EC279D24"
            Scope="perMachine"
            Compressed="yes">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of SSAY Care is already installed. / SSAY Care'in daha yeni bir sürümü zaten kurulu." />
+    <!--
+      Aynı sürüm de yükseltme sayılır: her derleme yeni bir ProductCode alır; bu olmadan aynı sürümün yeniden kurulumu
+      eskisini kaldırmaz, ikisi yan yana kurulup aynı servisi paylaşmaya çalışır.
+    -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of SSAY Care is already installed. / SSAY Care'in daha yeni bir sürümü zaten kurulu." />
     <MediaTemplate EmbedCab="yes" />
 
     <Property Id="ARPNOMODIFY" Value="1" />
