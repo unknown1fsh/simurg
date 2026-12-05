@@ -12,6 +12,7 @@
 ![Windows 11](https://img.shields.io/badge/Windows-11%20%7C%2010%2022H2-FFB000?style=for-the-badge&labelColor=0A0A0C&logo=windows11&logoColor=white)
 ![.NET 10](https://img.shields.io/badge/.NET-10-FF3D00?style=for-the-badge&labelColor=0A0A0C&logo=dotnet&logoColor=white)
 ![Telemetri yok](https://img.shields.io/badge/telemetri-yok-22C55E?style=for-the-badge&labelColor=0A0A0C)
+[![MIT](https://img.shields.io/badge/lisans-MIT-FFFFFF?style=for-the-badge&labelColor=0A0A0C)](LICENSE)
 
 **[⬇️ Simurg'u indir](https://github.com/unknown1fsh/simurg/releases/latest)** · [Özellikler](#-neler-yapar) · [Güvenlik ağı](#%EF%B8%8F-g%C3%BCvenlik-a%C4%9F%C4%B1-%C3%B6nce-zarar-verme) · [Komut satırı](#-komut-sat%C4%B1r%C4%B1-scc) · [English](#-in-english)
 
@@ -176,6 +177,10 @@ no ads. Every change goes through *Analyze → Preview → Apply → Verify → 
 `.reg` backups and restore points stand behind it. The UI never runs elevated; privileged work happens in a locked-down
 Windows service that only accepts whitelisted commands. The UI is available in Turkish and English.
 **[Download the latest release](https://github.com/unknown1fsh/simurg/releases/latest).**
+
+## 📜 Lisans
+
+[MIT](LICENSE). Simurg ücretsizdir ve öyle kalacak.
 
 ---
 
