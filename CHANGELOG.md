@@ -4,6 +4,25 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Faz 5 — Otomasyon ve Cila
+- Kural motoru (`SsayCare.Rules`, ADR-0021): katı JSON kural paketleri; kökler yalnızca çağıranın `AppData`'sı.
+  - `cleaning.apps` (Safe): Discord, Teams, Slack, Spotify, Steam, VS Code önbellekleri (gömülü paket).
+  - winapp2.ini içe aktarıcı → `cleaning.imported` (Moderate, karantina, önizleme zorunlu); registry, dışlamalı ve
+    profil dışı girdiler gerekçesiyle atlanır.
+- Sağlık skoru (`docs/SCORING.md`): her puan kesintisinin kaynağı gösterilir; okunamayan bilgi puan düşürmez.
+  Önce/sonra metrikleri (boş alan, başlangıç öğeleri, açılış süresi, süreç sayısı, commit) ve 30/90 günlük trend.
+- Bakım profilleri (güvenli, dengeli, oyuncu, geliştirici + özel, içe/dışa aktarma) ve zamanlanmış hızlı temizlik
+  (Görev Zamanlayıcı; en az yetki, pilde başlamaz).
+- CLI: `quick-clean`, `clean --profile`, `health`, `report --format text|json|html`; belgelenmiş çıkış kodları.
+- İzleme: canlı CPU/bellek/disk/ağ ve en yoğun süreçler (yalnızca sayfa görünürken), donanım envanteri raporu
+  (`monitoring.inventory`, pil yıpranması dâhil), isteğe bağlı kaynak uyarıları (varsayılan kapalı, yalnızca bildirim).
+- Araç Kutusu: Store uygulamaları, dosya kilit bulucu (Restart Manager), Windows Sandbox başlatıcı.
+- Paketleme: WiX v6 MSI (x64/arm64), servis ayrıcalık budaması ve kurtarma; temiz kaldırma, veriler yalnızca
+  `REMOVEDATA=1` ile silinir. `release.yml`: isteğe bağlı Azure Trusted Signing, SHA-256 özetleri, taslak sürüm.
+- Performans: `scripts/measure-idle.ps1`; 1M girdili sentetik disk taraması testi.
+- IPC protokolü v4: `health.get`, `metrics.history`.
+- Lokalizasyon: 896 metin (TR/EN).
+
 ### Faz 4 — Güncellemeler ve Araçlar
 - Yeni modül `SsayCare.Modules.Updates` (ADR-0020):
   - Sürücü güncellemeleri yalnızca Windows Update Agent API'den (`updates.drivers`, Moderate, geri yükleme noktası;

@@ -110,10 +110,13 @@ değiştirebiliyorsa ve SYSTEM olarak çalışan Engine onu uyguluyorsa, bu doğ
 - **Sıcaklık, fan ve saat hızları bu fazda yok.** LibreHardwareMonitor'ün güncel sürümü PawnIO sürücüsünün kurulmasını
   ister. Bu, yönetici gerektiren ayrı bir kurulum adımıdır ve opsiyonel modül olarak sonraya bırakılır. WinRing0
   hiçbir koşulda kullanılmaz.
-- **Donanım envanteri** Engine raporudur (`monitoring.inventory`): WMI ile işlemci, ekran kartı, bellek modülleri,
-  anakart, BIOS, diskler ve pil.
+- **Donanım envanteri** Engine raporudur (`monitoring.inventory`, yeni `SsayCare.Modules.Monitoring`): WMI ile
+  işlemci, ekran kartı, bellek modülleri, anakart, BIOS, diskler ve pil. Her bölüm ayrı okunur; okunamayan bölüm
+  "bilinmiyor" olur. Tek uyarı pil yıpranmasıdır (VARSAYIM: tam şarj kapasitesi tasarımın %60'ının altında).
 - **Süreç listesi:** ad, PID, üst süreç, yol, bellek ve CPU; kullanıcı yetkisiyle.
-- **Kaynak sömüren süreç uyarısı** tray sürecindedir: 30 saniyede bir örnekleme yapar; eşikler ayarlanabilir.
+- **Kaynak sömüren süreç uyarısı** tray sürecindedir ve **varsayılan kapalıdır** (tray'in boşta bütçesi kullanıcı
+  istemeden harcanmaz). Açıksa 30 saniyede bir örnekler; CPU eşiği kesintisiz N dakika aşılmalıdır, bellek için tek örnek
+  yeter. Aynı süreç aynı nedenle saatte en fazla bir kez bildirilir. Hiçbir süreç kapatılmaz.
 
 ### 9. Faz 4'ten devredilen araçlar
 
@@ -133,13 +136,20 @@ değiştirebiliyorsa ve SYSTEM olarak çalışan Engine onu uyguluyorsa, bu doğ
   - Başlat menüsü kısayolu;
   - temiz kaldırma: servis ve görevler. ProgramData ile karantina kullanıcı onayıyla silinir; varsayılan olarak
     tutulur.
-- **Portable ZIP:** servis içermez; Engine olmadan raporlar çalışmaz, bu yüzden yalnızca araçlar sekmesi işe yarar.
-  Belgelenir.
+- **Portable ZIP bu fazda üretilmedi.** Servis olmadan raporların ve temizliğin hiçbiri çalışmaz; yarım çalışan bir
+  paket yerine yalnızca MSI dağıtılır.
+- Servis ayrıcalık budaması ve gecikmeli başlatma MSI'ın `ServiceConfig` tablosuyla değil, servis başlamadan önce
+  `sc.exe` ile uygulanır: WiX, MsiServiceConfig'in Windows Installer SDK'da "beklendiği gibi çalışmayabilir" diye
+  belgelendiğini bildirir (WIX1149). Budama başarısız olursa kurulum geri alınır.
+- Kaldırmada veri klasörü yalnızca `REMOVEDATA=1` ile silinir (ADR-0012).
 - **İmzalama:** GitHub Actions `release.yml`, Azure Trusted Signing adımı. Adım yalnızca sırlar tanımlıysa çalışır;
   sırlar repoda yoktur.
 - **Performans bütçesi:** `scripts/measure-idle.ps1` tray sürecinin 60 saniyelik boşta CPU'sunu ve private bytes
   değerini ölçer. Bütçe: < %0,5 CPU, < 60 MB. 1 milyon girdili sentetik ağaçta disk taraması bir testtir (gerçek disk
-  yok).
+  yok; bütçe 30 sn ve tutulan bellek < 32 MB).
+  - Geliştirme makinesinde ölçüm (2026-12-05, Release): CPU %0,002, private bytes 63,2 MB. Bunun 52,7 MB'ı her pencereli
+    sürece enjekte edilen üçüncü taraf kancadır (`RTSSHooks64.dll`, ADR-0017); betik bu modülleri listeler. Bütçe temiz
+    ortamda (Windows Sandbox) doğrulanmalıdır.
 
 ## Sonuçlar
 

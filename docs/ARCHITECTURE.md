@@ -372,10 +372,13 @@ public abstract record ChangeRecord(Reversibility Reversibility);
 | 0011 | Çağıran yetkilendirme ve ActionScope | AÇIK SORU 1'e bağlı |
 | 0012 | Paketleme: MSI (WiX) birincil, MSIX ikincil | aşağıda |
 | 0013 | Yürütme ve taklit (impersonation) modeli | Faz 1'de yazıldı (`docs/ADR/0013-yurutme-ve-taklit-modeli.md`) |
-| 0016 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Faz 5'te yazılır (önceki 0013 numarası yürütme modeline verildi) |
+| 0016 | Kurallar veri olarak (JSON Schema) + winapp2.ini içe aktarma | Ayrı yazılmadı: ADR-0021 §1–2'ye katıldı (önceki 0013 numarası yürütme modeline verildi) |
 | 0017 | UI süreç ayrımı: hafif tray/yüzen buton süreci + isteğe bağlı WPF ana pencere | Faz 1'de yazıldı (`docs/ADR/0017-ui-surec-ayrimi.md`) |
 | 0018 | Optimizasyon modülü: kodda tanımlı kataloglar, Windows'un kendi mekanizmaları | Faz 2'de yazıldı (`docs/ADR/0018-optimizasyon-modulu.md`) |
-| 0014 | Donanım sensörleri ayrı süreçte, WinRing0 yasak | Faz 4'te yazılır |
+| 0014 | Donanım sensörleri ayrı süreçte, WinRing0 yasak | Ayrı yazılmadı: ADR-0021 §8 — sensörler ertelendi (PawnIO sürücü kurulumu ister), WinRing0 yasak |
+| 0019 | Gizlilik ve güvenlik modülleri, salt okuma raporlar | Faz 3'te yazıldı (`docs/ADR/0019-gizlilik-ve-guvenlik.md`) |
+| 0020 | Güncellemeler ve araçlar | Faz 4'te yazıldı (`docs/ADR/0020-guncellemeler-ve-araclar.md`) |
+| 0021 | Otomasyon, kural motoru, sağlık skoru, izleme ve paketleme | Faz 5'te yazıldı (`docs/ADR/0021-otomasyon-ve-cila.md`) |
 | 0015 | Test stratejisi: okuma/yazma ayrılmış soyutlamalar, Sandbox entegrasyonu | |
 
 **ADR-0012 ön notu (prompt'tan sapma önerisi):** MSIX'te Windows servisi (`desktop6:Service`) mümkün ama `packagedServices` + `localSystemServices` **kısıtlı yetenekleri** ve yönetici kurulumu gerektirir; Store dağıtımı pratikte kapanır, servis ACL/ayrıcalık budama ve kurtarma seçeneklerinde kontrol azalır. VARSAYIM: Bu yüzden **WiX (v6) MSI birincil** paketleme, MSIX sadece servis olmadan "salt okuma/rapor" sürümü için ikincil olsun. DOĞRULA: Faz 5 öncesi küçük bir MSIX servis prototipi.
@@ -509,3 +512,41 @@ public abstract record ChangeRecord(Reversibility Reversibility);
   paylaşır (tek iş, iptal, geç gelen ilerleme iletisini bırakan `GuardedProgress<T>`).
 - **Ertelenenler:** MFT doğrudan okuma, süreç yöneticisi, dosya kilit çözücü, Sandbox başlatıcı, hosts düzenleyici,
   kaldırıcıda Store (AppX) paketleri listesi (istemci kodu hazır, UI'da yok).
+
+## 16. Faz 5 — Otomasyon ve Cila (ADR-0021)
+
+- **Yeni projeler:** `SsayCare.Rules` (yalnızca Core: kural paketleri, winapp2.ini dönüştürücü, bakım profilleri) ve
+  `SsayCare.Modules.Monitoring` (yalnızca Core: donanım envanteri raporu). Katman testi: CLI artık `Client`'a bağlanabilir
+  (WPF yok); `Modules.*` → Core, Rules.
+
+  | Kimlik | Tür | Kapsam | Risk | Mekanizma |
+  |---|---|---|---|---|
+  | `cleaning.apps` | Eylem | Kullanıcı | Safe | Gömülü JSON kural paketi (Discord, Teams, Slack, Spotify, Steam, VS Code) |
+  | `cleaning.imported` | Eylem | Kullanıcı | Moderate, karantina | Kullanıcının içe aktardığı winapp2.ini; yalnızca kendi `AppData` kökleri, Engine yeniden doğrular |
+  | `monitoring.inventory` | Rapor | Makine | — | WMI: işlemci, ekran kartı, bellek modülleri, anakart/BIOS, diskler, pil yıpranması |
+
+- **Kural kökleri mutlak yol değildir:** `LocalAppData`/`RoamingAppData` + göreli yol (`..` yok, joker yok). Kural en
+  kötü durumda çağıranın kendi `AppData` dosyalarını karantinaya taşır.
+- **IPC v4:** `health.get` (açıklanabilir skor + anlık metrik) ve `metrics.history` (1–90 gün). Skor ağırlıkları
+  `docs/SCORING.md`'dedir ve testle koda eşitlenir; okunamayan bilgi puan düşürmez, "ölçülemedi" listesine girer.
+  Metrikler `metrics.db`'de SID başına, en sık saatte bir, 90 gün saklanır.
+- **Profiller ve zamanlayıcı (istemci):** yerleşik profiller (güvenli, dengeli, oyuncu, geliştirici) + JSON içe/dışa
+  aktarma. Gözetimsiz çalışma yalnızca Risk ≤ Low, geri yükleme noktası/yeniden başlatma/geri alınamaz onay istemeyen
+  eylemlerin varsayılan bulgularını uygular; gerisi "gözden geçirilmeli" olarak raporlanır. Görev Zamanlayıcı görevi
+  kullanıcının SID'iyle, en az yetkiyle, pilde başlamadan `scc quick-clean --scheduled` çalıştırır.
+- **CLI:** `quick-clean`, `clean --profile`, `health`, `report --format text|json|html --output`. Çıkış kodları
+  `docs/CLI.md`'de. HTML raporu tek dosyadır, CSP `default-src 'none'`, her metin kodlanır.
+- **İzleme (istemci, kullanıcı yetkisi):** canlı sekme CPU (`GetSystemTimes`), bellek (`GlobalMemoryStatusEx`), disk
+  etkinliği (PDH `% Idle Time`), ağ hızı ve en yoğun süreçleri 2 sn'de bir ölçer; sayfa, sekme ya da pencere gizlenince
+  örnekleme durur (`PageViewModel.OnHidden`). Kaynak uyarısı tray'dedir, varsayılan kapalıdır, yalnızca bildirir.
+  Sıcaklık/fan yoktur (çekirdek sürücüsü ister).
+- **Araç Kutusu:** Store uygulamaları (yalnızca geçerli kullanıcı, sistem uygulamaları kilitli), dosya kilit bulucu
+  (Restart Manager; handle kapatılmaz), Windows Sandbox başlatıcı.
+- **Paketleme (`installer/`, `scripts/build-installer.ps1`):** WiX v6 makine geneli MSI, kendi kendine yeten yayım
+  (x64, arm64). Engine servisi LocalSystem, gecikmeli otomatik başlatma; ayrıcalık budaması ve gecikme `sc.exe` ile
+  servis başlamadan önce uygulanır (MSI `ServiceConfig` güvenilmez, WIX1149). Kaldırma servisi ve zamanlanmış görevi
+  siler; `%ProgramData%\SsayCare` yalnızca `REMOVEDATA=1` ile silinir.
+- **İmzalama (`.github/workflows/release.yml`):** Azure Trusted Signing, OIDC ile; yalnızca depo değişkenleri tanımlıysa.
+  Önce ikililer, sonra MSI imzalanır; SHA-256 özetleri ve taslak sürüm üretilir.
+- **Performans bütçesi:** `scripts/measure-idle.ps1` tray'in boşta CPU ve private bytes değerini ölçer ve sürece
+  enjekte edilmiş üçüncü taraf modülleri listeler. 1M girdili sentetik disk taraması bir birim testidir.
