@@ -10,6 +10,9 @@ public interface IDialogService
 
     /// <summary>Kullanıcının seçtiği klasör; vazgeçerse <c>null</c>.</summary>
     string? PickFolder() => null;
+
+    /// <summary>Kaydedilecek dosyanın yolu; vazgeçerse <c>null</c>.</summary>
+    string? PickSaveFile(string defaultName) => null;
 }
 
 /// <summary>Windows ayar sayfası bağlantılarını açar. Yalnızca <see cref="Core.Reports.RemedyLinks"/> izin verdiyse çağrılır.</summary>

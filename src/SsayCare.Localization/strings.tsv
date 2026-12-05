@@ -772,3 +772,37 @@ dashboard.metric.boot	Last boot time (Event Log)	Son açılış süresi (Olay G�
 dashboard.metric.seconds	{0} s	{0} sn
 dashboard.metric.processes	Running processes	Çalışan süreçler
 dashboard.metric.committed	Committed memory	Commit edilmiş bellek
+automation.tab	Profiles & schedule	Profiller ve zamanlama
+automation.profiles	Maintenance profiles	Bakım profilleri
+automation.profiles.description	A profile runs its actions one by one and applies only the findings selected by default in Safe and Low actions. Everything else is listed for you to review; a profile never confirms anything on your behalf.	Profil eylemlerini sırayla çalıştırır ve yalnızca Güvenli ve Düşük riskli eylemlerde varsayılan seçili bulguları uygular. Geri kalan her şey gözden geçirmeniz için listelenir; profil sizin adınıza hiçbir şeyi onaylamaz.
+automation.run	Run	Çalıştır
+automation.running	Running the profile…	Profil çalışıyor…
+automation.run-confirm	Run the "{0}" profile ({1} actions)? Only default Safe and Low findings are applied; each change can be undone from History.	"{0}" profili çalıştırılsın mı ({1} eylem)? Yalnızca varsayılan Güvenli ve Düşük bulgular uygulanır; her değişiklik Geçmiş'ten geri alınabilir.
+automation.run-done	"{0}" finished. Freed: {1}.	"{0}" tamamlandı. Boşaltılan: {1}.
+automation.outcome.Applied	{0}: applied, {1} freed ({2} more findings to review)	{0}: uygulandı, {1} boşaltıldı (gözden geçirilecek {2} bulgu daha)
+automation.outcome.NothingFound	{0}: nothing found	{0}: bir şey bulunmadı
+automation.outcome.NeedsReview	{0}: needs your review on its page (nothing applied)	{0}: kendi sayfasında gözden geçirmeniz gerekiyor (hiçbir şey uygulanmadı)
+automation.outcome.Unsupported	{0}: not available on this PC	{0}: bu bilgisayarda kullanılamıyor
+automation.outcome.NeedsAdministrator	{0}: needs an administrator account	{0}: yönetici hesabı gerekiyor
+automation.outcome.Failed	{0}: failed ({3})	{0}: başarısız ({3})
+automation.import	Import profiles…	Profil içe aktar…
+automation.export	Export my profiles…	Profillerimi dışa aktar…
+automation.imported	{0} profiles imported.	{0} profil içe aktarıldı.
+automation.exported	Your custom profiles were exported.	Özel profilleriniz dışa aktarıldı.
+automation.schedule	Scheduled maintenance	Zamanlanmış bakım
+automation.schedule.description	Runs Quick Clean as you, without administrator rights: only Safe items selected by default. It does not start on battery power. The result is written to a log file.	Hızlı Temizlik'i sizin adınıza, yönetici yetkisi olmadan çalıştırır: yalnızca varsayılan seçili Güvenli öğeler. Pil ile başlamaz. Sonuç bir kayıt dosyasına yazılır.
+automation.schedule.on	Scheduled maintenance is on.	Zamanlanmış bakım açık.
+automation.schedule.off	Scheduled maintenance is off.	Zamanlanmış bakım kapalı.
+automation.schedule.save	Save schedule	Zamanlamayı kaydet
+automation.schedule.remove	Turn off	Kapat
+automation.schedule.failed	Task Scheduler refused the task (code {0}).	Görev Zamanlayıcı görevi reddetti (kod {0}).
+automation.trigger	When	Ne zaman
+automation.trigger.weekly	Weekly	Haftalık
+automation.trigger.logon	10 minutes after sign-in	Oturum açıldıktan 10 dakika sonra
+automation.trigger.idle	When the PC is idle	Bilgisayar boştayken
+automation.day	Day	Gün
+automation.hour	Hour	Saat
+profile.safe	Safe (Quick Clean)	Güvenli (Hızlı Temizlik)
+profile.balanced	Balanced	Dengeli
+profile.gamer	Gamer	Oyuncu
+profile.developer	Developer	Geliştirici

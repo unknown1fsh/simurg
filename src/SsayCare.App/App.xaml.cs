@@ -11,6 +11,7 @@ using SsayCare.Client.Settings;
 using SsayCare.Client.DiskMap;
 using SsayCare.Client.Duplicates;
 using SsayCare.Client.Repair;
+using SsayCare.Client.Automation;
 using SsayCare.Client.Rules;
 using SsayCare.Client.Shredding;
 using SsayCare.Client.Uninstall;
@@ -78,6 +79,7 @@ public partial class App
                 [
                     new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
                     new RulesViewModel(new ImportedRulesStore(ImportedRulesStore.DefaultPath), dialogs),
+                    new AutomationViewModel(new ProfileStore(ProfileStore.DefaultPath), new ProfileRunner(engine), ScheduledMaintenance.ForThisPc(), dialogs),
                 ]),
             new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Optimization),
             PrivacyPage(engine, dialogs, links),
@@ -270,6 +272,12 @@ internal sealed class DialogService : IDialogService
     {
         var dialog = new Microsoft.Win32.OpenFolderDialog { Multiselect = false, DereferenceLinks = false };
         return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FolderName : null;
+    }
+
+    public string? PickSaveFile(string defaultName)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog { FileName = defaultName, DefaultExt = ".json", Filter = "JSON (*.json)|*.json", DereferenceLinks = false };
+        return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FileName : null;
     }
 
     public bool Confirm(string message)

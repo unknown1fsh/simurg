@@ -2348,4 +2348,106 @@ Komutlar:
   <data name="dashboard.metric.committed" xml:space="preserve">
     <value>Commit edilmiş bellek</value>
   </data>
+  <data name="automation.tab" xml:space="preserve">
+    <value>Profiller ve zamanlama</value>
+  </data>
+  <data name="automation.profiles" xml:space="preserve">
+    <value>Bakım profilleri</value>
+  </data>
+  <data name="automation.profiles.description" xml:space="preserve">
+    <value>Profil eylemlerini sırayla çalıştırır ve yalnızca Güvenli ve Düşük riskli eylemlerde varsayılan seçili bulguları uygular. Geri kalan her şey gözden geçirmeniz için listelenir; profil sizin adınıza hiçbir şeyi onaylamaz.</value>
+  </data>
+  <data name="automation.run" xml:space="preserve">
+    <value>Çalıştır</value>
+  </data>
+  <data name="automation.running" xml:space="preserve">
+    <value>Profil çalışıyor…</value>
+  </data>
+  <data name="automation.run-confirm" xml:space="preserve">
+    <value>"{0}" profili çalıştırılsın mı ({1} eylem)? Yalnızca varsayılan Güvenli ve Düşük bulgular uygulanır; her değişiklik Geçmiş'ten geri alınabilir.</value>
+  </data>
+  <data name="automation.run-done" xml:space="preserve">
+    <value>"{0}" tamamlandı. Boşaltılan: {1}.</value>
+  </data>
+  <data name="automation.outcome.Applied" xml:space="preserve">
+    <value>{0}: uygulandı, {1} boşaltıldı (gözden geçirilecek {2} bulgu daha)</value>
+  </data>
+  <data name="automation.outcome.NothingFound" xml:space="preserve">
+    <value>{0}: bir şey bulunmadı</value>
+  </data>
+  <data name="automation.outcome.NeedsReview" xml:space="preserve">
+    <value>{0}: kendi sayfasında gözden geçirmeniz gerekiyor (hiçbir şey uygulanmadı)</value>
+  </data>
+  <data name="automation.outcome.Unsupported" xml:space="preserve">
+    <value>{0}: bu bilgisayarda kullanılamıyor</value>
+  </data>
+  <data name="automation.outcome.NeedsAdministrator" xml:space="preserve">
+    <value>{0}: yönetici hesabı gerekiyor</value>
+  </data>
+  <data name="automation.outcome.Failed" xml:space="preserve">
+    <value>{0}: başarısız ({3})</value>
+  </data>
+  <data name="automation.import" xml:space="preserve">
+    <value>Profil içe aktar…</value>
+  </data>
+  <data name="automation.export" xml:space="preserve">
+    <value>Profillerimi dışa aktar…</value>
+  </data>
+  <data name="automation.imported" xml:space="preserve">
+    <value>{0} profil içe aktarıldı.</value>
+  </data>
+  <data name="automation.exported" xml:space="preserve">
+    <value>Özel profilleriniz dışa aktarıldı.</value>
+  </data>
+  <data name="automation.schedule" xml:space="preserve">
+    <value>Zamanlanmış bakım</value>
+  </data>
+  <data name="automation.schedule.description" xml:space="preserve">
+    <value>Hızlı Temizlik'i sizin adınıza, yönetici yetkisi olmadan çalıştırır: yalnızca varsayılan seçili Güvenli öğeler. Pil ile başlamaz. Sonuç bir kayıt dosyasına yazılır.</value>
+  </data>
+  <data name="automation.schedule.on" xml:space="preserve">
+    <value>Zamanlanmış bakım açık.</value>
+  </data>
+  <data name="automation.schedule.off" xml:space="preserve">
+    <value>Zamanlanmış bakım kapalı.</value>
+  </data>
+  <data name="automation.schedule.save" xml:space="preserve">
+    <value>Zamanlamayı kaydet</value>
+  </data>
+  <data name="automation.schedule.remove" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="automation.schedule.failed" xml:space="preserve">
+    <value>Görev Zamanlayıcı görevi reddetti (kod {0}).</value>
+  </data>
+  <data name="automation.trigger" xml:space="preserve">
+    <value>Ne zaman</value>
+  </data>
+  <data name="automation.trigger.weekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="automation.trigger.logon" xml:space="preserve">
+    <value>Oturum açıldıktan 10 dakika sonra</value>
+  </data>
+  <data name="automation.trigger.idle" xml:space="preserve">
+    <value>Bilgisayar boştayken</value>
+  </data>
+  <data name="automation.day" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="automation.hour" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="profile.safe" xml:space="preserve">
+    <value>Güvenli (Hızlı Temizlik)</value>
+  </data>
+  <data name="profile.balanced" xml:space="preserve">
+    <value>Dengeli</value>
+  </data>
+  <data name="profile.gamer" xml:space="preserve">
+    <value>Oyuncu</value>
+  </data>
+  <data name="profile.developer" xml:space="preserve">
+    <value>Geliştirici</value>
+  </data>
 </root>

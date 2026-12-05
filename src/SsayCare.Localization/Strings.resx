@@ -2348,4 +2348,106 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   <data name="dashboard.metric.committed" xml:space="preserve">
     <value>Committed memory</value>
   </data>
+  <data name="automation.tab" xml:space="preserve">
+    <value>Profiles &amp; schedule</value>
+  </data>
+  <data name="automation.profiles" xml:space="preserve">
+    <value>Maintenance profiles</value>
+  </data>
+  <data name="automation.profiles.description" xml:space="preserve">
+    <value>A profile runs its actions one by one and applies only the findings selected by default in Safe and Low actions. Everything else is listed for you to review; a profile never confirms anything on your behalf.</value>
+  </data>
+  <data name="automation.run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="automation.running" xml:space="preserve">
+    <value>Running the profile…</value>
+  </data>
+  <data name="automation.run-confirm" xml:space="preserve">
+    <value>Run the "{0}" profile ({1} actions)? Only default Safe and Low findings are applied; each change can be undone from History.</value>
+  </data>
+  <data name="automation.run-done" xml:space="preserve">
+    <value>"{0}" finished. Freed: {1}.</value>
+  </data>
+  <data name="automation.outcome.Applied" xml:space="preserve">
+    <value>{0}: applied, {1} freed ({2} more findings to review)</value>
+  </data>
+  <data name="automation.outcome.NothingFound" xml:space="preserve">
+    <value>{0}: nothing found</value>
+  </data>
+  <data name="automation.outcome.NeedsReview" xml:space="preserve">
+    <value>{0}: needs your review on its page (nothing applied)</value>
+  </data>
+  <data name="automation.outcome.Unsupported" xml:space="preserve">
+    <value>{0}: not available on this PC</value>
+  </data>
+  <data name="automation.outcome.NeedsAdministrator" xml:space="preserve">
+    <value>{0}: needs an administrator account</value>
+  </data>
+  <data name="automation.outcome.Failed" xml:space="preserve">
+    <value>{0}: failed ({3})</value>
+  </data>
+  <data name="automation.import" xml:space="preserve">
+    <value>Import profiles…</value>
+  </data>
+  <data name="automation.export" xml:space="preserve">
+    <value>Export my profiles…</value>
+  </data>
+  <data name="automation.imported" xml:space="preserve">
+    <value>{0} profiles imported.</value>
+  </data>
+  <data name="automation.exported" xml:space="preserve">
+    <value>Your custom profiles were exported.</value>
+  </data>
+  <data name="automation.schedule" xml:space="preserve">
+    <value>Scheduled maintenance</value>
+  </data>
+  <data name="automation.schedule.description" xml:space="preserve">
+    <value>Runs Quick Clean as you, without administrator rights: only Safe items selected by default. It does not start on battery power. The result is written to a log file.</value>
+  </data>
+  <data name="automation.schedule.on" xml:space="preserve">
+    <value>Scheduled maintenance is on.</value>
+  </data>
+  <data name="automation.schedule.off" xml:space="preserve">
+    <value>Scheduled maintenance is off.</value>
+  </data>
+  <data name="automation.schedule.save" xml:space="preserve">
+    <value>Save schedule</value>
+  </data>
+  <data name="automation.schedule.remove" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="automation.schedule.failed" xml:space="preserve">
+    <value>Task Scheduler refused the task (code {0}).</value>
+  </data>
+  <data name="automation.trigger" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="automation.trigger.weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="automation.trigger.logon" xml:space="preserve">
+    <value>10 minutes after sign-in</value>
+  </data>
+  <data name="automation.trigger.idle" xml:space="preserve">
+    <value>When the PC is idle</value>
+  </data>
+  <data name="automation.day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="automation.hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="profile.safe" xml:space="preserve">
+    <value>Safe (Quick Clean)</value>
+  </data>
+  <data name="profile.balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="profile.gamer" xml:space="preserve">
+    <value>Gamer</value>
+  </data>
+  <data name="profile.developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
 </root>

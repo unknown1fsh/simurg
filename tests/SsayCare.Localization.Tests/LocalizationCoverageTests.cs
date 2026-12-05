@@ -123,6 +123,17 @@ public sealed class LocalizationCoverageTests
 
     [Theory]
     [MemberData(nameof(Cultures))]
+    public void Every_profile_and_health_fact_is_translated(string culture)
+    {
+        var keys = SsayCare.Rules.MaintenanceProfiles.BuiltIn.Select(static p => p.NameKey)
+            .Concat(["health.fact.restore-protection", "health.fact.interrupted", "health.fact.reclaimable-unknown", "health.fact.reclaimable"])
+            .Concat(Enum.GetNames<SsayCare.Client.Automation.ProfileItemOutcome>().Select(static n => "automation.outcome." + n));
+
+        MissingIn(culture, keys).Should().BeEmpty();
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
     public void Every_engine_error_code_is_translated(string culture)
     {
         // Engine'in IPC üzerinden döndürebileceği kodlar (SsayCareException türevleri + IPC katmanı).
