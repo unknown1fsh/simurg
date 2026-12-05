@@ -1,0 +1,146 @@
+name: release
+
+# Sürüm etiketi (v1.2.3) ya da elle tetikleme: test → yayımla → (varsa) imzala → MSI → (varsa) MSI'ı imzala → taslak sürüm.
+# İmzalama Azure Trusted Signing ile yapılır ve yalnızca depo değişkenleri tanımlıysa çalışır; sırlar repoda yoktur
+# (ADR-0021 §10). İmzasız derleme yine üretilir ama taslak sürüme "imzasız" diye yazılır.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Sürüm (ör. 0.1.0)'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  SIGNING_ENABLED: ${{ vars.TRUSTED_SIGNING_ACCOUNT != '' }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        platform: [x64, arm64]
+    permissions:
+      contents: read
+      id-token: write # Azure'a OIDC ile giriş; uzun ömürlü istemci sırrı tutulmaz.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Version
+        id: version
+        shell: pwsh
+        run: |
+          $v = if ('${{ github.event_name }}' -eq 'push') { '${{ github.ref_name }}'.TrimStart('v') } else { '${{ inputs.version }}' }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Geçersiz sürüm: $v" }
+          "value=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        if: matrix.platform == 'x64'
+        run: dotnet test --solution SsayCare.slnx -c Release
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $rid = 'win-${{ matrix.platform }}'
+          foreach ($p in 'Engine', 'App', 'Tray', 'Cli') {
+            dotnet publish "src/SsayCare.$p/SsayCare.$p.csproj" -c Release -r $rid --self-contained true `
+              -p:Version=${{ steps.version.outputs.value }} -o "artifacts/publish/$rid"
+            if ($LASTEXITCODE -ne 0) { throw "Yayımlama başarısız: $p" }
+          }
+
+      - name: Azure login
+        if: env.SIGNING_ENABLED == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # DOĞRULA: eylemin güncel adı ve girdileri (Azure Trusted Signing / Artifact Signing) ilk imzalı sürümde.
+      - name: Sign binaries
+        if: env.SIGNING_ENABLED == 'true'
+        uses: azure/trusted-signing-action@v0
+        with:
+          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          files-folder: artifacts/publish/win-${{ matrix.platform }}
+          files-folder-filter: exe,dll
+          files-folder-recurse: true
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Build MSI
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Platform ${{ matrix.platform }} -Version ${{ steps.version.outputs.value }} -SkipPublish
+
+      - name: Sign MSI
+        if: env.SIGNING_ENABLED == 'true'
+        uses: azure/trusted-signing-action@v0
+        with:
+          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          files-folder: artifacts/installer/${{ matrix.platform }}
+          files-folder-filter: msi
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem artifacts/installer/${{ matrix.platform }} -Filter *.msi | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          } | Set-Content -Encoding utf8 "artifacts/installer/${{ matrix.platform }}/SHA256SUMS-${{ matrix.platform }}.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi-${{ matrix.platform }}
+          path: artifacts/installer/${{ matrix.platform }}/*
+          if-no-files-found: error
+
+  draft-release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $note = if ('${{ env.SIGNING_ENABLED }}' -eq 'true') { 'İmzalı derleme.' } else { 'İMZASIZ derleme: SmartScreen ve antivirüs uyarı verebilir.' }
+          gh release create '${{ github.ref_name }}' (Get-ChildItem dist -File).FullName --repo '${{ github.repository }}' --draft --title '${{ github.ref_name }}' --notes $note

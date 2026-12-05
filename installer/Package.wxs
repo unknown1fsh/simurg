@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SSAY Care MSI (ADR-0012, ADR-0021 §10).
+  - Makine geneli kurulum: %ProgramFiles%\SSAY Care (yalnızca yöneticinin yazabildiği konum; servis ikilisi burada).
+  - Engine: LocalSystem Windows servisi; gecikmeli otomatik başlatma, ayrıcalık budaması ve kurtarma ayarları
+    (scripts/dev-install-engine.ps1 ile aynı değerler).
+  - Kaldırma: servis durdurulup silinir, zamanlanmış bakım görevi silinir. %ProgramData%\SsayCare (journal, geri alma
+    kayıtları, karantina, günlükler) VARSAYILAN OLARAK KORUNUR; yalnızca kullanıcı açıkça REMOVEDATA=1 verirse silinir:
+      msiexec /x SsayCare-<sürüm>-x64.msi REMOVEDATA=1
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="SSAY Care"
+           Manufacturer="SSAY"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="CD603CB9-BAB9-4E5C-956D-9266EC279D24"
+           Scope="perMachine"
+           Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of SSAY Care is already installed. / SSAY Care'in daha yeni bir sürümü zaten kurulu." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/" />
+    <!-- Veri silme yalnızca açık onayla (komut satırında REMOVEDATA=1). Varsayılan: koru. -->
+    <Property Id="REMOVEDATA" Value="0" Secure="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="SSAY Care" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="SSAY Care" AllowAbsent="no">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="EngineService" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <!-- Kaldırmada zamanlanmış hızlı temizlik görevi silinir (yoksa hata yok sayılır). -->
+    <SetProperty Id="RemoveScheduledTask"
+                 Value="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\SSAY Care\Quick Clean&quot; /F"
+                 Before="RemoveScheduledTask" Sequence="execute" />
+    <CustomAction Id="RemoveScheduledTask" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <!--
+      Veri klasörü yalnızca REMOVEDATA=1 iken silinir. "rd /s" bağlantı noktalarını (junction/symlink) izlemez, yalnızca
+      bağlantının kendisini siler (DOĞRULA: Sandbox'ta karantinadaki bir junction ile).
+    -->
+    <SetProperty Id="RemoveDataFolder"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /c rd /s /q &quot;[CommonAppDataFolder]SsayCare&quot;"
+                 Before="RemoveDataFolder" Sequence="execute" />
+    <CustomAction Id="RemoveDataFolder" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <!--
+      Ayrıcalık budaması (ADR-0003) ve gecikmeli otomatik başlatma. MSI'ın kendi MsiServiceConfig tablosu Windows Installer
+      SDK'da "beklendiği gibi çalışmayabilir" diye belgelenir (WIX1149); geliştirme kurulumundaki sc.exe komutlarının
+      aynısı servis başlatılmadan önce çalışır. Budama başarısız olursa kurulum geri alınır (Return="check").
+    -->
+    <SetProperty Id="PruneEnginePrivileges"
+                 Value="&quot;[System64Folder]sc.exe&quot; privs SsayCareEngine SeBackupPrivilege/SeRestorePrivilege/SeChangeNotifyPrivilege/SeImpersonatePrivilege"
+                 Before="PruneEnginePrivileges" Sequence="execute" />
+    <CustomAction Id="PruneEnginePrivileges" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="check" />
+    <SetProperty Id="DelayEngineStart"
+                 Value="&quot;[System64Folder]sc.exe&quot; config SsayCareEngine start= delayed-auto"
+                 Before="DelayEngineStart" Sequence="execute" />
+    <CustomAction Id="DelayEngineStart" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="PruneEnginePrivileges" After="InstallServices" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="DelayEngineStart" After="PruneEnginePrivileges" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RemoveScheduledTask" Before="RemoveFiles"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveDataFolder" After="RemoveFiles"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND REMOVEDATA=&quot;1&quot;" />
+    </InstallExecuteSequence>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <!-- Servis ikilisi kendi bileşenindedir (ServiceInstall ona bağlıdır). -->
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)SsayCare.Engine.exe" />
+        <Exclude Files="$(var.PublishDir)**.pdb" />
+      </Files>
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="EngineService" Directory="INSTALLFOLDER" Guid="*">
+      <File Id="EngineExe" Source="$(var.PublishDir)SsayCare.Engine.exe" KeyPath="yes" />
+      <ServiceInstall Id="EngineInstall"
+                      Name="SsayCareEngine"
+                      DisplayName="SSAY Care Engine"
+                      Description="SSAY Care privileged maintenance engine. Accepts only whitelisted actions from the signed-in user."
+                      Type="ownProcess"
+                      Start="auto"
+                      Account="LocalSystem"
+                      ErrorControl="normal"
+                      Vital="yes">
+        <!-- Kurtarma: üç kez yeniden başlat (dev-install-engine.ps1 ile aynı); sayaç günde bir sıfırlanır. -->
+        <util:ServiceConfig FirstFailureActionType="restart"
+                            SecondFailureActionType="restart"
+                            ThirdFailureActionType="restart"
+                            RestartServiceDelayInSeconds="5"
+                            ResetPeriodInDays="1" />
+      </ServiceInstall>
+      <ServiceControl Id="EngineControl" Name="SsayCareEngine" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+    </Component>
+  </Fragment>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="*">
+        <Shortcut Id="AppShortcut" Name="SSAY Care" Target="[INSTALLFOLDER]SsayCare.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+  </Fragment>
+</Wix>

@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!--
+    MSI (ADR-0012, ADR-0021 §10). Önce scripts/build-installer.ps1 dört uygulamayı tek klasöre yayımlar; bu proje o
+    klasörü paketler. Kök çözüme (SsayCare.slnx) eklenmez: CI'daki derleme + test adımı yayımlama gerektirmez.
+  -->
+  <PropertyGroup>
+    <OutputName>SsayCare-$(ProductVersion)-$(InstallerPlatform)</OutputName>
+    <DefineConstants>ProductVersion=$(ProductVersion);PublishDir=$(PublishDir)</DefineConstants>
+    <SuppressValidation>false</SuppressValidation>
+    <!--
+      ICE38/43/57: makine geneli pakette Başlat menüsü kısayolu için bilinen yanlış pozitifler (ICE'ler ALLUSERS=1'i
+      hesaba katmaz; kısayol tüm kullanıcıların menüsüne gider, anahtar yolu HKLM'dir).
+      ICE60: .NET çalışma zamanının dil sütunu olmayan sürümlü yerel DLL'leri için uyarı; yazı tipi yoktur.
+    -->
+    <SuppressIces>ICE38;ICE43;ICE57;ICE60</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>

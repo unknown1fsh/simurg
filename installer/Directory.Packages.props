@@ -1,0 +1,6 @@
+<Project>
+  <!-- WiX uzantıları kendi sürümünü burada sabitler; kökteki merkezi paket yönetimi C# projeleri içindir. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
