@@ -2,7 +2,7 @@
 # mutlak yollarla bir .wsb yazar (.wsb göreli yol desteklemez). Sonra .wsb'yi açmak yeterlidir; doğrulama Sandbox'ta
 # oturum açılınca kendiliğinden başlar. Bkz. docs/SANDBOX-VERIFY.md.
 param(
-    [string]$Version = '0.1.1',
+    [string]$Version = '0.1.2',
     [switch]$SkipBuild,
     [switch]$Launch
 )

@@ -8,7 +8,7 @@
 param(
     [ValidateSet('x64', 'arm64')]
     [string]$Platform = 'x64',
-    [string]$Version = '0.1.1',
+    [string]$Version = '0.1.2',
     [ValidateSet('tr-TR', 'en-US')]
     [string]$Culture = 'tr-TR',
     [switch]$SkipPublish,
