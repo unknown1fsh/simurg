@@ -1,0 +1,34 @@
+<UserControl x:Class="SsayCare.App.Views.StoreAppsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+        <Border Style="{StaticResource WarningNotice}" Visibility="{Binding Output, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock Text="{l:Loc toolbox.store.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <DockPanel Margin="0,0,0,8">
+            <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.store.remove}" Appearance="Danger" Command="{Binding RemoveCommand}" Margin="8,0,0,0" />
+            <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.uninstall.refresh}" Command="{Binding LoadCommand}" Margin="8,0,0,0" />
+            <ui:TextBox Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{l:Loc toolbox.uninstall.filter}"
+                        AutomationProperties.Name="{l:Loc toolbox.uninstall.filter}" />
+        </DockPanel>
+        <ListBox ItemsSource="{Binding Apps}" SelectedItem="{Binding SelectedApp}" MaxHeight="420"
+                 AutomationProperties.Name="{l:Loc toolbox.tab.store-apps}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel AutomationProperties.Name="{Binding Name}">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" />
+                        <TextBlock Text="{Binding Details}" Style="{StaticResource SecondaryText}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</UserControl>

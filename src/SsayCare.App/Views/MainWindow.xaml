@@ -26,6 +26,8 @@
         <DataTemplate DataType="{x:Type vm:FileCheckViewModel}"><views:FileCheckView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:RulesViewModel}"><views:RulesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:AutomationViewModel}"><views:AutomationView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StoreAppsViewModel}"><views:StoreAppsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UtilitiesViewModel}"><views:UtilitiesView /></DataTemplate>
 
         <DataTemplate x:Key="NavItemTemplate" DataType="{x:Type vm:NavItem}">
             <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">

@@ -11,7 +11,14 @@ public sealed record AppPackage(string FullName, string FamilyName, string Displ
 /// paketleri listelenmez. Provisioned (tüm yeni kullanıcılara kurulan) paketlere dokunulmaz: o işlem yönetici ister ve
 /// Debloat kapsamındadır. Kaldırılan uygulama Microsoft Store'dan yeniden kurulabilir.
 /// </summary>
-public sealed class AppPackages
+public interface IAppPackages
+{
+    IReadOnlyList<AppPackage> List();
+
+    Task<string?> RemoveAsync(AppPackage package, CancellationToken ct);
+}
+
+public sealed class AppPackages : IAppPackages
 {
     private readonly PackageManager _manager = new();
 

@@ -2482,4 +2482,85 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
   <data name="cli.written" xml:space="preserve">
     <value>Written to {0}</value>
   </data>
+  <data name="toolbox.tab.store-apps" xml:space="preserve">
+    <value>Store apps</value>
+  </data>
+  <data name="toolbox.store.description" xml:space="preserve">
+    <value>Microsoft Store apps installed for your account. Removing one affects only you; you can reinstall it from Microsoft Store. System apps cannot be removed here.</value>
+  </data>
+  <data name="toolbox.store.remove" xml:space="preserve">
+    <value>Remove for me</value>
+  </data>
+  <data name="toolbox.store.system" xml:space="preserve">
+    <value>system app</value>
+  </data>
+  <data name="toolbox.store.confirm" xml:space="preserve">
+    <value>Remove "{0}" for your account? You can reinstall it from Microsoft Store.</value>
+  </data>
+  <data name="toolbox.store.removed" xml:space="preserve">
+    <value>"{0}" was removed. Reinstall it from Microsoft Store if you need it again.</value>
+  </data>
+  <data name="toolbox.store.failed" xml:space="preserve">
+    <value>"{0}" could not be removed: {1}</value>
+  </data>
+  <data name="toolbox.tab.utilities" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="toolbox.locks" xml:space="preserve">
+    <value>File lock finder</value>
+  </data>
+  <data name="toolbox.locks.description" xml:space="preserve">
+    <value>Shows which programs are using a file, using Windows Restart Manager. Nothing is closed or forced: close the program yourself (save your work first), then try again.</value>
+  </data>
+  <data name="toolbox.locks.pick" xml:space="preserve">
+    <value>Choose files…</value>
+  </data>
+  <data name="toolbox.locks.none" xml:space="preserve">
+    <value>No program is using the selected files.</value>
+  </data>
+  <data name="toolbox.locks.found" xml:space="preserve">
+    <value>{0} programs are using the selected files.</value>
+  </data>
+  <data name="toolbox.locks.item" xml:space="preserve">
+    <value>{0} (PID {1}) · {2} {3}</value>
+  </data>
+  <data name="toolbox.locks.type.Unknown" xml:space="preserve">
+    <value>program</value>
+  </data>
+  <data name="toolbox.locks.type.MainWindow" xml:space="preserve">
+    <value>app window</value>
+  </data>
+  <data name="toolbox.locks.type.OtherWindow" xml:space="preserve">
+    <value>app</value>
+  </data>
+  <data name="toolbox.locks.type.Service" xml:space="preserve">
+    <value>service</value>
+  </data>
+  <data name="toolbox.locks.type.Explorer" xml:space="preserve">
+    <value>File Explorer</value>
+  </data>
+  <data name="toolbox.locks.type.Console" xml:space="preserve">
+    <value>console app</value>
+  </data>
+  <data name="toolbox.locks.type.Critical" xml:space="preserve">
+    <value>critical system process (do not close)</value>
+  </data>
+  <data name="toolbox.sandbox" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="toolbox.sandbox.available" xml:space="preserve">
+    <value>Windows Sandbox is a disposable desktop: anything you run there is deleted when you close it. Use it to try unknown programs.</value>
+  </data>
+  <data name="toolbox.sandbox.missing" xml:space="preserve">
+    <value>Windows Sandbox is not turned on. It is available in Windows Pro, Enterprise and Education with virtualization enabled: turn on "Windows Sandbox" in Windows Features (needs administrator rights and a restart).</value>
+  </data>
+  <data name="toolbox.sandbox.launch" xml:space="preserve">
+    <value>Start Windows Sandbox</value>
+  </data>
+  <data name="toolbox.sandbox.features" xml:space="preserve">
+    <value>Open Windows Features</value>
+  </data>
+  <data name="toolbox.sandbox.failed" xml:space="preserve">
+    <value>Windows did not start it.</value>
+  </data>
 </root>

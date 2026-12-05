@@ -2482,4 +2482,85 @@ Komutlar:
   <data name="cli.written" xml:space="preserve">
     <value>{0} dosyasına yazıldı</value>
   </data>
+  <data name="toolbox.tab.store-apps" xml:space="preserve">
+    <value>Store uygulamaları</value>
+  </data>
+  <data name="toolbox.store.description" xml:space="preserve">
+    <value>Hesabınız için kurulu Microsoft Store uygulamaları. Kaldırma yalnızca sizi etkiler; uygulamayı Microsoft Store'dan yeniden kurabilirsiniz. Sistem uygulamaları buradan kaldırılamaz.</value>
+  </data>
+  <data name="toolbox.store.remove" xml:space="preserve">
+    <value>Benim için kaldır</value>
+  </data>
+  <data name="toolbox.store.system" xml:space="preserve">
+    <value>sistem uygulaması</value>
+  </data>
+  <data name="toolbox.store.confirm" xml:space="preserve">
+    <value>"{0}" hesabınızdan kaldırılsın mı? Microsoft Store'dan yeniden kurabilirsiniz.</value>
+  </data>
+  <data name="toolbox.store.removed" xml:space="preserve">
+    <value>"{0}" kaldırıldı. Yeniden gerekirse Microsoft Store'dan kurabilirsiniz.</value>
+  </data>
+  <data name="toolbox.store.failed" xml:space="preserve">
+    <value>"{0}" kaldırılamadı: {1}</value>
+  </data>
+  <data name="toolbox.tab.utilities" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="toolbox.locks" xml:space="preserve">
+    <value>Dosya kilidi bulucu</value>
+  </data>
+  <data name="toolbox.locks.description" xml:space="preserve">
+    <value>Bir dosyayı hangi programların kullandığını Windows Restart Manager ile gösterir. Hiçbir şey kapatılmaz ya da zorlanmaz: programı kendiniz kapatın (önce çalışmanızı kaydedin), sonra tekrar deneyin.</value>
+  </data>
+  <data name="toolbox.locks.pick" xml:space="preserve">
+    <value>Dosya seç…</value>
+  </data>
+  <data name="toolbox.locks.none" xml:space="preserve">
+    <value>Seçilen dosyaları kullanan program yok.</value>
+  </data>
+  <data name="toolbox.locks.found" xml:space="preserve">
+    <value>Seçilen dosyaları {0} program kullanıyor.</value>
+  </data>
+  <data name="toolbox.locks.item" xml:space="preserve">
+    <value>{0} (PID {1}) · {2} {3}</value>
+  </data>
+  <data name="toolbox.locks.type.Unknown" xml:space="preserve">
+    <value>program</value>
+  </data>
+  <data name="toolbox.locks.type.MainWindow" xml:space="preserve">
+    <value>uygulama penceresi</value>
+  </data>
+  <data name="toolbox.locks.type.OtherWindow" xml:space="preserve">
+    <value>uygulama</value>
+  </data>
+  <data name="toolbox.locks.type.Service" xml:space="preserve">
+    <value>servis</value>
+  </data>
+  <data name="toolbox.locks.type.Explorer" xml:space="preserve">
+    <value>Dosya Gezgini</value>
+  </data>
+  <data name="toolbox.locks.type.Console" xml:space="preserve">
+    <value>konsol uygulaması</value>
+  </data>
+  <data name="toolbox.locks.type.Critical" xml:space="preserve">
+    <value>kritik sistem süreci (kapatmayın)</value>
+  </data>
+  <data name="toolbox.sandbox" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="toolbox.sandbox.available" xml:space="preserve">
+    <value>Windows Sandbox tek kullanımlık bir masaüstüdür: orada çalıştırdığınız her şey kapatınca silinir. Bilinmeyen programları denemek için kullanın.</value>
+  </data>
+  <data name="toolbox.sandbox.missing" xml:space="preserve">
+    <value>Windows Sandbox açık değil. Sanallaştırması açık Windows Pro, Enterprise ve Education sürümlerinde vardır: Windows Özellikleri'nde "Windows Sandbox"ı açın (yönetici yetkisi ve yeniden başlatma gerekir).</value>
+  </data>
+  <data name="toolbox.sandbox.launch" xml:space="preserve">
+    <value>Windows Sandbox'ı başlat</value>
+  </data>
+  <data name="toolbox.sandbox.features" xml:space="preserve">
+    <value>Windows Özellikleri'ni aç</value>
+  </data>
+  <data name="toolbox.sandbox.failed" xml:space="preserve">
+    <value>Windows başlatmadı.</value>
+  </data>
 </root>

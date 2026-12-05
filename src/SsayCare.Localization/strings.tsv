@@ -815,3 +815,30 @@ cli.profile-plan.Unsupported	not available on this PC	bu bilgisayarda kullanıla
 cli.profile-plan.NeedsAdministrator	needs an administrator account	yönetici hesabı gerekiyor
 cli.profile-plan.Failed	failed	başarısız
 cli.written	Written to {0}	{0} dosyasına yazıldı
+toolbox.tab.store-apps	Store apps	Store uygulamaları
+toolbox.store.description	Microsoft Store apps installed for your account. Removing one affects only you; you can reinstall it from Microsoft Store. System apps cannot be removed here.	Hesabınız için kurulu Microsoft Store uygulamaları. Kaldırma yalnızca sizi etkiler; uygulamayı Microsoft Store'dan yeniden kurabilirsiniz. Sistem uygulamaları buradan kaldırılamaz.
+toolbox.store.remove	Remove for me	Benim için kaldır
+toolbox.store.system	system app	sistem uygulaması
+toolbox.store.confirm	Remove "{0}" for your account? You can reinstall it from Microsoft Store.	"{0}" hesabınızdan kaldırılsın mı? Microsoft Store'dan yeniden kurabilirsiniz.
+toolbox.store.removed	"{0}" was removed. Reinstall it from Microsoft Store if you need it again.	"{0}" kaldırıldı. Yeniden gerekirse Microsoft Store'dan kurabilirsiniz.
+toolbox.store.failed	"{0}" could not be removed: {1}	"{0}" kaldırılamadı: {1}
+toolbox.tab.utilities	Tools	Araçlar
+toolbox.locks	File lock finder	Dosya kilidi bulucu
+toolbox.locks.description	Shows which programs are using a file, using Windows Restart Manager. Nothing is closed or forced: close the program yourself (save your work first), then try again.	Bir dosyayı hangi programların kullandığını Windows Restart Manager ile gösterir. Hiçbir şey kapatılmaz ya da zorlanmaz: programı kendiniz kapatın (önce çalışmanızı kaydedin), sonra tekrar deneyin.
+toolbox.locks.pick	Choose files…	Dosya seç…
+toolbox.locks.none	No program is using the selected files.	Seçilen dosyaları kullanan program yok.
+toolbox.locks.found	{0} programs are using the selected files.	Seçilen dosyaları {0} program kullanıyor.
+toolbox.locks.item	{0} (PID {1}) · {2} {3}	{0} (PID {1}) · {2} {3}
+toolbox.locks.type.Unknown	program	program
+toolbox.locks.type.MainWindow	app window	uygulama penceresi
+toolbox.locks.type.OtherWindow	app	uygulama
+toolbox.locks.type.Service	service	servis
+toolbox.locks.type.Explorer	File Explorer	Dosya Gezgini
+toolbox.locks.type.Console	console app	konsol uygulaması
+toolbox.locks.type.Critical	critical system process (do not close)	kritik sistem süreci (kapatmayın)
+toolbox.sandbox	Windows Sandbox	Windows Sandbox
+toolbox.sandbox.available	Windows Sandbox is a disposable desktop: anything you run there is deleted when you close it. Use it to try unknown programs.	Windows Sandbox tek kullanımlık bir masaüstüdür: orada çalıştırdığınız her şey kapatınca silinir. Bilinmeyen programları denemek için kullanın.
+toolbox.sandbox.missing	Windows Sandbox is not turned on. It is available in Windows Pro, Enterprise and Education with virtualization enabled: turn on "Windows Sandbox" in Windows Features (needs administrator rights and a restart).	Windows Sandbox açık değil. Sanallaştırması açık Windows Pro, Enterprise ve Education sürümlerinde vardır: Windows Özellikleri'nde "Windows Sandbox"ı açın (yönetici yetkisi ve yeniden başlatma gerekir).
+toolbox.sandbox.launch	Start Windows Sandbox	Windows Sandbox'ı başlat
+toolbox.sandbox.features	Open Windows Features	Windows Özellikleri'ni aç
+toolbox.sandbox.failed	Windows did not start it.	Windows başlatmadı.

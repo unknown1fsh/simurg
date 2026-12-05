@@ -13,6 +13,7 @@ using SsayCare.Client.Duplicates;
 using SsayCare.Client.Repair;
 using SsayCare.Client.Automation;
 using SsayCare.Client.Rules;
+using SsayCare.Client.Tools;
 using SsayCare.Client.Shredding;
 using SsayCare.Client.Uninstall;
 using SsayCare.Client.Updates;
@@ -174,9 +175,11 @@ public partial class App
                     ProgramUninstaller.ForThisUser(),
                     new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Leftovers),
                     dialogs),
+                new StoreAppsViewModel(new AppPackages(), dialogs),
                 new DiskMapViewModel(DiskScanner.ForThisUser(), FixedDrives, dialogs),
                 new DuplicatesViewModel(duplicates, new DuplicateRemover(duplicates, new ShellRecycleBin()), dialogs),
                 new FileCheckViewModel(new VirusTotalClient(http, TimeProvider.System), new DpapiApiKeyVault(DpapiApiKeyVault.DefaultPath), dialogs),
+                new UtilitiesViewModel(LockFinder.Find, SandboxLauncher.ForThisPc(), dialogs),
             ]);
     }
 
