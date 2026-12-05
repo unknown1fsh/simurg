@@ -1,5 +1,7 @@
 <div align="center">
 
+🌐 [English](README.md) · **Türkçe**
+
 <img src="assets/brand/logo-512.png" alt="Simurg logosu" width="148" />
 
 # Simurg
@@ -14,7 +16,7 @@
 ![Telemetri yok](https://img.shields.io/badge/telemetri-yok-22C55E?style=for-the-badge&labelColor=0A0A0C)
 [![MIT](https://img.shields.io/badge/lisans-MIT-FFFFFF?style=for-the-badge&labelColor=0A0A0C)](LICENSE)
 
-**[⬇️ Simurg'u indir](https://github.com/unknown1fsh/simurg/releases/latest)** · [Özellikler](#-neler-yapar) · [Güvenlik ağı](#%EF%B8%8F-g%C3%BCvenlik-a%C4%9F%C4%B1-%C3%B6nce-zarar-verme) · [Komut satırı](#-komut-sat%C4%B1r%C4%B1-scc) · [English](#-in-english)
+**[⬇️ Simurg'u indir](https://github.com/unknown1fsh/simurg/releases/latest)** · [Özellikler](#-neler-yapar) · [Güvenlik ağı](#%EF%B8%8F-g%C3%BCvenlik-a%C4%9F%C4%B1-%C3%B6nce-zarar-verme) · [Komut satırı](#-komut-sat%C4%B1r%C4%B1-scc)
 
 <img src="docs/images/dashboard.png" alt="Simurg Kontrol Paneli: sağlık skoru halkası ve skor dökümü" width="860" />
 
@@ -38,6 +40,7 @@ Piyasadaki bakım araçlarının çoğu "1.247 sorun bulundu!" diye bağırır, 
 | RAM booster, registry defrag, SSD'ye defrag | **Placebo yok.** Neden yapılmadığı açıkça yazılır |
 | Reklam, paket yazılım, telemetri | **Sıfır.** İnternete yalnızca senin başlattığın işlemlerde çıkar |
 | Her şey yönetici olarak | Arayüz **asla** yönetici değildir; yetkili işler kilitli bir servistedir |
+| Tek dil | **Türkçe ve İngilizce**, ilk açılışta seçilir |
 
 ## ✨ Neler yapar
 
@@ -110,7 +113,8 @@ Simurg'un kalbi bir **güvenlik katmanıdır**; her özellik buradan geçer ([SA
 1. [Sürümler](https://github.com/unknown1fsh/simurg/releases/latest) sayfasından **`Simurg-Setup-<sürüm>-x64.exe`**
    dosyasını indir.
 2. Çalıştır, Türkçe kurulum sihirbazını izle; masaüstü simgesini isteyip istemediğini sorar.
-3. Başlat menüsünden ya da masaüstünden **Simurg**'u aç.
+3. Başlat menüsünden ya da masaüstünden **Simurg**'u aç. İlk açılışta **English** ya da **Türkçe** seçersin; dili daha
+   sonra *Ayarlar*'dan değiştirebilirsin.
 
 > [!NOTE]
 > İlk sürümler henüz kod imzalı değil. Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir:
@@ -168,15 +172,6 @@ dotnet test --solution SsayCare.slnx
 > [!WARNING]
 > Yıkıcı entegrasyon testleri yalnızca **Windows Sandbox** içinde çalışır ([SANDBOX-VERIFY.md](docs/SANDBOX-VERIFY.md)).
 > Geliştirme makinende çalıştırma.
-
-## 🌍 In English
-
-**Simurg** is a safe, transparent Windows maintenance suite: cleaning, optimization, privacy, security status,
-updates (winget + Windows Update only), monitoring and a repair toolbox, with no placebo features, no telemetry and
-no ads. Every change goes through *Analyze → Preview → Apply → Verify → Undo*. A write-ahead journal, a quarantine,
-`.reg` backups and restore points stand behind it. The UI never runs elevated; privileged work happens in a locked-down
-Windows service that only accepts whitelisted commands. The UI is available in Turkish and English.
-**[Download the latest release](https://github.com/unknown1fsh/simurg/releases/latest).**
 
 ## 📜 Lisans
 
