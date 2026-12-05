@@ -36,7 +36,7 @@
         </ListBox>
 
         <!-- Artık taraması: Engine'deki bakım sayfası, ipucu (program adı) ile. -->
-        <ui:Card Margin="0,12,0,0">
+        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
             <StackPanel>
                 <TextBlock Text="{l:Loc toolbox.leftovers.page}" Style="{StaticResource SectionTitle}" />
                 <DockPanel Margin="0,0,0,8">
@@ -45,6 +45,6 @@
                 </DockPanel>
                 <ContentControl Content="{Binding Leftovers}" />
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

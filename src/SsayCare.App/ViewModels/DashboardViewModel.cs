@@ -57,6 +57,10 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
     [ObservableProperty]
     public partial string ScoreCaption { get; set; } = Loc.Get("dashboard.health.never");
 
+    /// <summary>Skor halkasının doluluğu (0-100); henüz skor yoksa 0.</summary>
+    [ObservableProperty]
+    public partial double ScoreValue { get; set; }
+
     [ObservableProperty]
     public partial int TrendDays { get; set; } = 30;
 
@@ -117,6 +121,7 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
     internal void ShowScore(HealthScore score)
     {
         ScoreText = score.Value.ToString(CultureInfo.CurrentCulture);
+        ScoreValue = score.Value;
         ScoreStatus = StatusFor(score.Value);
         ScoreCaption = Loc.Format("dashboard.health.checked", score.At.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
         Deductions.Clear();
@@ -152,6 +157,7 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
         {
             // Kayıtlı skorun kesinti listesi saklanmaz: yeniden görmek için PC Kontrolü gerekir.
             ScoreText = stored.ToString(CultureInfo.CurrentCulture);
+            ScoreValue = stored;
             ScoreStatus = StatusFor(stored);
             ScoreCaption = Loc.Format("dashboard.health.stored", latest.At.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
         }

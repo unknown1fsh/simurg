@@ -10,7 +10,7 @@
             <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
         </Border>
 
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <DockPanel Style="{StaticResource SettingRow}">
                     <ComboBox DockPanel.Dock="Right" Width="220" ItemsSource="{Binding Languages}" DisplayMemberPath="Text"
@@ -19,11 +19,6 @@
                 </DockPanel>
                 <TextBlock Text="{Binding LanguageNotice}" Style="{StaticResource SecondaryText}"
                            Visibility="{Binding LanguageNotice, Converter={StaticResource NullToCollapsed}}" />
-                <DockPanel Style="{StaticResource SettingRow}">
-                    <ComboBox DockPanel.Dock="Right" Width="220" ItemsSource="{Binding Themes}" DisplayMemberPath="Text"
-                              SelectedValuePath="Value" SelectedValue="{Binding Theme}" AutomationProperties.Name="{l:Loc settings.theme}" />
-                    <TextBlock Text="{l:Loc settings.theme}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
-                </DockPanel>
                 <DockPanel Style="{StaticResource SettingRow}">
                     <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ExpertMode}" AutomationProperties.Name="{l:Loc settings.mode}" />
                     <StackPanel>
@@ -36,10 +31,10 @@
                     <TextBlock Text="{l:Loc settings.startup}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
                 </DockPanel>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
         <TextBlock Text="{l:Loc settings.fab}" Style="{StaticResource SectionTitle}" />
-        <ui:Card>
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <DockPanel Style="{StaticResource SettingRow}">
                     <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding FabVisible}" AutomationProperties.Name="{l:Loc settings.fab.visible}" />
@@ -70,10 +65,10 @@
                 <TextBlock Text="{l:Loc settings.fab.hotkey}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0" />
                 <ui:Button Content="{l:Loc fab.reset}" Command="{Binding ResetButtonPositionCommand}" Margin="0,12,0,0" />
             </StackPanel>
-        </ui:Card>
+        </Border>
 
         <TextBlock Text="{l:Loc settings.alerts}" Style="{StaticResource SectionTitle}" Margin="0,16,0,4" />
-        <ui:Card>
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <DockPanel Style="{StaticResource SettingRow}">
                     <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding AlertsEnabled}" AutomationProperties.Name="{l:Loc settings.alerts.enabled}" />
@@ -99,6 +94,6 @@
                 </DockPanel>
                 <TextBlock Text="{l:Loc settings.alerts.note}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0" />
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

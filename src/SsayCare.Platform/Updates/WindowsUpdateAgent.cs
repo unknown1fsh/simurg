@@ -14,7 +14,7 @@ namespace SsayCare.Platform.Updates;
 /// </summary>
 public sealed class WindowsUpdateAgent : IWindowsUpdateAgent
 {
-    internal const string ClientId = "SSAY Care";
+    internal const string ClientId = "Simurg";
     private const string DriverCriteria = "IsInstalled=0 and IsHidden=0 and Type='Driver'";
 
     /// <summary>WUA <c>OperationResultCode</c>: orcSucceeded / orcSucceededWithErrors.</summary>

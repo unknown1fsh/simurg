@@ -19,7 +19,7 @@
         <ItemsControl ItemsSource="{Binding Options}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,8">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
                         <DockPanel>
                             <ui:Button DockPanel.Dock="Right" Content="{l:Loc toolbox.user-repair.run}" AutomationProperties.Name="{Binding Title}"
                                        Command="{Binding DataContext.RunRepairCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -29,7 +29,7 @@
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
                             </StackPanel>
                         </DockPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

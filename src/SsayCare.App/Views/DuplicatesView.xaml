@@ -48,7 +48,7 @@
         <ItemsControl ItemsSource="{Binding Groups}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,4">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,4">
                         <StackPanel>
                             <TextBlock Text="{Binding Header}" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
                             <ItemsControl ItemsSource="{Binding Files}">
@@ -61,7 +61,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

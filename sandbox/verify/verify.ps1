@@ -1,4 +1,4 @@
-﻿# SSAY Care uçtan uca kurulum doğrulaması. YALNIZCA Windows Sandbox / tek kullanımlık VM içinde çalışır: servis kurar,
+﻿# Simurg uçtan uca kurulum doğrulaması. YALNIZCA Windows Sandbox / tek kullanımlık VM içinde çalışır: servis kurar,
 # HKLM politikalarını değiştirip geri alır, kaldırır. Ana makinede çalıştırılmaz (CLAUDE.md §10.2).
 # Sonuçlar C:\SsayCareResults altına yazılır (ana makinede sandbox\verify-out\results). Bkz. docs/SANDBOX-VERIFY.md.
 param(
@@ -12,11 +12,11 @@ New-Item -ItemType Directory -Force -Path $Results | Out-Null
 Start-Transcript -Path (Join-Path $Results 'console.log') -Force | Out-Null
 
 $script:checks = [System.Collections.Generic.List[object]]::new()
-$install = Join-Path $env:ProgramFiles 'SSAY Care'
+$install = Join-Path $env:ProgramFiles 'Simurg'
 $scc = Join-Path $install 'scc.exe'
 $data = Join-Path $env:ProgramData 'SsayCare'
 $service = 'SsayCareEngine'
-$taskName = '\SSAY Care\Quick Clean'
+$taskName = '\Simurg\Quick Clean'
 
 function Add-Check([string]$Name, [bool]$Passed, [string]$Detail = '') {
     $script:checks.Add([pscustomobject]@{ Name = $Name; Passed = $Passed; Detail = $Detail })
@@ -59,7 +59,7 @@ function Get-PolicyValues {
     return ($values -join "`n")
 }
 
-$msi = Get-ChildItem -LiteralPath $Payload -Filter 'SsayCare-*.msi' | Select-Object -First 1
+$msi = Get-ChildItem -LiteralPath $Payload -Filter 'Simurg-*.msi' | Select-Object -First 1
 $elevated = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 Add-Check 'Ortam: yönetici oturumu' $elevated
 Add-Check 'Ortam: MSI bulundu' ($null -ne $msi) "$($msi.Name)"
@@ -73,7 +73,7 @@ try {
     $svc = Get-CimInstance Win32_Service -Filter "Name='$service'"
     Add-Check 'Servis: kayıtlı' ($null -ne $svc)
     Add-Check 'Servis: LocalSystem' ($svc.StartName -eq 'LocalSystem') "$($svc.StartName)"
-    Add-Check 'Servis: Program Files altında' ($svc.PathName -like "*$install\SsayCare.Engine.exe*") "$($svc.PathName)"
+    Add-Check 'Servis: Program Files altında' ($svc.PathName -like "*$install\Simurg.Engine.exe*") "$($svc.PathName)"
     $reg = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$service"
     Add-Check 'Servis: gecikmeli otomatik başlatma' ($reg.Start -eq 2 -and $reg.DelayedAutostart -eq 1) "Start=$($reg.Start) Delayed=$($reg.DelayedAutostart)"
     $expected = @('SeBackupPrivilege', 'SeChangeNotifyPrivilege', 'SeImpersonatePrivilege', 'SeRestorePrivilege')
@@ -88,7 +88,7 @@ try {
         ($_.FileSystemRights.ToString() -match 'Write|Modify|FullControl|CreateFiles|AppendData')
     }
     Add-Check 'Kurulum dizini: standart kullanıcı yazamaz' ($null -eq $weak) (($weak | ForEach-Object { "$($_.IdentityReference):$($_.FileSystemRights)" }) -join '; ')
-    Add-Check 'Başlat menüsü kısayolu' (Test-Path (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\SSAY Care.lnk'))
+    Add-Check 'Başlat menüsü kısayolu' (Test-Path (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Simurg.lnk'))
 
     # --- 2. Engine ve istemci doğrulaması -------------------------------------------------------------------------------
     $status = Wait-Engine
@@ -101,7 +101,7 @@ try {
     Add-Check 'CLI: kurulum dizini dışındaki kopya reddedilir' ($foreign.Code -ne 0) "exit=$($foreign.Code)"
     Remove-Item -LiteralPath $copy -Recurse -Force
     $engineLog = Get-ChildItem (Join-Path $data 'Logs') -Filter 'engine-*.log' -ErrorAction SilentlyContinue | Get-Content -Raw
-    Add-Check 'Engine günlüğü: ret nedeni yazıldı' ($engineLog -match 'not an installed SSAY Care application')
+    Add-Check 'Engine günlüğü: ret nedeni yazıldı' ($engineLog -match 'not an installed Simurg application')
 
     # --- 3. Salt okuma raporlar --------------------------------------------------------------------------------------
     $health = Invoke-Scc @('health', '--format', 'json', '--output', (Join-Path $Results 'health.json'))
@@ -144,11 +144,11 @@ try {
     (Invoke-Scc @('history')).Output | Set-Content -Encoding utf8 (Join-Path $Results 'history.txt')
 
     # --- 7. Boşta performans bütçesi (temiz ortam) ---------------------------------------------------------------------
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Payload 'measure-idle.ps1') -TrayPath (Join-Path $install 'SsayCare.Tray.exe') -Seconds 60 *>&1 |
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Payload 'measure-idle.ps1') -TrayPath (Join-Path $install 'Simurg.Tray.exe') -Seconds 60 *>&1 |
         Set-Content -Encoding utf8 (Join-Path $Results 'idle.txt')
     $idleCode = $LASTEXITCODE
     Add-Check 'Performans: tray boşta < %0,5 CPU ve < 60 MB' ($idleCode -eq 0) "exit=$idleCode (ayrıntı: idle.txt)"
-    Get-Process -Name 'SsayCare.Tray', 'SsayCare' -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process -Name 'Simurg.Tray', 'Simurg' -ErrorAction SilentlyContinue | Stop-Process -Force
 
     # --- 8. Kaldırma (veri korunur) ----------------------------------------------------------------------------------
     & schtasks.exe /Create /TN $taskName /TR "`"$scc`" quick-clean --scheduled" /SC WEEKLY /D MON /ST 09:00 /F | Out-Null
@@ -160,7 +160,7 @@ try {
     Add-Check 'Kaldırma 1: servis silindi' ($null -eq (Get-Service -Name $service -ErrorAction SilentlyContinue))
     & schtasks.exe /Query /TN $taskName 2>$null | Out-Null
     Add-Check 'Kaldırma 1: zamanlanmış görev silindi' ($LASTEXITCODE -ne 0)
-    Add-Check 'Kaldırma 1: uygulama dosyaları silindi' (-not (Test-Path (Join-Path $install 'SsayCare.exe')))
+    Add-Check 'Kaldırma 1: uygulama dosyaları silindi' (-not (Test-Path (Join-Path $install 'Simurg.exe')))
     Add-Check 'Kaldırma 1: veri korundu (REMOVEDATA yok)' (Test-Path (Join-Path $data 'journal.db'))
 
     # --- 9. Yeniden kurulum: geçmiş korunmuş olmalı ---------------------------------------------------------------------
@@ -189,7 +189,7 @@ catch {
 }
 finally {
     $failed = @($script:checks | Where-Object { -not $_.Passed }).Count
-    $lines = @('# SSAY Care Sandbox doğrulaması', '', "Tarih: $(Get-Date -Format s)", "Windows: $([Environment]::OSVersion.VersionString)", "MSI: $($msi.Name)", '',
+    $lines = @('# Simurg Sandbox doğrulaması', '', "Tarih: $(Get-Date -Format s)", "Windows: $([Environment]::OSVersion.VersionString)", "MSI: $($msi.Name)", '',
         "Sonuç: $($script:checks.Count - $failed) / $($script:checks.Count) geçti", '', '| Sonuç | Denetim | Ayrıntı |', '|---|---|---|')
     $lines += $script:checks | ForEach-Object { '| {0} | {1} | {2} |' -f ($(if ($_.Passed) { 'PASS' } else { 'FAIL' })), $_.Name, ($_.Detail -replace '\|', '/' -replace "`r?`n", ' ') }
     $lines | Set-Content -Encoding utf8 (Join-Path $Results 'results.md')

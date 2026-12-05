@@ -19,9 +19,9 @@ $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $started = $false
 
-$tray = Get-Process -Name 'SsayCare.Tray' -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq (Get-Process -Id $PID).SessionId } | Select-Object -First 1
+$tray = Get-Process -Name 'Simurg.Tray' -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq (Get-Process -Id $PID).SessionId } | Select-Object -First 1
 if ($null -eq $tray) {
-    $exe = if ($TrayPath) { $TrayPath } else { Join-Path $root "src\SsayCare.Tray\bin\$Configuration\net10.0-windows10.0.19041.0\SsayCare.Tray.exe" }
+    $exe = if ($TrayPath) { $TrayPath } else { Join-Path $root "src\SsayCare.Tray\bin\$Configuration\net10.0-windows10.0.19041.0\Simurg.Tray.exe" }
     if (-not (Test-Path -LiteralPath $exe)) {
         Write-Error "Tray bulunamadı: $exe. Önce 'dotnet build -c $Configuration' çalıştırın."
         exit 2

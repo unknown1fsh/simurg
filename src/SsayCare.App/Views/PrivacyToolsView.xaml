@@ -17,7 +17,7 @@
         </Border>
 
         <!-- Dosya parçalayıcı -->
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{l:Loc privacy.shred.title}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Loc privacy.shred.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -43,10 +43,10 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
         <!-- Boş alan silme -->
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{l:Loc privacy.wipe.title}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Loc privacy.wipe.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -56,10 +56,10 @@
                     <ui:Button Content="{l:Loc privacy.wipe.run}" Command="{Binding WipeCommand}" Margin="0,0,8,8" />
                 </WrapPanel>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
         <!-- Pano -->
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <DockPanel>
                 <ui:Button DockPanel.Dock="Right" Content="{l:Loc privacy.clipboard.run}" Command="{Binding ClearClipboardCommand}" />
                 <StackPanel>
@@ -67,6 +67,6 @@
                     <TextBlock Text="{l:Loc privacy.clipboard.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
                 </StackPanel>
             </DockPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

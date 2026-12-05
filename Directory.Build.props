@@ -13,7 +13,7 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
     <Company>SSAY</Company>
-    <Product>SSAY Care</Product>
+    <Product>Simurg</Product>
     <Version>0.1.0</Version>
   </PropertyGroup>
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests')) Or '$(MSBuildProjectName)' == 'SsayCare.Testing'">

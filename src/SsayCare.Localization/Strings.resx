@@ -13,7 +13,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="app.name" xml:space="preserve">
-    <value>SSAY Care</value>
+    <value>Simurg</value>
+  </data>
+  <data name="brand.tagline" xml:space="preserve">
+    <value>Legendary care for your PC</value>
   </data>
   <data name="cleaning.system.user-temp.title" xml:space="preserve">
     <value>Temporary files (your account)</value>
@@ -148,7 +151,7 @@
     <value>Signs you out of every website in this profile. Restorable for 7 days.</value>
   </data>
   <data name="cleaning.warning.process-running" xml:space="preserve">
-    <value>{0} is running. Close it and analyze again; SSAY Care never force-closes applications.</value>
+    <value>{0} is running. Close it and analyze again; Simurg never force-closes applications.</value>
   </data>
   <data name="cleaning.evidence.file-count" xml:space="preserve">
     <value>files</value>
@@ -235,19 +238,19 @@
     <value>A restore point could not be created. Turn on System Protection and try again.</value>
   </data>
   <data name="error.engine.internal" xml:space="preserve">
-    <value>Something went wrong in the SSAY Care engine. Details are in the engine log.</value>
+    <value>Something went wrong in the Simurg engine. Details are in the engine log.</value>
   </data>
   <data name="error.engine.unavailable" xml:space="preserve">
-    <value>The SSAY Care engine is not running.</value>
+    <value>The Simurg engine is not running.</value>
   </data>
   <data name="error.ipc.untrusted-server" xml:space="preserve">
-    <value>The service that answered is not the genuine SSAY Care engine.</value>
+    <value>The service that answered is not the genuine Simurg engine.</value>
   </data>
   <data name="error.ipc.disconnected" xml:space="preserve">
-    <value>The connection to the SSAY Care engine was lost.</value>
+    <value>The connection to the Simurg engine was lost.</value>
   </data>
   <data name="error.ipc.version-mismatch" xml:space="preserve">
-    <value>The SSAY Care engine is a different version. Reinstall SSAY Care.</value>
+    <value>The Simurg engine is a different version. Reinstall Simurg.</value>
   </data>
   <data name="error.journal.error" xml:space="preserve">
     <value>The change history could not be read or written.</value>
@@ -352,7 +355,7 @@
     <value>Language</value>
   </data>
   <data name="settings.language.restart" xml:space="preserve">
-    <value>Restart SSAY Care to apply the language.</value>
+    <value>Restart Simurg to apply the language.</value>
   </data>
   <data name="settings.theme" xml:space="preserve">
     <value>Theme</value>
@@ -400,7 +403,7 @@
     <value>Start with Windows</value>
   </data>
   <data name="fab.name" xml:space="preserve">
-    <value>SSAY Care quick actions</value>
+    <value>Simurg quick actions</value>
   </data>
   <data name="fab.quick-clean" xml:space="preserve">
     <value>Quick clean</value>
@@ -412,7 +415,7 @@
     <value>Status</value>
   </data>
   <data name="fab.open" xml:space="preserve">
-    <value>Open SSAY Care</value>
+    <value>Open Simurg</value>
   </data>
   <data name="fab.hide" xml:space="preserve">
     <value>Hide for this session</value>
@@ -581,10 +584,10 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
     <value>The Ctrl+Alt+S shortcut is used by another app; use the tray menu instead.</value>
   </data>
   <data name="app.already-running" xml:space="preserve">
-    <value>SSAY Care is already running.</value>
+    <value>Simurg is already running.</value>
   </data>
   <data name="tray.app-unavailable" xml:space="preserve">
-    <value>The SSAY Care window could not be started. Repairing the installation may help.</value>
+    <value>The Simurg window could not be started. Repairing the installation may help.</value>
   </data>
   <data name="optimization.startup.user.title" xml:space="preserve">
     <value>Startup apps (your account)</value>
@@ -1982,7 +1985,7 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
     <value>Runs wsreset. Your apps and sign-in are kept.</value>
   </data>
   <data name="toolbox.uninstall.description" xml:space="preserve">
-    <value>Starts the program's own uninstaller. After it is gone, SSAY Care looks for leftovers under that name; you choose what to remove.</value>
+    <value>Starts the program's own uninstaller. After it is gone, Simurg looks for leftovers under that name; you choose what to remove.</value>
   </data>
   <data name="toolbox.uninstall.filter" xml:space="preserve">
     <value>Search programs</value>
@@ -2222,7 +2225,7 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
     <value>{0} (imported rule)</value>
   </data>
   <data name="cleaning.why.imported" xml:space="preserve">
-    <value>From a community rule you imported. Not reviewed by SSAY Care: check the file list in the preview.</value>
+    <value>From a community rule you imported. Not reviewed by Simurg: check the file list in the preview.</value>
   </data>
   <data name="rules.tab" xml:space="preserve">
     <value>Community rules</value>
@@ -2313,6 +2316,9 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
   </data>
   <data name="dashboard.health.explain" xml:space="preserve">
     <value>The score starts at 100. Each deduction above names the item it comes from; the weights are listed in docs/SCORING.md.</value>
+  </data>
+  <data name="dashboard.breakdown" xml:space="preserve">
+    <value>Score breakdown</value>
   </data>
   <data name="dashboard.trend" xml:space="preserve">
     <value>Trend</value>

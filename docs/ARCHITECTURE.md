@@ -1,4 +1,4 @@
-# SSAY Care — Mimari Dokümanı (Faz 0 Taslağı, v0.1)
+# Simurg (eski adıyla SSAY Care) — Mimari Dokümanı (Faz 0 Taslağı, v0.1)
 
 > Durum: **ONAYLANDI (2026-12-04).** Açık sorular önerilen seçeneklerle kapatıldı:
 > 1. Makine kapsamlı eylemler yalnızca `BUILTIN\Administrators` üyesi çağıranlar için (ADR-0011).
@@ -51,14 +51,14 @@ Bir "bakım aracı" iki yönden tehlikelidir: **(a)** kullanıcının sistemine 
 ```
  Kullanıcı oturumu (Medium IL, yetkisiz)                       Session 0 (LocalSystem)
 ┌─────────────────────────────┐                             ┌──────────────────────────────────────┐
-│ SsayCare.Tray.exe (WinForms) │   \\.\pipe\SsayCare.Engine.v1 │ SsayCare.Engine.exe (Windows Service) │
+│ Simurg.Tray.exe (WinForms)   │   \\.\pipe\SsayCare.Engine.v1 │ Simurg.Engine.exe (Windows Service)   │
 │  Tray + yüzen buton (GDI)    │──── ACL'li, çerçeveli JSON ──►│  PipeServer → CallerVerifier          │
 │  sürekli, hafif              │◄─── olay akışı (ilerleme) ────┤  → CommandDispatcher (whitelist)      │
 └──────────┬──────────────────┘                             │  → ActionHost (Analyze/Preview/Apply) │
    adlandırılmış olaylar                                    │  → Safety (Journal, Quarantine, RP)   │
    (göster/ayarlar/çıkış)                                   │  → Modules → Platform (Win32/WMI)     │
 ┌──────────┴──────────────────┐                             │                                      │
-│ SsayCare.exe (WPF)           │──── aynı sözleşme ──────────►│                                      │
+│ Simurg.exe (WPF)             │──── aynı sözleşme ──────────►│                                      │
 │  ana pencere, isteğe bağlı   │                             │                                      │
 └─────────────────────────────┘                             │                                      │
 ┌─────────────────────────────┐                             │                                      │
@@ -407,10 +407,10 @@ public abstract record ChangeRecord(Reversibility Reversibility);
   `ProjectReferenceRulesTests` ile zorlanır: Tray'de WPF ve paket yok, Tray türleri internal.
 - **Yaşam döngüsü:**
   - Tray süreci sürekli çalışır. "Windows ile başlat" onu kaydeder (HKCU Run).
-  - Ana pencere tray'den açılır: `Local\SsayCare.App.Show` olayı varsa tetiklenir, yoksa `SsayCare.exe` başlatılır.
+  - Ana pencere tray'den açılır: `Local\SsayCare.App.Show` olayı varsa tetiklenir, yoksa `Simurg.exe` başlatılır.
   - Ana pencere kapanınca süreç biter. Ana pencere açılırken tray çalışmıyorsa onu başlatır.
   - Tray'den Çıkış `Local\SsayCare.App.Exit` ile ana pencereyi de kapatır.
-  - Eski `SsayCare.exe --background` girdisi yalnızca tray'i başlatır.
+  - Eski `--background` girdisi yalnızca tray'i başlatır.
 - **Kompozisyon:** DI kapsayıcısı yok; `App.xaml.cs` ve `TrayContext` elle kurar (VARSAYIM: az sayıda servis). Her süreç için
   oturum başına tek örnek (`Local\SsayCare.App`, `Local\SsayCare.Tray` mutex'leri).
 - **Bağlantı:** Her süreç kendi `EngineGateway`'ini tutar. Gateway bağlantıyı tembel kurar, kopunca durumu `Unavailable`

@@ -4,14 +4,14 @@ using System.Diagnostics;
 namespace SsayCare.Client;
 
 /// <summary>
-/// İki UI süreci (ADR-0017): <c>SsayCare.Tray.exe</c> (tray + yüzen buton, sürekli) ve <c>SsayCare.exe</c> (WPF ana pencere,
+/// İki UI süreci (ADR-0017): <c>Simurg.Tray.exe</c> (tray + yüzen buton, sürekli) ve <c>Simurg.exe</c> (WPF ana pencere,
 /// isteğe bağlı). Aralarında yalnızca oturuma yerel adlandırılmış olaylar vardır. Bunlar yetki taşımaz; Engine'e giden her
 /// şey pipe + whitelist üzerinden gider.
 /// </summary>
 public static class UiProcesses
 {
-    public const string AppExecutable = "SsayCare.exe";
-    public const string TrayExecutable = "SsayCare.Tray.exe";
+    public const string AppExecutable = "Simurg.exe";
+    public const string TrayExecutable = "Simurg.Tray.exe";
 
     public const string AppInstanceName = @"Local\SsayCare.App";
     public const string TrayInstanceName = @"Local\SsayCare.Tray";

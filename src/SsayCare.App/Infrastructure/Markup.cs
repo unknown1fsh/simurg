@@ -44,6 +44,22 @@ public sealed class RiskBrushConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
+/// <summary>Rapor durumu → durum simgesi; rozet metniyle birlikte gösterilir (renk ve simge tek başına anlam taşımaz).</summary>
+public sealed class StatusSymbolConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value switch
+        {
+            SsayCare.Core.Reports.ReportStatus.Good => SymbolRegular.CheckmarkCircle24,
+            SsayCare.Core.Reports.ReportStatus.Warning => SymbolRegular.Warning24,
+            SsayCare.Core.Reports.ReportStatus.Bad => SymbolRegular.ErrorCircle24,
+            SsayCare.Core.Reports.ReportStatus.Info => SymbolRegular.Info24,
+            _ => SymbolRegular.QuestionCircle24,
+        };
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 /// <summary>null / boş metin → Collapsed. Boş uyarı kutuları yer kaplamaz.</summary>
 public sealed class NullToCollapsedConverter : IValueConverter
 {

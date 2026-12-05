@@ -1,4 +1,4 @@
-# SSAY Care — Güvenlik Ağı (SAFETY)
+# Simurg — Güvenlik Ağı (SAFETY)
 
 Bu doküman, kodun **asla** ihlal etmemesi gereken kuralları listeler. Her kural bir testle eşleşir; test adı parantez içinde.
 

@@ -39,7 +39,9 @@ public sealed class ViewLoadingTests
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Resources.MergedDictionaries.Add(new ThemesDictionary { Theme = ApplicationTheme.Dark });
         app.Resources.MergedDictionaries.Add(new ControlsDictionary());
-        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/SsayCare;component/Themes/Styles.xaml") });
+        // App.xaml ile aynı sıra: Styles.xaml, Brand.xaml'deki renk ve fırçalara başvurur.
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Simurg;component/Themes/Brand.xaml") });
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Simurg;component/Themes/Styles.xaml") });
     }
 
     private sealed class StaWorker

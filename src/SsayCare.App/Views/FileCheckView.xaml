@@ -18,7 +18,7 @@
 
         <TextBlock Text="{l:Loc toolbox.file-check.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
 
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{l:Loc toolbox.file-check.key-title}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Loc toolbox.file-check.key-description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -31,9 +31,9 @@
                                     PlaceholderText="{l:Loc toolbox.file-check.key-title}" AutomationProperties.Name="{l:Loc toolbox.file-check.key-title}" />
                 </DockPanel>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
-        <ui:Card>
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <WrapPanel>
                     <ui:Button Content="{l:Loc toolbox.file-check.pick}" Command="{Binding PickFileCommand}" Margin="0,0,8,8" />
@@ -47,6 +47,6 @@
                 <TextBox Text="{Binding Permalink, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
                          Visibility="{Binding Permalink, Converter={StaticResource NullToCollapsed}}" AutomationProperties.Name="VirusTotal" />
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

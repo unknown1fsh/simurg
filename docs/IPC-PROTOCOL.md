@@ -1,4 +1,4 @@
-# SSAY Care — IPC Protokolü (v4)
+# Simurg — IPC Protokolü (v4)
 
 UI/CLI (kullanıcı, yetkisiz) ↔ Engine (servis, LocalSystem) arasındaki tek iletişim kanalı.
 

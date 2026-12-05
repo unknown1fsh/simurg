@@ -6,7 +6,13 @@
     <StackPanel>
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
         <DockPanel Margin="0,0,0,12">
-            <ui:Button DockPanel.Dock="Right" Content="{l:Loc report.refresh}" Command="{Binding RefreshCommand}" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource FireButton}" Command="{Binding RefreshCommand}"
+                    AutomationProperties.Name="{l:Loc report.refresh}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="ArrowClockwise24" FontSize="18" Foreground="#0A0A0C" Margin="0,0,8,0" />
+                    <TextBlock Text="{l:Loc report.refresh}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
             <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
         </DockPanel>
         <TextBlock Text="{l:Loc report.read-only}" Style="{StaticResource SecondaryText}" Margin="0,0,0,12" />
@@ -20,7 +26,7 @@
         <ItemsControl ItemsSource="{Binding Sections}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,8">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,4">
                                 <Border DockPanel.Dock="Right" Style="{StaticResource RiskBadge}" Background="{Binding Status, Converter={StaticResource RiskBrushConverter}}">
@@ -38,6 +44,9 @@
                                             <Border DockPanel.Dock="Right" Style="{StaticResource RiskBadge}" Background="{Binding Status, Converter={StaticResource RiskBrushConverter}}">
                                                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource RiskBadgeText}" />
                                             </Border>
+                                            <ui:SymbolIcon DockPanel.Dock="Left" Symbol="{Binding Status, Converter={StaticResource StatusSymbolConverter}}"
+                                                           Filled="True" FontSize="22" VerticalAlignment="Top" Margin="0,0,12,0"
+                                                           Foreground="{Binding Status, Converter={StaticResource RiskBrushConverter}}" />
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Style="{StaticResource BodyText}" />
                                                 <TextBlock Text="{Binding Detail}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
@@ -50,7 +59,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

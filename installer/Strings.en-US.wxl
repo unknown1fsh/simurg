@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SSAY Care specific setup wizard strings; WixUI's own strings come from WixToolset.UI.wixext. -->
+<!-- Simurg specific setup wizard strings; WixUI's own strings come from WixToolset.UI.wixext. -->
 <WixLocalization Culture="en-US" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
   <String Id="SsayOptionsDlg_Title" Value="[ProductName] Setup" />
   <String Id="SsayOptionsDlgTitle" Value="{\WixUI_Font_Title}Setup options" />
   <String Id="SsayOptionsDlgDescription" Value="Customize the installation." />
   <String Id="SsayDesktopShortcut" Value="Add an icon to the desktop" />
-  <String Id="SsayLocationText" Value="SSAY Care will be installed to: [INSTALLFOLDER]&#xD;&#xA;&#xD;&#xA;The location cannot be changed because the maintenance engine runs as a Windows service; it stays under Program Files, which only administrators can write to." />
-  <String Id="SsayExitText" Value="Open SSAY Care from the Start menu or, if you chose it, the desktop icon." />
+  <String Id="SsayLocationText" Value="Simurg will be installed to: [INSTALLFOLDER]&#xD;&#xA;&#xD;&#xA;The location cannot be changed because the maintenance engine runs as a Windows service; it stays under Program Files, which only administrators can write to." />
+  <String Id="SsayExitText" Value="Open Simurg from the Start menu or, if you chose it, the desktop icon." />
 </WixLocalization>

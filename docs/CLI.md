@@ -1,4 +1,4 @@
-# `scc` — SSAY Care komut satırı
+# `scc` — Simurg komut satırı
 
 `scc.exe`, ana pencereyle **aynı IPC sözleşmesini** kullanan Engine istemcisidir. Kendi başına hiçbir şeyi değiştirmez:
 her işlem Engine'de whitelist, kapsam, risk ve geri yükleme noktası denetiminden geçer. Yönetici olarak çalıştırmak
@@ -43,7 +43,7 @@ ile) çalıştırılmaz: kullanım metni gösterilir ve çıkış kodu 1 döner.
 ## Zamanlanmış çalıştırma
 
 Uygulamadaki "Zamanlanmış bakım" ayarı, kullanıcı adına ve en az yetkiyle bir Görev Zamanlayıcı görevi
-(`\SSAY Care\Quick Clean`) oluşturur. Görev `scc.exe quick-clean --scheduled` çalıştırır; pil ile başlamaz, pile geçince
+(`\Simurg\Quick Clean`) oluşturur. Görev `scc.exe quick-clean --scheduled` çalıştırır; pil ile başlamaz, pile geçince
 durur, en fazla 1 saat sürer. `--scheduled` ilerleme göstermez ve sonucu
 `%LOCALAPPDATA%\SsayCare\logs\scheduled.log` dosyasına yazar (256 KB'ta `.old` olarak döner). Safe dışında hiçbir şey
 otomatik çalışmaz.

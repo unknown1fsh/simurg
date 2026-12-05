@@ -4,6 +4,19 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Simurg kimliği (ADR-0023)
+- Ürünün adı **Simurg** oldu: pencere, menüler, kurulum sihirbazı, kısayollar, Uygulamalar listesi, kurulum klasörü
+  (`%ProgramFiles%\Simurg`) ve dosya adları (`Simurg.exe`, `Simurg.Tray.exe`, `Simurg.Engine.exe`). Veri klasörleri,
+  servis adı ve kod ad alanları değişmedi.
+- Baştan yenilenen arayüz: siyah yüzeyler + turuncu ateş gradyanı, yeni yan menü (seçili öğede ateş şeridi),
+  hap biçimli sekmeler, kartlar, simgeli düğmeler. Yalnızca koyu tema; tema seçimi Ayarlar'dan kaldırıldı.
+- Grafikler: sağlık skoru halka göstergesi, dolgulu skor trendi; İzleme'de CPU/bellek/disk halkaları ve son
+  ~2 dakikanın canlı grafikleri; Bakım kartlarında risk rengi şeridi; raporlarda durum simgeleri.
+- Yeni vektör logo (alevden kanatlı Simurg); `.ico`, tray simgesi, Uygulamalar listesi simgesi ve kurulum sihirbazı
+  görselleri `scripts/build-brand-assets.ps1` ile aynı çizimden üretilir.
+- Yükseltme: "Windows ile başlat" girdisi yeni yola taşınır; eski `\SSAY Care\Quick Clean` görevi silinir
+  (zamanlanmış bakımı Otomasyon sayfasından yeniden kurun).
+
 ### Faz 5 — Otomasyon ve Cila
 - Kural motoru (`SsayCare.Rules`, ADR-0021): katı JSON kural paketleri; kökler yalnızca çağıranın `AppData`'sı.
   - `cleaning.apps` (Safe): Discord, Teams, Slack, Spotify, Steam, VS Code önbellekleri (gömülü paket).

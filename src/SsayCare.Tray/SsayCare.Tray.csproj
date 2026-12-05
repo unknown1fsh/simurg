@@ -7,7 +7,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>SsayCare.Tray</AssemblyName>
+    <AssemblyName>Simurg.Tray</AssemblyName>
+    <ApplicationIcon>..\..\assets\brand\simurg.ico</ApplicationIcon>
     <RootNamespace>SsayCare.Tray</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
@@ -18,6 +19,10 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../SsayCare.Client/SsayCare.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Tray simgesi: ana uygulamayla aynı logo (scripts/build-brand-assets.ps1). -->
+    <EmbeddedResource Include="..\..\assets\brand\simurg.ico" LogicalName="SsayCare.Tray.simurg.ico" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="SsayCare.Tray.Tests" />

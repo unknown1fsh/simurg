@@ -2,73 +2,120 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:c="clr-namespace:SsayCare.App.Controls"
              xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
     <StackPanel>
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
-        <TextBlock Text="{l:Loc monitoring.live.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <TextBlock Text="{l:Loc monitoring.live.description}" Style="{StaticResource SecondaryText}" Margin="0,0,0,14" />
         <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
-            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
         </Border>
 
-        <UniformGrid Columns="4" Margin="0,0,0,8">
-            <ui:Card Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="{l:Loc monitoring.live.cpu}" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="{Binding CpuText}" Style="{StaticResource BodyText}" />
-                    <ProgressBar Value="{Binding CpuPercent, Mode=OneWay}" Maximum="100" Height="4" Margin="0,6,0,0"
-                                 AutomationProperties.Name="{l:Loc monitoring.live.cpu}" />
+        <!-- Halka göstergeler: anlık yüzde + kısa açıklama. -->
+        <UniformGrid Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource Card}" Margin="0,0,7,0">
+                <StackPanel HorizontalAlignment="Center">
+                    <Grid Width="104" Height="104" Margin="0,4,0,10" AutomationProperties.Name="{l:Loc monitoring.live.cpu}">
+                        <c:RingGauge Value="{Binding CpuPercent}" Thickness="10"
+                                     ArcBrush="{StaticResource Brand.FireGradient}" TrackBrush="#1FFFFFFF" />
+                        <ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="28" Foreground="{StaticResource Brand.OrangeBrush}" />
+                    </Grid>
+                    <TextBlock Text="{l:Loc monitoring.live.cpu}" Style="{StaticResource Eyebrow}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding CpuText}" Style="{StaticResource BodyText}" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
                 </StackPanel>
-            </ui:Card>
-            <ui:Card Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="{l:Loc monitoring.live.memory}" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="{Binding MemoryText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
-                    <ProgressBar Value="{Binding MemoryPercent, Mode=OneWay}" Maximum="100" Height="4" Margin="0,6,0,0"
-                                 AutomationProperties.Name="{l:Loc monitoring.live.memory}" />
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,7,0">
+                <StackPanel HorizontalAlignment="Center">
+                    <Grid Width="104" Height="104" Margin="0,4,0,10" AutomationProperties.Name="{l:Loc monitoring.live.memory}">
+                        <c:RingGauge Value="{Binding MemoryPercent}" Thickness="10"
+                                     ArcBrush="{StaticResource Brand.FireGradient}" TrackBrush="#1FFFFFFF" />
+                        <ui:SymbolIcon Symbol="Ram20" FontSize="28" Foreground="{StaticResource Brand.OrangeBrush}" />
+                    </Grid>
+                    <TextBlock Text="{l:Loc monitoring.live.memory}" Style="{StaticResource Eyebrow}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding MemoryText}" Style="{StaticResource BodyText}" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
                 </StackPanel>
-            </ui:Card>
-            <ui:Card Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="{l:Loc monitoring.live.disk}" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="{Binding DiskText}" Style="{StaticResource BodyText}" />
-                    <ProgressBar Value="{Binding DiskPercent, Mode=OneWay}" Maximum="100" Height="4" Margin="0,6,0,0"
-                                 AutomationProperties.Name="{l:Loc monitoring.live.disk}" />
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,7,0">
+                <StackPanel HorizontalAlignment="Center">
+                    <Grid Width="104" Height="104" Margin="0,4,0,10" AutomationProperties.Name="{l:Loc monitoring.live.disk}">
+                        <c:RingGauge Value="{Binding DiskPercent}" Thickness="10"
+                                     ArcBrush="{StaticResource Brand.FireGradient}" TrackBrush="#1FFFFFFF" />
+                        <ui:SymbolIcon Symbol="HardDrive20" FontSize="28" Foreground="{StaticResource Brand.OrangeBrush}" />
+                    </Grid>
+                    <TextBlock Text="{l:Loc monitoring.live.disk}" Style="{StaticResource Eyebrow}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding DiskText}" Style="{StaticResource BodyText}" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
                 </StackPanel>
-            </ui:Card>
-            <ui:Card>
-                <StackPanel>
-                    <TextBlock Text="{l:Loc monitoring.live.network}" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="{Binding NetworkText}" Style="{StaticResource BodyText}" />
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,0,0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Style="{StaticResource IconTile}" Width="64" Height="64" CornerRadius="32" Margin="0,24,0,30">
+                        <ui:SymbolIcon Symbol="ArrowSwap24" FontSize="28" Foreground="{StaticResource Brand.OrangeBrush}" />
+                    </Border>
+                    <TextBlock Text="{l:Loc monitoring.live.network}" Style="{StaticResource Eyebrow}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding NetworkText}" Style="{StaticResource BodyText}" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
         </UniformGrid>
 
-        <ui:Card Margin="0,0,0,8">
+        <!-- Son ~2 dakikanın canlı grafikleri. -->
+        <UniformGrid Columns="3" Margin="0,0,0,14">
+            <Border Style="{StaticResource Card}" Margin="0,0,7,0">
+                <StackPanel>
+                    <TextBlock Text="{l:Loc monitoring.live.cpu}" Style="{StaticResource Eyebrow}" Margin="0,0,0,8" />
+                    <c:TrendChart Points="{Binding CpuHistory}" Height="90"
+                                  LineBrush="{StaticResource Brand.FireGradientHorizontal}" FillBrush="{StaticResource Brand.FireFill}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,7,0">
+                <StackPanel>
+                    <TextBlock Text="{l:Loc monitoring.live.memory}" Style="{StaticResource Eyebrow}" Margin="0,0,0,8" />
+                    <c:TrendChart Points="{Binding MemoryHistory}" Height="90"
+                                  LineBrush="{StaticResource Brand.FireGradientHorizontal}" FillBrush="{StaticResource Brand.FireFill}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:Loc monitoring.live.disk}" Style="{StaticResource Eyebrow}" Margin="0,0,0,8" />
+                    <c:TrendChart Points="{Binding DiskHistory}" Height="90"
+                                  LineBrush="{StaticResource Brand.FireGradientHorizontal}" FillBrush="{StaticResource Brand.FireFill}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
             <StackPanel>
-                <DockPanel Margin="0,0,0,8">
+                <DockPanel Margin="0,0,0,12">
                     <CheckBox DockPanel.Dock="Right" Content="{l:Loc monitoring.live.sort-memory}" IsChecked="{Binding SortByMemory}" />
-                    <TextBlock Text="{l:Loc monitoring.live.processes}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                    <Border Style="{StaticResource IconTile}" Margin="0,0,14,0">
+                        <ui:SymbolIcon Symbol="AppsList24" Style="{StaticResource IconTileSymbol}" />
+                    </Border>
+                    <TextBlock Text="{l:Loc monitoring.live.processes}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
                 </DockPanel>
                 <ItemsControl ItemsSource="{Binding TopProcesses}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,2">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="80" />
-                                    <ColumnDefinition Width="70" />
-                                    <ColumnDefinition Width="100" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" />
-                                <TextBlock Grid.Column="1" Text="{Binding Id}" Style="{StaticResource SecondaryText}" />
-                                <TextBlock Grid.Column="2" Text="{Binding Cpu}" Style="{StaticResource BodyText}" />
-                                <TextBlock Grid.Column="3" Text="{Binding Memory}" Style="{StaticResource BodyText}" />
-                            </Grid>
+                            <Border BorderBrush="{StaticResource Surface.StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,7">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="110" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="7" Height="7" Fill="{StaticResource Brand.OrangeBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Id}" Style="{StaticResource SecondaryText}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Cpu}" Style="{StaticResource BodyText}" Foreground="{StaticResource Brand.AmberBrush}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Memory}" Style="{StaticResource BodyText}" />
+                                </Grid>
+                            </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="{l:Loc monitoring.live.processes.note}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <TextBlock Text="{l:Loc monitoring.live.processes.note}" Style="{StaticResource SecondaryText}" Margin="0,10,0,0" />
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

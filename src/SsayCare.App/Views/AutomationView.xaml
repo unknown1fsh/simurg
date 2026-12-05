@@ -18,7 +18,7 @@
         <ItemsControl ItemsSource="{Binding Profiles}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,8">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
                         <DockPanel>
                             <ui:Button DockPanel.Dock="Right" Content="{l:Loc automation.run}" VerticalAlignment="Center"
                                        Command="{Binding DataContext.RunProfileCommand, ElementName=Root}" CommandParameter="{Binding}"
@@ -28,7 +28,7 @@
                                 <TextBlock Text="{Binding Actions}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
                             </StackPanel>
                         </DockPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
@@ -46,7 +46,7 @@
 
         <TextBlock Text="{l:Loc automation.schedule}" Style="{StaticResource SectionTitle}" />
         <TextBlock Text="{l:Loc automation.schedule.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{Binding ScheduleText}" Style="{StaticResource BodyText}" Margin="0,0,0,8" />
                 <WrapPanel>
@@ -64,6 +64,6 @@
                     <ui:Button Content="{l:Loc automation.schedule.remove}" Command="{Binding UnscheduleCommand}" />
                 </WrapPanel>
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

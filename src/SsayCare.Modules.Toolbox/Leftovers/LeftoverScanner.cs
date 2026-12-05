@@ -60,7 +60,7 @@ internal static class LeftoverScanner
         "Lenovo", "Uninstall Information", "Application Data", "History", "Temporary Internet Files", "VirtualStore",
         "CrashDumps", "D3DSCache", "ConnectedDevicesPlatform", "PlaceholderTileLogoFolder", "Publishers", "Comms",
         "ElevatedDiagnostics", "PeerDistRepub", "Desktop", "Documents", "Start Menu", "Templates", "regid.",
-        "ssh", "USOPrivate", "USOShared", "SoftwareDistribution", "ssay", "SsayCare", "SSAY",
+        "ssh", "USOPrivate", "USOShared", "SoftwareDistribution", "ssay", "SsayCare", "SSAY", "Simurg",
     ];
 
     public static IReadOnlyList<LeftoverCandidate> Find(ActionScope scope, ActionEnvironment env, AnalysisContext ctx, CancellationToken ct)

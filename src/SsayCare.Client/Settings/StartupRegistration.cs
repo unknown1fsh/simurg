@@ -17,9 +17,28 @@ public interface IStartupRegistration
 public sealed class StartupRegistration(string executablePath) : IStartupRegistration
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "SsayCare";
+    private const string ValueName = "Simurg";
+
+    /// <summary>"SSAY Care" adıyla yazılmış girdi; eski kurulum klasöründeki artık var olmayan tray'i gösterir.</summary>
+    private const string LegacyValueName = "SsayCare";
 
     public static StartupRegistration ForTray() => new(UiProcesses.PathOf(UiProcesses.TrayExecutable));
+
+    /// <summary>
+    /// Yeniden adlandırma öncesi girdi varsa kullanıcının "Windows ile başlat" seçimini yeni yola taşır ve eskisini siler.
+    /// Yalnızca bu uygulamanın kendi değer adına dokunur.
+    /// </summary>
+    public void MigrateLegacyEntry()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
+        if (key?.GetValue(LegacyValueName) is null)
+        {
+            return;
+        }
+
+        key.SetValue(ValueName, $"\"{executablePath}\"", RegistryValueKind.String);
+        key.DeleteValue(LegacyValueName, throwOnMissingValue: false);
+    }
 
     public bool IsEnabled
     {

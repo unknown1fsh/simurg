@@ -12,7 +12,7 @@
             <TextBlock Text="{Binding Output}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
         </Border>
 
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{l:Loc toolbox.locks}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Loc toolbox.locks.description}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -25,9 +25,9 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
-        <ui:Card Margin="0,0,0,8">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
             <StackPanel>
                 <TextBlock Text="{l:Loc toolbox.sandbox}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{Binding SandboxText}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -37,6 +37,6 @@
                     <ui:Button Content="{l:Loc toolbox.sandbox.features}" Command="{Binding OpenFeaturesCommand}" />
                 </WrapPanel>
             </StackPanel>
-        </ui:Card>
+        </Border>
     </StackPanel>
 </UserControl>

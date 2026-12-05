@@ -4,11 +4,13 @@
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  xmlns:vm="clr-namespace:SsayCare.App.ViewModels"
                  xmlns:views="clr-namespace:SsayCare.App.Views"
-                 Title="SSAY Care"
-                 Width="1100" Height="740" MinWidth="820" MinHeight="560"
+                 xmlns:l="clr-namespace:SsayCare.App.Infrastructure"
+                 Title="{l:Loc app.name}"
+                 Width="1180" Height="780" MinWidth="900" MinHeight="600"
                  WindowStartupLocation="CenterScreen"
                  ExtendsContentIntoTitleBar="True"
-                 WindowBackdropType="Mica">
+                 WindowBackdropType="None"
+                 Background="{StaticResource Surface.WindowBrush}">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:MaintenancePageViewModel}"><views:MaintenanceView /></DataTemplate>
@@ -29,47 +31,63 @@
         <DataTemplate DataType="{x:Type vm:StoreAppsViewModel}"><views:StoreAppsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:UtilitiesViewModel}"><views:UtilitiesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:MonitoringViewModel}"><views:MonitoringView /></DataTemplate>
-
-        <DataTemplate x:Key="NavItemTemplate" DataType="{x:Type vm:NavItem}">
-            <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">
-                <ui:SymbolIcon Symbol="{Binding Symbol, Converter={StaticResource SymbolConverter}}" FontSize="18" Margin="0,0,12,0" />
-                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
-            </StackPanel>
-        </DataTemplate>
     </Window.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="264" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="SSAY Care" />
+        <!-- Yan menü: logo + ad, gezinti, altta Ayarlar. -->
+        <Border Grid.Column="0" Background="{StaticResource Surface.SidebarBrush}"
+                BorderBrush="{StaticResource Surface.StrokeBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="0,44,0,14">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="24,0,16,26">
+                    <Image Source="{StaticResource Brand.LogoImage}" Width="44" Height="44"
+                           RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{l:Loc app.name}" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc app.name}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Text.PrimaryBrush}" />
+                        <TextBlock Text="{l:Loc brand.tagline}" FontSize="11" Foreground="{StaticResource Text.MutedBrush}" TextWrapping="Wrap" MaxWidth="170" />
+                    </StackPanel>
+                </StackPanel>
 
-        <Border Grid.Row="1" Style="{StaticResource ErrorNotice}" Margin="16,0,16,8"
-                Visibility="{Binding EngineBanner, Converter={StaticResource NullToCollapsed}}">
-            <TextBlock Text="{Binding EngineBanner}" Style="{StaticResource BodyText}" />
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Style="{StaticResource Divider}" Margin="22,4,22,8" />
+                    <ListBox x:Name="FooterNav" Style="{StaticResource NavList}"
+                             ItemsSource="{Binding FooterItems}"
+                             SelectionChanged="OnFooterSelectionChanged"
+                             AutomationProperties.Name="{Binding FooterItems[0].Title}" />
+                </StackPanel>
+
+                <ListBox x:Name="MainNav" Style="{StaticResource NavList}"
+                         ItemsSource="{Binding Items}"
+                         SelectionChanged="OnMainSelectionChanged"
+                         AutomationProperties.Name="{l:Loc app.name}" />
+            </DockPanel>
         </Border>
 
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="240" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <!-- İçerik: sağ üstte hafif ateş parıltısı; başlık çubuğu yalnızca pencere düğmelerini taşır. -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <DockPanel Grid.Column="0" Margin="8,0,0,8">
-                <ListBox DockPanel.Dock="Bottom" x:Name="FooterNav"
-                         ItemsSource="{Binding FooterItems}" ItemTemplate="{StaticResource NavItemTemplate}"
-                         SelectionChanged="OnFooterSelectionChanged"
-                         AutomationProperties.Name="{Binding FooterItems[0].Title}" />
-                <ListBox x:Name="MainNav"
-                         ItemsSource="{Binding Items}" ItemTemplate="{StaticResource NavItemTemplate}"
-                         SelectionChanged="OnMainSelectionChanged"
-                         AutomationProperties.Name="SSAY Care" />
-            </DockPanel>
+            <Rectangle Grid.RowSpan="3" Fill="{StaticResource Brand.Glow}" IsHitTestVisible="False" />
 
-            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="24,8,24,24">
+            <ui:TitleBar Grid.Row="0" Title="" ShowHelp="False" Background="Transparent" />
+
+            <Border Grid.Row="1" Style="{StaticResource ErrorNotice}" Margin="36,0,36,8"
+                    Visibility="{Binding EngineBanner, Converter={StaticResource NullToCollapsed}}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="PlugDisconnected24" FontSize="18" Foreground="{StaticResource Notice.Error.Stroke}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding EngineBanner}" Style="{StaticResource BodyText}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="36,0,36,32">
                 <ContentControl Content="{Binding SelectedItem.Page}" Focusable="False" />
             </ScrollViewer>
         </Grid>

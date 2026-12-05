@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $serviceName = 'SsayCareEngine'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
-$exe = Join-Path $root "src\SsayCare.Engine\bin\$Configuration\net10.0-windows10.0.19041.0\SsayCare.Engine.exe"
+$exe = Join-Path $root "src\SsayCare.Engine\bin\$Configuration\net10.0-windows10.0.19041.0\Simurg.Engine.exe"
 
 if (-not (Test-Path -LiteralPath $exe)) {
     throw "Engine bulunamadı: $exe. Önce 'dotnet build -c $Configuration' çalıştırın."
@@ -27,8 +27,8 @@ Write-Warning "Geliştirme kurulumu: $exe kullanıcı tarafından yazılabilir b
 
 New-Service -Name $serviceName `
     -BinaryPathName "`"$exe`"" `
-    -DisplayName 'SSAY Care Engine (dev)' `
-    -Description 'SSAY Care yetkili bakım motoru (geliştirme kurulumu).' `
+    -DisplayName 'Simurg Engine (dev)' `
+    -Description 'Simurg yetkili bakım motoru (geliştirme kurulumu).' `
     -StartupType Manual | Out-Null
 
 # Kurtarma: 3 kez yeniden başlat, sonra dur (ADR-0003).

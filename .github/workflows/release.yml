@@ -127,7 +127,7 @@ jobs:
         shell: pwsh
         run: |
           dotnet tool install --global wix --version 6.0.2
-          $exe = "artifacts/installer/${{ matrix.platform }}/SsayCare-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
+          $exe = "artifacts/installer/${{ matrix.platform }}/Simurg-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
           New-Item -ItemType Directory -Force artifacts/engine | Out-Null
           wix burn detach $exe -engine artifacts/engine/engine.exe
           if ($LASTEXITCODE -ne 0) { throw 'Motor ayrılamadı.' }
@@ -157,7 +157,7 @@ jobs:
         if: env.SIGNING_ENABLED == 'true'
         shell: pwsh
         run: |
-          $exe = "artifacts/installer/${{ matrix.platform }}/SsayCare-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
+          $exe = "artifacts/installer/${{ matrix.platform }}/Simurg-Setup-${{ steps.version.outputs.value }}-${{ matrix.platform }}.exe"
           wix burn reattach $exe -engine artifacts/engine/engine.exe -o $exe
           if ($LASTEXITCODE -ne 0) { throw 'Motor geri takılamadı.' }
 

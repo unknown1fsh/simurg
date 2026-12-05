@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SSAY Care MSI (ADR-0012, ADR-0021 §10).
-  - Makine geneli kurulum: %ProgramFiles%\SSAY Care (yalnızca yöneticinin yazabildiği konum; servis ikilisi burada).
+  Simurg MSI (ADR-0012, ADR-0021 §10).
+  - Makine geneli kurulum: %ProgramFiles%\Simurg (yalnızca yöneticinin yazabildiği konum; servis ikilisi burada).
   - Engine: LocalSystem Windows servisi; gecikmeli otomatik başlatma, ayrıcalık budaması ve kurtarma ayarları
     (scripts/dev-install-engine.ps1 ile aynı değerler).
   - Kaldırma: servis durdurulup silinir, zamanlanmış bakım görevi silinir. %ProgramData%\SsayCare (journal, geri alma
     kayıtları, karantina, günlükler) VARSAYILAN OLARAK KORUNUR; yalnızca kullanıcı açıkça REMOVEDATA=1 verirse silinir:
-      Setup.exe ile kurulduysa:  SsayCare-Setup-<sürüm>-x64.exe /uninstall REMOVEDATA=1
+      Setup.exe ile kurulduysa:  Simurg-Setup-<sürüm>-x64.exe /uninstall REMOVEDATA=1
       MSI doğrudan kurulduysa:   msiexec /x {ÜrünKodu} REMOVEDATA=1
     (Her derleme yeni bir ürün kodu alır; "msiexec /x <başka bir derlemenin .msi'si>" kurulu ürünü bulamaz.)
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
-  <Package Name="SSAY Care"
+  <Package Name="Simurg"
            Manufacturer="SSAY"
            Version="$(var.ProductVersion)"
            UpgradeCode="CD603CB9-BAB9-4E5C-956D-9266EC279D24"
@@ -23,7 +23,7 @@
       eskisini kaldırmaz, ikisi yan yana kurulup aynı servisi paylaşmaya çalışır.
     -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-                  DowngradeErrorMessage="A newer version of SSAY Care is already installed. / SSAY Care'in daha yeni bir sürümü zaten kurulu." />
+                  DowngradeErrorMessage="A newer version of Simurg is already installed. / Simurg'un daha yeni bir sürümü zaten kurulu." />
     <MediaTemplate EmbedCab="yes" />
 
     <Property Id="ARPNOMODIFY" Value="1" />
@@ -32,17 +32,23 @@
     <Property Id="REMOVEDATA" Value="0" Secure="yes" />
     <!--
       Masaüstü kısayolu: sihirbazdaki onay kutusu (varsayılan işaretli). Sessiz kurulumda kapatmak için:
-        msiexec /i SsayCare-<sürüm>-x64.msi /qn DESKTOPSHORTCUT=0
+        msiexec /i Simurg-<sürüm>-x64.msi /qn DESKTOPSHORTCUT=0
     -->
     <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
 
     <UIRef Id="SsayCareUI" />
 
+    <!-- Marka: Uygulamalar listesindeki simge ve sihirbaz görselleri (scripts/build-brand-assets.ps1 üretir). -->
+    <Icon Id="SimurgIcon" SourceFile="..\assets\brand\simurg.ico" />
+    <Property Id="ARPPRODUCTICON" Value="SimurgIcon" />
+    <WixVariable Id="WixUIBannerBmp" Value="assets\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="assets\dialog.bmp" />
+
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="SSAY Care" />
+      <Directory Id="INSTALLFOLDER" Name="Simurg" />
     </StandardDirectory>
 
-    <Feature Id="Main" Title="SSAY Care" AllowAbsent="no">
+    <Feature Id="Main" Title="Simurg" AllowAbsent="no">
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="EngineService" />
       <ComponentRef Id="StartMenuShortcut" />
@@ -51,9 +57,20 @@
 
     <!-- Kaldırmada zamanlanmış hızlı temizlik görevi silinir (yoksa hata yok sayılır). -->
     <SetProperty Id="RemoveScheduledTask"
-                 Value="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\SSAY Care\Quick Clean&quot; /F"
+                 Value="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\Simurg\Quick Clean&quot; /F"
                  Before="RemoveScheduledTask" Sequence="execute" />
     <CustomAction Id="RemoveScheduledTask" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <!--
+      Yeniden adlandırma (ADR-0023): "SSAY Care" adıyla oluşturulmuş görev eski kurulum klasöründeki scc.exe'yi gösterir;
+      o klasör yükseltmede silindiği için görev artık çalışamaz. Kurulumda silinir; kullanıcı Otomasyon sayfasından
+      yeniden planlar. Yoksa hata yok sayılır.
+    -->
+    <SetProperty Id="RemoveLegacyScheduledTask"
+                 Value="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\SSAY Care\Quick Clean&quot; /F"
+                 Before="RemoveLegacyScheduledTask" Sequence="execute" />
+    <CustomAction Id="RemoveLegacyScheduledTask" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
                   Execute="deferred" Impersonate="no" Return="ignore" />
 
     <!--
@@ -85,6 +102,7 @@
     <InstallExecuteSequence>
       <Custom Action="PruneEnginePrivileges" After="InstallServices" Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="DelayEngineStart" After="PruneEnginePrivileges" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RemoveLegacyScheduledTask" Before="InstallFiles" Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="RemoveScheduledTask" Before="RemoveFiles"
               Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
       <Custom Action="RemoveDataFolder" After="RemoveFiles"
@@ -96,7 +114,7 @@
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
       <!-- Servis ikilisi kendi bileşenindedir (ServiceInstall ona bağlıdır). -->
       <Files Include="$(var.PublishDir)**">
-        <Exclude Files="$(var.PublishDir)SsayCare.Engine.exe" />
+        <Exclude Files="$(var.PublishDir)Simurg.Engine.exe" />
         <Exclude Files="$(var.PublishDir)**.pdb" />
       </Files>
     </ComponentGroup>
@@ -104,11 +122,11 @@
 
   <Fragment>
     <Component Id="EngineService" Directory="INSTALLFOLDER" Guid="*">
-      <File Id="EngineExe" Source="$(var.PublishDir)SsayCare.Engine.exe" KeyPath="yes" />
+      <File Id="EngineExe" Source="$(var.PublishDir)Simurg.Engine.exe" KeyPath="yes" />
       <ServiceInstall Id="EngineInstall"
                       Name="SsayCareEngine"
-                      DisplayName="SSAY Care Engine"
-                      Description="SSAY Care privileged maintenance engine. Accepts only whitelisted actions from the signed-in user."
+                      DisplayName="Simurg Engine"
+                      Description="Simurg privileged maintenance engine. Accepts only whitelisted actions from the signed-in user."
                       Type="ownProcess"
                       Start="auto"
                       Account="LocalSystem"
@@ -128,8 +146,8 @@
   <Fragment>
     <StandardDirectory Id="ProgramMenuFolder">
       <Component Id="StartMenuShortcut" Guid="*">
-        <Shortcut Id="AppShortcut" Name="SSAY Care" Target="[INSTALLFOLDER]SsayCare.exe" WorkingDirectory="INSTALLFOLDER" />
-        <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="AppShortcut" Name="Simurg" Target="[INSTALLFOLDER]Simurg.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\SSAY\Simurg" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>
   </Fragment>
@@ -206,8 +224,8 @@
     <!-- perMachine kurulumda DesktopFolder ortak masaüstüdür (tüm kullanıcılar); kaldırmada kısayol da silinir. -->
     <StandardDirectory Id="DesktopFolder">
       <Component Id="DesktopShortcut" Guid="*" Condition="DESKTOPSHORTCUT=&quot;1&quot;">
-        <Shortcut Id="DesktopAppShortcut" Name="SSAY Care" Target="[INSTALLFOLDER]SsayCare.exe" WorkingDirectory="INSTALLFOLDER" />
-        <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="DesktopAppShortcut" Name="Simurg" Target="[INSTALLFOLDER]Simurg.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\SSAY\Simurg" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>
   </Fragment>

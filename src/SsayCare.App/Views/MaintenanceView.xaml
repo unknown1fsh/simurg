@@ -7,14 +7,40 @@
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
 
         <!-- Araç çubuğu: Analiz → Önizle → Uygula -->
-        <WrapPanel Margin="0,0,0,12">
-            <ui:Button Content="{l:Loc cleaning.analyze}" Appearance="Primary" Command="{Binding AnalyzeCommand}" Margin="0,0,8,8" />
-            <ui:Button Content="{l:Loc cleaning.preview}" Command="{Binding PreviewCommand}" Margin="0,0,8,8" />
-            <ui:Button Content="{l:Loc cleaning.apply}" Command="{Binding ApplyCommand}" Margin="0,0,8,8" />
-            <ui:Button Content="{l:Loc common.cancel}" Command="{Binding CancelCommand}" Margin="0,0,8,8"
-                       Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
-            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="8,0,0,8" Style="{StaticResource BodyText}" />
-        </WrapPanel>
+        <Border Style="{StaticResource Card}" Padding="14,12,14,4" Margin="0,0,0,14">
+            <StackPanel>
+                <WrapPanel>
+                    <Button Style="{StaticResource FireButton}" Command="{Binding AnalyzeCommand}" Margin="0,0,10,8"
+                            AutomationProperties.Name="{l:Loc cleaning.analyze}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Search24" Filled="True" FontSize="18" Foreground="#0A0A0C" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:Loc cleaning.analyze}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding PreviewCommand}" Margin="0,0,10,8"
+                            AutomationProperties.Name="{l:Loc cleaning.preview}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Eye24" FontSize="18" Foreground="{StaticResource Brand.AmberBrush}" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:Loc cleaning.preview}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding ApplyCommand}" Margin="0,0,10,8"
+                            AutomationProperties.Name="{l:Loc cleaning.apply}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Checkmark24" FontSize="18" Foreground="{StaticResource Brand.AmberBrush}" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:Loc cleaning.apply}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding CancelCommand}" Margin="0,0,10,8"
+                            Content="{l:Loc common.cancel}"
+                            Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                </WrapPanel>
+                <ProgressBar IsIndeterminate="True" Height="3" Margin="0,0,0,8" Foreground="{StaticResource Brand.FireGradientHorizontal}"
+                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding StatusText}" Style="{StaticResource SecondaryText}" Margin="0,0,0,8"
+                           Visibility="{Binding StatusText, Converter={StaticResource NullToCollapsed}}" />
+            </StackPanel>
+        </Border>
 
         <Border Style="{StaticResource ErrorNotice}" Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}">
             <TextBlock Text="{Binding ErrorText}" Style="{StaticResource BodyText}" />
@@ -37,8 +63,11 @@
         <ItemsControl ItemsSource="{Binding Actions}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,8" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
-                        <StackPanel>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="0" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
+                        <DockPanel>
+                        <!-- Sol kenarda risk rengi şeridi: kartın riskini bir bakışta gösterir. -->
+                        <Border DockPanel.Dock="Left" Width="4" CornerRadius="14,0,0,14" Background="{Binding Risk, Converter={StaticResource RiskBrushConverter}}" />
+                        <StackPanel Margin="18,16,20,16">
                             <DockPanel>
                                 <Border DockPanel.Dock="Right" Style="{StaticResource RiskBadge}" Background="{Binding Risk, Converter={StaticResource RiskBrushConverter}}">
                                     <TextBlock Text="{Binding Badges}" Style="{StaticResource RiskBadgeText}" />
@@ -82,7 +111,8 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                    </ui:Card>
+                        </DockPanel>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

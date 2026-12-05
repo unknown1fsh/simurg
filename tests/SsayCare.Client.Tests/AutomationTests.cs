@@ -76,14 +76,14 @@ public sealed class AutomationTests : IDisposable
     [InlineData(ScheduleTrigger.Idle, "IdleTrigger")]
     public void The_task_runs_quick_clean_as_the_user_with_least_privilege(ScheduleTrigger trigger, string element)
     {
-        var xml = ScheduledMaintenance.BuildXml(new ScheduleOptions(trigger, DayOfWeek.Friday, 21), "S-1-5-21-1-2-3-1001", @"C:\Program Files\SSAY Care\scc.exe", new DateTime(2026, 12, 1, 9, 0, 0));
+        var xml = ScheduledMaintenance.BuildXml(new ScheduleOptions(trigger, DayOfWeek.Friday, 21), "S-1-5-21-1-2-3-1001", @"C:\Program Files\Simurg\scc.exe", new DateTime(2026, 12, 1, 9, 0, 0));
         var doc = XDocument.Parse(xml);
         XNamespace ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
 
         doc.Descendants(ns + element).Should().ContainSingle();
         doc.Descendants(ns + "RunLevel").Single().Value.Should().Be("LeastPrivilege");
         doc.Descendants(ns + "UserId").First().Value.Should().Be("S-1-5-21-1-2-3-1001");
-        doc.Descendants(ns + "Command").Single().Value.Should().Be(@"C:\Program Files\SSAY Care\scc.exe");
+        doc.Descendants(ns + "Command").Single().Value.Should().Be(@"C:\Program Files\Simurg\scc.exe");
         doc.Descendants(ns + "Arguments").Single().Value.Should().Be("quick-clean --scheduled");
         doc.Descendants(ns + "DisallowStartIfOnBatteries").Single().Value.Should().Be("true");
         if (trigger == ScheduleTrigger.Weekly)

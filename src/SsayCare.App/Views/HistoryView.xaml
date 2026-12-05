@@ -18,7 +18,7 @@
         <ItemsControl ItemsSource="{Binding Changesets}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,8">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
                         <DockPanel>
                             <ui:Button DockPanel.Dock="Right" Content="{l:Loc history.rollback}" Command="{Binding RollbackCommand}"
                                        Visibility="{Binding CanRollBack, Converter={StaticResource BoolToVisibility}}"
@@ -30,7 +30,7 @@
                                 </TextBlock>
                             </StackPanel>
                         </DockPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

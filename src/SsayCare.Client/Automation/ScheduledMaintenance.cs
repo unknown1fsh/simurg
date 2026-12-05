@@ -28,7 +28,8 @@ public sealed record ScheduleOptions(ScheduleTrigger Trigger, DayOfWeek Day = Da
 /// </summary>
 public sealed class ScheduledMaintenance(ICommandRunner runner, string systemDirectory, string cliPath)
 {
-    public const string TaskName = @"\SSAY Care\Quick Clean";
+    /// <summary>Eski ad (<c>\SSAY Care\Quick Clean</c>) yükseltmede MSI tarafından silinir; o görev artık var olmayan klasörü gösterir.</summary>
+    public const string TaskName = @"\Simurg\Quick Clean";
     public const string ScheduledArgument = "--scheduled";
 
     private static readonly XNamespace Ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
@@ -72,7 +73,7 @@ public sealed class ScheduledMaintenance(ICommandRunner runner, string systemDir
         var task = new XElement(Ns + "Task",
             new XAttribute("version", "1.2"),
             new XElement(Ns + "RegistrationInfo",
-                new XElement(Ns + "Description", "SSAY Care quick clean (Safe items only).")),
+                new XElement(Ns + "Description", "Simurg quick clean (Safe items only).")),
             new XElement(Ns + "Triggers", Trigger(options.Validated(), userSid, now)),
             new XElement(Ns + "Principals",
                 new XElement(Ns + "Principal", new XAttribute("id", "Author"),

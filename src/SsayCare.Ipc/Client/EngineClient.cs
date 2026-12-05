@@ -46,7 +46,7 @@ public sealed class EngineClient : IAsyncDisposable
             await pipe.ConnectAsync(timeout, ct).ConfigureAwait(false);
             if (!verifyServer(pipe))
             {
-                throw new EngineCommandException("ipc.untrusted-server", "The pipe server is not the SSAY Care engine.");
+                throw new EngineCommandException("ipc.untrusted-server", "The pipe server is not the Simurg engine.");
             }
         }
         catch

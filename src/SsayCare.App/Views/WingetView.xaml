@@ -29,7 +29,7 @@
         <ItemsControl ItemsSource="{Binding Packages}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <ui:Card Margin="0,0,0,4">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,4">
                         <DockPanel>
                             <ui:Button DockPanel.Dock="Right" Content="{l:Loc updates.apps.exclude}"
                                        Command="{Binding DataContext.ExcludeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -43,7 +43,7 @@
                                 </StackPanel>
                             </CheckBox>
                         </DockPanel>
-                    </ui:Card>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

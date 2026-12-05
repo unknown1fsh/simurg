@@ -13,7 +13,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="app.name" xml:space="preserve">
-    <value>SSAY Care</value>
+    <value>Simurg</value>
+  </data>
+  <data name="brand.tagline" xml:space="preserve">
+    <value>Bilgisayarın için efsanevi bakım</value>
   </data>
   <data name="cleaning.system.user-temp.title" xml:space="preserve">
     <value>Geçici dosyalar (hesabınız)</value>
@@ -148,7 +151,7 @@
     <value>Bu profildeki tüm sitelerdeki oturumlarınızı kapatır. 7 gün boyunca geri yüklenebilir.</value>
   </data>
   <data name="cleaning.warning.process-running" xml:space="preserve">
-    <value>{0} çalışıyor. Kapatıp yeniden analiz edin; SSAY Care uygulamaları asla zorla kapatmaz.</value>
+    <value>{0} çalışıyor. Kapatıp yeniden analiz edin; Simurg uygulamaları asla zorla kapatmaz.</value>
   </data>
   <data name="cleaning.evidence.file-count" xml:space="preserve">
     <value>dosya</value>
@@ -235,19 +238,19 @@
     <value>Geri yükleme noktası oluşturulamadı. Sistem Korumasını açıp tekrar deneyin.</value>
   </data>
   <data name="error.engine.internal" xml:space="preserve">
-    <value>SSAY Care motorunda bir hata oluştu. Ayrıntılar motor günlüğünde.</value>
+    <value>Simurg motorunda bir hata oluştu. Ayrıntılar motor günlüğünde.</value>
   </data>
   <data name="error.engine.unavailable" xml:space="preserve">
-    <value>SSAY Care motoru çalışmıyor.</value>
+    <value>Simurg motoru çalışmıyor.</value>
   </data>
   <data name="error.ipc.untrusted-server" xml:space="preserve">
-    <value>Yanıt veren hizmet gerçek SSAY Care motoru değil.</value>
+    <value>Yanıt veren hizmet gerçek Simurg motoru değil.</value>
   </data>
   <data name="error.ipc.disconnected" xml:space="preserve">
-    <value>SSAY Care motoruyla bağlantı koptu.</value>
+    <value>Simurg motoruyla bağlantı koptu.</value>
   </data>
   <data name="error.ipc.version-mismatch" xml:space="preserve">
-    <value>SSAY Care motoru farklı bir sürümde. SSAY Care'i yeniden kurun.</value>
+    <value>Simurg motoru farklı bir sürümde. Simurg'u yeniden kurun.</value>
   </data>
   <data name="error.journal.error" xml:space="preserve">
     <value>Değişiklik geçmişi okunamadı ya da yazılamadı.</value>
@@ -352,7 +355,7 @@
     <value>Dil</value>
   </data>
   <data name="settings.language.restart" xml:space="preserve">
-    <value>Dili uygulamak için SSAY Care'i yeniden başlatın.</value>
+    <value>Dili uygulamak için Simurg'u yeniden başlatın.</value>
   </data>
   <data name="settings.theme" xml:space="preserve">
     <value>Tema</value>
@@ -400,7 +403,7 @@
     <value>Windows ile başlat</value>
   </data>
   <data name="fab.name" xml:space="preserve">
-    <value>SSAY Care hızlı işlemler</value>
+    <value>Simurg hızlı işlemler</value>
   </data>
   <data name="fab.quick-clean" xml:space="preserve">
     <value>Hızlı temizlik</value>
@@ -412,7 +415,7 @@
     <value>Durum</value>
   </data>
   <data name="fab.open" xml:space="preserve">
-    <value>SSAY Care'i aç</value>
+    <value>Simurg'u aç</value>
   </data>
   <data name="fab.hide" xml:space="preserve">
     <value>Bu oturum için gizle</value>
@@ -581,10 +584,10 @@ Komutlar:
     <value>Ctrl+Alt+S kısayolu başka bir uygulama tarafından kullanılıyor; tray menüsünü kullanın.</value>
   </data>
   <data name="app.already-running" xml:space="preserve">
-    <value>SSAY Care zaten çalışıyor.</value>
+    <value>Simurg zaten çalışıyor.</value>
   </data>
   <data name="tray.app-unavailable" xml:space="preserve">
-    <value>SSAY Care penceresi başlatılamadı. Kurulumu onarmak sorunu giderebilir.</value>
+    <value>Simurg penceresi başlatılamadı. Kurulumu onarmak sorunu giderebilir.</value>
   </data>
   <data name="optimization.startup.user.title" xml:space="preserve">
     <value>Başlangıç uygulamaları (hesabınız)</value>
@@ -1982,7 +1985,7 @@ Komutlar:
     <value>wsreset çalıştırır. Uygulamalarınız ve oturumunuz korunur.</value>
   </data>
   <data name="toolbox.uninstall.description" xml:space="preserve">
-    <value>Programın kendi kaldırıcısını başlatır. Program gidince SSAY Care o adla artık arar; neyin kaldırılacağını siz seçersiniz.</value>
+    <value>Programın kendi kaldırıcısını başlatır. Program gidince Simurg o adla artık arar; neyin kaldırılacağını siz seçersiniz.</value>
   </data>
   <data name="toolbox.uninstall.filter" xml:space="preserve">
     <value>Program ara</value>
@@ -2222,7 +2225,7 @@ Komutlar:
     <value>{0} (içe aktarılan kural)</value>
   </data>
   <data name="cleaning.why.imported" xml:space="preserve">
-    <value>İçe aktardığınız bir topluluk kuralından. SSAY Care tarafından incelenmedi: önizlemedeki dosya listesini denetleyin.</value>
+    <value>İçe aktardığınız bir topluluk kuralından. Simurg tarafından incelenmedi: önizlemedeki dosya listesini denetleyin.</value>
   </data>
   <data name="rules.tab" xml:space="preserve">
     <value>Topluluk kuralları</value>
@@ -2313,6 +2316,9 @@ Komutlar:
   </data>
   <data name="dashboard.health.explain" xml:space="preserve">
     <value>Skor 100'den başlar. Yukarıdaki her kesinti geldiği öğeyi gösterir; ağırlıklar docs/SCORING.md dosyasında listelenir.</value>
+  </data>
+  <data name="dashboard.breakdown" xml:space="preserve">
+    <value>Skor dökümü</value>
   </data>
   <data name="dashboard.trend" xml:space="preserve">
     <value>Trend</value>

@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:c="clr-namespace:SsayCare.App.Controls"
              xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
     <StackPanel>
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
@@ -13,108 +14,161 @@
             <TextBlock Text="{Binding InterruptedText}" Style="{StaticResource BodyText}" />
         </Border>
 
-        <ui:Card Margin="0,0,0,8">
+        <!-- Kahraman: sağlık skoru halkası + ana eylemler. -->
+        <Border Style="{StaticResource HeroCard}" Margin="0,0,0,14">
+            <Grid>
+                <Border CornerRadius="18" Background="{StaticResource Brand.Glow}" IsHitTestVisible="False" />
+                <Grid Margin="28,26">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Width="164" Height="164" Margin="0,0,30,0" AutomationProperties.Name="{l:Loc dashboard.health}">
+                        <c:RingGauge Value="{Binding ScoreValue}" Thickness="15"
+                                     ArcBrush="{StaticResource Brand.FireGradient}" TrackBrush="#1FFFFFFF" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ScoreText}" Style="{StaticResource DisplayNumber}" FontSize="48"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Text="/ 100" Style="{StaticResource SecondaryText}" HorizontalAlignment="Center" Margin="0,-4,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc dashboard.health}" Style="{StaticResource Eyebrow}" FontSize="13" />
+                        <TextBlock Text="{Binding ScoreCaption}" Style="{StaticResource BodyText}" FontSize="18" FontWeight="SemiBold"
+                                   Margin="0,2,0,16" />
+                        <WrapPanel>
+                            <Button Style="{StaticResource FireButton}" Command="{Binding CheckCommand}" Margin="0,0,10,8"
+                                    AutomationProperties.Name="{l:Loc dashboard.health.check}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="Search24" Filled="True" FontSize="18" Foreground="#0A0A0C" Margin="0,0,8,0" />
+                                    <TextBlock Text="{l:Loc dashboard.health.check}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource GhostButton}" Command="{Binding QuickCleanCommand}" Margin="0,0,10,8"
+                                    AutomationProperties.Name="{l:Loc fab.quick-clean}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="Flash24" Filled="True" FontSize="18" Foreground="{StaticResource Brand.AmberBrush}" Margin="0,0,8,0" />
+                                    <TextBlock Text="{l:Loc fab.quick-clean}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding QuickClean.LastResult}" Style="{StaticResource SecondaryText}" FontSize="13"
+                                   Visibility="{Binding QuickClean.LastResult, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Skor dökümü: her puan kesintisinin kaynağı. -->
+        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
             <StackPanel>
-                <DockPanel Margin="0,0,0,8">
-                    <Border DockPanel.Dock="Left" Width="64" Height="64" CornerRadius="32" Margin="0,0,16,0"
-                            Background="{Binding ScoreStatus, Converter={StaticResource RiskBrushConverter}}"
-                            AutomationProperties.Name="{l:Loc dashboard.health}">
-                        <TextBlock Text="{Binding ScoreText}" Style="{StaticResource RiskBadgeText}" FontSize="22"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <DockPanel Margin="0,0,0,6">
+                    <Border Style="{StaticResource IconTile}" Margin="0,0,14,0">
+                        <ui:SymbolIcon Symbol="DataPie24" Style="{StaticResource IconTileSymbol}" />
                     </Border>
-                    <ui:Button DockPanel.Dock="Right" Content="{l:Loc dashboard.health.check}" Appearance="Primary"
-                               Command="{Binding CheckCommand}" VerticalAlignment="Center" />
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{l:Loc dashboard.health}" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Text="{Binding ScoreCaption}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{l:Loc dashboard.breakdown}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        <TextBlock Text="{l:Loc dashboard.health.explain}" Style="{StaticResource SecondaryText}" />
                     </StackPanel>
                 </DockPanel>
-                <ItemsControl ItemsSource="{Binding Deductions}">
+                <ItemsControl ItemsSource="{Binding Deductions}" Margin="54,6,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+                            <DockPanel Margin="0,4">
+                                <Ellipse DockPanel.Dock="Left" Width="7" Height="7" Fill="{StaticResource Brand.OrangeBrush}"
+                                         VerticalAlignment="Top" Margin="0,6,10,0" />
+                                <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" />
+                            </DockPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <ItemsControl ItemsSource="{Binding Unknown}" Margin="0,4,0,0">
+                <ItemsControl ItemsSource="{Binding Unknown}" Margin="54,2,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding}" Style="{StaticResource SecondaryText}" Margin="17,2,0,2" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="{l:Loc dashboard.health.explain}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0" />
             </StackPanel>
-        </ui:Card>
+        </Border>
 
-        <ui:Card Margin="0,0,0,8">
+        <!-- Durum kutucukları -->
+        <UniformGrid Columns="2" Margin="0,0,0,14">
+            <Border Style="{StaticResource Card}" Margin="0,0,7,0">
+                <DockPanel>
+                    <Border Style="{StaticResource IconTile}" Margin="0,0,14,0">
+                        <ui:SymbolIcon Symbol="PlugConnected24" Style="{StaticResource IconTileSymbol}" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc dashboard.engine}" Style="{StaticResource Eyebrow}" />
+                        <TextBlock Text="{Binding EngineText}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="7,0,0,0">
+                <DockPanel>
+                    <Border Style="{StaticResource IconTile}" Margin="0,0,14,0">
+                        <ui:SymbolIcon Symbol="ShieldCheckmark24" Style="{StaticResource IconTileSymbol}" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc dashboard.restore}" Style="{StaticResource Eyebrow}" />
+                        <TextBlock Text="{Binding RestoreText}" Style="{StaticResource BodyText}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Eğilim: skor geçmişi (dolgulu grafik) + önce/sonra ölçümleri. -->
+        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
             <StackPanel>
-                <DockPanel Margin="0,0,0,4">
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <ui:Button Content="{l:Loc dashboard.trend.30}" Command="{Binding ShowRangeCommand}" CommandParameter="30" Margin="0,0,4,0" />
+                <DockPanel Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Content="{l:Loc dashboard.trend.30}" Command="{Binding ShowRangeCommand}" CommandParameter="30" Margin="0,0,6,0" />
                         <ui:Button Content="{l:Loc dashboard.trend.90}" Command="{Binding ShowRangeCommand}" CommandParameter="90" />
                     </StackPanel>
-                    <TextBlock Text="{l:Loc dashboard.trend}" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource IconTile}" Margin="0,0,14,0">
+                        <ui:SymbolIcon Symbol="ArrowTrending24" Style="{StaticResource IconTileSymbol}" />
+                    </Border>
+                    <TextBlock Text="{l:Loc dashboard.trend}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
                 </DockPanel>
-                <Border BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Width="360" Height="80"
-                        HorizontalAlignment="Left" Margin="0,4,0,4">
-                    <Polyline Points="{Binding TrendPoints}" Stroke="{DynamicResource AccentTextFillColorPrimaryBrush}" StrokeThickness="2" />
-                </Border>
-                <TextBlock Text="{Binding TrendCaption}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" />
-                <Grid Margin="0,8,0,0" Visibility="{Binding HasMetrics, Converter={StaticResource BoolToVisibility}}">
+                <c:TrendChart Points="{Binding TrendPoints}" Height="170" Margin="0,4,0,8"
+                              LineBrush="{StaticResource Brand.FireGradientHorizontal}" FillBrush="{StaticResource Brand.FireFill}"
+                              AutomationProperties.Name="{l:Loc dashboard.trend}" />
+                <TextBlock Text="{Binding TrendCaption}" Style="{StaticResource SecondaryText}" />
+
+                <Grid Margin="0,14,0,4" Visibility="{Binding HasMetrics, Converter={StaticResource BoolToVisibility}}">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220" />
-                        <ColumnDefinition Width="140" />
-                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="160" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="1" Text="{l:Loc dashboard.metric.then}" Style="{StaticResource SecondaryText}" />
-                    <TextBlock Grid.Column="2" Text="{l:Loc dashboard.metric.now}" Style="{StaticResource SecondaryText}" />
+                    <TextBlock Grid.Column="1" Text="{l:Loc dashboard.metric.then}" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Grid.Column="2" Text="{l:Loc dashboard.metric.now}" Style="{StaticResource Eyebrow}" />
                 </Grid>
                 <ItemsControl ItemsSource="{Binding Metrics}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="220" />
-                                    <ColumnDefinition Width="140" />
-                                    <ColumnDefinition Width="140" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Label}" Style="{StaticResource BodyText}" />
-                                <TextBlock Grid.Column="1" Text="{Binding Then}" Style="{StaticResource BodyText}" />
-                                <TextBlock Grid.Column="2" Text="{Binding Now}" Style="{StaticResource BodyText}" />
-                            </Grid>
+                            <Border BorderBrush="{StaticResource Surface.StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="160" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource SecondaryText}" FontSize="13" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Then}" Style="{StaticResource BodyText}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Now}" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                                </Grid>
+                            </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-        </ui:Card>
+        </Border>
 
-        <ui:Card Margin="0,0,0,8">
-            <StackPanel>
-                <TextBlock Text="{l:Loc dashboard.engine}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
-                <TextBlock Text="{Binding EngineText}" Style="{StaticResource BodyText}" />
-            </StackPanel>
-        </ui:Card>
-
-        <ui:Card Margin="0,0,0,8">
-            <StackPanel>
-                <TextBlock Text="{l:Loc dashboard.restore}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
-                <TextBlock Text="{Binding RestoreText}" Style="{StaticResource BodyText}" />
-            </StackPanel>
-        </ui:Card>
-
-        <ui:Card Margin="0,0,0,8">
-            <StackPanel>
-                <TextBlock Text="{l:Loc fab.quick-clean}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
-                <StackPanel Orientation="Horizontal">
-                    <ui:Button Content="{l:Loc fab.quick-clean}" Appearance="Primary" Command="{Binding QuickCleanCommand}"
-                               Margin="0,0,12,0" />
-                    <TextBlock Text="{Binding QuickClean.LastResult}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
-                </StackPanel>
-            </StackPanel>
-        </ui:Card>
-
-        <ui:Button Content="{l:Loc common.retry}" Command="{Binding RefreshCommand}" Margin="0,12,0,0"
+        <ui:Button Content="{l:Loc common.retry}" Command="{Binding RefreshCommand}" Appearance="Primary"
                    Visibility="{Binding ErrorText, Converter={StaticResource NullToCollapsed}}" />
     </StackPanel>
 </UserControl>

@@ -32,7 +32,7 @@ internal sealed class TrayIcon : IUserNotifier, IDisposable
         _icon = new NotifyIcon
         {
             Icon = _image,
-            Text = "SSAY Care",
+            Text = SsayCare.Core.AppInfo.ProductName,
             ContextMenuStrip = BuildMenu(),
             Visible = true,
         };
@@ -50,7 +50,7 @@ internal sealed class TrayIcon : IUserNotifier, IDisposable
     {
         if (!string.IsNullOrWhiteSpace(message))
         {
-            _icon.ShowBalloonTip(4000, "SSAY Care", message, ToolTipIcon.None);
+            _icon.ShowBalloonTip(4000, SsayCare.Core.AppInfo.ProductName, message, ToolTipIcon.None);
         }
     }
 
@@ -107,32 +107,11 @@ internal sealed class TrayIcon : IUserNotifier, IDisposable
         }
     }
 
-    // Paket ikonu (MSIX/WiX) Faz 5'te; o zamana kadar kod ile çizilen, sistem ölçeğine uygun basit simge.
+    // Marka logosu (assets/brand/simurg.ico, gömülü). İstenen boyut .ico içindeki en uygun kareyi seçer; ölçekleme yok.
     private static Icon CreateIcon()
     {
-        var size = SystemInformation.SmallIconSize.Width;
-        using var bitmap = new Bitmap(size, size);
-        using (var g = Graphics.FromImage(bitmap))
-        {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Color.Transparent);
-            using var ring = new Pen(Color.FromArgb(67, 160, 71), Math.Max(2, size / 8f));
-            using var fill = new SolidBrush(Color.FromArgb(32, 32, 32));
-            var inset = size / 8f;
-            g.FillEllipse(fill, inset, inset, size - (2 * inset), size - (2 * inset));
-            g.DrawEllipse(ring, inset, inset, size - (2 * inset), size - (2 * inset));
-        }
-
-        var handle = bitmap.GetHicon();
-        try
-        {
-            // FromHandle tutamağın sahibi olmaz; kopyalayıp yerel tutamağı serbest bırakıyoruz (GDI sızıntısı olmasın).
-            using var temp = Icon.FromHandle(handle);
-            return (Icon)temp.Clone();
-        }
-        finally
-        {
-            NativeMethods.DestroyIcon(handle);
-        }
+        using var stream = typeof(TrayIcon).Assembly.GetManifestResourceStream("SsayCare.Tray.simurg.ico")
+            ?? throw new InvalidOperationException("Gömülü tray simgesi bulunamadı: SsayCare.Tray.simurg.ico");
+        return new Icon(stream, SystemInformation.SmallIconSize);
     }
 }

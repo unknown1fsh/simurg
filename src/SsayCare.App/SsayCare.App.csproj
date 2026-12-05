@@ -2,9 +2,11 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <AssemblyName>SsayCare</AssemblyName>
+    <AssemblyName>Simurg</AssemblyName>
     <RootNamespace>SsayCare.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- scripts/build-brand-assets.ps1 üretir; kısayollar ve görev çubuğu bu simgeyi gösterir. -->
+    <ApplicationIcon>..\..\assets\brand\simurg.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="WPF-UI" />

@@ -1,8 +1,8 @@
-﻿# SSAY Care kurulumunu üretir (ADR-0021 §10, ADR-0022): dört uygulamayı tek klasöre kendi kendine yeten (self-contained)
+﻿# Simurg kurulumunu üretir (ADR-0021 §10, ADR-0022): dört uygulamayı tek klasöre kendi kendine yeten (self-contained)
 # olarak yayımlar, MSI'ı (installer/) derler, sonra MSI'ı Setup.exe'ye (installer/bundle/) sarar. Sistemde hiçbir şey
 # kurmaz; çıktı artifacts/installer/<platform>/ altına yazılır:
-#   SsayCare-Setup-<sürüm>-<platform>.exe   kullanıcıya verilen kurulum
-#   <kültür>\SsayCare-<sürüm>-<platform>.msi  kurumsal dağıtım / sessiz kurulum için
+#   Simurg-Setup-<sürüm>-<platform>.exe   kullanıcıya verilen kurulum
+#   <kültür>\Simurg-<sürüm>-<platform>.msi  kurumsal dağıtım / sessiz kurulum için
 # İmzalama bu betikte yoktur: .github/workflows/release.yml ikilileri, MSI'ı ve Setup.exe'yi (motoru dahil) imzalar;
 # bu yüzden -SkipBundle (MSI'a kadar) ve -BundleOnly (yalnızca Setup.exe) adımları ayrıdır.
 param(
@@ -21,7 +21,7 @@ $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $rid = "win-$Platform"
 $publish = Join-Path $root "artifacts\publish\$rid\"
 $output = Join-Path $root "artifacts\installer\$Platform"
-$msi = Join-Path $output "$Culture\SsayCare-$Version-$Platform.msi"
+$msi = Join-Path $output "$Culture\Simurg-$Version-$Platform.msi"
 $projects = @(
     'src\SsayCare.Engine\SsayCare.Engine.csproj',
     'src\SsayCare.App\SsayCare.App.csproj',

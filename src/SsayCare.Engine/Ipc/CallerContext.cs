@@ -37,7 +37,7 @@ internal interface ICallerVerifier
 internal sealed record ClientImagePolicy(string? InstallDirectory, string? RequiredSignerThumbprint)
 {
     public static readonly IReadOnlySet<string> ClientImageNames =
-        new HashSet<string>(["SsayCare.exe", "SsayCare.Tray.exe", "scc.exe"], StringComparer.OrdinalIgnoreCase);
+        new HashSet<string>(["Simurg.exe", "Simurg.Tray.exe", "scc.exe"], StringComparer.OrdinalIgnoreCase);
 
     public static ClientImagePolicy Unrestricted { get; } = new(null, null);
 
@@ -70,7 +70,7 @@ internal sealed record ClientImagePolicy(string? InstallDirectory, string? Requi
         if (!string.Equals(Path.GetDirectoryName(full), InstallDirectory, StringComparison.OrdinalIgnoreCase) ||
             !ClientImageNames.Contains(Path.GetFileName(full)))
         {
-            return $"client image '{imagePath}' is not an installed SSAY Care application";
+            return $"client image '{imagePath}' is not an installed Simurg application";
         }
 
         if (RequiredSignerThumbprint is null)

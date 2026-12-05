@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SsayCare.Client.Monitoring;
 using SsayCare.Localization;
@@ -34,6 +35,9 @@ public sealed partial class MonitoringViewModel : PageViewModel
     private readonly IUiTimer _timer;
     private bool _sampling;
     private IReadOnlyList<ProcessSample> _lastProcesses = [];
+    private readonly RollingSeries _cpuSeries = new();
+    private readonly RollingSeries _memorySeries = new();
+    private readonly RollingSeries _diskSeries = new();
 
     public MonitoringViewModel(Func<LiveSample> system, Func<IReadOnlyList<ProcessSample>> processes, IUiTimer timer)
         : base("monitoring.tab.live")
@@ -54,6 +58,16 @@ public sealed partial class MonitoringViewModel : PageViewModel
 
     [ObservableProperty]
     public partial double DiskPercent { get; set; }
+
+    /// <summary>Son iki dakikanın grafiği (<see cref="RollingSeries"/> tuvali); sayfa kapanınca sıfırlanmaz.</summary>
+    [ObservableProperty]
+    public partial PointCollection CpuHistory { get; set; } = [];
+
+    [ObservableProperty]
+    public partial PointCollection MemoryHistory { get; set; } = [];
+
+    [ObservableProperty]
+    public partial PointCollection DiskHistory { get; set; } = [];
 
     [ObservableProperty]
     public partial string? CpuText { get; set; }
@@ -112,6 +126,16 @@ public sealed partial class MonitoringViewModel : PageViewModel
         CpuPercent = live.CpuPercent;
         MemoryPercent = live.MemoryPercent;
         DiskPercent = live.DiskBusyPercent ?? 0;
+        _cpuSeries.Add(live.CpuPercent);
+        _memorySeries.Add(live.MemoryPercent);
+        CpuHistory = _cpuSeries.ToPoints();
+        MemoryHistory = _memorySeries.ToPoints();
+        if (live.DiskBusyPercent is { } busy)
+        {
+            _diskSeries.Add(busy);
+            DiskHistory = _diskSeries.ToPoints();
+        }
+
         CpuText = Percent(live.CpuPercent);
         MemoryText = Loc.Format("monitoring.live.memory.value", Loc.Bytes(live.MemoryUsedBytes), Loc.Bytes(live.MemoryTotalBytes), Percent(live.MemoryPercent));
         DiskText = live.DiskBusyPercent is { } disk ? Percent(disk) : Loc.Get("monitoring.live.measuring");

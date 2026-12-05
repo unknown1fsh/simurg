@@ -38,7 +38,7 @@ public partial class App
     private SettingsViewModel? _settingsPage;
     private MainWindow? _main;
     private ResourceMonitor? _monitor;
-    private bool _watchingSystemTheme;
+    private static readonly System.Windows.Media.Color BrandAccent = System.Windows.Media.Color.FromRgb(0xFF, 0x7A, 0x00);
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -73,7 +73,9 @@ public partial class App
         var quickClean = new QuickCleanService(engine);
         var dialogs = new DialogService();
         var links = new SettingsLinkLauncher();
-        _settingsPage = new SettingsViewModel(_settings, StartupRegistration.ForTray());
+        var startup = StartupRegistration.ForTray();
+        startup.MigrateLegacyEntry();
+        _settingsPage = new SettingsViewModel(_settings, startup);
         _shell = new ShellViewModel(
             engine,
             new DashboardViewModel(engine, quickClean),
@@ -101,8 +103,7 @@ public partial class App
             await engine.DisposeAsync();
             Shutdown();
         };
-        ApplyTheme(_settings.Current.Theme);
-        _settings.Changed += (_, s) => ApplyTheme(s.Theme);
+        ApplyBrandTheme();
 
         Listen(UiProcesses.ShowMainSignal, ShowMain);
         Listen(UiProcesses.ShowSettingsSignal, ShowSettings);
@@ -239,26 +240,14 @@ public partial class App
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
     }
 
-    private void ApplyTheme(ThemePreference theme)
+    /// <summary>
+    /// Simurg kimliği yalnızca koyu temada tasarlanmıştır (siyah yüzeyler + turuncu ateş, Themes/Brand.xaml). WPF-UI
+    /// denetimlerinin vurgusu (onay kutusu, ilerleme çubuğu, birincil düğme) sistem rengi yerine marka turuncusudur.
+    /// </summary>
+    private static void ApplyBrandTheme()
     {
-        switch (theme)
-        {
-            case ThemePreference.Light:
-                ApplicationThemeManager.Apply(ApplicationTheme.Light);
-                break;
-            case ThemePreference.Dark:
-                ApplicationThemeManager.Apply(ApplicationTheme.Dark);
-                break;
-            default:
-                ApplicationThemeManager.ApplySystemTheme();
-                if (!_watchingSystemTheme && _main is not null)
-                {
-                    SystemThemeWatcher.Watch(_main);
-                    _watchingSystemTheme = true;
-                }
-
-                break;
-        }
+        ApplicationThemeManager.Apply(ApplicationTheme.Dark, Wpf.Ui.Controls.WindowBackdropType.None, updateAccent: false);
+        ApplicationAccentColorManager.Apply(BrandAccent, ApplicationTheme.Dark);
     }
 
     /// <summary>Beklenmeyen UI hatası: yerel log'a yazılır, kullanıcıya kendi dilinde gösterilir; pencere düşmez.</summary>
@@ -275,7 +264,7 @@ public partial class App
             // Log yazılamazsa da kullanıcıya gösterilir.
         }
 
-        MessageBox.Show(ErrorText.For(e.Exception), "SSAY Care", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(ErrorText.For(e.Exception), SsayCare.Core.AppInfo.ProductName, MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 }
@@ -304,8 +293,8 @@ internal sealed class DialogService : IDialogService
     {
         var owner = Application.Current?.MainWindow is { IsVisible: true } window ? window : null;
         var result = owner is null
-            ? MessageBox.Show(message, "SSAY Care", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
-            : MessageBox.Show(owner, message, "SSAY Care", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+            ? MessageBox.Show(message, SsayCare.Core.AppInfo.ProductName, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
+            : MessageBox.Show(owner, message, SsayCare.Core.AppInfo.ProductName, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         return result == MessageBoxResult.Yes;
     }
 }
