@@ -67,6 +67,15 @@ public partial class App
 
         _settings = new SettingsStore(SettingsStore.DefaultPath);
         _settings.WatchForExternalChanges();
+        ApplyBrandTheme();
+
+        // İlk açılış: arayüz, kullanıcı dilini seçmeden açılmaz. Seçim yapılmadan kapatılırsa uygulama da kapanır.
+        if (LanguagePickerViewModel.IsNeeded(_settings.Current) && !PickLanguage(_settings))
+        {
+            Shutdown();
+            return;
+        }
+
         ApplyLanguage(_settings.Current.Language);
 
         var engine = new EngineGateway();
@@ -103,7 +112,6 @@ public partial class App
             await engine.DisposeAsync();
             Shutdown();
         };
-        ApplyBrandTheme();
 
         Listen(UiProcesses.ShowMainSignal, ShowMain);
         Listen(UiProcesses.ShowSettingsSignal, ShowSettings);
@@ -229,6 +237,13 @@ public partial class App
         }
 
         ShowMain();
+    }
+
+    private static bool PickLanguage(SettingsStore settings)
+    {
+        var picker = new LanguagePickerViewModel(settings, CultureInfo.CurrentUICulture);
+        new LanguagePickerWindow(picker).ShowDialog();
+        return picker.Chosen is not null;
     }
 
     /// <summary>Yalnızca arayüz dili değişir; tarih/sayı biçimi kullanıcının bölge ayarında kalır (CLAUDE.md §8).</summary>

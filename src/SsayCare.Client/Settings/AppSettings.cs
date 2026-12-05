@@ -15,6 +15,9 @@ public sealed record AppSettings
     /// <summary>"" = Windows dilini izle; aksi hâlde "tr" veya "en".</summary>
     public string Language { get; init; } = string.Empty;
 
+    /// <summary>İlk açılıştaki dil sorusu yanıtlandı mı; yanıtlanmadıysa arayüz açılmadan önce sorulur.</summary>
+    public bool LanguageChosen { get; init; }
+
     public ThemePreference Theme { get; init; } = ThemePreference.System;
 
     /// <summary>Basit modda Moderate ve üzeri riskli öğeler gizlenir (CLAUDE.md §8).</summary>

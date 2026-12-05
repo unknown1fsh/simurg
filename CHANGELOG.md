@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### İlk açılışta dil seçimi
+- Simurg ilk kez açıldığında ana pencereden önce "Choose your language · Dilinizi seçin" penceresi gelir: English ya
+  da Türkçe. Windows diline uyan seçenek klavye odağındadır. Seçim ayarlara yazılır (`LanguageChosen`) ve bir daha
+  sorulmaz; Ayarlar'dan değiştirilebilir. Pencere seçim yapılmadan kapatılırsa uygulama açılmaz.
+- Daha önce Ayarlar'dan dili elle seçmiş kullanıcılara sorulmaz.
+- README artık önce İngilizce (`README.md`), sonra Türkçe (`README.tr.md`); ikisinin başında dil geçişi var.
+
+## [0.1.0]
+
 ### Simurg kimliği (ADR-0023)
 - Ürünün adı **Simurg** oldu: pencere, menüler, kurulum sihirbazı, kısayollar, Uygulamalar listesi, kurulum klasörü
   (`%ProgramFiles%\Simurg`) ve dosya adları (`Simurg.exe`, `Simurg.Tray.exe`, `Simurg.Engine.exe`). Veri klasörleri,

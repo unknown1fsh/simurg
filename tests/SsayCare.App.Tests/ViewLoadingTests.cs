@@ -29,6 +29,29 @@ public sealed class ViewLoadingTests
         view.UpdateLayout();
     });
 
+    [Fact]
+    public void Language_picker_window_loads_with_application_resources() => Worker.Value.Run(() =>
+    {
+        EnsureApplicationResources();
+        var window = new LanguagePickerWindow(new SsayCare.App.ViewModels.LanguagePickerViewModel(new NullStore(), new System.Globalization.CultureInfo("tr-TR")));
+        var content = (FrameworkElement)window.Content;
+        content.Measure(new Size(520, 800));
+        content.Arrange(new Rect(0, 0, 520, 800));
+        content.UpdateLayout();
+        window.Close();
+    });
+
+    private sealed class NullStore : SsayCare.Client.Settings.ISettingsStore
+    {
+        public SsayCare.Client.Settings.AppSettings Current { get; } = new();
+
+        public event EventHandler<SsayCare.Client.Settings.AppSettings>? Changed { add { } remove { } }
+
+        public void Update(Func<SsayCare.Client.Settings.AppSettings, SsayCare.Client.Settings.AppSettings> change)
+        {
+        }
+    }
+
     private static void EnsureApplicationResources()
     {
         if (Application.Current is not null)

@@ -2742,4 +2742,13 @@ Your history, quarantine and settings are kept.</value>
   <data name="uninstaller.failed" xml:space="preserve">
     <value>The uninstaller could not be started: {0}</value>
   </data>
+  <data name="language-picker.title" xml:space="preserve">
+    <value>Choose your language</value>
+  </data>
+  <data name="language-picker.continue" xml:space="preserve">
+    <value>Continue in English</value>
+  </data>
+  <data name="language-picker.hint" xml:space="preserve">
+    <value>You can change it later in Settings.</value>
+  </data>
 </root>

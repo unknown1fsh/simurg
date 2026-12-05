@@ -2742,4 +2742,13 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
   <data name="uninstaller.failed" xml:space="preserve">
     <value>Kaldırıcı başlatılamadı: {0}</value>
   </data>
+  <data name="language-picker.title" xml:space="preserve">
+    <value>Dilinizi seçin</value>
+  </data>
+  <data name="language-picker.continue" xml:space="preserve">
+    <value>Türkçe ile devam et</value>
+  </data>
+  <data name="language-picker.hint" xml:space="preserve">
+    <value>Daha sonra Ayarlar'dan değiştirebilirsiniz.</value>
+  </data>
 </root>
