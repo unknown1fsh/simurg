@@ -23,6 +23,11 @@ public abstract partial class PageViewModel(string titleKey) : ObservableObject
     /// <summary>Sayfa her gösterildiğinde çağrılır; uzun işler yapmaz, yalnızca durumu tazeler.</summary>
     public virtual Task OnShownAsync() => Task.CompletedTask;
 
+    /// <summary>Sayfa ekrandan çıktığında çağrılır: periyodik örnekleme burada durur (CLAUDE.md §6.8).</summary>
+    public virtual void OnHidden()
+    {
+    }
+
     /// <summary>Engine çağrısını hata metnine çeviren ortak sarmalayıcı: istisna UI'a sızmaz, kullanıcıya anlamlı sonuç döner.</summary>
     protected async Task RunAsync(Func<Task> work, string? busyTextKey = null)
     {
@@ -68,6 +73,10 @@ public sealed partial class TabbedPageViewModel(string titleKey, IReadOnlyList<P
     public partial PageViewModel? SelectedTab { get; set; } = tabs.Count > 0 ? tabs[0] : null;
 
     public override Task OnShownAsync() => SelectedTab?.OnShownAsync() ?? Task.CompletedTask;
+
+    public override void OnHidden() => SelectedTab?.OnHidden();
+
+    partial void OnSelectedTabChanging(PageViewModel? value) => SelectedTab?.OnHidden();
 
     partial void OnSelectedTabChanged(PageViewModel? value)
     {

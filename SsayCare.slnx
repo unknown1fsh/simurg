@@ -8,6 +8,7 @@
     <Project Path="src/SsayCare.Ipc/SsayCare.Ipc.csproj" />
     <Project Path="src/SsayCare.Localization/SsayCare.Localization.csproj" />
     <Project Path="src/SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
+    <Project Path="src/SsayCare.Modules.Monitoring/SsayCare.Modules.Monitoring.csproj" />
     <Project Path="src/SsayCare.Modules.Optimization/SsayCare.Modules.Optimization.csproj" />
     <Project Path="src/SsayCare.Modules.Privacy/SsayCare.Modules.Privacy.csproj" />
     <Project Path="src/SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
@@ -28,6 +29,7 @@
     <Project Path="tests/SsayCare.Ipc.Tests/SsayCare.Ipc.Tests.csproj" />
     <Project Path="tests/SsayCare.Localization.Tests/SsayCare.Localization.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Cleaning.Tests/SsayCare.Modules.Cleaning.Tests.csproj" />
+    <Project Path="tests/SsayCare.Modules.Monitoring.Tests/SsayCare.Modules.Monitoring.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Optimization.Tests/SsayCare.Modules.Optimization.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Privacy.Tests/SsayCare.Modules.Privacy.Tests.csproj" />
     <Project Path="tests/SsayCare.Modules.Security.Tests/SsayCare.Modules.Security.Tests.csproj" />

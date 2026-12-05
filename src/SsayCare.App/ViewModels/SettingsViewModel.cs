@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SsayCare.Client;
+using SsayCare.Client.Monitoring;
 using SsayCare.Client.Settings;
 using SsayCare.Localization;
 
@@ -32,6 +33,12 @@ public sealed partial class SettingsViewModel : PageViewModel
     public static double FabMinSize => FloatingButtonSettings.MinSize;
 
     public static double FabMaxSize => FloatingButtonSettings.MaxSize;
+
+    public static double AlertMinCpu => ResourceAlertSettings.MinCpuPercent;
+
+    public static double AlertMinMinutes => ResourceAlertSettings.MinMinutes;
+
+    public static double AlertMinMemory => ResourceAlertSettings.MinMemoryMegabytes;
 
     public IReadOnlyList<Choice<string>> Languages { get; } =
     [
@@ -76,6 +83,18 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     [ObservableProperty]
     public partial bool FabHideInFullScreen { get; set; }
+
+    [ObservableProperty]
+    public partial bool AlertsEnabled { get; set; }
+
+    [ObservableProperty]
+    public partial int AlertCpuPercent { get; set; }
+
+    [ObservableProperty]
+    public partial int AlertMinutes { get; set; }
+
+    [ObservableProperty]
+    public partial int AlertMemoryMegabytes { get; set; }
 
     [ObservableProperty]
     public partial string? LanguageNotice { get; set; }
@@ -124,6 +143,13 @@ public sealed partial class SettingsViewModel : PageViewModel
                 PeekAtEdge = FabPeek,
                 HideInFullScreen = FabHideInFullScreen,
             },
+            ResourceAlerts = new ResourceAlertSettings
+            {
+                Enabled = AlertsEnabled,
+                CpuPercent = AlertCpuPercent,
+                Minutes = AlertMinutes,
+                MemoryMegabytes = AlertMemoryMegabytes,
+            }.Normalized(),
         });
     }
 
@@ -140,6 +166,11 @@ public sealed partial class SettingsViewModel : PageViewModel
         FabSnap = s.FloatingButton.SnapToEdge;
         FabPeek = s.FloatingButton.PeekAtEdge;
         FabHideInFullScreen = s.FloatingButton.HideInFullScreen;
+        var alerts = s.ResourceAlerts.Normalized();
+        AlertsEnabled = alerts.Enabled;
+        AlertCpuPercent = alerts.CpuPercent;
+        AlertMinutes = alerts.Minutes;
+        AlertMemoryMegabytes = alerts.MemoryMegabytes;
         _loading = false;
     }
 }

@@ -15,6 +15,7 @@
     <ProjectReference Include="../SsayCare.Modules.Cleaning/SsayCare.Modules.Cleaning.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Optimization/SsayCare.Modules.Optimization.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Privacy/SsayCare.Modules.Privacy.csproj" />
+    <ProjectReference Include="../SsayCare.Modules.Monitoring/SsayCare.Modules.Monitoring.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Toolbox/SsayCare.Modules.Toolbox.csproj" />
     <ProjectReference Include="../SsayCare.Modules.Updates/SsayCare.Modules.Updates.csproj" />

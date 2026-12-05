@@ -4,6 +4,7 @@ using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
 using SsayCare.Core.Registry;
 using SsayCare.Core.Reports;
+using SsayCare.Modules.Monitoring;
 using SsayCare.Modules.Privacy;
 using SsayCare.Modules.Security;
 using SsayCare.Modules.Updates;
@@ -44,6 +45,51 @@ public sealed class ReportLocalizationTests
         var info = new CultureInfo(culture);
         keys.Distinct().Where(k => !Loc.Has(k, culture == "en" ? CultureInfo.InvariantCulture : info)).Should().BeEmpty();
         keys.Should().Contain(["security.detail.uac.never-notify", "security.detail.tpm.old", "security.detail.startup.entry.FileNotFound", "privacy.browser.policy.extensions"]);
+    }
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public async Task Every_hardware_inventory_and_live_monitoring_text_is_translated(string culture)
+    {
+        HardwareInventory[] scenarios =
+        [
+            new(null, null, null, null, null, null),
+            new(
+                [new ProcessorInfo("CPU", 8, 16, 4000)],
+                [new GpuInfo("GPU", "1.0", Now)],
+                [new MemoryModuleInfo(1L << 30, 3200, "M", "P", "A1")],
+                new BoardInfo("B", "P", "V", "1", Now),
+                [new PhysicalDiskInfo("S", 1, DiskMedia.Ssd, "NVMe"), new PhysicalDiskInfo("H", 1, DiskMedia.Hdd, null), new PhysicalDiskInfo("U", 1, DiskMedia.Unknown, null)],
+                []),
+            new(null, null, null, null, null, [new BatteryInfo("B", 100, 90), new BatteryInfo("B", 100, 10), new BatteryInfo(null, null, null)]),
+        ];
+        var keys = new List<string>();
+        foreach (var inventory in scenarios)
+        {
+            var provider = MonitoringModule.Reports.Single();
+            keys.Add(provider.Descriptor.Title.Key);
+            keys.Add(provider.Descriptor.Description.Key);
+            var environment = Environment(new InMemoryRegistry(), new InMemoryFileSystem(), new FakeSecurityProbe(), new FakeSignatureVerifier()) with
+            {
+                Probes = new SystemProbes(new FakeSignatureVerifier(), new FakeSecurityProbe(), Hardware: new FixedInventory(inventory)),
+            };
+            var report = await provider.GenerateAsync(environment, CancellationToken.None);
+            keys.AddRange(report.Sections.SelectMany(static s => s.Items
+                .SelectMany(static i => new[] { i.Title.Key, i.Detail?.Key, i.Remedy?.Key })
+                .Append(s.Title.Key))
+                .OfType<string>());
+        }
+
+        // Canlı sayfa, tray uyarıları ve ayarlar (sayfa modelleri bu test projesine bağlı değil; anahtarlar sabittir).
+        keys.AddRange(
+        [
+            "monitoring.tab.live", "monitoring.tab.inventory", "monitoring.live.memory.value", "monitoring.live.network.value",
+            "monitoring.live.measuring", "monitoring.alert.cpu", "monitoring.alert.memory", "settings.alerts.note",
+        ]);
+
+        var info = new CultureInfo(culture);
+        keys.Distinct().Where(k => !Loc.Has(k, culture == "en" ? CultureInfo.InvariantCulture : info)).Should().BeEmpty();
+        keys.Should().Contain(["monitoring.detail.battery.worn", "monitoring.remedy.battery", "monitoring.detail.disk.unknown", "monitoring.detail.unreadable"]);
     }
 
     [Theory]
@@ -204,4 +250,9 @@ public sealed class ReportLocalizationTests
 
     private static void SetString(InMemoryRegistry registry, RegistryRoot root, string key, string name, string value) =>
         registry.SetValue(new RegistryValuePath(new RegistryKeyPath(root, key), name), RegistryValue.FromString(value));
+
+    private sealed class FixedInventory(HardwareInventory inventory) : IHardwareInventoryProbe
+    {
+        public HardwareInventory Read() => inventory;
+    }
 }

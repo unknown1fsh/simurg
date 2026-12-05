@@ -16,6 +16,7 @@ using SsayCare.Platform.FileSystem;
 using SsayCare.Modules.Cleaning;
 using SsayCare.Modules.Optimization;
 using SsayCare.Modules.Privacy;
+using SsayCare.Modules.Monitoring;
 using SsayCare.Modules.Security;
 using SsayCare.Modules.Toolbox;
 using SsayCare.Modules.Updates;
@@ -93,7 +94,8 @@ internal static class Program
         builder.Services.AddSingleton<ISecurityProbe, WindowsSecurityProbe>();
         builder.Services.AddSingleton<IWindowsUpdateAgent, WindowsUpdateAgent>();
         builder.Services.AddSingleton<IUpdateStatusProbe, WindowsUpdateStatusProbe>();
-        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports, .. UpdatesModule.Reports], sp.GetRequiredService<IActionCatalog>()));
+        builder.Services.AddSingleton<IHardwareInventoryProbe, WmiHardwareInventory>();
+        builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports, .. UpdatesModule.Reports, .. MonitoringModule.Reports], sp.GetRequiredService<IActionCatalog>()));
         builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
 #if DEBUG
             new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),

@@ -1,5 +1,6 @@
 using SsayCare.Client;
 using SsayCare.Client.GameMode;
+using SsayCare.Client.Monitoring;
 using SsayCare.Client.Settings;
 using SsayCare.Localization;
 using SsayCare.Tray.FloatingButton;
@@ -19,6 +20,11 @@ internal sealed class TrayContext : ApplicationContext
     private readonly GameModeService _gameMode;
     private readonly SettingsDriftWatcher _drift;
     private readonly System.Windows.Forms.Timer _driftTimer = new() { Interval = (int)SettingsDriftWatcher.FirstCheckDelay.TotalMilliseconds };
+
+    // Kaynak uyarısı (ADR-0021 §8): yalnızca açıkken 30 sn'de bir; kapalıyken zamanlayıcı da durur.
+    private readonly System.Windows.Forms.Timer _hogTimer = new() { Interval = 30_000 };
+    private readonly ProcessSampler _processes = new();
+    private readonly ResourceHogDetector _hogs = new();
     private string _language;
     private bool _exiting;
 
@@ -38,6 +44,9 @@ internal sealed class TrayContext : ApplicationContext
         _driftTimer.Tick += OnDriftTimer;
         _driftTimer.Start();
 
+        _hogTimer.Tick += OnHogTimer;
+        _hogTimer.Enabled = settings.Current.ResourceAlerts.Enabled;
+
         settings.WatchForExternalChanges();
         settings.Changed += OnSettingsChanged;
         _fab.UpdateVisibility();
@@ -49,6 +58,7 @@ internal sealed class TrayContext : ApplicationContext
         {
             _settings.Changed -= OnSettingsChanged;
             _driftTimer.Dispose();
+            _hogTimer.Dispose();
             _fab.Dispose();
             _tray.Dispose();
         }
@@ -98,8 +108,20 @@ internal sealed class TrayContext : ApplicationContext
         }
     }
 
+    private void OnHogTimer(object? sender, EventArgs e)
+    {
+        var settings = _settings.Current.ResourceAlerts;
+        foreach (var alert in _hogs.Observe(_processes.Sample(withPaths: false), settings).Take(2))
+        {
+            _tray.Notify(alert.Reason == HogReason.Cpu
+                ? Loc.Format("monitoring.alert.cpu", alert.Name, alert.ProcessId, alert.Value, settings.Normalized().Minutes)
+                : Loc.Format("monitoring.alert.memory", alert.Name, alert.ProcessId, Loc.Bytes((long)alert.Value * 1024 * 1024)));
+        }
+    }
+
     private void OnSettingsChanged(object? sender, AppSettings settings)
     {
+        _hogTimer.Enabled = settings.ResourceAlerts.Enabled;
         if (settings.Language == _language)
         {
             return;

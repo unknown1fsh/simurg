@@ -23,6 +23,7 @@ public sealed partial class ShellViewModel : ObservableObject
         PageViewModel privacy,
         PageViewModel security,
         PageViewModel updates,
+        PageViewModel monitoring,
         PageViewModel toolbox,
         HistoryViewModel history,
         SettingsViewModel settings)
@@ -36,7 +37,7 @@ public sealed partial class ShellViewModel : ObservableObject
             new(privacy.Title, "ShieldLock24", privacy),
             new(security.Title, "Shield24", security),
             new(updates.Title, "ArrowSync24", updates),
-            Soon("nav.monitoring", "DataLine24"),
+            new(monitoring.Title, "DataLine24", monitoring),
             new(toolbox.Title, "Toolbox24", toolbox),
             new(history.Title, "History24", history),
         ];
@@ -60,6 +61,21 @@ public sealed partial class ShellViewModel : ObservableObject
         SelectedItem = Items.Concat(FooterItems).FirstOrDefault(i => i.Page == page) ?? SelectedItem;
     }
 
+    partial void OnSelectedItemChanging(NavItem? value) => SelectedItem?.Page.OnHidden();
+
+    /// <summary>Ana pencere küçültülünce ya da gizlenince görünen sayfa da gizlenmiş sayılır.</summary>
+    public void SetWindowVisible(bool visible)
+    {
+        if (visible)
+        {
+            _ = SelectedItem?.Page.OnShownAsync();
+        }
+        else
+        {
+            SelectedItem?.Page.OnHidden();
+        }
+    }
+
     partial void OnSelectedItemChanged(NavItem? value)
     {
         if (value is not null)
@@ -70,10 +86,4 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private void UpdateEngineBanner() =>
         EngineBanner = _engine.State == EngineConnectionState.Unavailable ? Loc.Get("error.engine.unavailable") : null;
-
-    private static NavItem Soon(string key, string symbol)
-    {
-        var page = new ComingSoonViewModel(key);
-        return new NavItem(page.Title, symbol, page);
-    }
 }

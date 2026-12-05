@@ -42,6 +42,7 @@ internal sealed class WindowsCallerScopedFactory(
     IWindowsUpdateAgent updates,
     IUpdateStatusProbe updateStatus,
     ISecurityProbe security,
+    IHardwareInventoryProbe hardware,
     EngineDataPaths paths,
     ILoggerFactory loggers) : ICallerScopedFactory
 {
@@ -69,7 +70,7 @@ internal sealed class WindowsCallerScopedFactory(
             CreateAnalysisContext(caller),
             UserFolderResolver.Resolve(caller.Token.AccessToken),
             UserFolderResolver.ResolveSystem(),
-            new SystemProbes(signatures, security, updateStatus));
+            new SystemProbes(signatures, security, updateStatus, hardware));
 
     public RollbackService CreateRollbackService(CallerContext caller)
     {

@@ -10,6 +10,7 @@ using SsayCare.Client;
 using SsayCare.Client.Settings;
 using SsayCare.Client.DiskMap;
 using SsayCare.Client.Duplicates;
+using SsayCare.Client.Monitoring;
 using SsayCare.Client.Repair;
 using SsayCare.Client.Automation;
 using SsayCare.Client.Rules;
@@ -36,6 +37,7 @@ public partial class App
     private ShellViewModel? _shell;
     private SettingsViewModel? _settingsPage;
     private MainWindow? _main;
+    private ResourceMonitor? _monitor;
     private bool _watchingSystemTheme;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -86,6 +88,7 @@ public partial class App
             PrivacyPage(engine, dialogs, links),
             new ReportPageViewModel(engine, links, "nav.security", "security.status"),
             UpdatesPage(engine, dialogs, links),
+            MonitoringPage(engine, links),
             ToolboxPage(engine, dialogs),
             new HistoryViewModel(engine, dialogs),
             _settingsPage);
@@ -129,6 +132,7 @@ public partial class App
         }
 
         _settings?.Dispose();
+        _monitor?.Dispose();
         _instance?.Dispose();
         base.OnExit(e);
     }
@@ -160,6 +164,19 @@ public partial class App
             new WingetViewModel(WingetUpdater.ForThisUser(), _settings!, dialogs),
             new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Drivers),
         ]);
+
+    private TabbedPageViewModel MonitoringPage(IEngineGateway engine, ISettingsLinkLauncher links)
+    {
+        _monitor = new ResourceMonitor();
+        var monitor = _monitor;
+        var processes = new ProcessSampler();
+        return new(
+            "nav.monitoring",
+            [
+                new MonitoringViewModel(monitor.Sample, () => processes.Sample(withPaths: false), new DispatcherUiTimer(MonitoringViewModel.Interval)),
+                new ReportPageViewModel(engine, links, "monitoring.tab.inventory", "monitoring.inventory"),
+            ]);
+    }
 
     private TabbedPageViewModel ToolboxPage(IEngineGateway engine, IDialogService dialogs)
     {

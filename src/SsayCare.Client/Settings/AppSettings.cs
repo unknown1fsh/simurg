@@ -26,6 +26,8 @@ public sealed record AppSettings
 
     public GameModeSettings GameMode { get; init; } = new();
 
+    public Monitoring.ResourceAlertSettings ResourceAlerts { get; init; } = new();
+
     /// <summary>
     /// winget ile güncellenmeyecek paket kimlikleri (CLAUDE.md §6.7), ';' ile ayrılmış. Liste yerine dize: kayıt eşitliği
     /// değerle karşılaştırır (ayar dosyası yeniden okunduğunda sahte "değişti" olayı çıkmaz). winget kimliği ';' içeremez.

@@ -20,3 +20,23 @@ public interface ISettingsLinkLauncher
 {
     bool Open(string uri);
 }
+
+/// <summary><see cref="ViewModels.IUiTimer"/>'ın UI iş parçacığındaki karşılığı.</summary>
+public sealed class DispatcherUiTimer : ViewModels.IUiTimer
+{
+    private readonly System.Windows.Threading.DispatcherTimer _timer;
+
+    public DispatcherUiTimer(TimeSpan interval)
+    {
+        _timer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background) { Interval = interval };
+        _timer.Tick += (s, e) => Tick?.Invoke(this, e);
+    }
+
+    public event EventHandler? Tick;
+
+    public bool IsRunning => _timer.IsEnabled;
+
+    public void BeginTicking() => _timer.Start();
+
+    public void EndTicking() => _timer.Stop();
+}

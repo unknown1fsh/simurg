@@ -2563,4 +2563,163 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
   <data name="toolbox.sandbox.failed" xml:space="preserve">
     <value>Windows did not start it.</value>
   </data>
+  <data name="monitoring.inventory.title" xml:space="preserve">
+    <value>Hardware inventory</value>
+  </data>
+  <data name="monitoring.inventory.description" xml:space="preserve">
+    <value>Read-only list of the processor, graphics, memory, board, disks and battery as Windows reports them.</value>
+  </data>
+  <data name="monitoring.section.processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="monitoring.section.gpu" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="monitoring.section.memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="monitoring.section.board" xml:space="preserve">
+    <value>Motherboard and BIOS</value>
+  </data>
+  <data name="monitoring.section.disk" xml:space="preserve">
+    <value>Disks</value>
+  </data>
+  <data name="monitoring.section.battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="monitoring.item.processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="monitoring.item.gpu" xml:space="preserve">
+    <value>Graphics adapter</value>
+  </data>
+  <data name="monitoring.item.memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="monitoring.item.memory.total" xml:space="preserve">
+    <value>Installed memory</value>
+  </data>
+  <data name="monitoring.item.memory.module" xml:space="preserve">
+    <value>Memory module</value>
+  </data>
+  <data name="monitoring.item.board" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="monitoring.item.bios" xml:space="preserve">
+    <value>BIOS / UEFI firmware</value>
+  </data>
+  <data name="monitoring.item.disk" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="monitoring.item.battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="monitoring.detail.unreadable" xml:space="preserve">
+    <value>Windows did not return this information.</value>
+  </data>
+  <data name="monitoring.detail.processor" xml:space="preserve">
+    <value>{0} — {1} cores, {2} logical processors, up to {3} MHz</value>
+  </data>
+  <data name="monitoring.detail.gpu" xml:space="preserve">
+    <value>{0} — driver {1} ({2})</value>
+  </data>
+  <data name="monitoring.detail.memory.total" xml:space="preserve">
+    <value>{0} in {1} modules</value>
+  </data>
+  <data name="monitoring.detail.memory.module" xml:space="preserve">
+    <value>{0}: {1}, {2} MT/s, {3}</value>
+  </data>
+  <data name="monitoring.detail.board" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="monitoring.detail.bios" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="monitoring.detail.disk.hdd" xml:space="preserve">
+    <value>{0} — hard disk (HDD), {1}, {2}</value>
+  </data>
+  <data name="monitoring.detail.disk.ssd" xml:space="preserve">
+    <value>{0} — solid-state drive (SSD), {1}, {2}</value>
+  </data>
+  <data name="monitoring.detail.disk.unknown" xml:space="preserve">
+    <value>{0} — media type not reported, {1}, {2}</value>
+  </data>
+  <data name="monitoring.detail.battery.none" xml:space="preserve">
+    <value>No battery: this PC runs on mains power.</value>
+  </data>
+  <data name="monitoring.detail.battery.unknown" xml:space="preserve">
+    <value>{0} — the battery driver does not report its capacity.</value>
+  </data>
+  <data name="monitoring.detail.battery.health" xml:space="preserve">
+    <value>{0} — holds {1}% of its design capacity ({2} of {3} mWh).</value>
+  </data>
+  <data name="monitoring.detail.battery.worn" xml:space="preserve">
+    <value>{0} — holds only {1}% of its design capacity ({2} of {3} mWh).</value>
+  </data>
+  <data name="monitoring.remedy.battery" xml:space="preserve">
+    <value>The battery is worn. Run "powercfg /batteryreport" for its history and ask the manufacturer about a replacement; no software setting restores capacity.</value>
+  </data>
+  <data name="monitoring.tab.live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="monitoring.tab.inventory" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="monitoring.live.description" xml:space="preserve">
+    <value>Measured every 2 seconds while this page is open; sampling stops when you leave it. Temperatures and fan speeds are not shown because reading them needs a kernel driver.</value>
+  </data>
+  <data name="monitoring.live.cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="monitoring.live.memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="monitoring.live.disk" xml:space="preserve">
+    <value>Disk activity</value>
+  </data>
+  <data name="monitoring.live.network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="monitoring.live.memory.value" xml:space="preserve">
+    <value>{0} of {1} ({2})</value>
+  </data>
+  <data name="monitoring.live.network.value" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="monitoring.live.measuring" xml:space="preserve">
+    <value>Measuring…</value>
+  </data>
+  <data name="monitoring.live.processes" xml:space="preserve">
+    <value>Busiest processes</value>
+  </data>
+  <data name="monitoring.live.processes.note" xml:space="preserve">
+    <value>CPU is the share of all cores since the last sample; memory is private bytes. Values of other users' or protected processes may be missing (–).</value>
+  </data>
+  <data name="monitoring.live.sort-memory" xml:space="preserve">
+    <value>Sort by memory</value>
+  </data>
+  <data name="monitoring.alert.cpu" xml:space="preserve">
+    <value>{0} (PID {1}) has used {2}% CPU for over {3} minutes.</value>
+  </data>
+  <data name="monitoring.alert.memory" xml:space="preserve">
+    <value>{0} (PID {1}) is using {2} of memory.</value>
+  </data>
+  <data name="settings.alerts" xml:space="preserve">
+    <value>Resource alerts</value>
+  </data>
+  <data name="settings.alerts.enabled" xml:space="preserve">
+    <value>Notify me about processes that use too much CPU or memory</value>
+  </data>
+  <data name="settings.alerts.cpu" xml:space="preserve">
+    <value>CPU threshold</value>
+  </data>
+  <data name="settings.alerts.minutes" xml:space="preserve">
+    <value>Minutes above the CPU threshold</value>
+  </data>
+  <data name="settings.alerts.memory" xml:space="preserve">
+    <value>Memory threshold (MB)</value>
+  </data>
+  <data name="settings.alerts.note" xml:space="preserve">
+    <value>The tray checks every 30 seconds only while this is on. Alerts only notify; no process is closed. Each process is reported at most once an hour.</value>
+  </data>
 </root>

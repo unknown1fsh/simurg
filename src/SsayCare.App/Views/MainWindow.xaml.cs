@@ -14,6 +14,7 @@ public partial class MainWindow
         DataContext = shell;
         InitializeComponent();
         SyncLists();
+        StateChanged += (_, _) => shell.SetWindowVisible(WindowState != System.Windows.WindowState.Minimized);
         shell.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ShellViewModel.SelectedItem))

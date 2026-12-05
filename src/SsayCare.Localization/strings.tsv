@@ -842,3 +842,56 @@ toolbox.sandbox.missing	Windows Sandbox is not turned on. It is available in Win
 toolbox.sandbox.launch	Start Windows Sandbox	Windows Sandbox'ı başlat
 toolbox.sandbox.features	Open Windows Features	Windows Özellikleri'ni aç
 toolbox.sandbox.failed	Windows did not start it.	Windows başlatmadı.
+monitoring.inventory.title	Hardware inventory	Donanım envanteri
+monitoring.inventory.description	Read-only list of the processor, graphics, memory, board, disks and battery as Windows reports them.	Windows'un bildirdiği işlemci, ekran kartı, bellek, anakart, disk ve pil bilgilerinin salt okuma listesi.
+monitoring.section.processor	Processor	İşlemci
+monitoring.section.gpu	Graphics	Ekran kartı
+monitoring.section.memory	Memory	Bellek
+monitoring.section.board	Motherboard and BIOS	Anakart ve BIOS
+monitoring.section.disk	Disks	Diskler
+monitoring.section.battery	Battery	Pil
+monitoring.item.processor	Processor	İşlemci
+monitoring.item.gpu	Graphics adapter	Ekran bağdaştırıcısı
+monitoring.item.memory	Memory	Bellek
+monitoring.item.memory.total	Installed memory	Takılı bellek
+monitoring.item.memory.module	Memory module	Bellek modülü
+monitoring.item.board	Motherboard	Anakart
+monitoring.item.bios	BIOS / UEFI firmware	BIOS / UEFI yazılımı
+monitoring.item.disk	Disk	Disk
+monitoring.item.battery	Battery	Pil
+monitoring.detail.unreadable	Windows did not return this information.	Windows bu bilgiyi döndürmedi.
+monitoring.detail.processor	{0} — {1} cores, {2} logical processors, up to {3} MHz	{0} — {1} çekirdek, {2} mantıksal işlemci, en fazla {3} MHz
+monitoring.detail.gpu	{0} — driver {1} ({2})	{0} — sürücü {1} ({2})
+monitoring.detail.memory.total	{0} in {1} modules	{1} modülde toplam {0}
+monitoring.detail.memory.module	{0}: {1}, {2} MT/s, {3}	{0}: {1}, {2} MT/s, {3}
+monitoring.detail.board	{0}	{0}
+monitoring.detail.bios	{0} ({1})	{0} ({1})
+monitoring.detail.disk.hdd	{0} — hard disk (HDD), {1}, {2}	{0} — sabit disk (HDD), {1}, {2}
+monitoring.detail.disk.ssd	{0} — solid-state drive (SSD), {1}, {2}	{0} — katı hal sürücüsü (SSD), {1}, {2}
+monitoring.detail.disk.unknown	{0} — media type not reported, {1}, {2}	{0} — ortam türü bildirilmedi, {1}, {2}
+monitoring.detail.battery.none	No battery: this PC runs on mains power.	Pil yok: bu bilgisayar şebeke elektriğiyle çalışıyor.
+monitoring.detail.battery.unknown	{0} — the battery driver does not report its capacity.	{0} — pil sürücüsü kapasitesini bildirmiyor.
+monitoring.detail.battery.health	{0} — holds {1}% of its design capacity ({2} of {3} mWh).	{0} — tasarım kapasitesinin %{1} kadarını tutuyor ({3} mWh'nin {2} mWh'si).
+monitoring.detail.battery.worn	{0} — holds only {1}% of its design capacity ({2} of {3} mWh).	{0} — tasarım kapasitesinin yalnızca %{1} kadarını tutuyor ({3} mWh'nin {2} mWh'si).
+monitoring.remedy.battery	The battery is worn. Run "powercfg /batteryreport" for its history and ask the manufacturer about a replacement; no software setting restores capacity.	Pil yıpranmış. Geçmişi için "powercfg /batteryreport" çalıştırın ve değişim için üreticiye danışın; hiçbir yazılım ayarı kapasiteyi geri getirmez.
+monitoring.tab.live	Live	Canlı
+monitoring.tab.inventory	Hardware	Donanım
+monitoring.live.description	Measured every 2 seconds while this page is open; sampling stops when you leave it. Temperatures and fan speeds are not shown because reading them needs a kernel driver.	Bu sayfa açıkken 2 saniyede bir ölçülür; sayfadan çıkınca örnekleme durur. Sıcaklık ve fan hızı gösterilmez çünkü okumak bir çekirdek sürücüsü gerektirir.
+monitoring.live.cpu	Processor	İşlemci
+monitoring.live.memory	Memory	Bellek
+monitoring.live.disk	Disk activity	Disk etkinliği
+monitoring.live.network	Network	Ağ
+monitoring.live.memory.value	{0} of {1} ({2})	{1} içinde {0} ({2})
+monitoring.live.network.value	{0}/s	{0}/sn
+monitoring.live.measuring	Measuring…	Ölçülüyor…
+monitoring.live.processes	Busiest processes	En yoğun süreçler
+monitoring.live.processes.note	CPU is the share of all cores since the last sample; memory is private bytes. Values of other users' or protected processes may be missing (–).	CPU, son örnekten bu yana tüm çekirdeklerdeki paydır; bellek özel bayttır. Başka kullanıcıların ya da korumalı süreçlerin değerleri eksik olabilir (–).
+monitoring.live.sort-memory	Sort by memory	Belleğe göre sırala
+monitoring.alert.cpu	{0} (PID {1}) has used {2}% CPU for over {3} minutes.	{0} (PID {1}) {3} dakikadan uzun süredir %{2} CPU kullanıyor.
+monitoring.alert.memory	{0} (PID {1}) is using {2} of memory.	{0} (PID {1}) {2} bellek kullanıyor.
+settings.alerts	Resource alerts	Kaynak uyarıları
+settings.alerts.enabled	Notify me about processes that use too much CPU or memory	Çok fazla CPU ya da bellek kullanan süreçleri bildir
+settings.alerts.cpu	CPU threshold	CPU eşiği
+settings.alerts.minutes	Minutes above the CPU threshold	CPU eşiğinin üstünde geçen dakika
+settings.alerts.memory	Memory threshold (MB)	Bellek eşiği (MB)
+settings.alerts.note	The tray checks every 30 seconds only while this is on. Alerts only notify; no process is closed. Each process is reported at most once an hour.	Tray yalnızca bu açıkken 30 saniyede bir denetler. Uyarılar yalnızca bildirir; hiçbir süreç kapatılmaz. Her süreç saatte en fazla bir kez bildirilir.

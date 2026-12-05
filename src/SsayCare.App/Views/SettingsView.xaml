@@ -71,5 +71,34 @@
                 <ui:Button Content="{l:Loc fab.reset}" Command="{Binding ResetButtonPositionCommand}" Margin="0,12,0,0" />
             </StackPanel>
         </ui:Card>
+
+        <TextBlock Text="{l:Loc settings.alerts}" Style="{StaticResource SectionTitle}" Margin="0,16,0,4" />
+        <ui:Card>
+            <StackPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding AlertsEnabled}" AutomationProperties.Name="{l:Loc settings.alerts.enabled}" />
+                    <TextBlock Text="{l:Loc settings.alerts.enabled}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}" IsEnabled="{Binding AlertsEnabled}">
+                    <TextBlock DockPanel.Dock="Right" Width="48" Text="{Binding AlertCpuPercent, StringFormat={}{0} %}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static vm:SettingsViewModel.AlertMinCpu}" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                            Value="{Binding AlertCpuPercent}" AutomationProperties.Name="{l:Loc settings.alerts.cpu}" />
+                    <TextBlock Text="{l:Loc settings.alerts.cpu}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}" IsEnabled="{Binding AlertsEnabled}">
+                    <TextBlock DockPanel.Dock="Right" Width="48" Text="{Binding AlertMinutes}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static vm:SettingsViewModel.AlertMinMinutes}" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding AlertMinutes}" AutomationProperties.Name="{l:Loc settings.alerts.minutes}" />
+                    <TextBlock Text="{l:Loc settings.alerts.minutes}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <DockPanel Style="{StaticResource SettingRow}" IsEnabled="{Binding AlertsEnabled}">
+                    <TextBlock DockPanel.Dock="Right" Width="48" Text="{Binding AlertMemoryMegabytes}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                    <Slider DockPanel.Dock="Right" Width="220" Minimum="{x:Static vm:SettingsViewModel.AlertMinMemory}" Maximum="32768" TickFrequency="256" IsSnapToTickEnabled="True"
+                            Value="{Binding AlertMemoryMegabytes}" AutomationProperties.Name="{l:Loc settings.alerts.memory}" />
+                    <TextBlock Text="{l:Loc settings.alerts.memory}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <TextBlock Text="{l:Loc settings.alerts.note}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+            </StackPanel>
+        </ui:Card>
     </StackPanel>
 </UserControl>

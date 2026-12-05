@@ -8,5 +8,6 @@
     <ProjectReference Include="../../src/SsayCare.Modules.Security/SsayCare.Modules.Security.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Toolbox/SsayCare.Modules.Toolbox.csproj" />
     <ProjectReference Include="../../src/SsayCare.Modules.Updates/SsayCare.Modules.Updates.csproj" />
+    <ProjectReference Include="../../src/SsayCare.Modules.Monitoring/SsayCare.Modules.Monitoring.csproj" />
   </ItemGroup>
 </Project>
