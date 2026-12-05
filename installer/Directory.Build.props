@@ -1,7 +1,7 @@
 <Project>
   <!-- Kurulum projesi C# ayarlarını (TargetFramework, analizörler) devralmaz; yalnızca sürüm ortaktır. -->
   <PropertyGroup>
-    <ProductVersion Condition="'$(ProductVersion)' == ''">0.1.0</ProductVersion>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">0.1.1</ProductVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 </Project>

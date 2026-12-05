@@ -119,7 +119,7 @@ Simurg'un kalbi bir **güvenlik katmanıdır**; her özellik buradan geçer ([SA
 > [!NOTE]
 > İlk sürümler henüz kod imzalı değil. Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir:
 > **Ek bilgi → Yine de çalıştır**. İndirdiğin dosyayı sürüm sayfasındaki **SHA-256** özetiyle doğrulayabilirsin:
-> `Get-FileHash .\Simurg-Setup-0.1.0-x64.exe`
+> `Get-FileHash .\Simurg-Setup-0.1.1-x64.exe`
 
 - **Güncelleme:** yeni sürümün Setup.exe'sini çalıştırman yeterli. Açık Simurg pencereleri kapatılır, eski sürüm
   kendi kaldırıcısıyla tamamen kaldırılır, yenisi kurulur. Ayarların, geçmişin ve karantinan korunur.

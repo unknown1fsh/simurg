@@ -14,7 +14,7 @@
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
     <Company>SSAY</Company>
     <Product>Simurg</Product>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
   </PropertyGroup>
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests')) Or '$(MSBuildProjectName)' == 'SsayCare.Testing'">
     <IsPackable>false</IsPackable>
