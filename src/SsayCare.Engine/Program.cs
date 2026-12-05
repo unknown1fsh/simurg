@@ -96,13 +96,19 @@ internal static class Program
         builder.Services.AddSingleton<IUpdateStatusProbe, WindowsUpdateStatusProbe>();
         builder.Services.AddSingleton<IHardwareInventoryProbe, WmiHardwareInventory>();
         builder.Services.AddSingleton<IReportCatalog>(sp => new ReportCatalog([.. PrivacyModule.Reports, .. SecurityModule.Reports, .. UpdatesModule.Reports, .. MonitoringModule.Reports], sp.GetRequiredService<IActionCatalog>()));
-        builder.Services.AddSingleton<ICallerVerifier>(sp => new WindowsCallerVerifier(
+        builder.Services.AddSingleton<ICallerVerifier>(sp =>
+        {
+            var authenticode = sp.GetRequiredService<IAuthenticodeVerifier>();
+            // Debug servis kurulumu (scripts/dev-install-engine.ps1) istemcileri ayrı bin klasörlerinden çalıştırır.
 #if DEBUG
-            new ClientSignaturePolicy(RequireSignedClient: false, new HashSet<string>()),
+            var policy = ClientImagePolicy.Unrestricted;
 #else
-            new ClientSignaturePolicy(RequireSignedClient: true, new HashSet<string>(StringComparer.OrdinalIgnoreCase)), // Faz 5: yayıncı parmak izi
+            var policy = runningAsService && Environment.ProcessPath is { } self
+                ? ClientImagePolicy.ForInstalledEngine(self, authenticode)
+                : ClientImagePolicy.Unrestricted;
 #endif
-            sp.GetRequiredService<IAuthenticodeVerifier>()));
+            return new WindowsCallerVerifier(policy, authenticode);
+        });
         builder.Services.AddSingleton(new PipeServerOptions(
             AppInfo.EnginePipeName,
             runningAsService ? PipeSecurityFactory.CreateEngineSecurity : PipeSecurityFactory.CreateCurrentUserSecurity));

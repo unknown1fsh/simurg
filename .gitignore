@@ -13,3 +13,4 @@ coverage*/
 *.binlog
 
 sandbox/out/
+sandbox/verify-out/

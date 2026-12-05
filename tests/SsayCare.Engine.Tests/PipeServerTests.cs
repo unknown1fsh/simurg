@@ -178,7 +178,7 @@ public sealed class PipeServerTests : IAsyncLifetime
 
     private async Task<string> StartServerAsync(PipeServerOptions options)
     {
-        var verifier = new WindowsCallerVerifier(new ClientSignaturePolicy(false, new HashSet<string>()), new AuthenticodeVerifier());
+        var verifier = new WindowsCallerVerifier(ClientImagePolicy.Unrestricted, new AuthenticodeVerifier());
         var server = new PipeServer(options, verifier, _dispatcher, NullLogger<PipeServer>.Instance);
         _servers.Add(Task.Run(() => server.RunAsync(_stop.Token)));
 

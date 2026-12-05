@@ -10,7 +10,9 @@ param(
     [ValidateRange(0, 300)]
     [int]$WarmupSeconds = 15,
     [double]$CpuBudgetPercent = 0.5,
-    [double]$PrivateBudgetMB = 60
+    [double]$PrivateBudgetMB = 60,
+    # Kurulu bir tray'i ölçmek için (ör. Sandbox doğrulaması); verilmezse derleme çıktısı kullanılır.
+    [string]$TrayPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,7 +21,7 @@ $started = $false
 
 $tray = Get-Process -Name 'SsayCare.Tray' -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq (Get-Process -Id $PID).SessionId } | Select-Object -First 1
 if ($null -eq $tray) {
-    $exe = Join-Path $root "src\SsayCare.Tray\bin\$Configuration\net10.0-windows10.0.19041.0\SsayCare.Tray.exe"
+    $exe = if ($TrayPath) { $TrayPath } else { Join-Path $root "src\SsayCare.Tray\bin\$Configuration\net10.0-windows10.0.19041.0\SsayCare.Tray.exe" }
     if (-not (Test-Path -LiteralPath $exe)) {
         Write-Error "Tray bulunamadı: $exe. Önce 'dotnet build -c $Configuration' çalıştırın."
         exit 2

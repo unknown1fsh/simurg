@@ -26,11 +26,67 @@ internal interface ICallerVerifier
     CallerVerification Verify(NamedPipeServerStream pipe);
 }
 
-/// <param name="RequireSignedClient">Release derlemelerinde true. Kimlik/imza kontrolü bir derinlik savunmasıdır (ADR-0011).</param>
-/// <param name="AllowedSignerThumbprints">SHA-256 sertifika parmak izleri (yayıncı sabitleme).</param>
-internal sealed record ClientSignaturePolicy(bool RequireSignedClient, IReadOnlySet<string> AllowedSignerThumbprints);
+/// <summary>
+/// İstemci süreç görüntüsü denetimi (ADR-0011). Derinlik savunmasıdır: asıl sınır komut whitelist'idir (ADR-0005).
+/// Servis kurulumunda istemci, Engine ile aynı dizindeki (yalnızca yöneticinin yazabildiği Program Files) bilinen bir
+/// uygulama olmalıdır. Engine imzalıysa istemci de <b>aynı imzacıyla</b> imzalı olmalıdır: aynı MSI'daki dosyalar aynı
+/// çalıştırmada imzalanır; sabit bir parmak izi gömülmez (Trusted Signing sertifikaları kısa ömürlüdür).
+/// </summary>
+/// <param name="InstallDirectory"><c>null</c> = denetim yok (geliştirme konsolu; pipe zaten yalnızca geçerli kullanıcıya açık).</param>
+/// <param name="RequiredSignerThumbprint">Engine'in kendi imzacısı; Engine imzasızsa <c>null</c> (yalnızca dizin denetimi).</param>
+internal sealed record ClientImagePolicy(string? InstallDirectory, string? RequiredSignerThumbprint)
+{
+    public static readonly IReadOnlySet<string> ClientImageNames =
+        new HashSet<string>(["SsayCare.exe", "SsayCare.Tray.exe", "scc.exe"], StringComparer.OrdinalIgnoreCase);
 
-internal sealed class WindowsCallerVerifier(ClientSignaturePolicy policy, IAuthenticodeVerifier authenticode) : ICallerVerifier
+    public static ClientImagePolicy Unrestricted { get; } = new(null, null);
+
+    /// <summary>Engine'in kendi konumundan ve imzasından türetilir.</summary>
+    public static ClientImagePolicy ForInstalledEngine(string engineImagePath, IAuthenticodeVerifier authenticode)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(engineImagePath);
+        ArgumentNullException.ThrowIfNull(authenticode);
+        var own = authenticode.Verify(engineImagePath);
+        return new(
+            Path.GetDirectoryName(Path.GetFullPath(engineImagePath)),
+            own.Status == SignatureStatus.Valid ? own.SignerThumbprint : null);
+    }
+
+    /// <returns>Ret nedeni; kabul edilirse <c>null</c>.</returns>
+    public string? Reject(string? imagePath, IAuthenticodeVerifier authenticode)
+    {
+        ArgumentNullException.ThrowIfNull(authenticode);
+        if (InstallDirectory is null)
+        {
+            return null;
+        }
+
+        if (string.IsNullOrEmpty(imagePath))
+        {
+            return "client image unknown";
+        }
+
+        var full = Path.GetFullPath(imagePath);
+        if (!string.Equals(Path.GetDirectoryName(full), InstallDirectory, StringComparison.OrdinalIgnoreCase) ||
+            !ClientImageNames.Contains(Path.GetFileName(full)))
+        {
+            return $"client image '{imagePath}' is not an installed SSAY Care application";
+        }
+
+        if (RequiredSignerThumbprint is null)
+        {
+            return null;
+        }
+
+        var signature = authenticode.Verify(full);
+        return signature.Status == SignatureStatus.Valid &&
+               string.Equals(signature.SignerThumbprint, RequiredSignerThumbprint, StringComparison.OrdinalIgnoreCase)
+            ? null
+            : $"client image '{imagePath}' signature {signature.Status} does not match the engine's signer";
+    }
+}
+
+internal sealed class WindowsCallerVerifier(ClientImagePolicy policy, IAuthenticodeVerifier authenticode) : ICallerVerifier
 {
     public CallerVerification Verify(NamedPipeServerStream pipe)
     {
@@ -54,15 +110,10 @@ internal sealed class WindowsCallerVerifier(ClientSignaturePolicy policy, IAuthe
             return new CallerVerification(null, $"insufficient impersonation level {token.ImpersonationLevel}");
         }
 
-        if (policy.RequireSignedClient)
+        if (policy.Reject(imagePath, authenticode) is { } reason)
         {
-            var signature = imagePath is null ? new SignatureInfo(SignatureStatus.FileNotFound, null) : authenticode.Verify(imagePath);
-            if (signature.Status != SignatureStatus.Valid || signature.SignerThumbprint is null ||
-                !policy.AllowedSignerThumbprints.Contains(signature.SignerThumbprint))
-            {
-                token.Dispose();
-                return new CallerVerification(null, $"client image '{imagePath}' signature {signature.Status}");
-            }
+            token.Dispose();
+            return new CallerVerification(null, reason);
         }
 
         var identity = TokenInspector.Describe(token.AccessToken);
