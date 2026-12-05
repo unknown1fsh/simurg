@@ -26,7 +26,8 @@ $projects = @(
     'src\SsayCare.Engine\SsayCare.Engine.csproj',
     'src\SsayCare.App\SsayCare.App.csproj',
     'src\SsayCare.Tray\SsayCare.Tray.csproj',
-    'src\SsayCare.Cli\SsayCare.Cli.csproj'
+    'src\SsayCare.Cli\SsayCare.Cli.csproj',
+    'src\SsayCare.Uninstaller\SsayCare.Uninstaller.csproj'
 )
 
 if (-not $BundleOnly) {

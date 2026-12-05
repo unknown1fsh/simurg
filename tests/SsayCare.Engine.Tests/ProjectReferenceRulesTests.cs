@@ -23,6 +23,8 @@ public sealed class ProjectReferenceRulesTests
         ["SsayCare.Cli"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client"],
         ["SsayCare.Client"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Rules"],
         ["SsayCare.Tray"] = ["SsayCare.Client"],
+        // Kurulum klasöründeki kaldırıcı: yalnızca kaldırma komutunu çözer ve başlatır (ADR-0022 §7).
+        ["SsayCare.Uninstaller"] = ["SsayCare.Core", "SsayCare.Localization", "SsayCare.Client"],
 
         // Tray'e başvuru yalnızca birlikte dağıtım içindir (ADR-0017); Tray türleri internal olduğundan kodda kullanılamaz.
         ["SsayCare.App"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client", "SsayCare.Tray", "SsayCare.Rules"],

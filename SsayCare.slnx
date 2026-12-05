@@ -18,6 +18,7 @@
     <Project Path="src/SsayCare.Platform/SsayCare.Platform.csproj" />
     <Project Path="src/SsayCare.Safety/SsayCare.Safety.csproj" />
     <Project Path="src/SsayCare.Tray/SsayCare.Tray.csproj" />
+    <Project Path="src/SsayCare.Uninstaller/SsayCare.Uninstaller.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SsayCare.App.Tests/SsayCare.App.Tests.csproj" />

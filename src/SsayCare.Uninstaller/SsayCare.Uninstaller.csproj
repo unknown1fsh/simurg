@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Kurulum klasöründeki kaldırıcı (Uninstall.exe, ADR-0022 §7). Kendisi hiçbir şey silmez: onay alır, Uygulamalar
+    listesinin kullandığı kaldırıcıyı (Setup.exe /uninstall ya da msiexec /x) yönetici onayıyla başlatır ve hemen çıkar;
+    böylece kurulum klasörünü açık tutmaz. UI yok (WinForms/WPF yüklenmez); iletiler Win32 MessageBox ile.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Uninstall</AssemblyName>
+    <RootNamespace>SsayCare.Uninstaller</RootNamespace>
+    <ApplicationIcon>..\..\assets\brand\simurg.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
+    <ProjectReference Include="../SsayCare.Localization/SsayCare.Localization.csproj" />
+    <ProjectReference Include="../SsayCare.Client/SsayCare.Client.csproj" />
+  </ItemGroup>
+</Project>

@@ -2728,4 +2728,18 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancel
   <data name="settings.alerts.note" xml:space="preserve">
     <value>The tray checks every 30 seconds only while this is on. Alerts only notify; no process is closed. Each process is reported at most once an hour.</value>
   </data>
+  <data name="uninstaller.title" xml:space="preserve">
+    <value>Uninstall Simurg</value>
+  </data>
+  <data name="uninstaller.confirm" xml:space="preserve">
+    <value>Remove Simurg from this PC?
+
+Your history, quarantine and settings are kept.</value>
+  </data>
+  <data name="uninstaller.not-found" xml:space="preserve">
+    <value>Simurg's installation record was not found. Remove it from Settings &gt; Apps &gt; Installed apps.</value>
+  </data>
+  <data name="uninstaller.failed" xml:space="preserve">
+    <value>The uninstaller could not be started: {0}</value>
+  </data>
 </root>

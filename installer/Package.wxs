@@ -19,29 +19,33 @@
            Scope="perMachine"
            Compressed="yes">
     <!--
-      Yükseltme = önce eski sürümün TAM kaldırılması, sonra yenisinin kurulması: RemoveExistingProducts, InstallInitialize'ın
-      hemen ardından ve hiçbir dosya kurulmadan önce çalışır. Eski dosyalar, kısayollar, servis kaydı ve kayıt defteri
-      girdileri silinir; iki sürüm hiçbir an yan yana bulunmaz. Kaldırma ile kurulum TEK işlemdir: yeni sürüm kurulamazsa
-      Windows Installer eski sürümü geri yükler (kullanıcı programsız kalmaz). Kullanıcı verisi (%ProgramData%\SsayCare,
-      ayarlar) yükseltmede korunur.
+      Yükseltme sırası (ADR-0022 §5):
+        1. CloseRunningUi: açık Simurg/SSAY Care pencereleri ve tray kapatılır (InstallValidate'ten önce).
+        2. RemoveExistingProducts (afterInstallValidate): kurulu sürümün KENDİ tam kaldırma sırası ayrı bir işlem olarak
+           çalışır; dosyalar, kısayollar, servis kaydı ve kayıt defteri girdileri silinir.
+        3. Yeni sürüm kurulur. İki sürüm hiçbir an yan yana bulunmaz. Kullanıcı verisi (%ProgramData%\SsayCare, ayarlar)
+           korunur.
+      "afterInstallInitialize" (tek işlem) denendi: RemoveExistingProducts'tan önce betiğe eylem eklenince Windows
+      Installer 2613 hatası verir; bu yüzden ayrı işlem.
       Aynı sürüm de yükseltme sayılır: her derleme yeni bir ProductCode alır; bu olmadan aynı sürümün yeniden kurulumu
       eskisini kaldırmaz, ikisi yan yana kurulup aynı servisi paylaşmaya çalışır.
     -->
-    <MajorUpgrade Schedule="afterInstallInitialize"
+    <MajorUpgrade Schedule="afterInstallValidate"
                   AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of Simurg is already installed. / Simurg'un daha yeni bir sürümü zaten kurulu." />
 
     <!--
-      Çalışan arayüz süreçleri kurulum/kaldırma öncesinde kapatılır. Açık kalırlarsa dosyaları "yeniden başlatmada sil"e
+      Açık arayüz süreçleri, eski sürüm kaldırılmadan önce kapatılır. Açık kalırlarsa dosyaları "yeniden başlatmada sil"e
       düşer ve çalışma klasörü olarak tuttukları kurulum klasörü boş hâlde geride kalır (SSAY Care → Simurg
-      yükseltmesinde görüldü). Önce WM_CLOSE gönderilir; 5 sn içinde çıkmayan süreç sonlandırılır. Bu süreçler yalnızca
-      Engine istemcisidir: yarım iş tutmazlar (işlemler Engine'de journal ile yürür, Engine'i ServiceControl durdurur).
-      Eski adlar (SsayCare*.exe) "SSAY Care" kurulumlarından yükseltme içindir.
+      yükseltmesinde görüldü). Ani (immediate) eylemdir: betiğe bir şey eklemez, RemoveExistingProducts'tan önce
+      çalışabilir. Önce nazik kapatma (WM_CLOSE), 2 sn sonra kalanlar sonlandırılır. Bu süreçler yalnızca Engine
+      istemcisidir: yarım iş tutmazlar (işlemler Engine'de journal ile yürür; Engine'i ServiceControl durdurur).
+      Süreç yoksa taskkill hata verir; sonuç yok sayılır. Adlar sabittir; kullanıcı girdisi yok.
     -->
-    <util:CloseApplication Id="CloseApp" Target="Simurg.exe" CloseMessage="yes" TerminateProcess="1" Timeout="5" RebootPrompt="no" />
-    <util:CloseApplication Id="CloseTray" Target="Simurg.Tray.exe" CloseMessage="yes" TerminateProcess="1" Timeout="5" RebootPrompt="no" />
-    <util:CloseApplication Id="CloseLegacyApp" Target="SsayCare.exe" CloseMessage="yes" TerminateProcess="1" Timeout="5" RebootPrompt="no" />
-    <util:CloseApplication Id="CloseLegacyTray" Target="SsayCare.Tray.exe" CloseMessage="yes" TerminateProcess="1" Timeout="5" RebootPrompt="no" />
+    <SetProperty Id="WixQuietExecCmdLine" Sequence="execute" Before="CloseRunningUi"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;taskkill /IM Simurg.exe /IM Simurg.Tray.exe /IM SsayCare.exe /IM SsayCare.Tray.exe &amp; ping -n 3 127.0.0.1 &gt;nul &amp; taskkill /F /IM Simurg.exe /IM Simurg.Tray.exe /IM SsayCare.exe /IM SsayCare.Tray.exe&quot;" />
+    <CustomAction Id="CloseRunningUi" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="immediate" Return="ignore" />
     <MediaTemplate EmbedCab="yes" />
 
     <Property Id="ARPNOMODIFY" Value="1" />
@@ -71,7 +75,16 @@
       <ComponentRef Id="EngineService" />
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="UninstallInfo" />
     </Feature>
+
+    <!--
+      Kurulum klasöründeki Uninstall.exe, MSI doğrudan kurulduğunda (Setup.exe kaydı yoksa) ürün kodunu buradan okur
+      (SsayCare.Client.Setup.UninstallCommandResolver). Kaldırmada değer de silinir.
+    -->
+    <Component Id="UninstallInfo" Directory="INSTALLFOLDER" Guid="*">
+      <RegistryValue Root="HKLM" Key="Software\SSAY\Simurg" Name="ProductCode" Type="string" Value="[ProductCode]" KeyPath="yes" />
+    </Component>
 
     <!-- Kaldırmada zamanlanmış hızlı temizlik görevi silinir (yoksa hata yok sayılır). -->
     <SetProperty Id="RemoveScheduledTask"
@@ -128,11 +141,8 @@
                   Execute="deferred" Impersonate="no" Return="ignore" />
 
     <InstallExecuteSequence>
-      <!--
-        Uygulama kapatma, eski sürüm kaldırılmadan ÖNCE (varsayılan yeri InstallFiles öncesidir; o noktada eski sürüm
-        çoktan kaldırılmış olur ve açık süreçlerin dosyaları geride kalır).
-      -->
-      <Custom Action="override Wix4CloseApplications_$(sys.BUILDARCHSHORT)" Before="RemoveExistingProducts" Condition="VersionNT &gt; 400" />
+      <!-- Yükseltmede ve kaldırmada; ilk kurulumda kapatılacak bir şey yoktur. -->
+      <Custom Action="CloseRunningUi" Before="InstallValidate" Condition="WIX_UPGRADE_DETECTED OR REMOVE~=&quot;ALL&quot;" />
       <Custom Action="PruneEnginePrivileges" After="InstallServices" Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="DelayEngineStart" After="PruneEnginePrivileges" Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="RemoveLegacyScheduledTask" Before="InstallFiles" Condition="NOT REMOVE~=&quot;ALL&quot;" />

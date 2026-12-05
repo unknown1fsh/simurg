@@ -897,3 +897,7 @@ settings.alerts.cpu	CPU threshold	CPU eşiği
 settings.alerts.minutes	Minutes above the CPU threshold	CPU eşiğinin üstünde geçen dakika
 settings.alerts.memory	Memory threshold (MB)	Bellek eşiği (MB)
 settings.alerts.note	The tray checks every 30 seconds only while this is on. Alerts only notify; no process is closed. Each process is reported at most once an hour.	Tray yalnızca bu açıkken 30 saniyede bir denetler. Uyarılar yalnızca bildirir; hiçbir süreç kapatılmaz. Her süreç saatte en fazla bir kez bildirilir.
+uninstaller.title	Uninstall Simurg	Simurg'u kaldır
+uninstaller.confirm	Remove Simurg from this PC?\n\nYour history, quarantine and settings are kept.	Simurg bu bilgisayardan kaldırılsın mı?\n\nGeçmişiniz, karantina ve ayarlarınız korunur.
+uninstaller.not-found	Simurg's installation record was not found. Remove it from Settings > Apps > Installed apps.	Simurg'un kurulum kaydı bulunamadı. Ayarlar > Uygulamalar > Yüklü uygulamalar bölümünden kaldırın.
+uninstaller.failed	The uninstaller could not be started: {0}	Kaldırıcı başlatılamadı: {0}

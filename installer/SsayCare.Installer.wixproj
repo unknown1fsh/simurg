@@ -12,10 +12,8 @@
       hesaba katmaz; kısayol tüm kullanıcıların menüsüne gider, anahtar yolu HKLM'dir).
       ICE60: .NET çalışma zamanının dil sütunu olmayan sürümlü yerel DLL'leri için uyarı; yazı tipi yoktur.
       ICE61: MajorUpgrade AllowSameVersionUpgrades="yes" bilinçli olarak aynı sürümü de kaldırır (Package.wxs).
-      ICE63: InstallInitialize ile RemoveExistingProducts arasında yalnızca açık arayüz süreçlerini kapatan eylem
-      (Wix4CloseApplications) bulunur; eski sürüm kaldırılmadan önce dosyalarını serbest bırakmak için bilinçli (Package.wxs).
     -->
-    <SuppressIces>ICE38;ICE43;ICE57;ICE60;ICE61;ICE63</SuppressIces>
+    <SuppressIces>ICE38;ICE43;ICE57;ICE60;ICE61</SuppressIces>
     <!-- Sihirbaz dili. EN sürüm: -p:InstallerCulture=en-US (Strings.en-US.wxl hazır). -->
     <InstallerCulture Condition="'$(InstallerCulture)' == ''">tr-TR</InstallerCulture>
     <Cultures>$(InstallerCulture)</Cultures>

@@ -2728,4 +2728,18 @@ Komutlar:
   <data name="settings.alerts.note" xml:space="preserve">
     <value>Tray yalnızca bu açıkken 30 saniyede bir denetler. Uyarılar yalnızca bildirir; hiçbir süreç kapatılmaz. Her süreç saatte en fazla bir kez bildirilir.</value>
   </data>
+  <data name="uninstaller.title" xml:space="preserve">
+    <value>Simurg'u kaldır</value>
+  </data>
+  <data name="uninstaller.confirm" xml:space="preserve">
+    <value>Simurg bu bilgisayardan kaldırılsın mı?
+
+Geçmişiniz, karantina ve ayarlarınız korunur.</value>
+  </data>
+  <data name="uninstaller.not-found" xml:space="preserve">
+    <value>Simurg'un kurulum kaydı bulunamadı. Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar bölümünden kaldırın.</value>
+  </data>
+  <data name="uninstaller.failed" xml:space="preserve">
+    <value>Kaldırıcı başlatılamadı: {0}</value>
+  </data>
 </root>

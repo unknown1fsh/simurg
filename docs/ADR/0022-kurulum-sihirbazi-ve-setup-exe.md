@@ -27,14 +27,20 @@ verilebiliyordu. Ürün olarak dağıtım için şunlar istendi:
    arayüz yönetici olarak açılırdı ve "UI asla yönetici olarak çalışmaz" ilkesi (CLAUDE.md §1.7) bozulurdu.
 5. **Aynı sürüm yükseltmesi.** `MajorUpgrade AllowSameVersionUpgrades="yes"`: her derleme yeni ürün kodu aldığından aynı
    sürümün yeniden kurulumu eskisinin yerine geçer (ICE61 bu yüzden bilinçli olarak bastırılır).
-   **Temiz yükseltme (sonradan eklendi):** `Schedule="afterInstallInitialize"`. Sıra:
-   açık arayüz süreçlerini kapat (`util:CloseApplication`: önce WM_CLOSE, 5 sn sonra sonlandır; `Simurg*.exe` ve eski
-   `SsayCare*.exe`) → eski sürümü tamamen kaldır (dosyalar, kısayollar, servis kaydı, kayıt defteri) → yenisini kur.
-   Kaldırma ve kurulum tek işlemdir; yeni sürüm kurulamazsa Windows Installer eskisini geri yükler. Kapatma eylemi
-   bu yüzden InstallInitialize ile RemoveExistingProducts arasına alınır (ICE63 bilinçli bastırılır). Gerekçe: açık
-   kalan tray süreci kurulum klasörünü çalışma klasörü olarak tuttuğu için eski klasör boş hâlde geride kalıyordu.
-   Arayüz süreçleri yalnızca Engine istemcisidir; işlemler Engine'de journal ile yürüdüğünden kapatılmaları veri
-   kaybettirmez. Bu kapatma kaldırmada da çalışır.
+   **Temiz yükseltme (sonradan eklendi):** sıra her zaman: açık arayüz süreçlerini kapat → kurulu sürümün KENDİ tam
+   kaldırma sırasını çalıştır (`MajorUpgrade Schedule="afterInstallValidate"`, ayrı işlem: dosyalar, kısayollar,
+   servis kaydı, kayıt defteri) → yenisini kur. Kapatma ani (immediate) bir eylemdir (`CloseRunningUi`, InstallValidate
+   öncesi, yalnızca yükseltme ve kaldırmada): `taskkill` önce nazik kapatma ister, 2 sn sonra kalanları sonlandırır
+   (`Simurg*.exe` ve eski `SsayCare*.exe`). Gerekçe: açık kalan tray süreci kurulum klasörünü çalışma klasörü olarak
+   tuttuğu için eski klasör boş hâlde geride kalıyordu. Arayüz süreçleri yalnızca Engine istemcisidir; işlemler
+   Engine'de journal ile yürüdüğünden kapatılmaları veri kaybettirmez.
+   *Reddedilen:* `afterInstallInitialize` + `util:CloseApplication` (tek işlem). CloseApplication'ın ertelenmiş
+   eylemleri RemoveExistingProducts'tan önce betiğe girince Windows Installer 2613 hatası verir (sahada görüldü).
+7. **Kurulum klasöründe kaldırıcı: `Uninstall.exe`** (`src/SsayCare.Uninstaller`). Kendisi hiçbir şey silmez: onay
+   alır, Uygulamalar listesinin kullandığı kaldırıcıyı (paket önbelleğindeki Setup.exe `/uninstall`; MSI doğrudan
+   kurulduysa `msiexec /x {ÜrünKodu}`) yönetici onayıyla başlatır ve hemen çıkar, böylece silinecek klasörü açık
+   tutmaz. Yükseltilmiş çalışacak yol yalnızca yöneticinin yazabildiği paket önbelleği altındaysa kabul edilir;
+   bağımsız değişkenler kayıt defterinden okunmaz, sabittir (`UninstallCommandResolver`).
 6. **Veri silme yine yalnızca açık istekle:** `SsayCare-Setup-<sürüm>-x64.exe /uninstall REMOVEDATA=1`.
 
 ## Alternatifler
