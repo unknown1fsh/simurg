@@ -21,7 +21,7 @@ toplar; ama onlardan farklı olarak:
 - **İki dil:** İngilizce ve Türkçe (ilk açılışta seçilir).
 
 - GitHub: https://github.com/unknown1fsh/simurg (herkese açık, MIT)
-- Yayınlanan sürümler: v0.1.0, v0.1.1 (Releases sayfası). **v0.1.2 henüz yayınlanmadı** (bkz. §9).
+- Yayınlanan sürümler: v0.1.0, v0.1.1, **v0.1.2 (en güncel)**: Releases sayfası.
 - Ürün adı **Simurg**'dur; kodun eski çalışma adı **SSAY Care**'dir (aşağıya bak).
 
 ## 2. Önce bunları oku
@@ -148,23 +148,18 @@ dotnet format SsayCare.slnx --verify-no-changes --no-restore   # CI bunu da dene
 
 ## 9. Güncel durum (2026-12-05)
 
-**Yerelde, henüz push edilmemiş 3 commit var** (`git log origin/main..HEAD`):
-- `chore(release): 0.1.2`: sürüm 0.1.2'ye yükseltildi.
-- `feat(app): first-run setup wizard`: ilk açılış kurulum sihirbazı.
-- `fix(app): keep the wizard's first PC check on the dashboard; tidy wizard steps`.
+Her şey GitHub'a gönderildi; yerel `main` ile `origin/main` aynı. Son yayın **v0.1.2**.
 
-**v0.1.2 içeriği (yayınlanmadı, kullanıcı onayı bekliyor):**
+**v0.1.2 ile gelenler:**
 - **İlk açılış sihirbazı** (`src/SsayCare.App/ViewModels/SetupWizardViewModel.cs`, `Views/SetupWizardWindow.xaml`):
   dil (EN/TR) → tercihler (yüzen buton, Windows ile başlat, kaynak uyarıları, uzman modu) →
   "Uygulamanızı hazır hale getiriyoruz" (ayarları kaydet, motora bağlan, Sistem Koruması, ilk PC kontrolü, tray'i
   başlat) → "Simurg'u başlat". `AppSettings.SetupCompleted` false iken ana pencereden önce açılır.
-  Yarıda kapatılırsa hiçbir şey kaydedilmez.
+  Yarıda kapatılırsa hiçbir şey kaydedilmez. Sihirbazı yeniden görmek için `settings.json` içinde
+  `"SetupCompleted": false` yap.
 - Kontrol Paneli, oturumdaki son PC kontrolünü (sihirbazınki dahil) eski kayıtlı skor yerine gösterir.
 - İngilizce arayüzde Türkçe bölge ayarıyla "ENGİNE" gibi noktalı İ hatası düzeltildi (XAML dili = arayüz dili).
 - README'lerde İngilizce/Türkçe Kontrol Paneli görüntüleri yan yana.
-
-**Kullanıcıdan beklenen:** `artifacts\installer\x64\Simurg-Setup-0.1.2-x64.exe` kurulup sihirbaz son hâliyle
-denenecek; onay gelince push + `v0.1.2` yayını.
 
 **Açık noktalar / sonraki işler:**
 - Sihirbazın tercihler sayfasında "Devam"a ilk tıklamanın bir kez yutulduğu görüldü (otomasyonla test edilirken;
