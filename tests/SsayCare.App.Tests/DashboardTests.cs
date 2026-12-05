@@ -46,6 +46,22 @@ public sealed class DashboardTests
         vm.TrendCaption.Should().NotBeNullOrEmpty();
     }
 
+    [Fact]
+    public async Task A_check_from_this_session_is_not_replaced_by_the_older_stored_score()
+    {
+        // Kayıtlı geçmişteki son skor 90; bu oturumda (ör. ilk açılış sihirbazında) yapılan kontrol 40.
+        var engine = new HealthEngine([Sample(Now.AddDays(-1), 90)]);
+        var vm = new DashboardViewModel(engine, new QuickCleanService(engine));
+        var check = await engine.SendAsync<HealthResult>(new GetHealthCommand(), null, CancellationToken.None);
+
+        vm.ShowCheck(check);
+        await vm.OnShownAsync();
+
+        vm.ScoreText.Should().Be(40.ToString(System.Globalization.CultureInfo.CurrentCulture));
+        vm.Deductions.Should().ContainSingle();
+        engine.Commands.Count(static c => c is GetHealthCommand).Should().Be(1, "opening the page never runs a check");
+    }
+
     [Theory]
     [InlineData(100, ReportStatus.Good)]
     [InlineData(80, ReportStatus.Good)]

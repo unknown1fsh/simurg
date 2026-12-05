@@ -2794,16 +2794,19 @@ Your history, quarantine and settings are kept.</value>
     <value>This takes a few seconds. Nothing is cleaned or changed on your PC; it is only checked.</value>
   </data>
   <data name="setup.step.settings" xml:space="preserve">
-    <value>Saving your preferences</value>
+    <value>Your preferences</value>
+  </data>
+  <data name="setup.step.settings.done" xml:space="preserve">
+    <value>Saved.</value>
   </data>
   <data name="setup.step.engine" xml:space="preserve">
-    <value>Connecting to the Simurg engine</value>
+    <value>Simurg engine</value>
   </data>
   <data name="setup.step.engine.done" xml:space="preserve">
-    <value>Engine version {0}</value>
+    <value>Connected, version {0}.</value>
   </data>
   <data name="setup.step.protection" xml:space="preserve">
-    <value>Checking System Protection</value>
+    <value>System Protection</value>
   </data>
   <data name="setup.step.protection.on" xml:space="preserve">
     <value>On: restore points can be created before risky changes.</value>
@@ -2812,13 +2815,16 @@ Your history, quarantine and settings are kept.</value>
     <value>Off: you can turn it on from the Dashboard.</value>
   </data>
   <data name="setup.step.health" xml:space="preserve">
-    <value>Running the first PC check</value>
+    <value>First PC check</value>
   </data>
   <data name="setup.step.health.done" xml:space="preserve">
-    <value>Health score: {0}/100</value>
+    <value>Health score: {0}/100. The details are on the Dashboard.</value>
   </data>
   <data name="setup.step.tray" xml:space="preserve">
-    <value>Starting the tray icon and floating button</value>
+    <value>Tray icon and floating button</value>
+  </data>
+  <data name="setup.step.tray.done" xml:space="preserve">
+    <value>Running.</value>
   </data>
   <data name="setup.step.tray.failed" xml:space="preserve">
     <value>Could not be started; it starts again the next time you open Simurg.</value>

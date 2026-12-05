@@ -28,6 +28,12 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
     public const double TrendHeight = 80;
     private const string Missing = "—";
 
+    /// <summary>
+    /// Bu oturumdaki son PC Kontrolü (kesinti listesiyle). Sayfaya her dönüşte kayıtlı geçmişteki eski skor yerine bu
+    /// gösterilir; ilk açılış sihirbazının yaptığı kontrol de buradan gelir.
+    /// </summary>
+    private HealthResult? _lastCheck;
+
     public QuickCleanService QuickClean { get; } = quickClean;
 
     public ObservableCollection<string> Deductions { get; } = [];
@@ -88,7 +94,7 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
             RestoreNeedsAttention = !restore.ProtectionEnabled;
             RestoreText = restore.ProtectionEnabled ? Loc.Format("dashboard.restore.on", Latest(restore)) : Loc.Get("dashboard.restore.off");
 
-            await LoadHistoryAsync(null);
+            await LoadHistoryAsync(_lastCheck?.Current);
         }
         catch
         {
@@ -104,7 +110,7 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
     private Task CheckAsync() => RunAsync(async () =>
     {
         var result = await engine.SendAsync<HealthResult>(new GetHealthCommand(), null, CancellationToken.None);
-        ShowScore(result.Score);
+        ShowCheck(result);
         await LoadHistoryAsync(result.Current);
     }, "dashboard.health.checking");
 
@@ -117,6 +123,13 @@ public sealed partial class DashboardViewModel(IEngineGateway engine, QuickClean
 
     [RelayCommand]
     private Task QuickCleanAsync() => QuickClean.RunAsync();
+
+    /// <summary>Az önce yapılmış bir PC Kontrolünü gösterir (sayfa içinden ya da ilk açılış sihirbazından).</summary>
+    public void ShowCheck(HealthResult result)
+    {
+        _lastCheck = result;
+        ShowScore(result.Score);
+    }
 
     internal void ShowScore(HealthScore score)
     {

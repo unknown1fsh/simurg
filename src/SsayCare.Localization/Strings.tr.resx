@@ -2794,16 +2794,19 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
     <value>Bu birkaç saniye sürer. Bilgisayarınızda hiçbir şey temizlenmez ya da değiştirilmez; yalnızca kontrol edilir.</value>
   </data>
   <data name="setup.step.settings" xml:space="preserve">
-    <value>Tercihleriniz kaydediliyor</value>
+    <value>Tercihleriniz</value>
+  </data>
+  <data name="setup.step.settings.done" xml:space="preserve">
+    <value>Kaydedildi.</value>
   </data>
   <data name="setup.step.engine" xml:space="preserve">
-    <value>Simurg motoruna bağlanılıyor</value>
+    <value>Simurg motoru</value>
   </data>
   <data name="setup.step.engine.done" xml:space="preserve">
-    <value>Motor sürümü {0}</value>
+    <value>Bağlandı, sürüm {0}.</value>
   </data>
   <data name="setup.step.protection" xml:space="preserve">
-    <value>Sistem Koruması denetleniyor</value>
+    <value>Sistem Koruması</value>
   </data>
   <data name="setup.step.protection.on" xml:space="preserve">
     <value>Açık: riskli değişikliklerden önce geri yükleme noktası oluşturulabilir.</value>
@@ -2812,13 +2815,16 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
     <value>Kapalı: Kontrol Paneli'nden açabilirsiniz.</value>
   </data>
   <data name="setup.step.health" xml:space="preserve">
-    <value>İlk PC kontrolü yapılıyor</value>
+    <value>İlk PC kontrolü</value>
   </data>
   <data name="setup.step.health.done" xml:space="preserve">
-    <value>Sağlık skoru: {0}/100</value>
+    <value>Sağlık skoru: {0}/100. Ayrıntılar Kontrol Paneli'nde.</value>
   </data>
   <data name="setup.step.tray" xml:space="preserve">
-    <value>Tray simgesi ve yüzen buton başlatılıyor</value>
+    <value>Tray simgesi ve yüzen buton</value>
+  </data>
+  <data name="setup.step.tray.done" xml:space="preserve">
+    <value>Çalışıyor.</value>
   </data>
   <data name="setup.step.tray.failed" xml:space="preserve">
     <value>Başlatılamadı; Simurg'u bir sonraki açışınızda yeniden başlatılır.</value>

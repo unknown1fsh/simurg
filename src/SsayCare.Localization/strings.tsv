@@ -918,15 +918,17 @@ setup.back	Back	Geri
 setup.continue	Continue	Devam
 setup.prepare.title	Getting your app ready	Uygulamanızı hazır hale getiriyoruz
 setup.prepare.subtitle	This takes a few seconds. Nothing is cleaned or changed on your PC; it is only checked.	Bu birkaç saniye sürer. Bilgisayarınızda hiçbir şey temizlenmez ya da değiştirilmez; yalnızca kontrol edilir.
-setup.step.settings	Saving your preferences	Tercihleriniz kaydediliyor
-setup.step.engine	Connecting to the Simurg engine	Simurg motoruna bağlanılıyor
-setup.step.engine.done	Engine version {0}	Motor sürümü {0}
-setup.step.protection	Checking System Protection	Sistem Koruması denetleniyor
+setup.step.settings	Your preferences	Tercihleriniz
+setup.step.settings.done	Saved.	Kaydedildi.
+setup.step.engine	Simurg engine	Simurg motoru
+setup.step.engine.done	Connected, version {0}.	Bağlandı, sürüm {0}.
+setup.step.protection	System Protection	Sistem Koruması
 setup.step.protection.on	On: restore points can be created before risky changes.	Açık: riskli değişikliklerden önce geri yükleme noktası oluşturulabilir.
 setup.step.protection.off	Off: you can turn it on from the Dashboard.	Kapalı: Kontrol Paneli'nden açabilirsiniz.
-setup.step.health	Running the first PC check	İlk PC kontrolü yapılıyor
-setup.step.health.done	Health score: {0}/100	Sağlık skoru: {0}/100
-setup.step.tray	Starting the tray icon and floating button	Tray simgesi ve yüzen buton başlatılıyor
+setup.step.health	First PC check	İlk PC kontrolü
+setup.step.health.done	Health score: {0}/100. The details are on the Dashboard.	Sağlık skoru: {0}/100. Ayrıntılar Kontrol Paneli'nde.
+setup.step.tray	Tray icon and floating button	Tray simgesi ve yüzen buton
+setup.step.tray.done	Running.	Çalışıyor.
 setup.step.tray.failed	Could not be started; it starts again the next time you open Simurg.	Başlatılamadı; Simurg'u bir sonraki açışınızda yeniden başlatılır.
 setup.step.failed	Could not be completed: {0}	Tamamlanamadı: {0}
 setup.ready.title	Simurg is ready	Simurg hazır

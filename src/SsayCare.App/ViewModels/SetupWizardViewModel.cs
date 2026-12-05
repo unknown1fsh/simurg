@@ -158,6 +158,9 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ReadyNote))]
     public partial bool HasWarnings { get; set; }
 
+    /// <summary>Hazırlıktaki ilk PC Kontrolü; Kontrol Paneli bunu eski kayıtlı skor yerine gösterir.</summary>
+    public HealthResult? FirstCheck { get; private set; }
+
     /// <summary>Kullanıcı "Simurg'u başlat"a bastı; pencere seçim yapılmadan kapatılırsa <c>false</c> kalır.</summary>
     public bool Completed { get; private set; }
 
@@ -245,7 +248,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         }
 
         Save(StartWithWindows);
-        return StepOutcome.Ok();
+        return StepOutcome.Ok(Loc.Get("setup.step.settings.done"));
     }
 
     private void Save(bool startup) => _store.Update(s => s with
@@ -262,7 +265,9 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     private async Task<StepOutcome> ConnectAsync()
     {
         var status = await _engine.SendAsync<EngineStatusResult>(new GetEngineStatusCommand(), null, CancellationToken.None).ConfigureAwait(true);
-        return StepOutcome.Ok(Loc.Format("setup.step.engine.done", status.EngineVersion));
+        // "0.1.2+<commit>": kullanıcıya yalnızca sürüm gösterilir, derleme kimliği değil.
+        var version = status.EngineVersion.Split('+', 2)[0];
+        return StepOutcome.Ok(Loc.Format("setup.step.engine.done", version));
     }
 
     private async Task<StepOutcome> CheckProtectionAsync()
@@ -274,10 +279,11 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     private async Task<StepOutcome> CheckHealthAsync()
     {
         var result = await _engine.SendAsync<HealthResult>(new GetHealthCommand(), null, CancellationToken.None).ConfigureAwait(true);
+        FirstCheck = result;
         return StepOutcome.Ok(Loc.Format("setup.step.health.done", result.Score.Value));
     }
 
-    private StepOutcome StartTray() => _startTray() ? StepOutcome.Ok() : new StepOutcome(Loc.Get("setup.step.tray.failed"), Warning: true);
+    private StepOutcome StartTray() => _startTray() ? StepOutcome.Ok(Loc.Get("setup.step.tray.done")) : new StepOutcome(Loc.Get("setup.step.tray.failed"), Warning: true);
 
     private sealed record StepOutcome(string? Detail, bool Warning = false)
     {

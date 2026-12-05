@@ -113,6 +113,8 @@ public sealed class SetupWizardTests
         wizard.IsReady.Should().BeTrue();
         wizard.HasWarnings.Should().BeFalse();
         wizard.Steps[3].Detail.Should().Contain("87");
+        wizard.FirstCheck!.Score.Value.Should().Be(87);
+        wizard.Steps[1].Detail.Should().Contain("0.1.2").And.NotContain("+");
     }
 
     [Fact]
@@ -229,7 +231,7 @@ public sealed class SetupWizardTests
             var now = DateTimeOffset.UtcNow;
             IpcResult result = command switch
             {
-                GetEngineStatusCommand => new EngineStatusResult("0.1.2", 3, 0),
+                GetEngineStatusCommand => new EngineStatusResult("0.1.2+48e1e58ff6865b55", 3, 0),
                 GetRestorePointStatusCommand => new RestorePointStatusResult(new RestorePointStatus(true, null)),
                 GetHealthCommand => new HealthResult(new HealthScore(87, [], [], now), new MetricSample(now, 0, 0, 0, 0, 0, 87)),
                 _ => throw new NotSupportedException(command.GetType().Name),

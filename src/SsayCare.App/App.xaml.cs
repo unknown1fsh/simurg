@@ -19,6 +19,7 @@ using SsayCare.Client.Shredding;
 using SsayCare.Client.Uninstall;
 using SsayCare.Client.Updates;
 using SsayCare.Client.VirusTotal;
+using SsayCare.Ipc.Protocol;
 using Wpf.Ui.Appearance;
 
 namespace SsayCare.App;
@@ -75,7 +76,8 @@ public partial class App
 
         // İlk açılış: ana pencere kurulum sihirbazı (dil, tercihler, hazırlık) bitmeden açılmaz. Sihirbaz yarıda
         // kapatılırsa hiçbir şey kaydedilmez ve uygulama kapanır; bir sonraki açılışta yeniden sorulur.
-        if (SetupWizardViewModel.IsNeeded(_settings.Current) && !RunSetup(_settings, startup, engine))
+        HealthResult? firstCheck = null;
+        if (SetupWizardViewModel.IsNeeded(_settings.Current) && !RunSetup(_settings, startup, engine, out firstCheck))
         {
             Shutdown();
             return;
@@ -89,7 +91,7 @@ public partial class App
         _settingsPage = new SettingsViewModel(_settings, startup);
         _shell = new ShellViewModel(
             engine,
-            new DashboardViewModel(engine, quickClean),
+            Dashboard(engine, quickClean, firstCheck),
             new TabbedPageViewModel(
                 "nav.cleaning",
                 [
@@ -235,11 +237,23 @@ public partial class App
         ShowMain();
     }
 
-    private static bool RunSetup(SettingsStore settings, StartupRegistration startup, IEngineGateway engine)
+    private static bool RunSetup(SettingsStore settings, StartupRegistration startup, IEngineGateway engine, out HealthResult? firstCheck)
     {
         var wizard = new SetupWizardViewModel(settings, startup, engine, StartTray, UiCulture.Apply, CultureInfo.CurrentUICulture);
         new SetupWizardWindow(wizard).ShowDialog();
+        firstCheck = wizard.FirstCheck;
         return wizard.Completed;
+    }
+
+    private static DashboardViewModel Dashboard(IEngineGateway engine, QuickCleanService quickClean, HealthResult? firstCheck)
+    {
+        var dashboard = new DashboardViewModel(engine, quickClean);
+        if (firstCheck is not null)
+        {
+            dashboard.ShowCheck(firstCheck);
+        }
+
+        return dashboard;
     }
 
     private static bool StartTray() =>
