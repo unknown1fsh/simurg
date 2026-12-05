@@ -20,6 +20,8 @@ public partial class MainWindow
             if (e.PropertyName == nameof(ShellViewModel.SelectedItem))
             {
                 SyncLists();
+                // Tüm sayfalar tek kaydırıcıyı paylaşır; yeni sayfa önceki sayfanın kaydırma konumunda açılmasın.
+                PageScroller.ScrollToTop();
             }
         };
     }

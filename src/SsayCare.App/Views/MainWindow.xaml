@@ -87,7 +87,7 @@
                 </StackPanel>
             </Border>
 
-            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="36,0,36,32">
+            <ScrollViewer x:Name="PageScroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="36,0,36,32">
                 <ContentControl Content="{Binding SelectedItem.Page}" Focusable="False" />
             </ScrollViewer>
         </Grid>

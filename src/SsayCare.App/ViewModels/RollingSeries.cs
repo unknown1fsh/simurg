@@ -29,12 +29,15 @@ public sealed class RollingSeries(int capacity = RollingSeries.DefaultCapacity)
         }
     }
 
-    /// <summary>En yeni örnek sağ kenardadır; seri dolana kadar grafik sağdan sola büyür.</summary>
+    /// <summary>
+    /// En eski örnek sol kenardadır; seri dolana kadar grafik soldan sağa büyür, dolunca kayar. (Sağa yaslamak ilk
+    /// saniyelerde sağ kenarda dikey bir sivri çizgi üretiyordu.)
+    /// </summary>
     public PointCollection ToPoints()
     {
         var points = new PointCollection(_values.Count);
         var step = Width / (Capacity - 1);
-        var x = Width - ((_values.Count - 1) * step);
+        var x = 0d;
         foreach (var value in _values)
         {
             points.Add(new Point(x, Height - (value / 100 * Height)));
