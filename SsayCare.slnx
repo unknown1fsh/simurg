@@ -20,6 +20,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SsayCare.App.Tests/SsayCare.App.Tests.csproj" />
+    <Project Path="tests/SsayCare.Cli.Tests/SsayCare.Cli.Tests.csproj" />
     <Project Path="tests/SsayCare.Client.Tests/SsayCare.Client.Tests.csproj" />
     <Project Path="tests/SsayCare.Core.Tests/SsayCare.Core.Tests.csproj" />
     <Project Path="tests/SsayCare.Engine.Tests/SsayCare.Engine.Tests.csproj" />

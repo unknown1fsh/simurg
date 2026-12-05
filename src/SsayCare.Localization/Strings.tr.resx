@@ -510,13 +510,18 @@ Komutlar:
       --include &lt;bulgu&gt;    Varsayılan seçili olmayan bir bulguyu da temizle
       --hint &lt;metin&gt;       Kaldırdığınız programın adı (artık taraması)
       --yes                Onay sorusunu atla
+  clean --profile &lt;kimlik&gt; Profil çalıştır: safe, balanced, gamer, developer ya da kendi profiliniz (--dry-run, --yes)
+  quick-clean              Hızlı Temizlik: varsayılan seçili Güvenli öğeler (--scheduled: yalnızca kayıt)
+  health                   PC Kontrolü: açıklanabilir sağlık skoru (yalnızca okur)
   history                  Son değişiklik kümeleri
   rollback &lt;küme&gt;          Bir değişiklik kümesini geri al
   reports                  Kullanılabilen salt okuma raporlar
-  report &lt;rapor&gt; [--json]  Bir raporu göster (değişiklik yapmaz)
+  report &lt;rapor&gt;           Bir raporu göster (değişiklik yapmaz)
+      --format text|json|html  report ve health çıktı biçimi (--json = --format json)
+      --output &lt;dosya&gt;     report ya da health çıktısını dosyaya yaz
   drift                    Windows'un ya da başka bir programın geri çevirdiği ayarlar
 
-Çıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız, 4 hatalarla tamamlandı</value>
+Çıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız ya da iptal, 4 hatalarla tamamlandı</value>
   </data>
   <data name="cli.confirm" xml:space="preserve">
     <value>Bu değişiklikler uygulansın mı? [e/H]</value>
@@ -2449,5 +2454,32 @@ Komutlar:
   </data>
   <data name="profile.developer" xml:space="preserve">
     <value>Geliştirici</value>
+  </data>
+  <data name="cli.unknown-profile" xml:space="preserve">
+    <value>Bilinmeyen profil: {0}</value>
+  </data>
+  <data name="cli.profile-confirm" xml:space="preserve">
+    <value>"{0}" profili çalıştırılsın mı ({1} eylem)? Yalnızca varsayılan Güvenli ve Düşük bulgular uygulanır. [e/H]</value>
+  </data>
+  <data name="cli.profile-plan.Applied" xml:space="preserve">
+    <value>varsayılan bulgular uygulanacak</value>
+  </data>
+  <data name="cli.profile-plan.NothingFound" xml:space="preserve">
+    <value>yapılacak bir şey yok</value>
+  </data>
+  <data name="cli.profile-plan.NeedsReview" xml:space="preserve">
+    <value>yalnızca gözden geçirme (hiçbir şey uygulanmaz)</value>
+  </data>
+  <data name="cli.profile-plan.Unsupported" xml:space="preserve">
+    <value>bu bilgisayarda kullanılamıyor</value>
+  </data>
+  <data name="cli.profile-plan.NeedsAdministrator" xml:space="preserve">
+    <value>yönetici hesabı gerekiyor</value>
+  </data>
+  <data name="cli.profile-plan.Failed" xml:space="preserve">
+    <value>başarısız</value>
+  </data>
+  <data name="cli.written" xml:space="preserve">
+    <value>{0} dosyasına yazıldı</value>
   </data>
 </root>

@@ -510,13 +510,18 @@ Commands:
       --include &lt;finding&gt;  Also clean a finding that is not selected by default
       --hint &lt;text&gt;        Name of the program you removed (leftover scan)
       --yes                Skip the confirmation prompt
+  clean --profile &lt;id&gt;     Run a profile: safe, balanced, gamer, developer or your own (--dry-run, --yes)
+  quick-clean              Quick Clean: Safe items selected by default (--scheduled: log only)
+  health                   PC check: explainable health score (reads only)
   history                  Recent changesets
   rollback &lt;changeset&gt;     Undo a changeset
   reports                  Read-only reports available
-  report &lt;report&gt; [--json] Show a report (changes nothing)
+  report &lt;report&gt;          Show a report (changes nothing)
+      --format text|json|html  Output format for report and health (--json = --format json)
+      --output &lt;file&gt;      Write report or health output to a file
   drift                    Applied settings that Windows or another program changed back
 
-Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 completed with errors</value>
+Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancelled, 4 completed with errors</value>
   </data>
   <data name="cli.confirm" xml:space="preserve">
     <value>Apply these changes? [y/N]</value>
@@ -2449,5 +2454,32 @@ Exit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed, 4 comple
   </data>
   <data name="profile.developer" xml:space="preserve">
     <value>Developer</value>
+  </data>
+  <data name="cli.unknown-profile" xml:space="preserve">
+    <value>Unknown profile: {0}</value>
+  </data>
+  <data name="cli.profile-confirm" xml:space="preserve">
+    <value>Run the "{0}" profile ({1} actions)? Only default Safe and Low findings are applied. [y/N]</value>
+  </data>
+  <data name="cli.profile-plan.Applied" xml:space="preserve">
+    <value>default findings will be applied</value>
+  </data>
+  <data name="cli.profile-plan.NothingFound" xml:space="preserve">
+    <value>nothing to do</value>
+  </data>
+  <data name="cli.profile-plan.NeedsReview" xml:space="preserve">
+    <value>review only (nothing applied)</value>
+  </data>
+  <data name="cli.profile-plan.Unsupported" xml:space="preserve">
+    <value>not available on this PC</value>
+  </data>
+  <data name="cli.profile-plan.NeedsAdministrator" xml:space="preserve">
+    <value>needs an administrator account</value>
+  </data>
+  <data name="cli.profile-plan.Failed" xml:space="preserve">
+    <value>failed</value>
+  </data>
+  <data name="cli.written" xml:space="preserve">
+    <value>Written to {0}</value>
   </data>
 </root>

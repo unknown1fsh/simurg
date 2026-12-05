@@ -20,7 +20,7 @@ public sealed class ProjectReferenceRulesTests
         ["SsayCare.Rules"] = ["SsayCare.Core"],
         ["SsayCare.Modules.*"] = ["SsayCare.Core", "SsayCare.Rules"],
         ["SsayCare.Engine"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Platform", "SsayCare.Safety", "SsayCare.Modules.*"],
-        ["SsayCare.Cli"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization"],
+        ["SsayCare.Cli"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Client"],
         ["SsayCare.Client"] = ["SsayCare.Core", "SsayCare.Ipc", "SsayCare.Localization", "SsayCare.Rules"],
         ["SsayCare.Tray"] = ["SsayCare.Client"],
 

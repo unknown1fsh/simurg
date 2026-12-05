@@ -8,5 +8,10 @@
     <ProjectReference Include="../SsayCare.Core/SsayCare.Core.csproj" />
     <ProjectReference Include="../SsayCare.Ipc/SsayCare.Ipc.csproj" />
     <ProjectReference Include="../SsayCare.Localization/SsayCare.Localization.csproj" />
+    <!-- ADR-0021 §5/7: profil çalıştırıcı, profil deposu ve HTML rapor istemci kodudur (WPF içermez). -->
+    <ProjectReference Include="../SsayCare.Client/SsayCare.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SsayCare.Cli.Tests" />
   </ItemGroup>
 </Project>
