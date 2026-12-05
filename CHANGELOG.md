@@ -14,6 +14,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
   ~2 dakikanın canlı grafikleri; Bakım kartlarında risk rengi şeridi; raporlarda durum simgeleri.
 - Yeni vektör logo (alevden kanatlı Simurg); `.ico`, tray simgesi, Uygulamalar listesi simgesi ve kurulum sihirbazı
   görselleri `scripts/build-brand-assets.ps1` ile aynı çizimden üretilir.
+- Temiz yükseltme: yeni sürüm kurulurken açık Simurg pencereleri ve tray kapatılır, önceki sürüm tamamen
+  kaldırılır, ardından yenisi kurulur; kurulum başarısız olursa önceki sürüm geri gelir. Yükseltmeden kalan boş
+  `SSAY Care` klasörü silinir.
 - Yükseltme: "Windows ile başlat" girdisi yeni yola taşınır; eski `\SSAY Care\Quick Clean` görevi silinir
   (zamanlanmış bakımı Otomasyon sayfasından yeniden kurun).
 
