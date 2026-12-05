@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Düzeltildi
+- Bölge ayarı Türkçe iken İngilizce arayüzde küçük başlıklar "ENGİNE", "SYSTEM PROTECTİON" diye noktalı İ ile
+  yazılıyordu. XAML metin dili artık arayüz dilidir; tarih ve sayı biçimi bölge ayarında kalır.
+- README: Kontrol Paneli görüntüsü İngilizce ve Türkçe yan yana, daha küçük.
+
 ## [0.1.1] - 2026-12-05
 
 ### İlk açılışta dil seçimi

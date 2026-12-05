@@ -246,13 +246,17 @@ public partial class App
         return picker.Chosen is not null;
     }
 
-    /// <summary>Yalnızca arayüz dili değişir; tarih/sayı biçimi kullanıcının bölge ayarında kalır (CLAUDE.md §8).</summary>
+    /// <summary>
+    /// Yalnızca arayüz dili değişir; tarih/sayı biçimi kullanıcının bölge ayarında kalır (CLAUDE.md §8): kod bunları
+    /// <see cref="CultureInfo.CurrentCulture"/> ile biçimler. XAML metin dili ise arayüz dilidir: büyük harf dönüşümü
+    /// (Eyebrow'daki AllSmallCaps) metnin diline göre yapılır; bölge tr-TR iken İngilizce "Engine" "ENGİNE" olmamalı.
+    /// </summary>
     private static void ApplyLanguage(string language)
     {
         UiCulture.Apply(language);
         FrameworkElement.LanguageProperty.OverrideMetadata(
             typeof(FrameworkElement),
-            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentUICulture.IetfLanguageTag)));
     }
 
     /// <summary>
