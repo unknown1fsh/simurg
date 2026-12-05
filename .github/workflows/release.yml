@@ -215,4 +215,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $note = if ('${{ env.SIGNING_ENABLED }}' -eq 'true') { 'İmzalı derleme.' } else { 'İMZASIZ derleme: SmartScreen ve antivirüs uyarı verebilir.' }
-          gh release create '${{ github.ref_name }}' (Get-ChildItem dist -File -Recurse -Include *.exe, *.msi, *.txt).FullName --repo '${{ github.repository }}' --draft --title '${{ github.ref_name }}' --notes $note
+          $files = (Get-ChildItem dist -File -Recurse -Include *.exe, *.msi, *.txt).FullName
+          # A release may already exist (published by hand for the first version): attach CI-built files to it.
+          gh release view '${{ github.ref_name }}' --repo '${{ github.repository }}' *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload '${{ github.ref_name }}' $files --repo '${{ github.repository }}' --clobber
+          } else {
+            gh release create '${{ github.ref_name }}' $files --repo '${{ github.repository }}' --draft --title '${{ github.ref_name }}' --notes $note
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
