@@ -23,6 +23,8 @@
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/" />
     <!-- Veri silme yalnızca açık onayla (komut satırında REMOVEDATA=1). Varsayılan: koru. -->
     <Property Id="REMOVEDATA" Value="0" Secure="yes" />
+    <!-- Masaüstü kısayolu varsayılan olarak oluşturulur; istemeyen kullanıcı: msiexec /i SsayCare-<sürüm>-x64.msi DESKTOPSHORTCUT=0 -->
+    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="SSAY Care" />
@@ -32,6 +34,7 @@
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="EngineService" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
     </Feature>
 
     <!-- Kaldırmada zamanlanmış hızlı temizlik görevi silinir (yoksa hata yok sayılır). -->
@@ -115,6 +118,16 @@
       <Component Id="StartMenuShortcut" Guid="*">
         <Shortcut Id="AppShortcut" Name="SSAY Care" Target="[INSTALLFOLDER]SsayCare.exe" WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <!-- perMachine kurulumda DesktopFolder ortak masaüstüdür (tüm kullanıcılar); kaldırmada kısayol da silinir. -->
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*" Condition="DESKTOPSHORTCUT=&quot;1&quot;">
+        <Shortcut Id="DesktopAppShortcut" Name="SSAY Care" Target="[INSTALLFOLDER]SsayCare.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\SSAY\SSAY Care" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>
   </Fragment>
