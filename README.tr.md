@@ -18,7 +18,12 @@
 
 **[⬇️ Simurg'u indir](https://github.com/unknown1fsh/simurg/releases/latest)** · [Özellikler](#-neler-yapar) · [Güvenlik ağı](#%EF%B8%8F-g%C3%BCvenlik-a%C4%9F%C4%B1-%C3%B6nce-zarar-verme) · [Komut satırı](#-komut-sat%C4%B1r%C4%B1-scc)
 
-<img src="docs/images/dashboard.png" alt="Simurg Kontrol Paneli: sağlık skoru halkası ve skor dökümü" width="860" />
+<table>
+<tr>
+<td align="center"><img src="docs/images/dashboard-en.png" alt="Simurg Kontrol Paneli, İngilizce" width="420" /><br /><sub>🇬🇧 English</sub></td>
+<td align="center"><img src="docs/images/dashboard-tr.png" alt="Simurg Kontrol Paneli, Türkçe" width="420" /><br /><sub>🇹🇷 Türkçe</sub></td>
+</tr>
+</table>
 
 </div>
 

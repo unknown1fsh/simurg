@@ -18,7 +18,12 @@
 
 **[⬇️ Download Simurg](https://github.com/unknown1fsh/simurg/releases/latest)** · [Features](#-what-it-does) · [Safety net](#%EF%B8%8F-safety-net-first-do-no-harm) · [Command line](#%EF%B8%8F-command-line-scc)
 
-<img src="docs/images/dashboard.png" alt="Simurg dashboard: health score ring and score breakdown" width="860" />
+<table>
+<tr>
+<td align="center"><img src="docs/images/dashboard-en.png" alt="Simurg dashboard in English" width="420" /><br /><sub>🇬🇧 English</sub></td>
+<td align="center"><img src="docs/images/dashboard-tr.png" alt="Simurg dashboard in Turkish" width="420" /><br /><sub>🇹🇷 Türkçe</sub></td>
+</tr>
+</table>
 
 </div>
 
