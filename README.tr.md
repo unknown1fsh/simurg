@@ -127,7 +127,7 @@ Simurg'un kalbi bir **güvenlik katmanıdır**; her özellik buradan geçer ([SA
 > [!NOTE]
 > İlk sürümler henüz kod imzalı değil. Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir:
 > **Ek bilgi → Yine de çalıştır**. İndirdiğin dosyayı sürüm sayfasındaki **SHA-256** özetiyle doğrulayabilirsin:
-> `Get-FileHash .\Simurg-Setup-0.1.2-x64.exe`
+> `Get-FileHash .\Simurg-Setup-<sürüm>-x64.exe`
 
 - **Güncelleme:** yeni sürümün Setup.exe'sini çalıştırman yeterli. Açık Simurg pencereleri kapatılır, eski sürüm
   kendi kaldırıcısıyla tamamen kaldırılır, yenisi kurulur. Ayarların, geçmişin ve karantinan korunur.
@@ -157,11 +157,11 @@ scc report security.status --format html --output rapor.html
 ## 🏗️ Mimari
 
 ```
-┌───────────────────────────┐   Named pipe (ACL'li, kapalı komut listesi)   ┌──────────────────────────────┐
-│ Simurg.exe   (WPF, kullanıcı) │ ◄────────────────────────────────────────► │ Simurg.Engine (Windows servisi)│
-│ Simurg.Tray  (tray, GDI)      │                                            │ journal · karantina · geri al   │
-│ scc.exe      (komut satırı)   │                                            │ restore point · zamanlayıcı      │
-└───────────────────────────┘                                                └──────────────────────────────┘
+┌──────────────────────────────┐   Named pipe (ACL'li, kapalı komut listesi)   ┌────────────────────────────────┐
+│ Simurg.exe   (WPF, kullanıcı)│ ◄───────────────────────────────────────────► │ Simurg.Engine (Windows servisi)│
+│ Simurg.Tray  (tray, GDI)     │                                               │ journal · karantina · geri al  │
+│ scc.exe      (komut satırı)  │                                               │ restore point · zamanlayıcı    │
+└──────────────────────────────┘                                               └────────────────────────────────┘
 ```
 
 **.NET 10 · WPF + WPF-UI · CommunityToolkit.Mvvm · CsWin32 · SQLite · Serilog · WiX v6.**

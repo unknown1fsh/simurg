@@ -127,7 +127,7 @@ At Simurg's heart is a **safety layer** that every feature goes through ([SAFETY
 > [!NOTE]
 > Early releases are not code-signed yet. Windows SmartScreen may say "Windows protected your PC":
 > **More info → Run anyway**. You can check your download against the **SHA-256** hash on the release page:
-> `Get-FileHash .\Simurg-Setup-0.1.2-x64.exe`
+> `Get-FileHash .\Simurg-Setup-<version>-x64.exe`
 
 - **Update:** just run the new version's Setup.exe. Open Simurg windows are closed, the old version is fully removed
   by its own uninstaller, and the new one is installed. Your settings, history and quarantine are kept.
@@ -157,11 +157,11 @@ Exit codes: `0` success · `1` usage · `2` engine unavailable · `3` failed/can
 ## 🏗️ Architecture
 
 ```
-┌──────────────────────────────┐   Named pipe (ACL-protected, closed command list)   ┌──────────────────────────────┐
-│ Simurg.exe   (WPF, user)     │ ◄────────────────────────────────────────────────► │ Simurg.Engine (Windows service)│
-│ Simurg.Tray  (tray, GDI)     │                                                    │ journal · quarantine · undo   │
-│ scc.exe      (command line)  │                                                    │ restore point · scheduler     │
-└──────────────────────────────┘                                                    └──────────────────────────────┘
+┌────────────────────────────┐   Named pipe (ACL-protected, closed command list)   ┌───────────────────────────────┐
+│ Simurg.exe   (WPF, user)   │ ◄─────────────────────────────────────────────────► │ Simurg.Engine (Windows service)│
+│ Simurg.Tray  (tray, GDI)   │                                                     │ journal · quarantine · undo   │
+│ scc.exe      (command line)│                                                     │ restore point · scheduler     │
+└────────────────────────────┘                                                     └───────────────────────────────┘
 ```
 
 **.NET 10 · WPF + WPF-UI · CommunityToolkit.Mvvm · CsWin32 · SQLite · Serilog · WiX v6.**
