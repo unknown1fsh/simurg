@@ -248,15 +248,16 @@ try {
     Get-Process -Name 'Simurg.Tray', 'Simurg' -ErrorAction SilentlyContinue | Stop-Process -Force
 
     # --- 8. Kaldırma (veri korunur) ----------------------------------------------------------------------------------
-    & schtasks.exe /Create /TN $taskName /TR "`"$scc`" quick-clean --scheduled" /SC WEEKLY /D MON /ST 09:00 /F | Out-Null
-    Add-Check 'Hazırlık: zamanlanmış görev oluşturuldu' ($LASTEXITCODE -eq 0)
+    & schtasks.exe /Create /TN $taskName /TR "\`"$scc\`" quick-clean --scheduled" /SC WEEKLY /D MON /ST 09:00 /F | Out-Null
+    $taskCreated = $LASTEXITCODE -eq 0
+    Add-Check 'Hazırlık: zamanlanmış görev oluşturuldu' $taskCreated
     Copy-Item -LiteralPath (Join-Path $data 'Logs') -Destination (Join-Path $Results 'engine-logs-1') -Recurse -ErrorAction SilentlyContinue
 
     $code = Invoke-Msi "/x `"$($msi.FullName)`"" 'uninstall-1.log'
     Add-Check 'Kaldırma 1: msiexec /x' ($code -eq 0) "exit=$code"
     Add-Check 'Kaldırma 1: servis silindi' ($null -eq (Get-Service -Name $service -ErrorAction SilentlyContinue))
     Invoke-Native { & schtasks.exe /Query /TN $taskName 2>$null | Out-Null }
-    Add-Check 'Kaldırma 1: zamanlanmış görev silindi' ($LASTEXITCODE -ne 0)
+    Add-Check 'Kaldırma 1: zamanlanmış görev silindi' ($taskCreated -and $LASTEXITCODE -ne 0)
     Add-Check 'Kaldırma 1: uygulama dosyaları silindi' (-not (Test-Path (Join-Path $install 'Simurg.exe')))
     Add-Check 'Kaldırma 1: veri korundu (REMOVEDATA yok)' (Test-Path (Join-Path $data 'journal.db'))
 
