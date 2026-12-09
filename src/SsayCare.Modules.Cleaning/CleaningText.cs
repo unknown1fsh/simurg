@@ -3,6 +3,7 @@ namespace SsayCare.Modules.Cleaning;
 /// <summary>Sunum katmanındaki .resx anahtarları. Engine dil bağımsızdır.</summary>
 internal static class CleaningText
 {
+    public const string ExclusionsUnreadable = "cleaning.warning.exclusions-unreadable";
     public const string ProcessRunning = "cleaning.warning.process-running";
     public const string FileCount = "cleaning.evidence.file-count";
     public const string StillPresent = "cleaning.verify.still-present";

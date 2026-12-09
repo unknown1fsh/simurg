@@ -4,6 +4,18 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme: S
 
 ## [Unreleased]
 
+### Wise Care 365 Pro paritesi (ADR-0024, docs/PARITY.md)
+- **Temizlik:** Sistem zayıflatma (güncelleme indirmeleri, Delivery Optimization, bileşen deposu, hazırda bekletme),
+  Dosya bulucu (büyük/geçici dosya, boş klasör, bozuk kısayol, ada göre arama), yetim Registry kayıtları, Hariç
+  tutulanlar; Cursor, Claude, LM Studio, Notion, Obsidian ve Signal önbellekleri.
+- **Optimizasyon:** başlangıçtaki zamanlanmış görevler, üçüncü taraf servisler, 8 yeni ayar.
+- **Gizlilik:** Parola üretici, Site bildirimleri (Chromium tarayıcılar).
+- **İzleme:** süreç kapatma, İşletim sistemi bilgileri, Etkinlik zaman çizelgesi.
+- **Araç Kutusu:** kapatma zamanlayıcısı, Geri Dönüşüm Kutusu, sistem geri yükleme kısayolları.
+- **Otomasyon:** günlük ve aylık zamanlama, temizlikten sonra kapatma (`scc quick-clean --scheduled --shutdown`).
+- **Değişiklik koruması** (Ayarlar, varsayılan kapalı): başlangıç, tarayıcı ve sağ tık menüsü değişince bildirir.
+- Engine servisine hazırda bekletme için `SeCreatePagefilePrivilege` eklendi.
+
 ## [0.1.2] - 2026-12-05
 
 ### İlk açılış kurulum sihirbazı

@@ -10,6 +10,7 @@ using SsayCare.Client;
 using SsayCare.Client.Settings;
 using SsayCare.Client.DiskMap;
 using SsayCare.Client.Duplicates;
+using SsayCare.Client.FileSweep;
 using SsayCare.Client.Monitoring;
 using SsayCare.Client.Repair;
 using SsayCare.Client.Automation;
@@ -96,6 +97,10 @@ public partial class App
                 "nav.cleaning",
                 [
                     new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Cleaning),
+                    new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Slimming),
+                    new FileSweepViewModel(FileSweeper.ForThisUser(), FileSweeper.ShortcutFolders(), dialogs),
+                    new MaintenancePageViewModel(engine, dialogs, _settings, MaintenancePage.Registry),
+                    new ExclusionsViewModel(new ExclusionsStore(ExclusionsStore.DefaultPath), dialogs),
                     new RulesViewModel(new ImportedRulesStore(ImportedRulesStore.DefaultPath), dialogs),
                     new AutomationViewModel(new ProfileStore(ProfileStore.DefaultPath), new ProfileRunner(engine), ScheduledMaintenance.ForThisPc(), dialogs),
                 ]),
@@ -103,7 +108,7 @@ public partial class App
             PrivacyPage(engine, dialogs, links),
             new ReportPageViewModel(engine, links, "nav.security", "security.status"),
             UpdatesPage(engine, dialogs, links),
-            MonitoringPage(engine, links),
+            MonitoringPage(engine, dialogs, links),
             ToolboxPage(engine, dialogs),
             new HistoryViewModel(engine, dialogs),
             _settingsPage);
@@ -167,6 +172,8 @@ public partial class App
                 new ReportPageViewModel(engine, links, "privacy.permissions.title", "privacy.permissions"),
                 new ReportPageViewModel(engine, links, "privacy.browser-protection.title", "privacy.browser-protection"),
                 new PrivacyToolsViewModel(tools, dialogs),
+                new SiteNotificationsViewModel(SiteNotifications.ForThisUser()),
+                new PasswordGeneratorViewModel(CopySecret),
             ]);
     }
 
@@ -178,7 +185,7 @@ public partial class App
             new MaintenancePageViewModel(engine, dialogs, _settings!, MaintenancePage.Drivers),
         ]);
 
-    private TabbedPageViewModel MonitoringPage(IEngineGateway engine, ISettingsLinkLauncher links)
+    private TabbedPageViewModel MonitoringPage(IEngineGateway engine, IDialogService dialogs, ISettingsLinkLauncher links)
     {
         _monitor = new ResourceMonitor();
         var monitor = _monitor;
@@ -186,8 +193,10 @@ public partial class App
         return new(
             "nav.monitoring",
             [
-                new MonitoringViewModel(monitor.Sample, () => processes.Sample(withPaths: false), new DispatcherUiTimer(MonitoringViewModel.Interval)),
+                new MonitoringViewModel(monitor.Sample, () => processes.Sample(withPaths: false), new DispatcherUiTimer(MonitoringViewModel.Interval), new ProcessCloser(), dialogs),
                 new ReportPageViewModel(engine, links, "monitoring.tab.inventory", "monitoring.inventory"),
+                new SystemDetailsViewModel(SystemDetails.Read, SystemDetails.ReadProductKey, Clipboard.SetText, dialogs),
+                new ActivityTimelineViewModel(ActivityTimeline.ForThisUser().ReadAsync),
             ]);
     }
 
@@ -210,11 +219,20 @@ public partial class App
                 new DuplicatesViewModel(duplicates, new DuplicateRemover(duplicates, new ShellRecycleBin()), dialogs),
                 new FileCheckViewModel(new VirusTotalClient(http, TimeProvider.System), new DpapiApiKeyVault(DpapiApiKeyVault.DefaultPath), dialogs),
                 new UtilitiesViewModel(LockFinder.Find, SandboxLauncher.ForThisPc(), dialogs),
+                new SystemToolsViewModel(PowerTimer.ForThisPc(), new ShellTools(), dialogs),
             ]);
     }
 
     private static IReadOnlyList<string> FixedDrives() =>
         [.. DriveInfo.GetDrives().Where(static d => d.DriveType == DriveType.Fixed).Select(static d => d.Name)];
+
+    /// <summary>Windows'un belgelenmiş biçimi: parola pano geçmişine ve bulut panosuna girmez.</summary>
+    private static void CopySecret(string text)
+    {
+        var data = new DataObject(DataFormats.UnicodeText, text);
+        data.SetData("ExcludeClipboardContentFromMonitorProcessing", new MemoryStream(new byte[4]));
+        Clipboard.SetDataObject(data, copy: true);
+    }
 
     private static void EnsureTrayRunning() => StartTray();
 
@@ -317,7 +335,8 @@ internal sealed class DialogService : IDialogService
 
     public string? PickSaveFile(string defaultName)
     {
-        var dialog = new Microsoft.Win32.SaveFileDialog { FileName = defaultName, DefaultExt = ".json", Filter = "JSON (*.json)|*.json", DereferenceLinks = false };
+        var extension = Path.GetExtension(defaultName);
+        var dialog = new Microsoft.Win32.SaveFileDialog { FileName = defaultName, DefaultExt = extension, Filter = $"{extension[1..].ToUpperInvariant()} (*{extension})|*{extension}", DereferenceLinks = false };
         return dialog.ShowDialog(Application.Current?.MainWindow) == true ? dialog.FileName : null;
     }
 

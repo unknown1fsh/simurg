@@ -149,7 +149,7 @@ public sealed partial class ShellRecycleBin : IRecycleBin
                 From = from,
                 Flags = FofAllowUndo | FofNoConfirmation | FofSilent | FofNoErrorUi | FofWantNukeWarning,
             };
-            return SHFileOperationW(ref operation) == 0 && operation.AnyOperationsAborted == 0 && !File.Exists(path);
+            return SHFileOperationW(ref operation) == 0 && operation.AnyOperationsAborted == 0 && !Path.Exists(path);
         }
     }
 

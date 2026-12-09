@@ -2,6 +2,8 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using SsayCare.App.Services;
 using SsayCare.Client.Monitoring;
 using SsayCare.Localization;
 
@@ -23,7 +25,7 @@ public sealed record ProcessRow(int Id, string Name, string Cpu, string Memory);
 
 /// <summary>
 /// Gerçek zamanlı izleme (CLAUDE.md §6.8, ADR-0021 §8). Örnekleme yalnızca sayfa görünürken çalışır (varsayılan 2 sn);
-/// sayfa ya da pencere gizlenince durur. Hiçbir süreç değiştirilmez: amaç göstermektir.
+/// sayfa ya da pencere gizlenince durur. Süreç yalnızca kullanıcı isteyip onaylarsa kapatılır.
 /// </summary>
 public sealed partial class MonitoringViewModel : PageViewModel
 {
@@ -33,18 +35,22 @@ public sealed partial class MonitoringViewModel : PageViewModel
     private readonly Func<LiveSample> _system;
     private readonly Func<IReadOnlyList<ProcessSample>> _processes;
     private readonly IUiTimer _timer;
+    private readonly IProcessCloser? _closer;
+    private readonly IDialogService? _dialogs;
     private bool _sampling;
     private IReadOnlyList<ProcessSample> _lastProcesses = [];
     private readonly RollingSeries _cpuSeries = new();
     private readonly RollingSeries _memorySeries = new();
     private readonly RollingSeries _diskSeries = new();
 
-    public MonitoringViewModel(Func<LiveSample> system, Func<IReadOnlyList<ProcessSample>> processes, IUiTimer timer)
+    public MonitoringViewModel(Func<LiveSample> system, Func<IReadOnlyList<ProcessSample>> processes, IUiTimer timer, IProcessCloser? closer = null, IDialogService? dialogs = null)
         : base("monitoring.tab.live")
     {
         _system = system;
         _processes = processes;
         _timer = timer;
+        _closer = closer;
+        _dialogs = dialogs;
         _timer.Tick += async (_, _) => await RefreshAsync();
     }
 
@@ -92,6 +98,29 @@ public sealed partial class MonitoringViewModel : PageViewModel
     }
 
     public override void OnHidden() => _timer.EndTicking();
+
+    /// <summary>Önce pencereye kapanma isteği; penceresi yoksa veri kaybı uyarısıyla ikinci onay.</summary>
+    [RelayCommand]
+    private async Task CloseProcessAsync(ProcessRow row)
+    {
+        if (_closer is null || _dialogs is null || !_dialogs.Confirm(Loc.Format("monitoring.close.confirm", row.Name, row.Id)))
+        {
+            return;
+        }
+
+        var outcome = await Task.Run(() => _closer.Close(row.Id, row.Name, force: false));
+        if (outcome == CloseOutcome.NoWindow)
+        {
+            if (!_dialogs.Confirm(Loc.Format("monitoring.close.force", row.Name, row.Id)))
+            {
+                return;
+            }
+
+            outcome = await Task.Run(() => _closer.Close(row.Id, row.Name, force: true));
+        }
+
+        StatusText = Loc.Format("monitoring.close." + outcome, row.Name);
+    }
 
     /// <summary>Sıralama yeni örnek beklemeden son örneğe uygulanır.</summary>
     partial void OnSortByMemoryChanged(bool value) => ShowProcesses();

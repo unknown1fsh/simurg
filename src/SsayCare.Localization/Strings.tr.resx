@@ -514,7 +514,7 @@ Komutlar:
       --hint &lt;metin&gt;       Kaldırdığınız programın adı (artık taraması)
       --yes                Onay sorusunu atla
   clean --profile &lt;kimlik&gt; Profil çalıştır: safe, balanced, gamer, developer ya da kendi profiliniz (--dry-run, --yes)
-  quick-clean              Hızlı Temizlik: varsayılan seçili Güvenli öğeler (--scheduled: yalnızca kayıt)
+  quick-clean              Hızlı Temizlik: varsayılan seçili Güvenli öğeler (--scheduled: yalnızca kayıt; --shutdown ile: 5 dakika sonra kapat)
   health                   PC Kontrolü: açıklanabilir sağlık skoru (yalnızca okur)
   history                  Son değişiklik kümeleri
   rollback &lt;küme&gt;          Bir değişiklik kümesini geri al
@@ -2996,5 +2996,401 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
   </data>
   <data name="optimization.tweak.fast-startup.why" xml:space="preserve">
     <value>"Kapat" Windows'u ve sürücüleri gerçekten kapatır. Bazı sürücü ve çift önyükleme sorunlarını çözer, ancak açılış uzar.</value>
+  </data>
+  <data name="slimming.tab" xml:space="preserve">
+    <value>Sistem zayıflatma</value>
+  </data>
+  <data name="slimming.nothing-found" xml:space="preserve">
+    <value>Seçilen araçlar için yapılacak bir şey yok.</value>
+  </data>
+  <data name="slimming.note" xml:space="preserve">
+    <value>Windows'un kendi araçlarını kullanır. Açılacak alan önceden bilinemez, bu yüzden tahmin gösterilmez. Windows.old klasörünü Ayarlar &gt; Sistem &gt; Depolama &gt; Temizleme önerileri'nden kaldırın: Windows önceki sürüme dönme seçeneğini de kaldırır.</value>
+  </data>
+  <data name="registry.tab" xml:space="preserve">
+    <value>Registry</value>
+  </data>
+  <data name="registry.nothing-found" xml:space="preserve">
+    <value>Yetim kayıt bulunamadı.</value>
+  </data>
+  <data name="registry.note" xml:space="preserve">
+    <value>Yalnızca program dosyasının olmadığı kanıtlanan kayıtlar listelenir ve hiçbiri ön seçili değildir. COM, paylaşılan DLL ve dosya türü "temizliği" ile registry birleştirme bilinçli olarak yoktur: Windows'u hızlandırmaz, bozabilir.</value>
+  </data>
+  <data name="sweep.tab" xml:space="preserve">
+    <value>Dosya bulucu</value>
+  </data>
+  <data name="sweep.description" xml:space="preserve">
+    <value>Seçtiğiniz klasörlerde arar. Windows, Program Files, ProgramData ve AppData hiç taranmaz. Kaldırılanlar Geri Dönüşüm Kutusu'na gider.</value>
+  </data>
+  <data name="sweep.mode" xml:space="preserve">
+    <value>Ne aranacak</value>
+  </data>
+  <data name="sweep.mode.LargeFiles" xml:space="preserve">
+    <value>Büyük dosyalar</value>
+  </data>
+  <data name="sweep.mode.LargeFiles.description" xml:space="preserve">
+    <value>En az seçilen boyuttaki dosyalar, en büyükten başlayarak.</value>
+  </data>
+  <data name="sweep.mode.JunkFiles" xml:space="preserve">
+    <value>Geçici dosya türleri</value>
+  </data>
+  <data name="sweep.mode.JunkFiles.description" xml:space="preserve">
+    <value>7 günden eski *.tmp, *.temp, *.chk, *.gid, *.dmp, *.mdmp ve thumbs.db dosyaları. Yedek dosyaları (*.bak, *.old) listelenmez.</value>
+  </data>
+  <data name="sweep.mode.EmptyFolders" xml:space="preserve">
+    <value>Boş klasörler</value>
+  </data>
+  <data name="sweep.mode.EmptyFolders.description" xml:space="preserve">
+    <value>Alt klasörleri dâhil hiç dosya içermeyen klasörler. Gizli klasörler listelenmez.</value>
+  </data>
+  <data name="sweep.mode.BrokenShortcuts" xml:space="preserve">
+    <value>Bozuk kısayollar</value>
+  </data>
+  <data name="sweep.mode.BrokenShortcuts.description" xml:space="preserve">
+    <value>Hedefi artık olmayan kısayollar. Masaüstü ve Başlat menünüz her zaman taranır.</value>
+  </data>
+  <data name="sweep.mode.ByName" xml:space="preserve">
+    <value>Ada göre ara</value>
+  </data>
+  <data name="sweep.mode.ByName.description" xml:space="preserve">
+    <value>Adı bu metni içeren dosyalar. Joker de çalışır: *.iso</value>
+  </data>
+  <data name="sweep.name" xml:space="preserve">
+    <value>Dosya adı</value>
+  </data>
+  <data name="sweep.protected" xml:space="preserve">
+    <value>{0} Windows'a ya da kurulu programlara ait; taranamaz.</value>
+  </data>
+  <data name="sweep.missing-target" xml:space="preserve">
+    <value>eksik: {0}</value>
+  </data>
+  <data name="sweep.done" xml:space="preserve">
+    <value>{0} öğe, {1} (en çok 2.000 listelenir).</value>
+  </data>
+  <data name="sweep.confirm" xml:space="preserve">
+    <value>{0} öğe ({1}) Geri Dönüşüm Kutusu'na taşınsın mı?</value>
+  </data>
+  <data name="sweep.remove" xml:space="preserve">
+    <value>Seçilenleri Geri Dönüşüm Kutusu'na taşı</value>
+  </data>
+  <data name="sweep.export" xml:space="preserve">
+    <value>Listeyi dışa aktar…</value>
+  </data>
+  <data name="exclusions.tab" xml:space="preserve">
+    <value>Hariç tutulanlar</value>
+  </data>
+  <data name="exclusions.description" xml:space="preserve">
+    <value>Temizlik bu klasör ve dosyalara hiç dokunmaz; Hızlı Temizlik ve zamanlanmış temizlik de dâhil.</value>
+  </data>
+  <data name="exclusions.remove" xml:space="preserve">
+    <value>Listeden çıkar</value>
+  </data>
+  <data name="cleaning.warning.exclusions-unreadable" xml:space="preserve">
+    <value>Hariç tutma listesi okunamıyor, bu yüzden temizlik önerilmiyor. Hariç tutulanlar sekmesini kontrol edin.</value>
+  </data>
+  <data name="cleaning.finding.apps.cursor" xml:space="preserve">
+    <value>Cursor önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.cursor" xml:space="preserve">
+    <value>Cursor düzenleyicisinin web ve kod önbelleği; projeler, sohbetler ve ayarlar korunur.</value>
+  </data>
+  <data name="cleaning.finding.apps.claude" xml:space="preserve">
+    <value>Claude masaüstü önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.claude" xml:space="preserve">
+    <value>Claude uygulamasının web ve GPU önbelleği; oturum ve ayarlar korunur.</value>
+  </data>
+  <data name="cleaning.finding.apps.lm-studio" xml:space="preserve">
+    <value>LM Studio önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.lm-studio" xml:space="preserve">
+    <value>LM Studio'nun web ve GPU önbelleği; indirilen modellere ve sohbetlere dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.notion" xml:space="preserve">
+    <value>Notion önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.notion" xml:space="preserve">
+    <value>Notion uygulamasının web ve GPU önbelleği; sayfalarınıza dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.obsidian" xml:space="preserve">
+    <value>Obsidian önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.obsidian" xml:space="preserve">
+    <value>Obsidian'ın web ve GPU önbelleği; kasalara ve notlara dokunulmaz.</value>
+  </data>
+  <data name="cleaning.finding.apps.signal" xml:space="preserve">
+    <value>Signal önbelleği</value>
+  </data>
+  <data name="cleaning.why.apps.signal" xml:space="preserve">
+    <value>Signal Desktop'ın web ve GPU önbelleği; mesajlara ve eklere dokunulmaz.</value>
+  </data>
+  <data name="automation.trigger.daily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="automation.trigger.monthly" xml:space="preserve">
+    <value>Aylık (ayın ilk günü)</value>
+  </data>
+  <data name="automation.schedule.shutdown" xml:space="preserve">
+    <value>Temizlikten sonra bilgisayarı kapat (iptal için 5 dakika; açık programlar kapatılır)</value>
+  </data>
+  <data name="tools.tab" xml:space="preserve">
+    <value>Sistem araçları</value>
+  </data>
+  <data name="tools.power" xml:space="preserve">
+    <value>Kapatma zamanlayıcısı</value>
+  </data>
+  <data name="tools.power.description" xml:space="preserve">
+    <value>Süre dolunca Windows açık programları kapatır: önce çalışmanızı kaydedin.</value>
+  </data>
+  <data name="tools.power.ShutDown" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="tools.power.Restart" xml:space="preserve">
+    <value>Yeniden başlat</value>
+  </data>
+  <data name="tools.power.minutes" xml:space="preserve">
+    <value>dakika</value>
+  </data>
+  <data name="tools.power.start" xml:space="preserve">
+    <value>Zamanlayıcıyı başlat</value>
+  </data>
+  <data name="tools.power.cancel" xml:space="preserve">
+    <value>Kapatmayı iptal et</value>
+  </data>
+  <data name="tools.power.confirm" xml:space="preserve">
+    <value>{0}: {1} dakika sonra. Açık programlar kapatılır, kaydedilmemiş işler kaybolur. Devam edilsin mi?</value>
+  </data>
+  <data name="tools.power.message" xml:space="preserve">
+    <value>Simurg: {0}, {1} dakika sonra. Çalışmanızı kaydedin.</value>
+  </data>
+  <data name="tools.power.after-cleaning" xml:space="preserve">
+    <value>Simurg temizliği bitirdi. Bilgisayar {0} dakika sonra kapanacak. İptal için: Simurg &gt; Araç Kutusu &gt; Sistem araçları.</value>
+  </data>
+  <data name="tools.power.started" xml:space="preserve">
+    <value>{0}: saat {1}.</value>
+  </data>
+  <data name="tools.power.pending" xml:space="preserve">
+    <value>Zaten planlanmış bir kapatma var. Önce onu iptal edin.</value>
+  </data>
+  <data name="tools.power.failed" xml:space="preserve">
+    <value>Windows zamanlayıcıyı reddetti (kod {0}).</value>
+  </data>
+  <data name="tools.power.cancelled" xml:space="preserve">
+    <value>Kapatma iptal edildi.</value>
+  </data>
+  <data name="tools.power.none" xml:space="preserve">
+    <value>Planlanmış kapatma yok.</value>
+  </data>
+  <data name="tools.bin" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu</value>
+  </data>
+  <data name="tools.bin.size" xml:space="preserve">
+    <value>{0} öğe, {1}. Boşaltma geri alınamaz; onayı Windows sorar.</value>
+  </data>
+  <data name="tools.bin.unknown" xml:space="preserve">
+    <value>Boyut okunamadı.</value>
+  </data>
+  <data name="tools.bin.empty" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu'nu boşalt</value>
+  </data>
+  <data name="tools.restore" xml:space="preserve">
+    <value>Sistem Geri Yükleme</value>
+  </data>
+  <data name="tools.restore.description" xml:space="preserve">
+    <value>Geri yükleme noktası oluşturmak ya da bir noktaya dönmek için Windows'un kendi pencerelerini açar. Yönetici yetkisi gerekir.</value>
+  </data>
+  <data name="tools.restore.create" xml:space="preserve">
+    <value>Geri yükleme noktası oluştur…</value>
+  </data>
+  <data name="tools.restore.open" xml:space="preserve">
+    <value>Sistemi geri yükle…</value>
+  </data>
+  <data name="password.tab" xml:space="preserve">
+    <value>Parola üretici</value>
+  </data>
+  <data name="password.description" xml:space="preserve">
+    <value>Parolalar bu bilgisayarda üretilir ve hiç kaydedilmez. Kopyalanan parola pano geçmişine girmez.</value>
+  </data>
+  <data name="password.length" xml:space="preserve">
+    <value>Uzunluk</value>
+  </data>
+  <data name="password.avoid-ambiguous" xml:space="preserve">
+    <value>Benzer karakterlerden kaçın (0 O 1 l I)</value>
+  </data>
+  <data name="password.generate" xml:space="preserve">
+    <value>Yenisini üret</value>
+  </data>
+  <data name="password.copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="password.copied" xml:space="preserve">
+    <value>Parola kopyalandı.</value>
+  </data>
+  <data name="password.strength" xml:space="preserve">
+    <value>{0} bit rastgelelik. Çevrim içi hesaplar için 80 ve üzeri güçlüdür.</value>
+  </data>
+  <data name="site-notifications.tab" xml:space="preserve">
+    <value>Site bildirimleri</value>
+  </data>
+  <data name="site-notifications.description" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi ve Opera'da bildirim göndermesine izin verilen siteler. Engellemeden önce tarayıcıyı kapatın.</value>
+  </data>
+  <data name="site-notifications.none" xml:space="preserve">
+    <value>Bildirim gönderebilen site yok.</value>
+  </data>
+  <data name="site-notifications.block" xml:space="preserve">
+    <value>Engelle</value>
+  </data>
+  <data name="site-notifications.outcome.Blocked" xml:space="preserve">
+    <value>{0}, {1} tarayıcısında engellendi.</value>
+  </data>
+  <data name="site-notifications.outcome.BrowserRunning" xml:space="preserve">
+    <value>{0} değiştirilmedi: {1} çalışıyor. Kapatıp (bildirim alanından da) tekrar deneyin.</value>
+  </data>
+  <data name="site-notifications.outcome.Failed" xml:space="preserve">
+    <value>{0} değiştirilemedi. {1} ayarlarını kullanın.</value>
+  </data>
+  <data name="monitoring.system.tab" xml:space="preserve">
+    <value>İşletim sistemi</value>
+  </data>
+  <data name="monitoring.system.name" xml:space="preserve">
+    <value>Windows sürümü</value>
+  </data>
+  <data name="monitoring.system.version" xml:space="preserve">
+    <value>Sürüm ve yapı</value>
+  </data>
+  <data name="monitoring.system.architecture" xml:space="preserve">
+    <value>Mimari</value>
+  </data>
+  <data name="monitoring.system.computer" xml:space="preserve">
+    <value>Bilgisayar adı</value>
+  </data>
+  <data name="monitoring.system.user" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="monitoring.system.installed" xml:space="preserve">
+    <value>Kurulum tarihi</value>
+  </data>
+  <data name="monitoring.system.started" xml:space="preserve">
+    <value>Son açılış</value>
+  </data>
+  <data name="monitoring.system.timezone" xml:space="preserve">
+    <value>Saat dilimi</value>
+  </data>
+  <data name="monitoring.system.region" xml:space="preserve">
+    <value>Bölge</value>
+  </data>
+  <data name="monitoring.system.language" xml:space="preserve">
+    <value>Kurulum dili</value>
+  </data>
+  <data name="monitoring.system.product-id" xml:space="preserve">
+    <value>Ürün kimliği</value>
+  </data>
+  <data name="monitoring.system.copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="monitoring.system.copied" xml:space="preserve">
+    <value>Kopyalandı.</value>
+  </data>
+  <data name="monitoring.system.export" xml:space="preserve">
+    <value>Dışa aktar…</value>
+  </data>
+  <data name="monitoring.system.key" xml:space="preserve">
+    <value>Ürün anahtarı</value>
+  </data>
+  <data name="monitoring.system.key.note" xml:space="preserve">
+    <value>Listeyle birlikte kopyalanmaz ve dışa aktarılmaz. Dijital lisansta bu, kişisel değil Microsoft'un genel anahtarıdır.</value>
+  </data>
+  <data name="monitoring.system.key.show" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="monitoring.system.key.missing" xml:space="preserve">
+    <value>Okunabilen ürün anahtarı yok.</value>
+  </data>
+  <data name="monitoring.activity.tab" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="monitoring.activity.description" xml:space="preserve">
+    <value>Bu bilgisayarda Windows'tan okunur; hiçbir şey saklanmaz ya da gönderilmez. Windows USB aygıtlarının tarihini kullanıcı programlarına vermez.</value>
+  </data>
+  <data name="monitoring.activity.filter" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="monitoring.activity.all" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="monitoring.activity.no-date" xml:space="preserve">
+    <value>Tarih yok</value>
+  </data>
+  <data name="monitoring.activity.Started" xml:space="preserve">
+    <value>Windows açıldı</value>
+  </data>
+  <data name="monitoring.activity.ShutDown" xml:space="preserve">
+    <value>Windows kapandı</value>
+  </data>
+  <data name="monitoring.activity.Unexpected" xml:space="preserve">
+    <value>Beklenmedik kapanmadan sonra açıldı</value>
+  </data>
+  <data name="monitoring.activity.Sleep" xml:space="preserve">
+    <value>Uykuya geçti</value>
+  </data>
+  <data name="monitoring.activity.Resume" xml:space="preserve">
+    <value>Uyandı</value>
+  </data>
+  <data name="monitoring.activity.RecentFile" xml:space="preserve">
+    <value>Son kullanılan</value>
+  </data>
+  <data name="monitoring.activity.UsbStorage" xml:space="preserve">
+    <value>Takılmış USB depolama</value>
+  </data>
+  <data name="monitoring.close.name" xml:space="preserve">
+    <value>{0}: kapat</value>
+  </data>
+  <data name="monitoring.close.confirm" xml:space="preserve">
+    <value>{0} (PID {1}) kapatılsın mı?</value>
+  </data>
+  <data name="monitoring.close.force" xml:space="preserve">
+    <value>{0} (PID {1}) için kapatılacak pencere yok. Zorla sonlandırılsın mı? Kaydedilmemiş verileri kaybolur.</value>
+  </data>
+  <data name="monitoring.close.Asked" xml:space="preserve">
+    <value>{0} için kapanma isteği gönderildi.</value>
+  </data>
+  <data name="monitoring.close.Ended" xml:space="preserve">
+    <value>{0} sonlandırıldı.</value>
+  </data>
+  <data name="monitoring.close.Protected" xml:space="preserve">
+    <value>{0} Windows'un parçası ya da korumalı; kapatılmaz.</value>
+  </data>
+  <data name="monitoring.close.Gone" xml:space="preserve">
+    <value>{0} artık çalışmıyor.</value>
+  </data>
+  <data name="settings.guard" xml:space="preserve">
+    <value>Değişiklik koruması</value>
+  </data>
+  <data name="settings.guard.enabled" xml:space="preserve">
+    <value>Bir program başlangıç, tarayıcı ya da sağ tık menüsü ayarlarını değiştirince bildir</value>
+  </data>
+  <data name="settings.guard.note" xml:space="preserve">
+    <value>Tray yalnızca bu açıkken dakikada bir denetler. Yalnızca bildirir; hiçbir şey engellenmez ya da geri alınmaz.</value>
+  </data>
+  <data name="guard.Startup" xml:space="preserve">
+    <value>Yeni ya da değişen başlangıç uygulaması: {0}. Optimizasyon'dan kapatabilirsiniz.</value>
+  </data>
+  <data name="guard.DefaultBrowser" xml:space="preserve">
+    <value>Varsayılan tarayıcınız değişti ({0}).</value>
+  </data>
+  <data name="guard.BrowserPolicy" xml:space="preserve">
+    <value>Bir tarayıcı ayarı politikayla zorlandı: {0}.</value>
+  </data>
+  <data name="guard.ProgramRedirect" xml:space="preserve">
+    <value>{0} artık başka bir programı başlatıyor. Bunu siz ayarlamadıysanız bilgisayarınızı tarayın.</value>
+  </data>
+  <data name="guard.ContextMenu" xml:space="preserve">
+    <value>Yeni ya da değişen sağ tık menüsü girdisi: {0}.</value>
+  </data>
+  <data name="guard.more" xml:space="preserve">
+    <value>{0} değişiklik daha algılandı.</value>
+  </data>
+  <data name="sweep.scan" xml:space="preserve">
+    <value>Ara</value>
   </data>
 </root>

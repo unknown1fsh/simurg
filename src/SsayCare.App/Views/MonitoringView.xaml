@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:c="clr-namespace:SsayCare.App.Controls"
-             xmlns:l="clr-namespace:SsayCare.App.Infrastructure">
+             xmlns:l="clr-namespace:SsayCare.App.Infrastructure"
+             x:Name="Root">
     <StackPanel>
         <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
         <TextBlock Text="{l:Loc monitoring.live.description}" Style="{StaticResource SecondaryText}" Margin="0,0,0,14" />
@@ -91,6 +92,8 @@
                     </Border>
                     <TextBlock Text="{l:Loc monitoring.live.processes}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
                 </DockPanel>
+                <TextBlock Text="{Binding StatusText}" Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                           Visibility="{Binding StatusText, Converter={StaticResource NullToCollapsed}}" />
                 <ItemsControl ItemsSource="{Binding TopProcesses}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -101,6 +104,7 @@
                                         <ColumnDefinition Width="80" />
                                         <ColumnDefinition Width="80" />
                                         <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="7" Height="7" Fill="{StaticResource Brand.OrangeBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
@@ -109,6 +113,9 @@
                                     <TextBlock Grid.Column="1" Text="{Binding Id}" Style="{StaticResource SecondaryText}" />
                                     <TextBlock Grid.Column="2" Text="{Binding Cpu}" Style="{StaticResource BodyText}" Foreground="{StaticResource Brand.AmberBrush}" />
                                     <TextBlock Grid.Column="3" Text="{Binding Memory}" Style="{StaticResource BodyText}" />
+                                    <ui:Button Grid.Column="4" Content="{l:Loc common.close}" Padding="8,2" VerticalAlignment="Center"
+                                               Command="{Binding DataContext.CloseProcessCommand, ElementName=Root}" CommandParameter="{Binding}"
+                                               AutomationProperties.Name="{Binding Name, StringFormat={l:Loc monitoring.close.name}}" />
                                 </Grid>
                             </Border>
                         </DataTemplate>

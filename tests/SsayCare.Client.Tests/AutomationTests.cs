@@ -74,6 +74,8 @@ public sealed class AutomationTests : IDisposable
     [InlineData(ScheduleTrigger.Weekly, "CalendarTrigger")]
     [InlineData(ScheduleTrigger.Logon, "LogonTrigger")]
     [InlineData(ScheduleTrigger.Idle, "IdleTrigger")]
+    [InlineData(ScheduleTrigger.Daily, "ScheduleByDay")]
+    [InlineData(ScheduleTrigger.Monthly, "ScheduleByMonth")]
     public void The_task_runs_quick_clean_as_the_user_with_least_privilege(ScheduleTrigger trigger, string element)
     {
         var xml = ScheduledMaintenance.BuildXml(new ScheduleOptions(trigger, DayOfWeek.Friday, 21), "S-1-5-21-1-2-3-1001", @"C:\Program Files\Simurg\scc.exe", new DateTime(2026, 12, 1, 9, 0, 0));
@@ -91,6 +93,17 @@ public sealed class AutomationTests : IDisposable
             doc.Descendants(ns + "Friday").Should().ContainSingle();
             doc.Descendants(ns + "StartBoundary").Single().Value.Should().Be("2026-12-01T21:00:00");
         }
+    }
+
+    [Fact]
+    public void A_missed_run_never_shuts_the_pc_down_later()
+    {
+        var doc = XDocument.Parse(ScheduledMaintenance.BuildXml(new ScheduleOptions(ScheduleTrigger.Monthly, ShutDownAfter: true), "S-1-5-21-1", @"C:\scc.exe", DateTime.Now));
+        XNamespace ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
+
+        doc.Descendants(ns + "Arguments").Single().Value.Should().Be("quick-clean --scheduled --shutdown");
+        doc.Descendants(ns + "StartWhenAvailable").Single().Value.Should().Be("false");
+        doc.Descendants(ns + "Months").Single().Elements().Should().HaveCount(12);
     }
 
     [Fact]

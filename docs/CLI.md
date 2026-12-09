@@ -13,7 +13,7 @@ gerekmez; makine kapsamlı eylemler için yönetici hesabı (Engine denetler) ge
 | `scc scan [eylem...]` | Analiz (eylem verilmezse tümü) | yok |
 | `scc clean <eylem...> [--dry-run] [--include <bulgu>] [--hint <metin>] [--yes]` | Varsayılan seçimi (ve `--include` ile eklenenleri) önizler, onay ister, uygular | var, journal'da |
 | `scc clean --profile <kimlik> [--dry-run] [--yes]` | Profili çalıştırır: yalnızca Low ve altı eylemlerin varsayılan bulguları; gerisi "gözden geçir" | var, journal'da |
-| `scc quick-clean [--scheduled]` | Hızlı Temizlik: Engine'in seçtiği Safe, kullanıcı kapsamlı eylemlerin varsayılan bulguları | var, journal'da |
+| `scc quick-clean [--scheduled [--shutdown]]` | Hızlı Temizlik: Engine'in seçtiği Safe, kullanıcı kapsamlı eylemlerin varsayılan bulguları | var, journal'da |
 | `scc health [--format text\|json\|html] [--output dosya]` | PC Kontrolü: açıklanabilir sağlık skoru (docs/SCORING.md) | yok (yalnızca ölçüm geçmişi) |
 | `scc history` | Son 25 changeset | yok |
 | `scc rollback <changeset>` | Bir changeset'i geri alır | var |
@@ -47,6 +47,9 @@ Uygulamadaki "Zamanlanmış bakım" ayarı, kullanıcı adına ve en az yetkiyle
 durur, en fazla 1 saat sürer. `--scheduled` ilerleme göstermez ve sonucu
 `%LOCALAPPDATA%\SsayCare\logs\scheduled.log` dosyasına yazar (256 KB'ta `.old` olarak döner). Safe dışında hiçbir şey
 otomatik çalışmaz.
+
+"Temizlikten sonra kapat" seçiliyse `--shutdown` eklenir (yalnızca `--scheduled` ile geçerli): temizlik bitince Windows
+5 dakikalık kapatma sayacı başlatır. İptal: Araç Kutusu → Sistem araçları ya da `shutdown /a`.
 
 ## Örnekler
 

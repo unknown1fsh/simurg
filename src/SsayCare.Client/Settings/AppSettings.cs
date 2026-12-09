@@ -34,6 +34,9 @@ public sealed record AppSettings
 
     public Monitoring.ResourceAlertSettings ResourceAlerts { get; init; } = new();
 
+    /// <summary>Değişiklik koruması (ADR-0024 §6): tray yalnızca açıkken dakikada bir denetler ve yalnızca bildirir.</summary>
+    public bool ChangeGuard { get; init; }
+
     /// <summary>
     /// winget ile güncellenmeyecek paket kimlikleri (CLAUDE.md §6.7), ';' ile ayrılmış. Liste yerine dize: kayıt eşitliği
     /// değerle karşılaştırır (ayar dosyası yeniden okunduğunda sahte "değişti" olayı çıkmaz). winget kimliği ';' içeremez.

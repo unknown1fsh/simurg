@@ -97,6 +97,9 @@ public sealed partial class SettingsViewModel : PageViewModel
     public partial int AlertMemoryMegabytes { get; set; }
 
     [ObservableProperty]
+    public partial bool ChangeGuard { get; set; }
+
+    [ObservableProperty]
     public partial string? LanguageNotice { get; set; }
 
     [RelayCommand]
@@ -134,6 +137,7 @@ public sealed partial class SettingsViewModel : PageViewModel
             Theme = Theme,
             ExpertMode = ExpertMode,
             StartWithWindows = StartWithWindows,
+            ChangeGuard = ChangeGuard,
             FloatingButton = s.FloatingButton with
             {
                 Visible = FabVisible,
@@ -160,6 +164,7 @@ public sealed partial class SettingsViewModel : PageViewModel
         Theme = s.Theme;
         ExpertMode = s.ExpertMode;
         StartWithWindows = _startup.IsEnabled;
+        ChangeGuard = s.ChangeGuard;
         FabVisible = s.FloatingButton.Visible;
         FabSize = s.FloatingButton.Size;
         FabIdleOpacity = s.FloatingButton.IdleOpacity;

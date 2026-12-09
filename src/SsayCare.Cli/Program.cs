@@ -3,6 +3,7 @@ using System.Text;
 using SsayCare.Client;
 using SsayCare.Client.Automation;
 using SsayCare.Client.Reports;
+using SsayCare.Client.Tools;
 using SsayCare.Core;
 using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
@@ -113,7 +114,8 @@ internal sealed record CliArguments(
     string? Profile = null,
     string Format = "text",
     string? Output = null,
-    bool Scheduled = false)
+    bool Scheduled = false,
+    bool Shutdown = false)
 {
     private static readonly HashSet<string> Known = ["status", "list", "scan", "clean", "quick-clean", "health", "history", "rollback", "reports", "report", "drift"];
 
@@ -126,7 +128,7 @@ internal sealed record CliArguments(
 
         var operands = new List<string>();
         var include = new List<string>();
-        bool dryRun = false, yes = false, json = false, scheduled = false;
+        bool dryRun = false, yes = false, json = false, scheduled = false, shutdown = false;
         string? hint = null, profile = null, format = null, output = null;
         for (var i = 1; i < args.Count; i++)
         {
@@ -143,6 +145,9 @@ internal sealed record CliArguments(
                     break;
                 case "--scheduled":
                     scheduled = true;
+                    break;
+                case "--shutdown":
+                    shutdown = true;
                     break;
                 case "--include" when i + 1 < args.Count:
                     include.Add(args[++i]);
@@ -184,9 +189,10 @@ internal sealed record CliArguments(
         };
         valid &= profile is null || args[0] == "clean";
         valid &= !scheduled || args[0] == "quick-clean";
+        valid &= !shutdown || scheduled;
         valid &= output is null || args[0] is "report" or "health";
         valid &= format == "text" || args[0] is "report" or "health";
-        return valid ? new CliArguments(args[0], operands, dryRun, yes, include, format == "json", hint, profile, format, output, scheduled) : null;
+        return valid ? new CliArguments(args[0], operands, dryRun, yes, include, format == "json", hint, profile, format, output, scheduled, shutdown) : null;
     }
 }
 
@@ -302,6 +308,14 @@ internal sealed class Commands(EngineClient client, HelloResult hello, TextWrite
         if (args.Scheduled)
         {
             new ScheduledRunLog(ScheduledRunLog.DefaultPath).Append(DateTimeOffset.Now, $"exit {exit}: quick-clean freed {result.BytesFreed} bytes, {failed} failed items");
+        }
+
+        if (args.Shutdown)
+        {
+            // Windows uyarı gösterir; kullanıcı Simurg'dan ya da "shutdown /a" ile iptal edebilir.
+            await PowerTimer.ForThisPc()
+                .StartAsync(PowerTimerAction.ShutDown, PowerTimer.AfterCleaningMinutes, Loc.Format("tools.power.after-cleaning", PowerTimer.AfterCleaningMinutes), ct)
+                .ConfigureAwait(false);
         }
 
         return exit;

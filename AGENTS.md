@@ -31,9 +31,10 @@ toplar; ama onlardan farklı olarak:
 | [CLAUDE.md](CLAUDE.md) | **Ana ürün şartnamesi ("master prompt").** İlkeler, mimari, güvenlik ağı, tüm özellik kapsamı, kod standartları, test stratejisi, fazlar, kabul kriterleri. Kurallar oradadır; bu dosya onun özeti ve güncel durumudur. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Ayrıntılı mimari |
 | [docs/SAFETY.md](docs/SAFETY.md) | Güvenlik ağı (journal, karantina, restore point, yasak yollar) |
-| [docs/ADR/](docs/ADR) | Mimari kararlar (0001–0023). Yeni bağımlılık ya da önemli karar = yeni ADR |
+| [docs/ADR/](docs/ADR) | Mimari kararlar (0001–0024). Yeni bağımlılık ya da önemli karar = yeni ADR |
 | [docs/IPC-PROTOCOL.md](docs/IPC-PROTOCOL.md) · [docs/CLI.md](docs/CLI.md) · [docs/SCORING.md](docs/SCORING.md) | Pipe protokolü, `scc` komut satırı, sağlık skoru |
 | [docs/SANDBOX-VERIFY.md](docs/SANDBOX-VERIFY.md) | Yıkıcı testlerin Windows Sandbox'ta çalıştırılması |
+| [docs/PARITY.md](docs/PARITY.md) | Wise Care 365 Pro karşılaştırması: var / bilinçli yok / henüz yok |
 | [CHANGELOG.md](CHANGELOG.md) | Ne zaman ne yapıldı (Türkçe) |
 | [README.md](README.md) / [README.tr.md](README.tr.md) | Kullanıcıya dönük tanıtım (EN önce, TR ikinci) |
 
@@ -123,7 +124,7 @@ scc.exe (CLI)                 ─┘                                            
 
 ```powershell
 dotnet build SsayCare.slnx
-dotnet test --solution SsayCare.slnx --no-build          # ~763 test; 1'i yalnızca Sandbox'ta koşar (atlanır)
+dotnet test --solution SsayCare.slnx --no-build          # ~817 test; 1'i yalnızca Sandbox'ta koşar (atlanır)
 dotnet format SsayCare.slnx --verify-no-changes --no-restore   # CI bunu da denetler
 .\scripts\build-installer.ps1                            # → artifacts\installer\x64\Simurg-Setup-<sürüm>-x64.exe
                                                          #   ve artifacts\installer\x64\tr-TR\Simurg-<sürüm>-x64.msi
@@ -146,9 +147,9 @@ dotnet format SsayCare.slnx --verify-no-changes --no-restore   # CI bunu da dene
 4. Etiket `.github/workflows/release.yml`'yi tetikler: CI x64 + arm64 derler ve dosyaları **aynı adla** sürüme yükler
    (`--clobber`), yani x64 dosyaları CI derlemesiyle değişir ve arm64 eklenir.
 
-## 9. Güncel durum (2026-12-05)
+## 9. Güncel durum (2026-12-09)
 
-Her şey GitHub'a gönderildi; yerel `main` ile `origin/main` aynı. Son yayın **v0.1.2**.
+Son yayın **v0.1.2**. Wise Care 365 paritesi (ADR-0024) `feat/wise-parity` dalındadır; gönderilmedi ve yayınlanmadı.
 
 **v0.1.2 ile gelenler:**
 - **İlk açılış sihirbazı** (`src/SsayCare.App/ViewModels/SetupWizardViewModel.cs`, `Views/SetupWizardWindow.xaml`):
@@ -162,6 +163,8 @@ Her şey GitHub'a gönderildi; yerel `main` ile `origin/main` aynı. Son yayın 
 - README'lerde İngilizce/Türkçe Kontrol Paneli görüntüleri yan yana.
 
 **Açık noktalar / sonraki işler:**
+- `toolbox.slim.*` araçları Engine'in kırpılmış ayrıcalıklarıyla Windows Sandbox'ta doğrulanmadı (ADR-0024).
+- PARITY.md "Henüz yok" listesi.
 - Sihirbazın tercihler sayfasında "Devam"a ilk tıklamanın bir kez yutulduğu görüldü (otomasyonla test edilirken;
   ikinci tıklama çalıştı). Elle doğrulanmalı.
 - Kararsız Engine testi (§7).

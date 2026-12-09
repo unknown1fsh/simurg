@@ -67,6 +67,17 @@
             </StackPanel>
         </Border>
 
+        <TextBlock Text="{l:Loc settings.guard}" Style="{StaticResource SectionTitle}" Margin="0,16,0,4" />
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel Style="{StaticResource SettingRow}">
+                    <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ChangeGuard}" AutomationProperties.Name="{l:Loc settings.guard.enabled}" />
+                    <TextBlock Text="{l:Loc settings.guard.enabled}" VerticalAlignment="Center" Style="{StaticResource BodyText}" />
+                </DockPanel>
+                <TextBlock Text="{l:Loc settings.guard.note}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+            </StackPanel>
+        </Border>
+
         <TextBlock Text="{l:Loc settings.alerts}" Style="{StaticResource SectionTitle}" Margin="0,16,0,4" />
         <Border Style="{StaticResource Card}">
             <StackPanel>

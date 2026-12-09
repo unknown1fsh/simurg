@@ -25,6 +25,10 @@ internal sealed class TrayContext : ApplicationContext
     private readonly System.Windows.Forms.Timer _hogTimer = new() { Interval = 30_000 };
     private readonly ProcessSampler _processes = new();
     private readonly ResourceHogDetector _hogs = new();
+
+    // Değişiklik koruması (ADR-0024 §6): yalnızca açıkken dakikada bir, salt okuma.
+    private readonly System.Windows.Forms.Timer _guardTimer = new() { Interval = 60_000 };
+    private readonly ChangeGuard _guard = ChangeGuard.ForThisUser();
     private string _language;
     private bool _exiting;
 
@@ -47,6 +51,9 @@ internal sealed class TrayContext : ApplicationContext
         _hogTimer.Tick += OnHogTimer;
         _hogTimer.Enabled = settings.Current.ResourceAlerts.Enabled;
 
+        _guardTimer.Tick += OnGuardTimer;
+        EnableGuard(settings.Current.ChangeGuard);
+
         settings.WatchForExternalChanges();
         settings.Changed += OnSettingsChanged;
         _fab.UpdateVisibility();
@@ -59,6 +66,7 @@ internal sealed class TrayContext : ApplicationContext
             _settings.Changed -= OnSettingsChanged;
             _driftTimer.Dispose();
             _hogTimer.Dispose();
+            _guardTimer.Dispose();
             _fab.Dispose();
             _tray.Dispose();
         }
@@ -119,9 +127,46 @@ internal sealed class TrayContext : ApplicationContext
         }
     }
 
+    private void EnableGuard(bool enabled)
+    {
+        if (enabled == _guardTimer.Enabled)
+        {
+            return;
+        }
+
+        _guard.Reset();
+        _guardTimer.Enabled = enabled;
+        if (enabled)
+        {
+            OnGuardTimer(this, EventArgs.Empty);
+        }
+    }
+
+    private void OnGuardTimer(object? sender, EventArgs e)
+    {
+        try
+        {
+            var changes = _guard.Observe();
+            foreach (var change in changes.Take(2))
+            {
+                _tray.Notify(Loc.Format("guard." + change.Area, change.Name));
+            }
+
+            if (changes.Count > 2)
+            {
+                _tray.Notify(Loc.Format("guard.more", changes.Count - 2));
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Anahtar ya da klasör okunurken silindi; bir sonraki tetiklemede yeniden denenir.
+        }
+    }
+
     private void OnSettingsChanged(object? sender, AppSettings settings)
     {
         _hogTimer.Enabled = settings.ResourceAlerts.Enabled;
+        EnableGuard(settings.ChangeGuard);
         if (settings.Language == _language)
         {
             return;

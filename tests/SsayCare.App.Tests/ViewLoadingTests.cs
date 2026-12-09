@@ -1,7 +1,14 @@
+using System.IO;
 using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Controls;
+using SsayCare.App.ViewModels;
 using SsayCare.App.Views;
+using SsayCare.Client.Duplicates;
+using SsayCare.Client.FileSweep;
+using SsayCare.Client.Monitoring;
+using SsayCare.Client.Rules;
+using SsayCare.Client.Tools;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Markup;
 
@@ -16,7 +23,7 @@ public sealed class ViewLoadingTests
     // Application tek örneklidir ve oluşturulduğu iş parçacığına bağlıdır: tüm sayfa testleri aynı STA iş parçacığında koşar.
     private static readonly Lazy<StaWorker> Worker = new(() => new StaWorker());
 
-    public static TheoryData<Type> Views() => [typeof(DashboardView), typeof(MaintenanceView), typeof(HistoryView), typeof(SettingsView), typeof(ComingSoonView), typeof(ReportView), typeof(TabbedPageView), typeof(PrivacyToolsView), typeof(WingetView), typeof(UserRepairsView), typeof(UninstallerView), typeof(DiskMapView), typeof(DuplicatesView), typeof(FileCheckView), typeof(RulesView), typeof(AutomationView), typeof(StoreAppsView), typeof(UtilitiesView)];
+    public static TheoryData<Type> Views() => [typeof(DashboardView), typeof(MaintenanceView), typeof(HistoryView), typeof(SettingsView), typeof(ComingSoonView), typeof(ReportView), typeof(TabbedPageView), typeof(PrivacyToolsView), typeof(WingetView), typeof(UserRepairsView), typeof(UninstallerView), typeof(DiskMapView), typeof(DuplicatesView), typeof(FileCheckView), typeof(RulesView), typeof(AutomationView), typeof(StoreAppsView), typeof(UtilitiesView), typeof(FileSweepView), typeof(ExclusionsView), typeof(SiteNotificationsView), typeof(PasswordGeneratorView), typeof(SystemDetailsView), typeof(ActivityTimelineView), typeof(SystemToolsView)];
 
     [Theory]
     [MemberData(nameof(Views))]
@@ -28,6 +35,53 @@ public sealed class ViewLoadingTests
         view.Arrange(new Rect(0, 0, 1000, 800));
         view.UpdateLayout();
     });
+
+    /// <summary>Liste şablonları ancak veri varken kurulur; hatalı bağlama ya da kaynak burada ortaya çıkar.</summary>
+    [Fact]
+    public void Pages_with_lists_load_with_data() => Worker.Value.Run(() =>
+    {
+        EnsureApplicationResources();
+        var dialogs = NSubstitute.Substitute.For<SsayCare.App.Services.IDialogService>();
+        var temp = Path.GetTempPath();
+
+        var sweep = new FileSweepViewModel(new FileSweeper([], static _ => null, NSubstitute.Substitute.For<IRecycleBin>(), TimeProvider.System), [], dialogs);
+        sweep.Folders.Add(@"D:\Media");
+        sweep.Items.Add(new SweepItemViewModel(new SweepItem(@"D:\Media\a-rather-long-folder-name\disk-image.iso", 4_700_000_000, DateTime.UtcNow, false)));
+        sweep.Items.Add(new SweepItemViewModel(new SweepItem(@"D:\Media\old.lnk", 900, DateTime.UtcNow, false, @"C:\Gone\app.exe")));
+
+        var exclusions = new ExclusionsViewModel(new ExclusionsStore(Path.Combine(temp, "ssaycare-no-such-file.txt")), dialogs);
+        exclusions.Paths.Add(@"D:\Keep");
+
+        var sites = new SiteNotificationsViewModel(new SiteNotifications([], static _ => false));
+        sites.Sites.Add(new SiteNotificationRow(new SiteNotification(new ChromiumBrowser("Chrome", temp, "chrome"), temp, "Default", "https://news.example:443,*"), "https://news.example:443", "Chrome · Default"));
+
+        var details = new SystemDetailsViewModel(static () => [], static () => null, static _ => { }, dialogs);
+        details.Rows.Add(new DetailRow("Windows", "Windows 11 Pro"));
+
+        var timeline = new ActivityTimelineViewModel(static _ => Task.FromResult<IReadOnlyList<Activity>>([]));
+        timeline.Rows.Add(new DetailRow("09.12.2026 10:00", "Windows"));
+
+        var processes = new List<ProcessSample> { new(7, null, "app", 1_000_000, 1_000_000, 12, null) };
+        var monitoring = new MonitoringViewModel(static () => new LiveSample(12, 25, 4_000_000_000, 16_000_000_000, 3, 1000), () => processes, NSubstitute.Substitute.For<IUiTimer>());
+        monitoring.OnShownAsync().GetAwaiter().GetResult();
+
+        Show(new FileSweepView(), sweep);
+        Show(new ExclusionsView(), exclusions);
+        Show(new SiteNotificationsView(), sites);
+        Show(new SystemDetailsView(), details);
+        Show(new ActivityTimelineView(), timeline);
+        Show(new PasswordGeneratorView(), new PasswordGeneratorViewModel(static _ => { }));
+        Show(new SystemToolsView(), new SystemToolsViewModel(PowerTimer.ForThisPc(), NSubstitute.Substitute.For<IShellTools>(), dialogs));
+        Show(new MonitoringView(), monitoring);
+    });
+
+    private static void Show(UserControl view, object viewModel)
+    {
+        view.DataContext = viewModel;
+        view.Measure(new Size(1000, 800));
+        view.Arrange(new Rect(0, 0, 1000, 800));
+        view.UpdateLayout();
+    }
 
     [Fact]
     public void Setup_wizard_window_loads_with_application_resources() => Worker.Value.Run(() =>

@@ -24,7 +24,9 @@ public sealed partial class AutomationViewModel(ProfileStore store, ProfileRunne
 
     public IReadOnlyList<Choice<ScheduleTrigger>> Triggers { get; } =
     [
+        new(ScheduleTrigger.Daily, Loc.Get("automation.trigger.daily")),
         new(ScheduleTrigger.Weekly, Loc.Get("automation.trigger.weekly")),
+        new(ScheduleTrigger.Monthly, Loc.Get("automation.trigger.monthly")),
         new(ScheduleTrigger.Logon, Loc.Get("automation.trigger.logon")),
         new(ScheduleTrigger.Idle, Loc.Get("automation.trigger.idle")),
     ];
@@ -44,9 +46,14 @@ public sealed partial class AutomationViewModel(ProfileStore store, ProfileRunne
     public partial int Hour { get; set; } = 12;
 
     [ObservableProperty]
+    public partial bool ShutDownAfter { get; set; }
+
+    [ObservableProperty]
     public partial string? ScheduleText { get; set; }
 
     public bool IsWeekly => Trigger == ScheduleTrigger.Weekly;
+
+    public bool HasHour => Trigger is ScheduleTrigger.Daily or ScheduleTrigger.Weekly or ScheduleTrigger.Monthly;
 
     public override Task OnShownAsync() => RunAsync(async () =>
     {
@@ -101,7 +108,7 @@ public sealed partial class AutomationViewModel(ProfileStore store, ProfileRunne
     [RelayCommand]
     private Task ScheduleAsync() => RunAsync(async () =>
     {
-        var code = await scheduler.ScheduleAsync(new ScheduleOptions(Trigger, Day, Hour), CancellationToken.None);
+        var code = await scheduler.ScheduleAsync(new ScheduleOptions(Trigger, Day, Hour, ShutDownAfter && HasHour), CancellationToken.None);
         StatusText = code == 0 ? null : Loc.Format("automation.schedule.failed", code);
         await RefreshScheduleAsync();
     });
@@ -113,7 +120,11 @@ public sealed partial class AutomationViewModel(ProfileStore store, ProfileRunne
         await RefreshScheduleAsync();
     });
 
-    partial void OnTriggerChanged(ScheduleTrigger value) => OnPropertyChanged(nameof(IsWeekly));
+    partial void OnTriggerChanged(ScheduleTrigger value)
+    {
+        OnPropertyChanged(nameof(IsWeekly));
+        OnPropertyChanged(nameof(HasHour));
+    }
 
     private async Task RefreshScheduleAsync() =>
         ScheduleText = Loc.Get(await scheduler.IsScheduledAsync(CancellationToken.None) ? "automation.schedule.on" : "automation.schedule.off");

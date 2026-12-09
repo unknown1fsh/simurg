@@ -77,6 +77,73 @@
         { "base": "RoamingAppData", "path": "Code/CachedExtensionVSIXs" }
       ],
       "blockingProcesses": [ "Code.exe" ]
+    },
+    {
+      "id": "cursor",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Cursor/Cache" },
+        { "base": "RoamingAppData", "path": "Cursor/CachedData" },
+        { "base": "RoamingAppData", "path": "Cursor/Code Cache" },
+        { "base": "RoamingAppData", "path": "Cursor/GPUCache" }
+      ],
+      "blockingProcesses": [ "Cursor.exe" ]
+    },
+    {
+      "id": "claude",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Claude/Cache" },
+        { "base": "RoamingAppData", "path": "Claude/Code Cache" },
+        { "base": "RoamingAppData", "path": "Claude/GPUCache" }
+      ],
+      "blockingProcesses": [ "claude.exe" ]
+    },
+    {
+      "id": "lm-studio",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "LM Studio/Cache" },
+        { "base": "RoamingAppData", "path": "LM Studio/Code Cache" },
+        { "base": "RoamingAppData", "path": "LM Studio/GPUCache" }
+      ],
+      "blockingProcesses": [ "LM Studio.exe" ]
+    },
+    {
+      "id": "notion",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Notion/Cache" },
+        { "base": "RoamingAppData", "path": "Notion/Code Cache" },
+        { "base": "RoamingAppData", "path": "Notion/GPUCache" }
+      ],
+      "blockingProcesses": [ "Notion.exe" ]
+    },
+    {
+      "id": "obsidian",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "obsidian/Cache" },
+        { "base": "RoamingAppData", "path": "obsidian/Code Cache" },
+        { "base": "RoamingAppData", "path": "obsidian/GPUCache" }
+      ],
+      "blockingProcesses": [ "Obsidian.exe" ]
+    },
+    {
+      "id": "signal",
+      "risk": "Safe",
+      "mode": "Delete",
+      "roots": [
+        { "base": "RoamingAppData", "path": "Signal/Cache" },
+        { "base": "RoamingAppData", "path": "Signal/Code Cache" },
+        { "base": "RoamingAppData", "path": "Signal/GPUCache" }
+      ],
+      "blockingProcesses": [ "Signal.exe" ]
     }
   ]
 }

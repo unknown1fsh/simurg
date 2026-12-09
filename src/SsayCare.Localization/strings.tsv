@@ -162,7 +162,7 @@ common.retry	Retry	Tekrar dene
 common.yes	Yes	Evet
 common.no	No	Hayır
 dialog.irreversible	{0} files will be permanently deleted. Continue?	{0} dosya kalıcı olarak silinecek. Devam edilsin mi?
-cli.usage	Usage: scc <command> [options]\n\nCommands:\n  status                   Engine and System Protection status\n  list                     Actions available on this PC\n  scan [action...]         Analyze (no changes)\n  clean <action...>        Clean the default selection\n      --dry-run            Show what would change, change nothing\n      --include <finding>  Also clean a finding that is not selected by default\n      --hint <text>        Name of the program you removed (leftover scan)\n      --yes                Skip the confirmation prompt\n  clean --profile <id>     Run a profile: safe, balanced, gamer, developer or your own (--dry-run, --yes)\n  quick-clean              Quick Clean: Safe items selected by default (--scheduled: log only)\n  health                   PC check: explainable health score (reads only)\n  history                  Recent changesets\n  rollback <changeset>     Undo a changeset\n  reports                  Read-only reports available\n  report <report>          Show a report (changes nothing)\n      --format text|json|html  Output format for report and health (--json = --format json)\n      --output <file>      Write report or health output to a file\n  drift                    Applied settings that Windows or another program changed back\n\nExit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancelled, 4 completed with errors	Kullanım: scc <komut> [seçenekler]\n\nKomutlar:\n  status                   Motor ve Sistem Koruması durumu\n  list                     Bu bilgisayarda kullanılabilen işlemler\n  scan [işlem...]          Analiz et (değişiklik yapmaz)\n  clean <işlem...>         Varsayılan seçimi temizle\n      --dry-run            Neyin değişeceğini göster, hiçbir şeyi değiştirme\n      --include <bulgu>    Varsayılan seçili olmayan bir bulguyu da temizle\n      --hint <metin>       Kaldırdığınız programın adı (artık taraması)\n      --yes                Onay sorusunu atla\n  clean --profile <kimlik> Profil çalıştır: safe, balanced, gamer, developer ya da kendi profiliniz (--dry-run, --yes)\n  quick-clean              Hızlı Temizlik: varsayılan seçili Güvenli öğeler (--scheduled: yalnızca kayıt)\n  health                   PC Kontrolü: açıklanabilir sağlık skoru (yalnızca okur)\n  history                  Son değişiklik kümeleri\n  rollback <küme>          Bir değişiklik kümesini geri al\n  reports                  Kullanılabilen salt okuma raporlar\n  report <rapor>           Bir raporu göster (değişiklik yapmaz)\n      --format text|json|html  report ve health çıktı biçimi (--json = --format json)\n      --output <dosya>     report ya da health çıktısını dosyaya yaz\n  drift                    Windows'un ya da başka bir programın geri çevirdiği ayarlar\n\nÇıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız ya da iptal, 4 hatalarla tamamlandı
+cli.usage	Usage: scc <command> [options]\n\nCommands:\n  status                   Engine and System Protection status\n  list                     Actions available on this PC\n  scan [action...]         Analyze (no changes)\n  clean <action...>        Clean the default selection\n      --dry-run            Show what would change, change nothing\n      --include <finding>  Also clean a finding that is not selected by default\n      --hint <text>        Name of the program you removed (leftover scan)\n      --yes                Skip the confirmation prompt\n  clean --profile <id>     Run a profile: safe, balanced, gamer, developer or your own (--dry-run, --yes)\n  quick-clean              Quick Clean: Safe items selected by default (--scheduled: log only; with --shutdown: shut down 5 minutes later)\n  health                   PC check: explainable health score (reads only)\n  history                  Recent changesets\n  rollback <changeset>     Undo a changeset\n  reports                  Read-only reports available\n  report <report>          Show a report (changes nothing)\n      --format text|json|html  Output format for report and health (--json = --format json)\n      --output <file>      Write report or health output to a file\n  drift                    Applied settings that Windows or another program changed back\n\nExit codes: 0 success, 1 usage, 2 engine unavailable, 3 command failed or cancelled, 4 completed with errors	Kullanım: scc <komut> [seçenekler]\n\nKomutlar:\n  status                   Motor ve Sistem Koruması durumu\n  list                     Bu bilgisayarda kullanılabilen işlemler\n  scan [işlem...]          Analiz et (değişiklik yapmaz)\n  clean <işlem...>         Varsayılan seçimi temizle\n      --dry-run            Neyin değişeceğini göster, hiçbir şeyi değiştirme\n      --include <bulgu>    Varsayılan seçili olmayan bir bulguyu da temizle\n      --hint <metin>       Kaldırdığınız programın adı (artık taraması)\n      --yes                Onay sorusunu atla\n  clean --profile <kimlik> Profil çalıştır: safe, balanced, gamer, developer ya da kendi profiliniz (--dry-run, --yes)\n  quick-clean              Hızlı Temizlik: varsayılan seçili Güvenli öğeler (--scheduled: yalnızca kayıt; --shutdown ile: 5 dakika sonra kapat)\n  health                   PC Kontrolü: açıklanabilir sağlık skoru (yalnızca okur)\n  history                  Son değişiklik kümeleri\n  rollback <küme>          Bir değişiklik kümesini geri al\n  reports                  Kullanılabilen salt okuma raporlar\n  report <rapor>           Bir raporu göster (değişiklik yapmaz)\n      --format text|json|html  report ve health çıktı biçimi (--json = --format json)\n      --output <dosya>     report ya da health çıktısını dosyaya yaz\n  drift                    Windows'un ya da başka bir programın geri çevirdiği ayarlar\n\nÇıkış kodları: 0 başarılı, 1 kullanım, 2 motor yok, 3 komut başarısız ya da iptal, 4 hatalarla tamamlandı
 cli.confirm	Apply these changes? [y/N]	Bu değişiklikler uygulansın mı? [e/H]
 cli.dry-run	Dry run: nothing was changed.	Deneme çalıştırması: hiçbir şey değiştirilmedi.
 cli.aborted	Cancelled.	İptal edildi.
@@ -986,3 +986,135 @@ optimization.tweak.remote-assistance.title	Remote Assistance invitations	Uzaktan
 optimization.tweak.remote-assistance.why	Stops others from connecting through Remote Assistance invitations. Quick Assist and Remote Desktop are not affected.	Başkalarının Uzaktan Yardım davetiyle bağlanmasını durdurur. Hızlı Yardım ve Uzak Masaüstü etkilenmez.
 optimization.tweak.fast-startup.title	Turn off Fast Startup	Hızlı Başlatmayı kapat
 optimization.tweak.fast-startup.why	"Shut down" then really restarts Windows and drivers. Fixes some driver and dual-boot problems, but startup takes longer.	"Kapat" Windows'u ve sürücüleri gerçekten kapatır. Bazı sürücü ve çift önyükleme sorunlarını çözer, ancak açılış uzar.
+slimming.tab	System slimming	Sistem zayıflatma
+slimming.nothing-found	Nothing to do for the selected tools.	Seçilen araçlar için yapılacak bir şey yok.
+slimming.note	Uses Windows' own tools. Space freed cannot be known in advance, so no estimate is shown. Remove Windows.old in Settings > System > Storage > Cleanup recommendations: Windows then also removes the option to go back.	Windows'un kendi araçlarını kullanır. Açılacak alan önceden bilinemez, bu yüzden tahmin gösterilmez. Windows.old klasörünü Ayarlar > Sistem > Depolama > Temizleme önerileri'nden kaldırın: Windows önceki sürüme dönme seçeneğini de kaldırır.
+registry.tab	Registry	Registry
+registry.nothing-found	No orphaned entries found.	Yetim kayıt bulunamadı.
+registry.note	Only entries whose program file is provably missing are listed, and none is preselected. COM, shared DLL and file type "cleaning" and registry defragmentation are left out on purpose: they do not speed up Windows and can break it.	Yalnızca program dosyasının olmadığı kanıtlanan kayıtlar listelenir ve hiçbiri ön seçili değildir. COM, paylaşılan DLL ve dosya türü "temizliği" ile registry birleştirme bilinçli olarak yoktur: Windows'u hızlandırmaz, bozabilir.
+sweep.tab	File finder	Dosya bulucu
+sweep.description	Searches the folders you choose. Windows, Program Files, ProgramData and AppData are never searched. Removed items go to the Recycle Bin.	Seçtiğiniz klasörlerde arar. Windows, Program Files, ProgramData ve AppData hiç taranmaz. Kaldırılanlar Geri Dönüşüm Kutusu'na gider.
+sweep.mode	What to find	Ne aranacak
+sweep.mode.LargeFiles	Large files	Büyük dosyalar
+sweep.mode.LargeFiles.description	Files of at least the chosen size, largest first.	En az seçilen boyuttaki dosyalar, en büyükten başlayarak.
+sweep.mode.JunkFiles	Temporary file types	Geçici dosya türleri
+sweep.mode.JunkFiles.description	*.tmp, *.temp, *.chk, *.gid, *.dmp, *.mdmp and thumbs.db files older than 7 days. Backup files (*.bak, *.old) are not listed.	7 günden eski *.tmp, *.temp, *.chk, *.gid, *.dmp, *.mdmp ve thumbs.db dosyaları. Yedek dosyaları (*.bak, *.old) listelenmez.
+sweep.mode.EmptyFolders	Empty folders	Boş klasörler
+sweep.mode.EmptyFolders.description	Folders without any file, including subfolders. Hidden folders are not listed.	Alt klasörleri dâhil hiç dosya içermeyen klasörler. Gizli klasörler listelenmez.
+sweep.mode.BrokenShortcuts	Broken shortcuts	Bozuk kısayollar
+sweep.mode.BrokenShortcuts.description	Shortcuts whose target no longer exists. The desktop and your Start menu are always searched.	Hedefi artık olmayan kısayollar. Masaüstü ve Başlat menünüz her zaman taranır.
+sweep.mode.ByName	Search by name	Ada göre ara
+sweep.mode.ByName.description	Files whose name contains the text. Wildcards work too: *.iso	Adı bu metni içeren dosyalar. Joker de çalışır: *.iso
+sweep.name	File name	Dosya adı
+sweep.protected	{0} belongs to Windows or installed programs and cannot be searched.	{0} Windows'a ya da kurulu programlara ait; taranamaz.
+sweep.missing-target	missing: {0}	eksik: {0}
+sweep.done	{0} items, {1} (at most 2,000 are listed).	{0} öğe, {1} (en çok 2.000 listelenir).
+sweep.confirm	Move {0} items ({1}) to the Recycle Bin?	{0} öğe ({1}) Geri Dönüşüm Kutusu'na taşınsın mı?
+sweep.remove	Move selected to Recycle Bin	Seçilenleri Geri Dönüşüm Kutusu'na taşı
+sweep.export	Export list…	Listeyi dışa aktar…
+exclusions.tab	Exclusions	Hariç tutulanlar
+exclusions.description	Cleaning never touches these folders and files, including Quick Clean and scheduled cleaning.	Temizlik bu klasör ve dosyalara hiç dokunmaz; Hızlı Temizlik ve zamanlanmış temizlik de dâhil.
+exclusions.remove	Remove from list	Listeden çıkar
+cleaning.warning.exclusions-unreadable	The exclusion list cannot be read, so nothing is offered for cleaning. Check the Exclusions tab.	Hariç tutma listesi okunamıyor, bu yüzden temizlik önerilmiyor. Hariç tutulanlar sekmesini kontrol edin.
+cleaning.finding.apps.cursor	Cursor cache	Cursor önbelleği
+cleaning.why.apps.cursor	Web and code cache of the Cursor editor; projects, chats and settings are kept.	Cursor düzenleyicisinin web ve kod önbelleği; projeler, sohbetler ve ayarlar korunur.
+cleaning.finding.apps.claude	Claude desktop cache	Claude masaüstü önbelleği
+cleaning.why.apps.claude	Web and GPU cache of the Claude app; sign-in and settings are kept.	Claude uygulamasının web ve GPU önbelleği; oturum ve ayarlar korunur.
+cleaning.finding.apps.lm-studio	LM Studio cache	LM Studio önbelleği
+cleaning.why.apps.lm-studio	Web and GPU cache of LM Studio; downloaded models and chats are not touched.	LM Studio'nun web ve GPU önbelleği; indirilen modellere ve sohbetlere dokunulmaz.
+cleaning.finding.apps.notion	Notion cache	Notion önbelleği
+cleaning.why.apps.notion	Web and GPU cache of the Notion app; your pages are not touched.	Notion uygulamasının web ve GPU önbelleği; sayfalarınıza dokunulmaz.
+cleaning.finding.apps.obsidian	Obsidian cache	Obsidian önbelleği
+cleaning.why.apps.obsidian	Web and GPU cache of Obsidian; vaults and notes are not touched.	Obsidian'ın web ve GPU önbelleği; kasalara ve notlara dokunulmaz.
+cleaning.finding.apps.signal	Signal cache	Signal önbelleği
+cleaning.why.apps.signal	Web and GPU cache of Signal Desktop; messages and attachments are not touched.	Signal Desktop'ın web ve GPU önbelleği; mesajlara ve eklere dokunulmaz.
+automation.trigger.daily	Daily	Günlük
+automation.trigger.monthly	Monthly (first day)	Aylık (ayın ilk günü)
+automation.schedule.shutdown	Shut down the PC after cleaning (5 minutes to cancel; open programs are closed)	Temizlikten sonra bilgisayarı kapat (iptal için 5 dakika; açık programlar kapatılır)
+tools.tab	System tools	Sistem araçları
+tools.power	Shutdown timer	Kapatma zamanlayıcısı
+tools.power.description	Windows closes open programs when the time is up: save your work first.	Süre dolunca Windows açık programları kapatır: önce çalışmanızı kaydedin.
+tools.power.ShutDown	Shut down	Kapat
+tools.power.Restart	Restart	Yeniden başlat
+tools.power.minutes	minutes	dakika
+tools.power.start	Start timer	Zamanlayıcıyı başlat
+tools.power.cancel	Cancel shutdown	Kapatmayı iptal et
+tools.power.confirm	{0} in {1} minutes? Open programs are closed and unsaved work is lost.	{0}: {1} dakika sonra. Açık programlar kapatılır, kaydedilmemiş işler kaybolur. Devam edilsin mi?
+tools.power.message	Simurg: {0} in {1} minutes. Save your work.	Simurg: {0}, {1} dakika sonra. Çalışmanızı kaydedin.
+tools.power.after-cleaning	Simurg finished cleaning. The PC shuts down in {0} minutes. To cancel: Simurg > Toolbox > System tools.	Simurg temizliği bitirdi. Bilgisayar {0} dakika sonra kapanacak. İptal için: Simurg > Araç Kutusu > Sistem araçları.
+tools.power.started	{0} at {1}.	{0}: saat {1}.
+tools.power.pending	A shutdown is already scheduled. Cancel it first.	Zaten planlanmış bir kapatma var. Önce onu iptal edin.
+tools.power.failed	Windows refused the timer (code {0}).	Windows zamanlayıcıyı reddetti (kod {0}).
+tools.power.cancelled	Shutdown cancelled.	Kapatma iptal edildi.
+tools.power.none	No shutdown is scheduled.	Planlanmış kapatma yok.
+tools.bin	Recycle Bin	Geri Dönüşüm Kutusu
+tools.bin.size	{0} items, {1}. Emptying cannot be undone; Windows asks you to confirm.	{0} öğe, {1}. Boşaltma geri alınamaz; onayı Windows sorar.
+tools.bin.unknown	The size could not be read.	Boyut okunamadı.
+tools.bin.empty	Empty Recycle Bin	Geri Dönüşüm Kutusu'nu boşalt
+tools.restore	System Restore	Sistem Geri Yükleme
+tools.restore.description	Opens Windows' own windows to create a restore point or go back to one. Needs administrator rights.	Geri yükleme noktası oluşturmak ya da bir noktaya dönmek için Windows'un kendi pencerelerini açar. Yönetici yetkisi gerekir.
+tools.restore.create	Create a restore point…	Geri yükleme noktası oluştur…
+tools.restore.open	Restore the system…	Sistemi geri yükle…
+password.tab	Password generator	Parola üretici
+password.description	Passwords are created on this PC and never saved. Copying keeps the password out of clipboard history.	Parolalar bu bilgisayarda üretilir ve hiç kaydedilmez. Kopyalanan parola pano geçmişine girmez.
+password.length	Length	Uzunluk
+password.avoid-ambiguous	Avoid similar characters (0 O 1 l I)	Benzer karakterlerden kaçın (0 O 1 l I)
+password.generate	Generate new	Yenisini üret
+password.copy	Copy	Kopyala
+password.copied	Password copied.	Parola kopyalandı.
+password.strength	{0} bits of randomness. 80 or more is strong for online accounts.	{0} bit rastgelelik. Çevrim içi hesaplar için 80 ve üzeri güçlüdür.
+site-notifications.tab	Site notifications	Site bildirimleri
+site-notifications.description	Websites allowed to send notifications in Chrome, Edge, Brave, Vivaldi and Opera. Close the browser before blocking a site.	Chrome, Edge, Brave, Vivaldi ve Opera'da bildirim göndermesine izin verilen siteler. Engellemeden önce tarayıcıyı kapatın.
+site-notifications.none	No website may send notifications.	Bildirim gönderebilen site yok.
+site-notifications.block	Block	Engelle
+site-notifications.outcome.Blocked	{0} is blocked in {1}.	{0}, {1} tarayıcısında engellendi.
+site-notifications.outcome.BrowserRunning	{0} was not changed: {1} is running. Close it (also in the notification area) and try again.	{0} değiştirilmedi: {1} çalışıyor. Kapatıp (bildirim alanından da) tekrar deneyin.
+site-notifications.outcome.Failed	{0} could not be changed. Use the settings page of {1}.	{0} değiştirilemedi. {1} ayarlarını kullanın.
+monitoring.system.tab	Operating system	İşletim sistemi
+monitoring.system.name	Windows edition	Windows sürümü
+monitoring.system.version	Version and build	Sürüm ve yapı
+monitoring.system.architecture	Architecture	Mimari
+monitoring.system.computer	Computer name	Bilgisayar adı
+monitoring.system.user	User	Kullanıcı
+monitoring.system.installed	Installed on	Kurulum tarihi
+monitoring.system.started	Last start	Son açılış
+monitoring.system.timezone	Time zone	Saat dilimi
+monitoring.system.region	Region	Bölge
+monitoring.system.language	Installation language	Kurulum dili
+monitoring.system.product-id	Product ID	Ürün kimliği
+monitoring.system.copy	Copy	Kopyala
+monitoring.system.copied	Copied.	Kopyalandı.
+monitoring.system.export	Export…	Dışa aktar…
+monitoring.system.key	Product key	Ürün anahtarı
+monitoring.system.key.note	Never copied or exported with the list. With a digital license this is Microsoft's generic key, not a personal one.	Listeyle birlikte kopyalanmaz ve dışa aktarılmaz. Dijital lisansta bu, kişisel değil Microsoft'un genel anahtarıdır.
+monitoring.system.key.show	Show	Göster
+monitoring.system.key.missing	No product key could be read.	Okunabilen ürün anahtarı yok.
+monitoring.activity.tab	Activity	Etkinlik
+monitoring.activity.description	Read from Windows on this PC; nothing is stored or sent. Windows does not share the date of USB devices with user programs.	Bu bilgisayarda Windows'tan okunur; hiçbir şey saklanmaz ya da gönderilmez. Windows USB aygıtlarının tarihini kullanıcı programlarına vermez.
+monitoring.activity.filter	Show	Göster
+monitoring.activity.all	Everything	Tümü
+monitoring.activity.no-date	No date	Tarih yok
+monitoring.activity.Started	Windows started	Windows açıldı
+monitoring.activity.ShutDown	Windows shut down	Windows kapandı
+monitoring.activity.Unexpected	Restarted after an unexpected shutdown	Beklenmedik kapanmadan sonra açıldı
+monitoring.activity.Sleep	Went to sleep	Uykuya geçti
+monitoring.activity.Resume	Woke up	Uyandı
+monitoring.activity.RecentFile	Recently used	Son kullanılan
+monitoring.activity.UsbStorage	USB storage was connected	Takılmış USB depolama
+monitoring.close.name	Close {0}	{0}: kapat
+monitoring.close.confirm	Ask {0} (PID {1}) to close?	{0} (PID {1}) kapatılsın mı?
+monitoring.close.force	{0} (PID {1}) has no window to close. End it by force? Unsaved data in it is lost.	{0} (PID {1}) için kapatılacak pencere yok. Zorla sonlandırılsın mı? Kaydedilmemiş verileri kaybolur.
+monitoring.close.Asked	{0} was asked to close.	{0} için kapanma isteği gönderildi.
+monitoring.close.Ended	{0} was ended.	{0} sonlandırıldı.
+monitoring.close.Protected	{0} is part of Windows or protected and is not closed.	{0} Windows'un parçası ya da korumalı; kapatılmaz.
+monitoring.close.Gone	{0} is no longer running.	{0} artık çalışmıyor.
+settings.guard	Change guard	Değişiklik koruması
+settings.guard.enabled	Tell me when a program changes startup, browser or context menu settings	Bir program başlangıç, tarayıcı ya da sağ tık menüsü ayarlarını değiştirince bildir
+settings.guard.note	The tray checks once a minute only while this is on. It only notifies; nothing is blocked or undone.	Tray yalnızca bu açıkken dakikada bir denetler. Yalnızca bildirir; hiçbir şey engellenmez ya da geri alınmaz.
+guard.Startup	New or changed startup app: {0}. You can disable it under Optimization.	Yeni ya da değişen başlangıç uygulaması: {0}. Optimizasyon'dan kapatabilirsiniz.
+guard.DefaultBrowser	Your default browser changed ({0}).	Varsayılan tarayıcınız değişti ({0}).
+guard.BrowserPolicy	A browser setting was forced by policy: {0}.	Bir tarayıcı ayarı politikayla zorlandı: {0}.
+guard.ProgramRedirect	{0} now starts a different program. If you did not set this up, scan your PC.	{0} artık başka bir programı başlatıyor. Bunu siz ayarlamadıysanız bilgisayarınızı tarayın.
+guard.ContextMenu	New or changed context menu entry: {0}.	Yeni ya da değişen sağ tık menüsü girdisi: {0}.
+guard.more	{0} more changes were detected.	{0} değişiklik daha algılandı.
+sweep.scan	Search	Ara

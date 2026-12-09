@@ -4,6 +4,7 @@ using SsayCare.Core.Changes;
 using SsayCare.Core.Findings;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
+using SsayCare.Rules;
 
 namespace SsayCare.Modules.Cleaning;
 
@@ -36,12 +37,20 @@ internal sealed class FileCleaningAction(ActionDescriptor descriptor, ActionEnvi
         var findings = new List<Finding>();
         var warnings = new List<AnalysisWarning>();
 
+        if (ReadExclusions(context.FileSystem) is not { } exclusions)
+        {
+            // Liste var ama okunamıyor: kullanıcının korumak istediği dosyalar bilinmeden hiçbir şey önerilmez.
+            warnings.Add(new AnalysisWarning(new LocalizedText(CleaningText.ExclusionsUnreadable), CleaningExclusions.FileIn(environment.User.LocalAppData)));
+            return Task.FromResult(new AnalysisResult(AnalysisId.New(), Descriptor.Id, context.Clock.UtcNow, findings, warnings));
+        }
+
         for (var i = 0; i < targets.Count; i++)
         {
             var target = targets[i];
             progress?.Report(new ActionProgress(i, targets.Count, target.Key));
             var authorization = new PathAuthorization(environment.PathPolicy, target.Roots);
             var files = FileScanner.Scan(context.FileSystem, target, authorization, context.Clock.UtcNow, ct);
+            files.RemoveAll(f => exclusions.Contains(f.Path));
             if (files.Count == 0)
             {
                 continue;
@@ -253,6 +262,14 @@ internal sealed class FileCleaningAction(ActionDescriptor descriptor, ActionEnvi
         return current is { IsDirectory: false, IsReparsePoint: false, IsCloudPlaceholder: false } &&
                current.Length == file.Length &&
                current.LastWriteTimeUtc == file.LastWriteTimeUtc;
+    }
+
+    private CleaningExclusions? ReadExclusions(IReadOnlyFileSystem fileSystem)
+    {
+        var file = CleaningExclusions.FileIn(environment.User.LocalAppData);
+        return fileSystem.GetEntry(file) is null ? CleaningExclusions.None
+            : fileSystem.ReadSmallTextFile(file, CleaningExclusions.MaxBytes) is { } text ? CleaningExclusions.Parse(text)
+            : null;
     }
 
     private string? FindBlockingProcess(CleaningTarget target) =>

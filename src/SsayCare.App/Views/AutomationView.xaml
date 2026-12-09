@@ -57,8 +57,10 @@
                               Visibility="{Binding IsWeekly, Converter={StaticResource BoolToVisibility}}" />
                     <ComboBox Width="90" Margin="0,0,8,8" ItemsSource="{Binding Hours}" SelectedItem="{Binding Hour}"
                               AutomationProperties.Name="{l:Loc automation.hour}"
-                              Visibility="{Binding IsWeekly, Converter={StaticResource BoolToVisibility}}" />
+                              Visibility="{Binding HasHour, Converter={StaticResource BoolToVisibility}}" />
                 </WrapPanel>
+                <CheckBox Content="{l:Loc automation.schedule.shutdown}" IsChecked="{Binding ShutDownAfter}" Margin="0,0,0,8"
+                          Visibility="{Binding HasHour, Converter={StaticResource BoolToVisibility}}" />
                 <WrapPanel>
                     <ui:Button Content="{l:Loc automation.schedule.save}" Appearance="Primary" Command="{Binding ScheduleCommand}" Margin="0,0,8,0" />
                     <ui:Button Content="{l:Loc automation.schedule.remove}" Command="{Binding UnscheduleCommand}" />

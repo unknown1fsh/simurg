@@ -514,7 +514,7 @@ Commands:
       --hint &lt;text&gt;        Name of the program you removed (leftover scan)
       --yes                Skip the confirmation prompt
   clean --profile &lt;id&gt;     Run a profile: safe, balanced, gamer, developer or your own (--dry-run, --yes)
-  quick-clean              Quick Clean: Safe items selected by default (--scheduled: log only)
+  quick-clean              Quick Clean: Safe items selected by default (--scheduled: log only; with --shutdown: shut down 5 minutes later)
   health                   PC check: explainable health score (reads only)
   history                  Recent changesets
   rollback &lt;changeset&gt;     Undo a changeset
@@ -2996,5 +2996,401 @@ Your history, quarantine and settings are kept.</value>
   </data>
   <data name="optimization.tweak.fast-startup.why" xml:space="preserve">
     <value>"Shut down" then really restarts Windows and drivers. Fixes some driver and dual-boot problems, but startup takes longer.</value>
+  </data>
+  <data name="slimming.tab" xml:space="preserve">
+    <value>System slimming</value>
+  </data>
+  <data name="slimming.nothing-found" xml:space="preserve">
+    <value>Nothing to do for the selected tools.</value>
+  </data>
+  <data name="slimming.note" xml:space="preserve">
+    <value>Uses Windows' own tools. Space freed cannot be known in advance, so no estimate is shown. Remove Windows.old in Settings &gt; System &gt; Storage &gt; Cleanup recommendations: Windows then also removes the option to go back.</value>
+  </data>
+  <data name="registry.tab" xml:space="preserve">
+    <value>Registry</value>
+  </data>
+  <data name="registry.nothing-found" xml:space="preserve">
+    <value>No orphaned entries found.</value>
+  </data>
+  <data name="registry.note" xml:space="preserve">
+    <value>Only entries whose program file is provably missing are listed, and none is preselected. COM, shared DLL and file type "cleaning" and registry defragmentation are left out on purpose: they do not speed up Windows and can break it.</value>
+  </data>
+  <data name="sweep.tab" xml:space="preserve">
+    <value>File finder</value>
+  </data>
+  <data name="sweep.description" xml:space="preserve">
+    <value>Searches the folders you choose. Windows, Program Files, ProgramData and AppData are never searched. Removed items go to the Recycle Bin.</value>
+  </data>
+  <data name="sweep.mode" xml:space="preserve">
+    <value>What to find</value>
+  </data>
+  <data name="sweep.mode.LargeFiles" xml:space="preserve">
+    <value>Large files</value>
+  </data>
+  <data name="sweep.mode.LargeFiles.description" xml:space="preserve">
+    <value>Files of at least the chosen size, largest first.</value>
+  </data>
+  <data name="sweep.mode.JunkFiles" xml:space="preserve">
+    <value>Temporary file types</value>
+  </data>
+  <data name="sweep.mode.JunkFiles.description" xml:space="preserve">
+    <value>*.tmp, *.temp, *.chk, *.gid, *.dmp, *.mdmp and thumbs.db files older than 7 days. Backup files (*.bak, *.old) are not listed.</value>
+  </data>
+  <data name="sweep.mode.EmptyFolders" xml:space="preserve">
+    <value>Empty folders</value>
+  </data>
+  <data name="sweep.mode.EmptyFolders.description" xml:space="preserve">
+    <value>Folders without any file, including subfolders. Hidden folders are not listed.</value>
+  </data>
+  <data name="sweep.mode.BrokenShortcuts" xml:space="preserve">
+    <value>Broken shortcuts</value>
+  </data>
+  <data name="sweep.mode.BrokenShortcuts.description" xml:space="preserve">
+    <value>Shortcuts whose target no longer exists. The desktop and your Start menu are always searched.</value>
+  </data>
+  <data name="sweep.mode.ByName" xml:space="preserve">
+    <value>Search by name</value>
+  </data>
+  <data name="sweep.mode.ByName.description" xml:space="preserve">
+    <value>Files whose name contains the text. Wildcards work too: *.iso</value>
+  </data>
+  <data name="sweep.name" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="sweep.protected" xml:space="preserve">
+    <value>{0} belongs to Windows or installed programs and cannot be searched.</value>
+  </data>
+  <data name="sweep.missing-target" xml:space="preserve">
+    <value>missing: {0}</value>
+  </data>
+  <data name="sweep.done" xml:space="preserve">
+    <value>{0} items, {1} (at most 2,000 are listed).</value>
+  </data>
+  <data name="sweep.confirm" xml:space="preserve">
+    <value>Move {0} items ({1}) to the Recycle Bin?</value>
+  </data>
+  <data name="sweep.remove" xml:space="preserve">
+    <value>Move selected to Recycle Bin</value>
+  </data>
+  <data name="sweep.export" xml:space="preserve">
+    <value>Export list…</value>
+  </data>
+  <data name="exclusions.tab" xml:space="preserve">
+    <value>Exclusions</value>
+  </data>
+  <data name="exclusions.description" xml:space="preserve">
+    <value>Cleaning never touches these folders and files, including Quick Clean and scheduled cleaning.</value>
+  </data>
+  <data name="exclusions.remove" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="cleaning.warning.exclusions-unreadable" xml:space="preserve">
+    <value>The exclusion list cannot be read, so nothing is offered for cleaning. Check the Exclusions tab.</value>
+  </data>
+  <data name="cleaning.finding.apps.cursor" xml:space="preserve">
+    <value>Cursor cache</value>
+  </data>
+  <data name="cleaning.why.apps.cursor" xml:space="preserve">
+    <value>Web and code cache of the Cursor editor; projects, chats and settings are kept.</value>
+  </data>
+  <data name="cleaning.finding.apps.claude" xml:space="preserve">
+    <value>Claude desktop cache</value>
+  </data>
+  <data name="cleaning.why.apps.claude" xml:space="preserve">
+    <value>Web and GPU cache of the Claude app; sign-in and settings are kept.</value>
+  </data>
+  <data name="cleaning.finding.apps.lm-studio" xml:space="preserve">
+    <value>LM Studio cache</value>
+  </data>
+  <data name="cleaning.why.apps.lm-studio" xml:space="preserve">
+    <value>Web and GPU cache of LM Studio; downloaded models and chats are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.notion" xml:space="preserve">
+    <value>Notion cache</value>
+  </data>
+  <data name="cleaning.why.apps.notion" xml:space="preserve">
+    <value>Web and GPU cache of the Notion app; your pages are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.obsidian" xml:space="preserve">
+    <value>Obsidian cache</value>
+  </data>
+  <data name="cleaning.why.apps.obsidian" xml:space="preserve">
+    <value>Web and GPU cache of Obsidian; vaults and notes are not touched.</value>
+  </data>
+  <data name="cleaning.finding.apps.signal" xml:space="preserve">
+    <value>Signal cache</value>
+  </data>
+  <data name="cleaning.why.apps.signal" xml:space="preserve">
+    <value>Web and GPU cache of Signal Desktop; messages and attachments are not touched.</value>
+  </data>
+  <data name="automation.trigger.daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="automation.trigger.monthly" xml:space="preserve">
+    <value>Monthly (first day)</value>
+  </data>
+  <data name="automation.schedule.shutdown" xml:space="preserve">
+    <value>Shut down the PC after cleaning (5 minutes to cancel; open programs are closed)</value>
+  </data>
+  <data name="tools.tab" xml:space="preserve">
+    <value>System tools</value>
+  </data>
+  <data name="tools.power" xml:space="preserve">
+    <value>Shutdown timer</value>
+  </data>
+  <data name="tools.power.description" xml:space="preserve">
+    <value>Windows closes open programs when the time is up: save your work first.</value>
+  </data>
+  <data name="tools.power.ShutDown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="tools.power.Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="tools.power.minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="tools.power.start" xml:space="preserve">
+    <value>Start timer</value>
+  </data>
+  <data name="tools.power.cancel" xml:space="preserve">
+    <value>Cancel shutdown</value>
+  </data>
+  <data name="tools.power.confirm" xml:space="preserve">
+    <value>{0} in {1} minutes? Open programs are closed and unsaved work is lost.</value>
+  </data>
+  <data name="tools.power.message" xml:space="preserve">
+    <value>Simurg: {0} in {1} minutes. Save your work.</value>
+  </data>
+  <data name="tools.power.after-cleaning" xml:space="preserve">
+    <value>Simurg finished cleaning. The PC shuts down in {0} minutes. To cancel: Simurg &gt; Toolbox &gt; System tools.</value>
+  </data>
+  <data name="tools.power.started" xml:space="preserve">
+    <value>{0} at {1}.</value>
+  </data>
+  <data name="tools.power.pending" xml:space="preserve">
+    <value>A shutdown is already scheduled. Cancel it first.</value>
+  </data>
+  <data name="tools.power.failed" xml:space="preserve">
+    <value>Windows refused the timer (code {0}).</value>
+  </data>
+  <data name="tools.power.cancelled" xml:space="preserve">
+    <value>Shutdown cancelled.</value>
+  </data>
+  <data name="tools.power.none" xml:space="preserve">
+    <value>No shutdown is scheduled.</value>
+  </data>
+  <data name="tools.bin" xml:space="preserve">
+    <value>Recycle Bin</value>
+  </data>
+  <data name="tools.bin.size" xml:space="preserve">
+    <value>{0} items, {1}. Emptying cannot be undone; Windows asks you to confirm.</value>
+  </data>
+  <data name="tools.bin.unknown" xml:space="preserve">
+    <value>The size could not be read.</value>
+  </data>
+  <data name="tools.bin.empty" xml:space="preserve">
+    <value>Empty Recycle Bin</value>
+  </data>
+  <data name="tools.restore" xml:space="preserve">
+    <value>System Restore</value>
+  </data>
+  <data name="tools.restore.description" xml:space="preserve">
+    <value>Opens Windows' own windows to create a restore point or go back to one. Needs administrator rights.</value>
+  </data>
+  <data name="tools.restore.create" xml:space="preserve">
+    <value>Create a restore point…</value>
+  </data>
+  <data name="tools.restore.open" xml:space="preserve">
+    <value>Restore the system…</value>
+  </data>
+  <data name="password.tab" xml:space="preserve">
+    <value>Password generator</value>
+  </data>
+  <data name="password.description" xml:space="preserve">
+    <value>Passwords are created on this PC and never saved. Copying keeps the password out of clipboard history.</value>
+  </data>
+  <data name="password.length" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="password.avoid-ambiguous" xml:space="preserve">
+    <value>Avoid similar characters (0 O 1 l I)</value>
+  </data>
+  <data name="password.generate" xml:space="preserve">
+    <value>Generate new</value>
+  </data>
+  <data name="password.copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="password.copied" xml:space="preserve">
+    <value>Password copied.</value>
+  </data>
+  <data name="password.strength" xml:space="preserve">
+    <value>{0} bits of randomness. 80 or more is strong for online accounts.</value>
+  </data>
+  <data name="site-notifications.tab" xml:space="preserve">
+    <value>Site notifications</value>
+  </data>
+  <data name="site-notifications.description" xml:space="preserve">
+    <value>Websites allowed to send notifications in Chrome, Edge, Brave, Vivaldi and Opera. Close the browser before blocking a site.</value>
+  </data>
+  <data name="site-notifications.none" xml:space="preserve">
+    <value>No website may send notifications.</value>
+  </data>
+  <data name="site-notifications.block" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="site-notifications.outcome.Blocked" xml:space="preserve">
+    <value>{0} is blocked in {1}.</value>
+  </data>
+  <data name="site-notifications.outcome.BrowserRunning" xml:space="preserve">
+    <value>{0} was not changed: {1} is running. Close it (also in the notification area) and try again.</value>
+  </data>
+  <data name="site-notifications.outcome.Failed" xml:space="preserve">
+    <value>{0} could not be changed. Use the settings page of {1}.</value>
+  </data>
+  <data name="monitoring.system.tab" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="monitoring.system.name" xml:space="preserve">
+    <value>Windows edition</value>
+  </data>
+  <data name="monitoring.system.version" xml:space="preserve">
+    <value>Version and build</value>
+  </data>
+  <data name="monitoring.system.architecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="monitoring.system.computer" xml:space="preserve">
+    <value>Computer name</value>
+  </data>
+  <data name="monitoring.system.user" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="monitoring.system.installed" xml:space="preserve">
+    <value>Installed on</value>
+  </data>
+  <data name="monitoring.system.started" xml:space="preserve">
+    <value>Last start</value>
+  </data>
+  <data name="monitoring.system.timezone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="monitoring.system.region" xml:space="preserve">
+    <value>Region</value>
+  </data>
+  <data name="monitoring.system.language" xml:space="preserve">
+    <value>Installation language</value>
+  </data>
+  <data name="monitoring.system.product-id" xml:space="preserve">
+    <value>Product ID</value>
+  </data>
+  <data name="monitoring.system.copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="monitoring.system.copied" xml:space="preserve">
+    <value>Copied.</value>
+  </data>
+  <data name="monitoring.system.export" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="monitoring.system.key" xml:space="preserve">
+    <value>Product key</value>
+  </data>
+  <data name="monitoring.system.key.note" xml:space="preserve">
+    <value>Never copied or exported with the list. With a digital license this is Microsoft's generic key, not a personal one.</value>
+  </data>
+  <data name="monitoring.system.key.show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="monitoring.system.key.missing" xml:space="preserve">
+    <value>No product key could be read.</value>
+  </data>
+  <data name="monitoring.activity.tab" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="monitoring.activity.description" xml:space="preserve">
+    <value>Read from Windows on this PC; nothing is stored or sent. Windows does not share the date of USB devices with user programs.</value>
+  </data>
+  <data name="monitoring.activity.filter" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="monitoring.activity.all" xml:space="preserve">
+    <value>Everything</value>
+  </data>
+  <data name="monitoring.activity.no-date" xml:space="preserve">
+    <value>No date</value>
+  </data>
+  <data name="monitoring.activity.Started" xml:space="preserve">
+    <value>Windows started</value>
+  </data>
+  <data name="monitoring.activity.ShutDown" xml:space="preserve">
+    <value>Windows shut down</value>
+  </data>
+  <data name="monitoring.activity.Unexpected" xml:space="preserve">
+    <value>Restarted after an unexpected shutdown</value>
+  </data>
+  <data name="monitoring.activity.Sleep" xml:space="preserve">
+    <value>Went to sleep</value>
+  </data>
+  <data name="monitoring.activity.Resume" xml:space="preserve">
+    <value>Woke up</value>
+  </data>
+  <data name="monitoring.activity.RecentFile" xml:space="preserve">
+    <value>Recently used</value>
+  </data>
+  <data name="monitoring.activity.UsbStorage" xml:space="preserve">
+    <value>USB storage was connected</value>
+  </data>
+  <data name="monitoring.close.name" xml:space="preserve">
+    <value>Close {0}</value>
+  </data>
+  <data name="monitoring.close.confirm" xml:space="preserve">
+    <value>Ask {0} (PID {1}) to close?</value>
+  </data>
+  <data name="monitoring.close.force" xml:space="preserve">
+    <value>{0} (PID {1}) has no window to close. End it by force? Unsaved data in it is lost.</value>
+  </data>
+  <data name="monitoring.close.Asked" xml:space="preserve">
+    <value>{0} was asked to close.</value>
+  </data>
+  <data name="monitoring.close.Ended" xml:space="preserve">
+    <value>{0} was ended.</value>
+  </data>
+  <data name="monitoring.close.Protected" xml:space="preserve">
+    <value>{0} is part of Windows or protected and is not closed.</value>
+  </data>
+  <data name="monitoring.close.Gone" xml:space="preserve">
+    <value>{0} is no longer running.</value>
+  </data>
+  <data name="settings.guard" xml:space="preserve">
+    <value>Change guard</value>
+  </data>
+  <data name="settings.guard.enabled" xml:space="preserve">
+    <value>Tell me when a program changes startup, browser or context menu settings</value>
+  </data>
+  <data name="settings.guard.note" xml:space="preserve">
+    <value>The tray checks once a minute only while this is on. It only notifies; nothing is blocked or undone.</value>
+  </data>
+  <data name="guard.Startup" xml:space="preserve">
+    <value>New or changed startup app: {0}. You can disable it under Optimization.</value>
+  </data>
+  <data name="guard.DefaultBrowser" xml:space="preserve">
+    <value>Your default browser changed ({0}).</value>
+  </data>
+  <data name="guard.BrowserPolicy" xml:space="preserve">
+    <value>A browser setting was forced by policy: {0}.</value>
+  </data>
+  <data name="guard.ProgramRedirect" xml:space="preserve">
+    <value>{0} now starts a different program. If you did not set this up, scan your PC.</value>
+  </data>
+  <data name="guard.ContextMenu" xml:space="preserve">
+    <value>New or changed context menu entry: {0}.</value>
+  </data>
+  <data name="guard.more" xml:space="preserve">
+    <value>{0} more changes were detected.</value>
+  </data>
+  <data name="sweep.scan" xml:space="preserve">
+    <value>Search</value>
   </data>
 </root>

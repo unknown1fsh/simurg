@@ -31,6 +31,13 @@
         <DataTemplate DataType="{x:Type vm:StoreAppsViewModel}"><views:StoreAppsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:UtilitiesViewModel}"><views:UtilitiesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:MonitoringViewModel}"><views:MonitoringView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FileSweepViewModel}"><views:FileSweepView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExclusionsViewModel}"><views:ExclusionsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SiteNotificationsViewModel}"><views:SiteNotificationsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PasswordGeneratorViewModel}"><views:PasswordGeneratorView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SystemDetailsViewModel}"><views:SystemDetailsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ActivityTimelineViewModel}"><views:ActivityTimelineView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SystemToolsViewModel}"><views:SystemToolsView /></DataTemplate>
     </Window.Resources>
 
     <Grid>

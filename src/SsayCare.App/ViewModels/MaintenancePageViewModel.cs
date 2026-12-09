@@ -352,6 +352,16 @@ public sealed record MaintenancePage(
         new(ActionCategory.Toolbox, "toolbox.tab.repair", "toolbox.page.nothing-found", false, "toolbox.page.note", static _ => false,
             static d => d.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal));
 
+    /// <summary>Sistem zayıflatma (ADR-0024 §1); her araç ayrı seçilir.</summary>
+    public static MaintenancePage Slimming { get; } =
+        new(ActionCategory.Toolbox, "slimming.tab", "slimming.nothing-found", false, "slimming.note", static _ => false,
+            static d => d.Id.Value.StartsWith("toolbox.slim.", StringComparison.Ordinal));
+
+    /// <summary>Doğrulanabilir yetim registry kayıtları (ADR-0024 §2).</summary>
+    public static MaintenancePage Registry { get; } =
+        new(ActionCategory.Toolbox, "registry.tab", "registry.nothing-found", false, "registry.note", static _ => true,
+            static d => d.Id.Value.StartsWith("toolbox.registry.", StringComparison.Ordinal));
+
     /// <summary>Kaldırma artıkları: yalnızca bir ipucuyla (program adı) bulgu üretir.</summary>
     public static MaintenancePage Leftovers { get; } =
         new(ActionCategory.Toolbox, "toolbox.leftovers.page", "toolbox.leftovers.nothing-found", true, "toolbox.leftovers.note", static _ => true,

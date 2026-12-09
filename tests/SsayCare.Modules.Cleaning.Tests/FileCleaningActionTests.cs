@@ -2,6 +2,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Findings;
 using SsayCare.Core.Primitives;
+using SsayCare.Rules;
 using SsayCare.Testing;
 
 namespace SsayCare.Modules.Cleaning.Tests;
@@ -70,6 +71,32 @@ public sealed class FileCleaningActionTests : IAsyncLifetime
 
         File.Exists(outside).Should().BeTrue();
         analysis.Findings.Single().Evidence.Should().Contain(e => e.Kind == EvidenceKind.Measurement && e.Subject == "1");
+    }
+
+    [Fact]
+    public async Task Excluded_folders_are_never_cleaned()
+    {
+        var kept = _f.File(@"profile\AppData\Local\Cache\keep\a.tmp");
+        var cleaned = _f.File(@"profile\AppData\Local\Cache\b.tmp");
+        _f.File(@"profile\AppData\Local\SsayCare\exclusions.txt", Path.GetDirectoryName(kept)!);
+
+        await _f.AnalyzeAndApplyAsync(Provider(CleanupMode.Delete, RiskLevel.Safe, "cache").Create(_f.Environment()));
+
+        File.Exists(kept).Should().BeTrue();
+        File.Exists(cleaned).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task An_unreadable_exclusion_list_stops_cleaning_with_a_warning()
+    {
+        _f.File(@"profile\AppData\Local\Cache\a.tmp");
+        _f.File(@"profile\AppData\Local\SsayCare\exclusions.txt", new string('x', CleaningExclusions.MaxBytes + 1));
+
+        var analysis = await Provider(CleanupMode.Delete, RiskLevel.Safe, "cache").Create(_f.Environment())
+            .AnalyzeAsync(_f.AnalysisContext(), new Progress<ActionProgress>(), CancellationToken.None);
+
+        analysis.Findings.Should().BeEmpty();
+        analysis.Warnings.Should().ContainSingle().Which.Message.Key.Should().Be(CleaningText.ExclusionsUnreadable);
     }
 
     [Fact]
