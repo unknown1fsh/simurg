@@ -35,6 +35,7 @@ internal sealed class WindowsCallerScopedFactory(
     IQuarantine quarantine,
     IProcessQuery processes,
     IServiceManager services,
+    IScheduledTaskManager tasks,
     ISignatureVerifier signatures,
     IStorageInfo storage,
     ISystemTools tools,
@@ -63,7 +64,7 @@ internal sealed class WindowsCallerScopedFactory(
             Controls(new WindowsRegistry(caller.Identity.Sid)));
 
     private SystemControls Controls(WindowsRegistry registry) =>
-        new(registry, new RegistryWritePolicy(), services, signatures, storage, tools, repair, updates, new RegistryKeyBackup(registry, new RegistryBackupStore(paths.Changesets)));
+        new(registry, new RegistryWritePolicy(), services, signatures, storage, tools, repair, updates, new RegistryKeyBackup(registry, new RegistryBackupStore(paths.Changesets)), tasks);
 
     public ReportEnvironment CreateReportEnvironment(CallerContext caller) =>
         new(
@@ -81,7 +82,7 @@ internal sealed class WindowsCallerScopedFactory(
             quarantine,
             PolicyFor(caller),
             services,
-            new NotYetSupportedTaskManager());
+            tasks);
         return new RollbackService(journal, reverter, loggers.CreateLogger<RollbackService>());
     }
 
@@ -90,12 +91,4 @@ internal sealed class WindowsCallerScopedFactory(
                 c => new WindowsRegistry(c.Sid),
                 _ => ProtectedLocationsProvider.ResolveKnownFolders(caller.Token.AccessToken))
             .GetFor(caller.Identity));
-
-    // Zamanlanmış görev değiştiren eylem henüz yok; görevler Faz 5 zamanlayıcısı ile gelir.
-    private sealed class NotYetSupportedTaskManager : IScheduledTaskManager
-    {
-        public bool? IsEnabled(string taskPath) => throw new NotSupportedException("No action changes scheduled tasks yet.");
-
-        public void SetEnabled(string taskPath, bool enabled) => throw new NotSupportedException("No action changes scheduled tasks yet.");
-    }
 }

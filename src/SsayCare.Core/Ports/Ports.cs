@@ -136,10 +136,17 @@ public interface IServiceManager
     void SetStartType(string serviceName, Registry.ServiceStartType startType);
 }
 
-/// <summary>Zamanlanmış görev durumu. Windows implementasyonu: Faz 2.</summary>
+/// <param name="Path">Görevin tam yolu (<c>\Klasör\Ad</c>).</param>
+/// <param name="Command">İlk çalıştırma eyleminin komutu; yoksa <c>null</c>.</param>
+public sealed record StartupTask(string Path, bool Enabled, string? Command);
+
+/// <summary>Zamanlanmış görev durumu; görev oluşturulmaz ve silinmez.</summary>
 public interface IScheduledTaskManager
 {
     bool? IsEnabled(string taskPath);
 
     void SetEnabled(string taskPath, bool enabled);
+
+    /// <summary>Açılışta ya da oturum açarken tetiklenen görevler. Salt okuma.</summary>
+    IReadOnlyList<StartupTask> ListStartupTasks();
 }

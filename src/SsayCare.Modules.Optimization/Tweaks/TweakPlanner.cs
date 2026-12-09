@@ -26,6 +26,11 @@ internal sealed class TweakPlanner(IReadOnlyList<TweakDefinition> tweaks) : IReg
                 continue;
             }
 
+            if (tweak.OnlyFrom is { } from && current.Any(c => !Equals(c.Current, from)))
+            {
+                continue;
+            }
+
             var edits = current
                 .Where(static c => !Equals(c.Current, c.Target))
                 .Select(static c => new RegistryEdit(c.Path, c.Current, c.Target))

@@ -44,6 +44,8 @@ public sealed class FakeScheduledTaskManager : IScheduledTaskManager
     public bool? IsEnabled(string taskPath) => Tasks.TryGetValue(taskPath, out var e) ? e : null;
 
     public void SetEnabled(string taskPath, bool enabled) => Tasks[taskPath] = enabled;
+
+    public IReadOnlyList<StartupTask> ListStartupTasks() => [.. Tasks.Select(static t => new StartupTask(t.Key, t.Value, @"C:\Apps\task.exe"))];
 }
 
 public sealed class FakeSignatureVerifier : ISignatureVerifier
@@ -90,7 +92,9 @@ public sealed class FakeSystemControls
 
     public FakeWindowsUpdateAgent Updates { get; } = new();
 
-    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools, Repair, Updates);
+    public FakeScheduledTaskManager Tasks { get; } = new();
+
+    public SystemControls Build(IRegistryWritePolicy policy) => new(Registry, policy, Services, Signatures, Storage, Tools, Repair, Updates, Tasks: Tasks);
 }
 
 /// <summary>Güvenlik sorguları; her alan ayrı ayarlanır, varsayılan "okunamadı" (<c>null</c>).</summary>

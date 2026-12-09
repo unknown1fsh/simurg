@@ -24,6 +24,9 @@ internal static class OptimizationText
     public const string ContextMenuFinding = "optimization.context-menu.finding";
     public const string ContextMenuWhy = "optimization.context-menu.why";
 
+    public const string ThirdPartyServiceWhy = "optimization.services.third-party.why";
+    public const string TaskFinding = "optimization.startup.tasks.finding";
+    public const string TaskWhy = "optimization.startup.tasks.why";
     public const string ServiceFinding = "optimization.services.finding";
 
     public const string DiskFinding = "optimization.disk.finding";

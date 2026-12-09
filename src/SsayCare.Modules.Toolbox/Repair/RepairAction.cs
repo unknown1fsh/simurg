@@ -9,8 +9,9 @@ using SsayCare.Core.Primitives;
 namespace SsayCare.Modules.Toolbox.Repair;
 
 /// <summary>Bir onarım eyleminin sabit tanımı (ADR-0020 §1).</summary>
+/// <param name="AppliesWhen">Yanlışsa bulgu üretilmez (ör. hazırda bekletme zaten kapalı); verilmezse her zaman.</param>
 /// <param name="PerVolume">Sabit NTFS birimi başına bir bulgu (chkdsk); değilse tek bulgu.</param>
-internal sealed record RepairDefinition(string Id, RepairTool Tool, RiskLevel Risk, Reversibility Reversibility, bool RequiresReboot, bool PerVolume = false);
+internal sealed record RepairDefinition(string Id, RepairTool Tool, RiskLevel Risk, Reversibility Reversibility, bool RequiresReboot, bool PerVolume = false, Func<AnalysisContext, bool>? AppliesWhen = null);
 
 internal sealed class RepairProvider : IActionProvider
 {
@@ -52,7 +53,11 @@ internal sealed class RepairAction(ActionDescriptor descriptor, RepairDefinition
     {
         ArgumentNullException.ThrowIfNull(context);
         var findings = new List<Finding>();
-        if (definition.PerVolume)
+        if (definition.AppliesWhen?.Invoke(context) == false)
+        {
+            // Yapılacak iş yok.
+        }
+        else if (definition.PerVolume)
         {
             foreach (var volume in environment.RequiredControls.Storage.GetFixedVolumes())
             {

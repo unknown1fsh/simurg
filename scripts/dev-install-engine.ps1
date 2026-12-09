@@ -34,7 +34,7 @@ New-Service -Name $serviceName `
 # Kurtarma: 3 kez yeniden başlat, sonra dur (ADR-0003).
 & sc.exe failure $serviceName reset= 86400 actions= restart/5000/restart/5000/restart/5000 | Out-Null
 # Ayrıcalık budaması (ADR-0003). DOĞRULA: modüller büyüdükçe gereken ayrıcalık listesi.
-& sc.exe privs $serviceName SeBackupPrivilege/SeRestorePrivilege/SeChangeNotifyPrivilege/SeImpersonatePrivilege | Out-Null
+& sc.exe privs $serviceName SeBackupPrivilege/SeRestorePrivilege/SeChangeNotifyPrivilege/SeImpersonatePrivilege/SeCreatePagefilePrivilege | Out-Null
 
 Write-Host "$serviceName kuruldu: $exe"
 if ($Start) {

@@ -21,6 +21,8 @@ public sealed class LocalizationCoverageTests
     private static readonly string[] FileTraceKeys = ["recent-items", "jump-lists"];
     private static readonly string[] DeveloperArtifactKinds = ["dev-maven", "dev-node-modules", "dev-build-output", "dev-jetbrains"];
 
+    private static readonly string[] RegistryOrphanKinds = ["AppPath", "Uninstall", "OpenWith", "MuiCache"];
+
     public static TheoryData<string> Cultures() => ["en", "tr"];
 
     [Theory]
@@ -91,8 +93,9 @@ public sealed class LocalizationCoverageTests
     [MemberData(nameof(Cultures))]
     public void Every_toolbox_finding_and_reason_is_translated(string culture) =>
         MissingIn(culture, ToolboxModule.Providers
-                .Where(static p => p.Descriptor.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal))
+                .Where(static p => p.Descriptor.Id.Value.StartsWith("toolbox.repair.", StringComparison.Ordinal) || p.Descriptor.Id.Value.StartsWith("toolbox.slim.", StringComparison.Ordinal))
                 .SelectMany(static p => new[] { p.Descriptor.Id.Value + ".finding", p.Descriptor.Id.Value + ".why" })
+                .Concat(RegistryOrphanKinds.Select(static k => "toolbox.registry.finding." + k))
                 .Concat(typeof(ToolboxModule).Assembly.GetType("SsayCare.Modules.Toolbox.ToolboxText")!
                     .GetFields(BindingFlags.Public | BindingFlags.Static).Where(static f => f.IsLiteral).Select(static f => (string)f.GetRawConstantValue()!)))
             .Should().BeEmpty();

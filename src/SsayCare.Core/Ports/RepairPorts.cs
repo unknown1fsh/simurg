@@ -23,6 +23,21 @@ public enum RepairTool
 
     /// <summary>Biriktirici durdur, <c>spool\PRINTERS</c> içeriğini sil, başlat.</summary>
     PrintQueueClear,
+
+    /// <summary><c>DISM /Online /Cleanup-Image /StartComponentCleanup</c> (<c>/ResetBase</c> yok: güncellemeler kaldırılabilir kalır).</summary>
+    ComponentStoreCleanup,
+
+    /// <summary>WU servislerini durdur, <c>SoftwareDistribution\Download</c> içeriğini sil, başlat.</summary>
+    UpdateDownloadsClear,
+
+    /// <summary><c>Delete-DeliveryOptimizationCache -Force</c> (sabitlenmiş dosyalar kalır).</summary>
+    DeliveryOptimizationClear,
+
+    /// <summary><c>powercfg /hibernate off</c>: hiberfil.sys silinir.</summary>
+    HibernationOff,
+
+    /// <summary><c>powercfg /hibernate on</c>.</summary>
+    HibernationOn,
 }
 
 /// <summary>Onarım araçları. Serbest komut yoktur; tek dış girdi sürücü harfidir (yalnızca disk araçları).</summary>

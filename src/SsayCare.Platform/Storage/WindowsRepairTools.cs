@@ -27,6 +27,16 @@ public sealed class WindowsRepairTools : IRepairTools
             RepairTool.NetworkReset => NetworkResetAsync(output, ct),
             RepairTool.WindowsUpdateReset => Task.Run(() => WindowsUpdateReset(output), ct),
             RepairTool.PrintQueueClear => Task.Run(() => PrintQueueClear(output), ct),
+            RepairTool.ComponentStoreCleanup => RunProcessAsync("dism.exe", ["/Online", "/Cleanup-Image", "/StartComponentCleanup"], null, output, ct),
+            RepairTool.UpdateDownloadsClear => Task.Run(() => UpdateDownloadsClear(output), ct),
+            RepairTool.DeliveryOptimizationClear => RunProcessAsync(
+                @"WindowsPowerShell\v1.0\powershell.exe",
+                ["-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference='Stop'; Delete-DeliveryOptimizationCache -Force"],
+                null,
+                output,
+                ct),
+            RepairTool.HibernationOff => RunProcessAsync("powercfg.exe", ["/hibernate", "off"], null, output, ct),
+            RepairTool.HibernationOn => RunProcessAsync("powercfg.exe", ["/hibernate", "on"], null, output, ct),
             _ => throw new ArgumentOutOfRangeException(nameof(tool), tool, null),
         };
 
@@ -79,6 +89,59 @@ public sealed class WindowsRepairTools : IRepairTools
         {
             StartServices(running, output, log);
         }
+    }
+
+    /// <summary>
+    /// İndirilmiş güncelleme paketleri; Windows gerekirse yeniden indirir. Servis durmadıysa hiçbir şey silinmez.
+    /// <see cref="Directory.Delete(string, bool)"/> bağlantıların içine inmez, yalnızca bağlantıyı siler.
+    /// </summary>
+    private static ToolRunResult UpdateDownloadsClear(IProgress<string>? output)
+    {
+        var folder = new DirectoryInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "SoftwareDistribution", "Download"));
+        var log = new StringBuilder();
+        if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint))
+        {
+            return new ToolRunResult(0, string.Empty);
+        }
+
+        var running = StopServices(["wuauserv", "bits"], output, log);
+        var failed = 0;
+        try
+        {
+            using var update = new ServiceController("wuauserv");
+            if (update.Status != ServiceControllerStatus.Stopped)
+            {
+                return new ToolRunResult(1, log.ToString());
+            }
+
+            foreach (var entry in folder.EnumerateFileSystemInfos())
+            {
+                try
+                {
+                    if (entry is DirectoryInfo directory)
+                    {
+                        Directory.Delete(directory.FullName, recursive: !directory.Attributes.HasFlag(FileAttributes.ReparsePoint));
+                    }
+                    else
+                    {
+                        entry.Delete();
+                    }
+
+                    Report(output, log, entry.Name);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    failed++;
+                    Report(output, log, entry.Name + ": " + ex.Message);
+                }
+            }
+        }
+        finally
+        {
+            StartServices(running, output, log);
+        }
+
+        return new ToolRunResult(failed == 0 ? 0 : 1, log.ToString());
     }
 
     /// <summary>Yalnızca <c>spool\PRINTERS</c> klasörünün doğrudan dosyaları silinir (alt klasör ve bağlantı izlenmez).</summary>

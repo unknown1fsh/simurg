@@ -934,3 +934,55 @@ setup.step.failed	Could not be completed: {0}	Tamamlanamadı: {0}
 setup.ready.title	Simurg is ready	Simurg hazır
 setup.ready.warn	Ready, with the warnings above. Simurg works; the affected features may be limited.	Hazır; yukarıda uyarılar var. Simurg çalışır, ilgili özellikler kısıtlı olabilir.
 setup.start	Start Simurg	Simurg'u başlat
+toolbox.slim.update-downloads.title	Windows Update downloads	Windows Update indirmeleri
+toolbox.slim.update-downloads.description	Stops the update services, deletes already downloaded update packages and starts the services again. Windows downloads them again if needed.	Güncelleme servislerini durdurur, indirilmiş güncelleme paketlerini siler ve servisleri yeniden başlatır. Windows gerekirse yeniden indirir.
+toolbox.slim.update-downloads.finding	Delete downloaded update packages	İndirilmiş güncelleme paketlerini sil
+toolbox.slim.update-downloads.why	Installed updates stay installed. Do not run it while an update is being installed.	Kurulu güncellemeler kurulu kalır. Güncelleme kurulurken çalıştırmayın.
+toolbox.slim.delivery-optimization.title	Delivery Optimization cache	Teslim En İyileştirme önbelleği
+toolbox.slim.delivery-optimization.description	Clears update files kept for sharing with other PCs, using Windows' own command.	Diğer bilgisayarlarla paylaşmak için tutulan güncelleme dosyalarını Windows'un kendi komutuyla temizler.
+toolbox.slim.delivery-optimization.finding	Clear the Delivery Optimization cache	Teslim En İyileştirme önbelleğini temizle
+toolbox.slim.delivery-optimization.why	These files are only copies; nothing installed depends on them.	Bu dosyalar yalnızca kopyadır; kurulu hiçbir şey onlara bağlı değildir.
+toolbox.slim.component-store.title	Component store (WinSxS) cleanup	Bileşen deposu (WinSxS) temizliği
+toolbox.slim.component-store.description	DISM /StartComponentCleanup removes superseded versions of Windows components. /ResetBase is not used, so current updates can still be uninstalled.	DISM /StartComponentCleanup, yerini yenisi almış Windows bileşen sürümlerini kaldırır. /ResetBase kullanılmaz; geçerli güncellemeler kaldırılabilir kalır.
+toolbox.slim.component-store.finding	Remove superseded Windows components	Yerini yenisi almış Windows bileşenlerini kaldır
+toolbox.slim.component-store.why	Can free several GB after large updates. Takes 5–30 minutes and cannot be undone.	Büyük güncellemelerden sonra birkaç GB açabilir. 5–30 dakika sürer ve geri alınamaz.
+toolbox.slim.hibernation-off.title	Turn off hibernation	Hazırda bekletmeyi kapat
+toolbox.slim.hibernation-off.description	powercfg /hibernate off deletes hiberfil.sys. Hibernate and Fast Startup stop working until you turn it on again here.	powercfg /hibernate off, hiberfil.sys dosyasını siler. Buradan yeniden açana kadar Hazırda Beklet ve Hızlı Başlatma çalışmaz.
+toolbox.slim.hibernation-off.finding	Delete the hibernation file	Hazırda bekletme dosyasını sil
+toolbox.slim.hibernation-off.why	Frees roughly 40% of your RAM size on the system drive. Not recommended on laptops: an empty battery in sleep loses open work.	Sistem sürücüsünde RAM boyutunuzun yaklaşık %40'ı kadar yer açar. Dizüstünde önerilmez: uykudayken pil biterse açık işler kaybolur.
+toolbox.slim.hibernation-on.title	Turn on hibernation	Hazırda bekletmeyi aç
+toolbox.slim.hibernation-on.description	powercfg /hibernate on creates hiberfil.sys again.	powercfg /hibernate on, hiberfil.sys dosyasını yeniden oluşturur.
+toolbox.slim.hibernation-on.finding	Turn hibernation back on	Hazırda bekletmeyi yeniden aç
+toolbox.slim.hibernation-on.why	Hibernation is off. Turn it on to use Hibernate and Fast Startup; it uses disk space.	Hazırda bekletme kapalı. Hazırda Beklet ve Hızlı Başlatma için açın; disk alanı kullanır.
+toolbox.registry.user.title	Registry orphans (your account)	Yetim registry kayıtları (hesabınız)
+toolbox.registry.user.description	Entries in your account that point to a program file that no longer exists. Every entry is backed up first and can be restored.	Hesabınızda, artık var olmayan bir program dosyasını gösteren kayıtlar. Her kayıt önce yedeklenir ve geri yüklenebilir.
+toolbox.registry.machine.title	Registry orphans (all users)	Yetim registry kayıtları (tüm kullanıcılar)
+toolbox.registry.machine.description	Entries shared by all users that point to a program file that no longer exists. Every entry is backed up first and can be restored.	Tüm kullanıcıların paylaştığı, artık var olmayan bir program dosyasını gösteren kayıtlar. Her kayıt önce yedeklenir ve geri yüklenebilir.
+toolbox.registry.finding.AppPath	Program shortcut name: {0}	Program kısa adı: {0}
+toolbox.registry.finding.Uninstall	Uninstall entry: {0}	Kaldırma kaydı: {0}
+toolbox.registry.finding.OpenWith	"Open with" entry: {0}	"Birlikte aç" kaydı: {0}
+toolbox.registry.finding.MuiCache	Cached program name: {0}	Önbelleğe alınmış program adı: {0}
+toolbox.registry.why	This file no longer exists: {0}. Removing the entry tidies lists; it does not make the PC faster.	Bu dosya artık yok: {0}. Kaydı silmek listeleri düzenler; bilgisayarı hızlandırmaz.
+optimization.startup.tasks.title	Startup tasks (Task Scheduler)	Başlangıç görevleri (Görev Zamanlayıcı)
+optimization.startup.tasks.description	Third-party scheduled tasks that run at startup or sign-in. They are disabled, not deleted. Windows' own tasks are not listed.	Açılışta ya da oturum açarken çalışan üçüncü taraf zamanlanmış görevler. Silinmez, devre dışı bırakılır. Windows'un kendi görevleri listelenmez.
+optimization.startup.tasks.finding	Disable task: {0}	Görevi devre dışı bırak: {0}
+optimization.startup.tasks.why	Runs at startup or sign-in. Updater tasks keep programs secure: disable them only if you update those programs another way.	Açılışta ya da oturum açarken çalışır. Güncelleyici görevler programları güvende tutar: yalnızca o programları başka yolla güncelliyorsanız kapatın.
+optimization.services.third-party.title	Services: installed programs	Servisler: kurulu programlar
+optimization.services.third-party.description	Moves automatically starting services of installed programs to manual start. Windows, security and antivirus services are never listed.	Kurulu programların otomatik başlayan servislerini El ile başlatmaya alır. Windows, güvenlik ve antivirüs servisleri hiç listelenmez.
+optimization.services.third-party.why	Belongs to {0}. If the program needs its service all the time (VPN, backup, sync, peripherals), leave it.	{0} dosyasına ait. Program servisine sürekli ihtiyaç duyuyorsa (VPN, yedekleme, eşitleme, çevre birimi) dokunmayın.
+optimization.tweak.game-capture.title	Background game recording	Arka planda oyun kaydı
+optimization.tweak.game-capture.why	Turns off Xbox Game Bar captures. Saves GPU work while playing; you cannot record clips with Game Bar.	Xbox Game Bar yakalamalarını kapatır. Oynarken GPU yükünü azaltır; Game Bar ile klip kaydedemezsiniz.
+optimization.tweak.transparency.title	Transparency effects	Saydamlık efektleri
+optimization.tweak.transparency.why	Turns off see-through taskbar and windows. Helps mostly on weak graphics hardware.	Saydam görev çubuğu ve pencereleri kapatır. En çok zayıf ekran kartlarında işe yarar.
+optimization.tweak.file-extensions.title	Show file name extensions	Dosya adı uzantılarını göster
+optimization.tweak.file-extensions.why	Makes disguised files such as "invoice.pdf.exe" visible. Safer, not faster.	"fatura.pdf.exe" gibi kılık değiştirmiş dosyaları görünür yapar. Daha güvenlidir, daha hızlı değil.
+optimization.tweak.menu-delay.title	Shorter submenu delay	Daha kısa alt menü gecikmesi
+optimization.tweak.menu-delay.why	Submenus open after 100 ms instead of 400 ms. Takes effect after you sign in again.	Alt menüler 400 ms yerine 100 ms sonra açılır. Yeniden oturum açınca geçerli olur.
+optimization.tweak.window-animation.title	Window minimize and maximize animation	Pencere küçültme ve büyütme animasyonu
+optimization.tweak.window-animation.why	Windows appear at once instead of sliding. Takes effect after you sign in again.	Pencereler kaymak yerine hemen görünür. Yeniden oturum açınca geçerli olur.
+optimization.tweak.sticky-keys.title	Sticky Keys shortcut (Shift five times)	Yapışkan Tuşlar kısayolu (beş kez Shift)
+optimization.tweak.sticky-keys.why	Stops the pop-up that interrupts games. Sticky Keys itself stays available in Settings.	Oyunları bölen pencereyi durdurur. Yapışkan Tuşlar Ayarlar'da kullanılabilir kalır.
+optimization.tweak.remote-assistance.title	Remote Assistance invitations	Uzaktan Yardım davetleri
+optimization.tweak.remote-assistance.why	Stops others from connecting through Remote Assistance invitations. Quick Assist and Remote Desktop are not affected.	Başkalarının Uzaktan Yardım davetiyle bağlanmasını durdurur. Hızlı Yardım ve Uzak Masaüstü etkilenmez.
+optimization.tweak.fast-startup.title	Turn off Fast Startup	Hızlı Başlatmayı kapat
+optimization.tweak.fast-startup.why	"Shut down" then really restarts Windows and drivers. Fixes some driver and dual-boot problems, but startup takes longer.	"Kapat" Windows'u ve sürücüleri gerçekten kapatır. Bazı sürücü ve çift önyükleme sorunlarını çözer, ancak açılış uzar.

@@ -2,6 +2,7 @@ using SsayCare.Core.Actions;
 using SsayCare.Core.Changes;
 using SsayCare.Core.Ports;
 using SsayCare.Core.Primitives;
+using SsayCare.Core.Registry;
 using SsayCare.Safety.Journal;
 using SsayCare.Safety.RegistryBackup;
 using SsayCare.Testing;
@@ -81,6 +82,19 @@ public sealed class RepairActionTests : IAsyncLifetime
         var item = result.Items.Single();
         item.Status.Should().Be(ItemStatus.Failed);
         item.Message!.Args.Should().Equal("87");
+    }
+
+    [Theory]
+    [InlineData(1u, 1, 0)]
+    [InlineData(0u, 0, 1)]
+    public async Task Hibernation_offers_only_the_opposite_of_the_current_state(uint enabled, int off, int on)
+    {
+        _controls.Registry.SetValue(
+            new RegistryValuePath(new RegistryKeyPath(RegistryRoot.LocalMachine, @"SYSTEM\CurrentControlSet\Control\Power"), "HibernateEnabled"),
+            RegistryValue.FromDWord(enabled));
+
+        (await Create(ToolboxModule.HibernationOff).AnalyzeAsync(Context(), new Progress<ActionProgress>(), CancellationToken.None)).Findings.Should().HaveCount(off);
+        (await Create(ToolboxModule.HibernationOn).AnalyzeAsync(Context(), new Progress<ActionProgress>(), CancellationToken.None)).Findings.Should().HaveCount(on);
     }
 
     private static ActionDescriptor Descriptor(string id) => ToolboxModule.Providers.Single(p => p.Descriptor.Id.Value == id).Descriptor;

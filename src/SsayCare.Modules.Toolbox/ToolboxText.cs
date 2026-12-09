@@ -12,6 +12,10 @@ internal static class ToolboxText
     public const string LeftoverPartial = "toolbox.leftovers.result.partial";
     public const string LeftoverDenied = "toolbox.leftovers.result.denied";
 
+    public const string OrphanWhy = "toolbox.registry.why";
+
+    public static string OrphanFinding(RegistryCleaning.OrphanKind kind) => "toolbox.registry.finding." + kind;
+
     public static string Title(string id) => id + ".title";
 
     public static string Description(string id) => id + ".description";

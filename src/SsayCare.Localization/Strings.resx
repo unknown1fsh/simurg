@@ -2841,4 +2841,160 @@ Your history, quarantine and settings are kept.</value>
   <data name="setup.start" xml:space="preserve">
     <value>Start Simurg</value>
   </data>
+  <data name="toolbox.slim.update-downloads.title" xml:space="preserve">
+    <value>Windows Update downloads</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.description" xml:space="preserve">
+    <value>Stops the update services, deletes already downloaded update packages and starts the services again. Windows downloads them again if needed.</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.finding" xml:space="preserve">
+    <value>Delete downloaded update packages</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.why" xml:space="preserve">
+    <value>Installed updates stay installed. Do not run it while an update is being installed.</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.title" xml:space="preserve">
+    <value>Delivery Optimization cache</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.description" xml:space="preserve">
+    <value>Clears update files kept for sharing with other PCs, using Windows' own command.</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.finding" xml:space="preserve">
+    <value>Clear the Delivery Optimization cache</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.why" xml:space="preserve">
+    <value>These files are only copies; nothing installed depends on them.</value>
+  </data>
+  <data name="toolbox.slim.component-store.title" xml:space="preserve">
+    <value>Component store (WinSxS) cleanup</value>
+  </data>
+  <data name="toolbox.slim.component-store.description" xml:space="preserve">
+    <value>DISM /StartComponentCleanup removes superseded versions of Windows components. /ResetBase is not used, so current updates can still be uninstalled.</value>
+  </data>
+  <data name="toolbox.slim.component-store.finding" xml:space="preserve">
+    <value>Remove superseded Windows components</value>
+  </data>
+  <data name="toolbox.slim.component-store.why" xml:space="preserve">
+    <value>Can free several GB after large updates. Takes 5–30 minutes and cannot be undone.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.title" xml:space="preserve">
+    <value>Turn off hibernation</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.description" xml:space="preserve">
+    <value>powercfg /hibernate off deletes hiberfil.sys. Hibernate and Fast Startup stop working until you turn it on again here.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.finding" xml:space="preserve">
+    <value>Delete the hibernation file</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.why" xml:space="preserve">
+    <value>Frees roughly 40% of your RAM size on the system drive. Not recommended on laptops: an empty battery in sleep loses open work.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.title" xml:space="preserve">
+    <value>Turn on hibernation</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.description" xml:space="preserve">
+    <value>powercfg /hibernate on creates hiberfil.sys again.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.finding" xml:space="preserve">
+    <value>Turn hibernation back on</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.why" xml:space="preserve">
+    <value>Hibernation is off. Turn it on to use Hibernate and Fast Startup; it uses disk space.</value>
+  </data>
+  <data name="toolbox.registry.user.title" xml:space="preserve">
+    <value>Registry orphans (your account)</value>
+  </data>
+  <data name="toolbox.registry.user.description" xml:space="preserve">
+    <value>Entries in your account that point to a program file that no longer exists. Every entry is backed up first and can be restored.</value>
+  </data>
+  <data name="toolbox.registry.machine.title" xml:space="preserve">
+    <value>Registry orphans (all users)</value>
+  </data>
+  <data name="toolbox.registry.machine.description" xml:space="preserve">
+    <value>Entries shared by all users that point to a program file that no longer exists. Every entry is backed up first and can be restored.</value>
+  </data>
+  <data name="toolbox.registry.finding.AppPath" xml:space="preserve">
+    <value>Program shortcut name: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.Uninstall" xml:space="preserve">
+    <value>Uninstall entry: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.OpenWith" xml:space="preserve">
+    <value>"Open with" entry: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.MuiCache" xml:space="preserve">
+    <value>Cached program name: {0}</value>
+  </data>
+  <data name="toolbox.registry.why" xml:space="preserve">
+    <value>This file no longer exists: {0}. Removing the entry tidies lists; it does not make the PC faster.</value>
+  </data>
+  <data name="optimization.startup.tasks.title" xml:space="preserve">
+    <value>Startup tasks (Task Scheduler)</value>
+  </data>
+  <data name="optimization.startup.tasks.description" xml:space="preserve">
+    <value>Third-party scheduled tasks that run at startup or sign-in. They are disabled, not deleted. Windows' own tasks are not listed.</value>
+  </data>
+  <data name="optimization.startup.tasks.finding" xml:space="preserve">
+    <value>Disable task: {0}</value>
+  </data>
+  <data name="optimization.startup.tasks.why" xml:space="preserve">
+    <value>Runs at startup or sign-in. Updater tasks keep programs secure: disable them only if you update those programs another way.</value>
+  </data>
+  <data name="optimization.services.third-party.title" xml:space="preserve">
+    <value>Services: installed programs</value>
+  </data>
+  <data name="optimization.services.third-party.description" xml:space="preserve">
+    <value>Moves automatically starting services of installed programs to manual start. Windows, security and antivirus services are never listed.</value>
+  </data>
+  <data name="optimization.services.third-party.why" xml:space="preserve">
+    <value>Belongs to {0}. If the program needs its service all the time (VPN, backup, sync, peripherals), leave it.</value>
+  </data>
+  <data name="optimization.tweak.game-capture.title" xml:space="preserve">
+    <value>Background game recording</value>
+  </data>
+  <data name="optimization.tweak.game-capture.why" xml:space="preserve">
+    <value>Turns off Xbox Game Bar captures. Saves GPU work while playing; you cannot record clips with Game Bar.</value>
+  </data>
+  <data name="optimization.tweak.transparency.title" xml:space="preserve">
+    <value>Transparency effects</value>
+  </data>
+  <data name="optimization.tweak.transparency.why" xml:space="preserve">
+    <value>Turns off see-through taskbar and windows. Helps mostly on weak graphics hardware.</value>
+  </data>
+  <data name="optimization.tweak.file-extensions.title" xml:space="preserve">
+    <value>Show file name extensions</value>
+  </data>
+  <data name="optimization.tweak.file-extensions.why" xml:space="preserve">
+    <value>Makes disguised files such as "invoice.pdf.exe" visible. Safer, not faster.</value>
+  </data>
+  <data name="optimization.tweak.menu-delay.title" xml:space="preserve">
+    <value>Shorter submenu delay</value>
+  </data>
+  <data name="optimization.tweak.menu-delay.why" xml:space="preserve">
+    <value>Submenus open after 100 ms instead of 400 ms. Takes effect after you sign in again.</value>
+  </data>
+  <data name="optimization.tweak.window-animation.title" xml:space="preserve">
+    <value>Window minimize and maximize animation</value>
+  </data>
+  <data name="optimization.tweak.window-animation.why" xml:space="preserve">
+    <value>Windows appear at once instead of sliding. Takes effect after you sign in again.</value>
+  </data>
+  <data name="optimization.tweak.sticky-keys.title" xml:space="preserve">
+    <value>Sticky Keys shortcut (Shift five times)</value>
+  </data>
+  <data name="optimization.tweak.sticky-keys.why" xml:space="preserve">
+    <value>Stops the pop-up that interrupts games. Sticky Keys itself stays available in Settings.</value>
+  </data>
+  <data name="optimization.tweak.remote-assistance.title" xml:space="preserve">
+    <value>Remote Assistance invitations</value>
+  </data>
+  <data name="optimization.tweak.remote-assistance.why" xml:space="preserve">
+    <value>Stops others from connecting through Remote Assistance invitations. Quick Assist and Remote Desktop are not affected.</value>
+  </data>
+  <data name="optimization.tweak.fast-startup.title" xml:space="preserve">
+    <value>Turn off Fast Startup</value>
+  </data>
+  <data name="optimization.tweak.fast-startup.why" xml:space="preserve">
+    <value>"Shut down" then really restarts Windows and drivers. Fixes some driver and dual-boot problems, but startup takes longer.</value>
+  </data>
 </root>

@@ -99,7 +99,7 @@ public sealed class OptimizationFixture : IAsyncDisposable
     }
 
     public RollbackService Rollback() =>
-        new(Journal, new ChangeReverter(Registry, new RegistryWritePolicy(), new RegistryBackupStore(Temp.Combine("cs")), Quarantine, Policy, Controls.Services, new FakeScheduledTaskManager()), NullLogger<RollbackService>.Instance);
+        new(Journal, new ChangeReverter(Registry, new RegistryWritePolicy(), new RegistryBackupStore(Temp.Combine("cs")), Quarantine, Policy, Controls.Services, Controls.Tasks), NullLogger<RollbackService>.Instance);
 
     public void SetString(RegistryRoot root, string key, string name, string value) =>
         Registry.SetValue(new RegistryValuePath(new RegistryKeyPath(root, key), name), RegistryValue.FromString(value));

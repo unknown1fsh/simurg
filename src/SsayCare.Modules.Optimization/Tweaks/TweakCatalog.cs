@@ -10,12 +10,14 @@ namespace SsayCare.Modules.Optimization.Tweaks;
 /// Değer yoksa bulgu üretilmez. Windows'un yalnızca destekleyen donanımda yazdığı ayarlar için (ör. HAGS):
 /// değerin yokluğu "desteklenmiyor" demektir ve yazmak etkisiz olur.
 /// </param>
+/// <param name="OnlyFrom">Verilirse yalnızca geçerli değer buna eşitken önerilir.</param>
 internal sealed record TweakDefinition(
     string Key,
     ActionScope Scope,
     OsRequirement Compatibility,
     IReadOnlyList<(RegistryValuePath Path, RegistryValue Value)> Values,
-    bool AppliesOnlyIfPresent = false);
+    bool AppliesOnlyIfPresent = false,
+    RegistryValue? OnlyFrom = null);
 
 /// <summary>
 /// Sistem ayarları kataloğu (ADR-0018). Tercih sırası: belgelenmiş Group Policy anahtarı, yoksa Ayarlar uygulamasının
@@ -95,6 +97,71 @@ internal static class TweakCatalog
             ActionScope.Machine,
             new OsRequirement(19045, null, EditionSet.Enterprise | EditionSet.Education, ArchitectureSet.All),
             [(Machine(@"SOFTWARE\Policies\Microsoft\Windows\CloudContent", "DisableWindowsConsumerFeatures"), RegistryValue.FromDWord(1))]),
+
+        // Ayarlar > Oyun > Yakalamalar: arka planda sürekli kayıt GPU kodlayıcısını meşgul eder.
+        new(
+            "game-capture",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [
+                (User(@"Software\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled"), RegistryValue.FromDWord(0)),
+                (User(@"System\GameConfigStore", "GameDVR_Enabled"), RegistryValue.FromDWord(0)),
+            ]),
+
+        // Ayarlar > Kişiselleştirme > Renkler > Saydamlık efektleri.
+        new(
+            "transparency",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [(User(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency"), RegistryValue.FromDWord(0))]),
+
+        // Klasör Seçenekleri > Bilinen dosya türleri için uzantıları gizle = kapalı ("fatura.pdf.exe" görünür olur).
+        new(
+            "file-extensions",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [(User(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "HideFileExt"), RegistryValue.FromDWord(0))]),
+
+        // Alt menülerin açılma gecikmesi (varsayılan 400 ms). Oturum yeniden açılınca geçerli olur.
+        new(
+            "menu-delay",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [(User(@"Control Panel\Desktop", "MenuShowDelay"), RegistryValue.FromString("100"))],
+            OnlyFrom: RegistryValue.FromString("400")),
+
+        // Pencere simge durumuna küçültme/büyütme animasyonu.
+        new(
+            "window-animation",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [(User(@"Control Panel\Desktop\WindowMetrics", "MinAnimate"), RegistryValue.FromString("0"))],
+            AppliesOnlyIfPresent: true),
+
+        // Yapışkan Tuşlar kısayolu (Shift x5). Yalnızca Windows varsayılanı (510) değiştirilir: özelliği kullananın
+        // kendi bayrakları ezilmez.
+        new(
+            "sticky-keys",
+            ActionScope.CurrentUser,
+            OsRequirement.Windows10V22H2OrLater,
+            [(User(@"Control Panel\Accessibility\StickyKeys", "Flags"), RegistryValue.FromString("506"))],
+            OnlyFrom: RegistryValue.FromString("510")),
+
+        // Sistem Özellikleri > Uzak > Uzaktan Yardım bağlantılarına izin ver = kapalı (güçlendirme).
+        new(
+            "remote-assistance",
+            ActionScope.Machine,
+            OsRequirement.Windows10V22H2OrLater,
+            [(Machine(@"SYSTEM\CurrentControlSet\Control\Remote Assistance", "fAllowToGetHelp"), RegistryValue.FromDWord(0))],
+            AppliesOnlyIfPresent: true),
+
+        // Güç Seçenekleri > Hızlı başlatmayı aç = kapalı: "Kapat" gerçekten kapatır, çekirdek durumu diske yazılmaz.
+        new(
+            "fast-startup",
+            ActionScope.Machine,
+            OsRequirement.Windows10V22H2OrLater,
+            [(Machine(@"SYSTEM\CurrentControlSet\Control\Session Manager\Power", "HiberbootEnabled"), RegistryValue.FromDWord(0))],
+            AppliesOnlyIfPresent: true),
     ];
 
     /// <summary>

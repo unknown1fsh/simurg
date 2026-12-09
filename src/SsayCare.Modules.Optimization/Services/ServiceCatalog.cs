@@ -2,7 +2,8 @@ using SsayCare.Core.Registry;
 
 namespace SsayCare.Modules.Optimization.Services;
 
-internal sealed record ServiceTarget(string Name, ServiceStartType Target);
+/// <param name="Executable">Üçüncü taraf servisin dosyası; katalogdaki Windows servislerinde <c>null</c>.</param>
+internal sealed record ServiceTarget(string Name, ServiceStartType Target, string? Executable = null);
 
 /// <summary>
 /// Servis profilleri (ADR-0018). Listeler bilinçli olarak kısadır: Windows 11 varsayılanları çoğu servisi zaten

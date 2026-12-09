@@ -73,8 +73,13 @@ public sealed record SystemControls(
     ISystemTools Tools,
     IRepairTools? Repair = null,
     IWindowsUpdateAgent? Updates = null,
-    IRegistryKeyBackup? KeyBackup = null)
+    IRegistryKeyBackup? KeyBackup = null,
+    IScheduledTaskManager? Tasks = null)
 {
+    /// <summary>Zamanlanmış görev eylemi için zorunlu.</summary>
+    public IScheduledTaskManager RequiredTasks =>
+        Tasks ?? throw new InvalidOperationException("This action requires the task scheduler; the engine did not provide it.");
+
     /// <summary>Registry anahtarı silen eylemler için zorunlu.</summary>
     public IRegistryKeyBackup RequiredKeyBackup =>
         KeyBackup ?? throw new InvalidOperationException("This action requires registry key backup; the engine did not provide it.");

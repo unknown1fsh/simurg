@@ -125,12 +125,12 @@
                   Execute="deferred" Impersonate="no" Return="ignore" />
 
     <!--
-      Ayrıcalık budaması (ADR-0003) ve gecikmeli otomatik başlatma. MSI'ın kendi MsiServiceConfig tablosu Windows Installer
+      Ayrıcalık budaması (ADR-0003; hazırda bekletme için SeCreatePagefile: ADR-0024 §1) ve gecikmeli otomatik başlatma. MSI'ın kendi MsiServiceConfig tablosu Windows Installer
       SDK'da "beklendiği gibi çalışmayabilir" diye belgelenir (WIX1149); geliştirme kurulumundaki sc.exe komutlarının
       aynısı servis başlatılmadan önce çalışır. Budama başarısız olursa kurulum geri alınır (Return="check").
     -->
     <SetProperty Id="PruneEnginePrivileges"
-                 Value="&quot;[System64Folder]sc.exe&quot; privs SsayCareEngine SeBackupPrivilege/SeRestorePrivilege/SeChangeNotifyPrivilege/SeImpersonatePrivilege"
+                 Value="&quot;[System64Folder]sc.exe&quot; privs SsayCareEngine SeBackupPrivilege/SeRestorePrivilege/SeChangeNotifyPrivilege/SeImpersonatePrivilege/SeCreatePagefilePrivilege"
                  Before="PruneEnginePrivileges" Sequence="execute" />
     <CustomAction Id="PruneEnginePrivileges" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
                   Execute="deferred" Impersonate="no" Return="check" />

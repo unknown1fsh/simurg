@@ -9,16 +9,21 @@ namespace SsayCare.Modules.Optimization.Services;
 
 internal sealed class ServiceProfileProvider : IActionProvider
 {
-    private readonly IReadOnlyList<ServiceTarget> _targets;
+    private readonly Func<AnalysisContext, ActionEnvironment, IReadOnlyList<ServiceTarget>> _targets;
 
     public ServiceProfileProvider(string id, IReadOnlyList<ServiceTarget> targets)
+        : this(id, (_, _) => targets)
     {
         var locked = targets.FirstOrDefault(t => ServiceCatalog.Locked.Contains(t.Name));
         if (locked is not null)
         {
             throw new InvalidOperationException($"{id}: locked service '{locked.Name}' cannot be part of a profile.");
         }
+    }
 
+    /// <summary>Hedefleri analiz anında bulan eylem (üçüncü taraf servisler).</summary>
+    public ServiceProfileProvider(string id, Func<AnalysisContext, ActionEnvironment, IReadOnlyList<ServiceTarget>> targets)
+    {
         _targets = targets;
         Descriptor = new ActionDescriptor(
             new ActionId(id),
@@ -42,7 +47,7 @@ internal sealed class ServiceProfileProvider : IActionProvider
 /// Servis başlangıç tiplerini SCM API ile değiştirir; önce-durum journal'a yazılır, geri alma genel RollbackService'tir.
 /// Analiz servis yöneticisinin yalnızca sorgu yöntemlerini kullanır.
 /// </summary>
-internal sealed class ServiceProfileAction(ActionDescriptor descriptor, ActionEnvironment environment, IReadOnlyList<ServiceTarget> targets) : IMaintenanceAction
+internal sealed class ServiceProfileAction(ActionDescriptor descriptor, ActionEnvironment environment, Func<AnalysisContext, ActionEnvironment, IReadOnlyList<ServiceTarget>> targets) : IMaintenanceAction
 {
     private readonly Dictionary<FindingId, (ServiceTarget Target, ServiceStartType Before)> _planned = [];
     private readonly List<ServiceTarget> _applied = [];
@@ -56,7 +61,7 @@ internal sealed class ServiceProfileAction(ActionDescriptor descriptor, ActionEn
         var findings = new List<Finding>();
         var warnings = new List<AnalysisWarning>();
 
-        foreach (var target in targets)
+        foreach (var target in targets(context, environment))
         {
             ct.ThrowIfCancellationRequested();
             if (services.Describe(target.Name) is not { } info || ServiceCatalog.Rank(info.StartType) <= ServiceCatalog.Rank(target.Target))
@@ -74,7 +79,7 @@ internal sealed class ServiceProfileAction(ActionDescriptor descriptor, ActionEn
             findings.Add(new Finding(
                 id,
                 new LocalizedText(OptimizationText.ServiceFinding, [info.DisplayName, OptimizationText.StartType(info.StartType), OptimizationText.StartType(target.Target)]),
-                new LocalizedText(OptimizationText.ServiceWhy(target.Name)),
+                target.Executable is { } exe ? new LocalizedText(OptimizationText.ThirdPartyServiceWhy, [exe]) : new LocalizedText(OptimizationText.ServiceWhy(target.Name)),
                 RiskLevel.Moderate,
                 new NoGain(),
                 [new Evidence(EvidenceKind.Service, target.Name)],

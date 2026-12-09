@@ -88,6 +88,7 @@ internal static class Program
         builder.Services.AddSingleton<IAuthenticodeVerifier, AuthenticodeVerifier>();
         builder.Services.AddSingleton<ISignatureVerifier, SignatureVerifier>();
         builder.Services.AddSingleton<IServiceManager, WindowsServiceManager>();
+        builder.Services.AddSingleton<IScheduledTaskManager, WindowsScheduledTaskManager>();
         builder.Services.AddSingleton<IStorageInfo, WindowsStorageInfo>();
         builder.Services.AddSingleton<ISystemTools, WindowsSystemTools>();
         builder.Services.AddSingleton<IRepairTools, WindowsRepairTools>();

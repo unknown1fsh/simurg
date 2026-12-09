@@ -76,7 +76,7 @@ try {
     Add-Check 'Servis: Program Files altında' ($svc.PathName -like "*$install\Simurg.Engine.exe*") "$($svc.PathName)"
     $reg = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$service"
     Add-Check 'Servis: gecikmeli otomatik başlatma' ($reg.Start -eq 2 -and $reg.DelayedAutostart -eq 1) "Start=$($reg.Start) Delayed=$($reg.DelayedAutostart)"
-    $expected = @('SeBackupPrivilege', 'SeChangeNotifyPrivilege', 'SeImpersonatePrivilege', 'SeRestorePrivilege')
+    $expected = @('SeBackupPrivilege', 'SeChangeNotifyPrivilege', 'SeCreatePagefilePrivilege', 'SeImpersonatePrivilege', 'SeRestorePrivilege')
     $privs = @($reg.RequiredPrivileges | Sort-Object)
     Add-Check 'Servis: ayrıcalık budaması' (($expected -join ',') -eq ($privs -join ',')) ($privs -join ',')
     $failure = & sc.exe qfailure $service | Out-String

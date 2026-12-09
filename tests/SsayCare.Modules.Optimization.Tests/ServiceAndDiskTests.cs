@@ -31,7 +31,7 @@ public sealed class ServiceAndDiskTests : IAsyncLifetime
     [Fact]
     public void Service_profiles_are_moderate_and_require_a_restore_point() =>
         OptimizationModule.Providers.Where(static p => p.Descriptor.Id.Value.StartsWith("optimization.services.", StringComparison.Ordinal))
-            .Should().HaveCount(2).And.OnlyContain(static p => p.Descriptor.Risk == RiskLevel.Moderate && p.Descriptor.RequiresRestorePoint);
+            .Should().HaveCount(3).And.OnlyContain(static p => p.Descriptor.Risk == RiskLevel.Moderate && p.Descriptor.RequiresRestorePoint);
 
     [Fact]
     public async Task Only_services_more_automatic_than_the_target_are_offered_and_rollback_restores_them()

@@ -2841,4 +2841,160 @@ Geçmişiniz, karantina ve ayarlarınız korunur.</value>
   <data name="setup.start" xml:space="preserve">
     <value>Simurg'u başlat</value>
   </data>
+  <data name="toolbox.slim.update-downloads.title" xml:space="preserve">
+    <value>Windows Update indirmeleri</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.description" xml:space="preserve">
+    <value>Güncelleme servislerini durdurur, indirilmiş güncelleme paketlerini siler ve servisleri yeniden başlatır. Windows gerekirse yeniden indirir.</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.finding" xml:space="preserve">
+    <value>İndirilmiş güncelleme paketlerini sil</value>
+  </data>
+  <data name="toolbox.slim.update-downloads.why" xml:space="preserve">
+    <value>Kurulu güncellemeler kurulu kalır. Güncelleme kurulurken çalıştırmayın.</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.title" xml:space="preserve">
+    <value>Teslim En İyileştirme önbelleği</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.description" xml:space="preserve">
+    <value>Diğer bilgisayarlarla paylaşmak için tutulan güncelleme dosyalarını Windows'un kendi komutuyla temizler.</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.finding" xml:space="preserve">
+    <value>Teslim En İyileştirme önbelleğini temizle</value>
+  </data>
+  <data name="toolbox.slim.delivery-optimization.why" xml:space="preserve">
+    <value>Bu dosyalar yalnızca kopyadır; kurulu hiçbir şey onlara bağlı değildir.</value>
+  </data>
+  <data name="toolbox.slim.component-store.title" xml:space="preserve">
+    <value>Bileşen deposu (WinSxS) temizliği</value>
+  </data>
+  <data name="toolbox.slim.component-store.description" xml:space="preserve">
+    <value>DISM /StartComponentCleanup, yerini yenisi almış Windows bileşen sürümlerini kaldırır. /ResetBase kullanılmaz; geçerli güncellemeler kaldırılabilir kalır.</value>
+  </data>
+  <data name="toolbox.slim.component-store.finding" xml:space="preserve">
+    <value>Yerini yenisi almış Windows bileşenlerini kaldır</value>
+  </data>
+  <data name="toolbox.slim.component-store.why" xml:space="preserve">
+    <value>Büyük güncellemelerden sonra birkaç GB açabilir. 5–30 dakika sürer ve geri alınamaz.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.title" xml:space="preserve">
+    <value>Hazırda bekletmeyi kapat</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.description" xml:space="preserve">
+    <value>powercfg /hibernate off, hiberfil.sys dosyasını siler. Buradan yeniden açana kadar Hazırda Beklet ve Hızlı Başlatma çalışmaz.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.finding" xml:space="preserve">
+    <value>Hazırda bekletme dosyasını sil</value>
+  </data>
+  <data name="toolbox.slim.hibernation-off.why" xml:space="preserve">
+    <value>Sistem sürücüsünde RAM boyutunuzun yaklaşık %40'ı kadar yer açar. Dizüstünde önerilmez: uykudayken pil biterse açık işler kaybolur.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.title" xml:space="preserve">
+    <value>Hazırda bekletmeyi aç</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.description" xml:space="preserve">
+    <value>powercfg /hibernate on, hiberfil.sys dosyasını yeniden oluşturur.</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.finding" xml:space="preserve">
+    <value>Hazırda bekletmeyi yeniden aç</value>
+  </data>
+  <data name="toolbox.slim.hibernation-on.why" xml:space="preserve">
+    <value>Hazırda bekletme kapalı. Hazırda Beklet ve Hızlı Başlatma için açın; disk alanı kullanır.</value>
+  </data>
+  <data name="toolbox.registry.user.title" xml:space="preserve">
+    <value>Yetim registry kayıtları (hesabınız)</value>
+  </data>
+  <data name="toolbox.registry.user.description" xml:space="preserve">
+    <value>Hesabınızda, artık var olmayan bir program dosyasını gösteren kayıtlar. Her kayıt önce yedeklenir ve geri yüklenebilir.</value>
+  </data>
+  <data name="toolbox.registry.machine.title" xml:space="preserve">
+    <value>Yetim registry kayıtları (tüm kullanıcılar)</value>
+  </data>
+  <data name="toolbox.registry.machine.description" xml:space="preserve">
+    <value>Tüm kullanıcıların paylaştığı, artık var olmayan bir program dosyasını gösteren kayıtlar. Her kayıt önce yedeklenir ve geri yüklenebilir.</value>
+  </data>
+  <data name="toolbox.registry.finding.AppPath" xml:space="preserve">
+    <value>Program kısa adı: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.Uninstall" xml:space="preserve">
+    <value>Kaldırma kaydı: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.OpenWith" xml:space="preserve">
+    <value>"Birlikte aç" kaydı: {0}</value>
+  </data>
+  <data name="toolbox.registry.finding.MuiCache" xml:space="preserve">
+    <value>Önbelleğe alınmış program adı: {0}</value>
+  </data>
+  <data name="toolbox.registry.why" xml:space="preserve">
+    <value>Bu dosya artık yok: {0}. Kaydı silmek listeleri düzenler; bilgisayarı hızlandırmaz.</value>
+  </data>
+  <data name="optimization.startup.tasks.title" xml:space="preserve">
+    <value>Başlangıç görevleri (Görev Zamanlayıcı)</value>
+  </data>
+  <data name="optimization.startup.tasks.description" xml:space="preserve">
+    <value>Açılışta ya da oturum açarken çalışan üçüncü taraf zamanlanmış görevler. Silinmez, devre dışı bırakılır. Windows'un kendi görevleri listelenmez.</value>
+  </data>
+  <data name="optimization.startup.tasks.finding" xml:space="preserve">
+    <value>Görevi devre dışı bırak: {0}</value>
+  </data>
+  <data name="optimization.startup.tasks.why" xml:space="preserve">
+    <value>Açılışta ya da oturum açarken çalışır. Güncelleyici görevler programları güvende tutar: yalnızca o programları başka yolla güncelliyorsanız kapatın.</value>
+  </data>
+  <data name="optimization.services.third-party.title" xml:space="preserve">
+    <value>Servisler: kurulu programlar</value>
+  </data>
+  <data name="optimization.services.third-party.description" xml:space="preserve">
+    <value>Kurulu programların otomatik başlayan servislerini El ile başlatmaya alır. Windows, güvenlik ve antivirüs servisleri hiç listelenmez.</value>
+  </data>
+  <data name="optimization.services.third-party.why" xml:space="preserve">
+    <value>{0} dosyasına ait. Program servisine sürekli ihtiyaç duyuyorsa (VPN, yedekleme, eşitleme, çevre birimi) dokunmayın.</value>
+  </data>
+  <data name="optimization.tweak.game-capture.title" xml:space="preserve">
+    <value>Arka planda oyun kaydı</value>
+  </data>
+  <data name="optimization.tweak.game-capture.why" xml:space="preserve">
+    <value>Xbox Game Bar yakalamalarını kapatır. Oynarken GPU yükünü azaltır; Game Bar ile klip kaydedemezsiniz.</value>
+  </data>
+  <data name="optimization.tweak.transparency.title" xml:space="preserve">
+    <value>Saydamlık efektleri</value>
+  </data>
+  <data name="optimization.tweak.transparency.why" xml:space="preserve">
+    <value>Saydam görev çubuğu ve pencereleri kapatır. En çok zayıf ekran kartlarında işe yarar.</value>
+  </data>
+  <data name="optimization.tweak.file-extensions.title" xml:space="preserve">
+    <value>Dosya adı uzantılarını göster</value>
+  </data>
+  <data name="optimization.tweak.file-extensions.why" xml:space="preserve">
+    <value>"fatura.pdf.exe" gibi kılık değiştirmiş dosyaları görünür yapar. Daha güvenlidir, daha hızlı değil.</value>
+  </data>
+  <data name="optimization.tweak.menu-delay.title" xml:space="preserve">
+    <value>Daha kısa alt menü gecikmesi</value>
+  </data>
+  <data name="optimization.tweak.menu-delay.why" xml:space="preserve">
+    <value>Alt menüler 400 ms yerine 100 ms sonra açılır. Yeniden oturum açınca geçerli olur.</value>
+  </data>
+  <data name="optimization.tweak.window-animation.title" xml:space="preserve">
+    <value>Pencere küçültme ve büyütme animasyonu</value>
+  </data>
+  <data name="optimization.tweak.window-animation.why" xml:space="preserve">
+    <value>Pencereler kaymak yerine hemen görünür. Yeniden oturum açınca geçerli olur.</value>
+  </data>
+  <data name="optimization.tweak.sticky-keys.title" xml:space="preserve">
+    <value>Yapışkan Tuşlar kısayolu (beş kez Shift)</value>
+  </data>
+  <data name="optimization.tweak.sticky-keys.why" xml:space="preserve">
+    <value>Oyunları bölen pencereyi durdurur. Yapışkan Tuşlar Ayarlar'da kullanılabilir kalır.</value>
+  </data>
+  <data name="optimization.tweak.remote-assistance.title" xml:space="preserve">
+    <value>Uzaktan Yardım davetleri</value>
+  </data>
+  <data name="optimization.tweak.remote-assistance.why" xml:space="preserve">
+    <value>Başkalarının Uzaktan Yardım davetiyle bağlanmasını durdurur. Hızlı Yardım ve Uzak Masaüstü etkilenmez.</value>
+  </data>
+  <data name="optimization.tweak.fast-startup.title" xml:space="preserve">
+    <value>Hızlı Başlatmayı kapat</value>
+  </data>
+  <data name="optimization.tweak.fast-startup.why" xml:space="preserve">
+    <value>"Kapat" Windows'u ve sürücüleri gerçekten kapatır. Bazı sürücü ve çift önyükleme sorunlarını çözer, ancak açılış uzar.</value>
+  </data>
 </root>
