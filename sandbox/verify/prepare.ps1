@@ -59,7 +59,7 @@ $command = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\SsayCareV
 "@ | Set-Content -LiteralPath $wsb -Encoding utf8
 
 Write-Host "Hazır: $wsb"
-Write-Host "Sonuçlar: $results\results.md (Sandbox'ta doğrulama bitince 'DONE' dosyası oluşur; yaklaşık 5 dakika)."
+Write-Host "Sonuçlar: $results\results.md (Sandbox'ta doğrulama bitince 'DONE' dosyası oluşur; yaklaşık 10-35 dakika, çoğu DISM)."
 if ($Launch) {
     Start-Process -FilePath $wsb
 }

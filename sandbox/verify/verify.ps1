@@ -19,9 +19,60 @@ $service = 'SsayCareEngine'
 $taskName = '\Simurg\Quick Clean'
 
 function Add-Check([string]$Name, [bool]$Passed, [string]$Detail = '') {
-    $script:checks.Add([pscustomobject]@{ Name = $Name; Passed = $Passed; Detail = $Detail })
+    $script:checks.Add([pscustomobject]@{ Name = $Name; Passed = $Passed; Skipped = $false; Detail = $Detail })
     $mark = if ($Passed) { 'PASS' } else { 'FAIL' }
     Write-Host ("[{0}] {1} {2}" -f $mark, $Name, $Detail)
+}
+
+# Ortam aracı desteklemiyor: ne başarı ne hata. Sonuçta ayrı sayılır.
+function Add-Skip([string]$Name, [string]$Detail) {
+    $script:checks.Add([pscustomobject]@{ Name = $Name; Passed = $false; Skipped = $true; Detail = $Detail })
+    Write-Host ("[SKIP] {0} {1}" -f $Name, $Detail)
+}
+
+# Komutu geçici bir LocalSystem servisinden, verilen ayrıcalık listesiyle çalıştırır: Engine'in alt süreçleriyle aynı jeton.
+# cmd.exe servis olmadığından SCM onu sonlandırır; asıl iş "start" ile ayrılan ve jetonu devralan alt süreçtedir.
+function Invoke-AsEngineToken([string]$Name, [string]$Command, [string[]]$Privileges, [int]$TimeoutSeconds) {
+    $probe = 'SimurgPrivilegeProbe'
+    $dir = 'C:\SimurgProbe'
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    $script = Join-Path $dir "$Name.cmd"
+    $exitFile = Join-Path $dir "$Name.exit"
+    $log = Join-Path $dir "$Name.log"
+    Remove-Item -LiteralPath $exitFile -ErrorAction SilentlyContinue
+    @(
+        '@echo off'
+        "whoami /priv > `"$log`""
+        "$Command >> `"$log`" 2>&1"
+        "> `"$exitFile.tmp`" echo %errorlevel%"
+        "move /y `"$exitFile.tmp`" `"$exitFile`" > nul"
+    ) | Set-Content -Encoding ascii -LiteralPath $script
+    New-Service -Name $probe -BinaryPathName "$env:SystemRoot\System32\cmd.exe /d /c start /b cmd.exe /d /c $script" -StartupType Manual | Out-Null
+    try {
+        & sc.exe privs $probe ($Privileges -join '/') | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "sc privs: $LASTEXITCODE" }
+        & sc.exe start $probe | Out-Null
+        $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+        while (-not (Test-Path -LiteralPath $exitFile) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
+        if (-not (Test-Path -LiteralPath $exitFile)) { return $null }
+        return [int](Get-Content -LiteralPath $exitFile -TotalCount 1)
+    }
+    finally {
+        & sc.exe delete $probe | Out-Null
+        for ($i = 0; $i -lt 30 -and (Get-Service -Name $probe -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 1 }
+        Copy-Item -LiteralPath $log -Destination (Join-Path $Results "probe-$Name.log") -ErrorAction SilentlyContinue
+    }
+}
+
+# Engine jetonuyla başarısızsa aynı komut tam yetkili yönetici olarak denenir: o da başarısızsa neden ayrıcalık değil ortamdır.
+function Test-SlimTool([string]$Name, [string]$Title, [string]$Command, [string[]]$Privileges, [int]$TimeoutSeconds = 120) {
+    $code = Invoke-AsEngineToken $Name $Command $Privileges $TimeoutSeconds
+    if ($code -eq 0) { Add-Check $Title $true 'exit=0'; return }
+    if ($null -eq $code) { Add-Check $Title $false "$TimeoutSeconds sn içinde bitmedi"; return }
+    & cmd.exe /d /c "$Command > `"$(Join-Path $Results "control-$Name.log")`" 2>&1"
+    $control = $LASTEXITCODE
+    if ($control -eq 0) { Add-Check $Title $false "Engine jetonu exit=$code, yönetici exit=0: ayrıcalık eksik" }
+    else { Add-Skip $Title "Sandbox desteklemiyor: Engine jetonu exit=$code, yönetici exit=$control" }
 }
 
 function Invoke-Msi([string]$Arguments, [string]$Log) {
@@ -143,6 +194,38 @@ try {
     Add-Check 'CLI: quick-clean' ($quick.Code -in 0, 4) "exit=$($quick.Code)"
     (Invoke-Scc @('history')).Output | Set-Content -Encoding utf8 (Join-Path $Results 'history.txt')
 
+    # --- 6b. Sistem zayıflatma (ADR-0024 §1) ---------------------------------------------------------------------------
+    # Safe araçlar gerçek Engine üzerinden. Low araçlar geri yükleme noktası ister ve Sandbox'ta Sistem Koruması yoktur:
+    # Engine'in onları reddettiği, araçların da Engine ayrıcalıklarıyla çalıştığı ayrı ayrı denetlenir.
+    $download = Join-Path $env:SystemRoot 'SoftwareDistribution\Download'
+    $marker = Join-Path $download 'simurg-test\package.cab'
+    if (Get-Service -Name 'wuauserv' -ErrorAction SilentlyContinue) {
+        New-Item -ItemType Directory -Force -Path (Split-Path $marker) | Out-Null
+        Set-Content -LiteralPath $marker -Value 'x'
+        $r = Invoke-Scc @('clean', 'toolbox.slim.update-downloads', '--include', 'run', '--yes')
+        $r.Output | Set-Content -Encoding utf8 (Join-Path $Results 'slim-update-downloads.txt')
+        Add-Check 'Zayıflatma: güncelleme indirmeleri silindi' ($r.Code -eq 0 -and -not (Test-Path -LiteralPath $marker) -and (Test-Path -LiteralPath $download)) "exit=$($r.Code)"
+    }
+    else { Add-Skip 'Zayıflatma: güncelleme indirmeleri silindi' 'Windows Update servisi bu ortamda yok' }
+
+    $r = Invoke-Scc @('clean', 'toolbox.slim.delivery-optimization', '--include', 'run', '--yes')
+    $r.Output | Set-Content -Encoding utf8 (Join-Path $Results 'slim-delivery-optimization.txt')
+    if ($r.Code -eq 0) { Add-Check 'Zayıflatma: Delivery Optimization önbelleği' $true 'exit=0' }
+    else {
+        & powershell.exe -NoProfile -NonInteractive -Command "`$ErrorActionPreference='Stop'; Delete-DeliveryOptimizationCache -Force" *> (Join-Path $Results 'control-delivery-optimization.log')
+        $control = $LASTEXITCODE
+        if ($control -eq 0) { Add-Check 'Zayıflatma: Delivery Optimization önbelleği' $false "Engine exit=$($r.Code), yönetici exit=0" }
+        else { Add-Skip 'Zayıflatma: Delivery Optimization önbelleği' "Sandbox desteklemiyor: Engine exit=$($r.Code), yönetici exit=$control" }
+    }
+
+    $r = Invoke-Scc @('clean', 'toolbox.slim.component-store', '--include', 'run', '--yes')
+    $r.Output | Set-Content -Encoding utf8 (Join-Path $Results 'slim-component-store.txt')
+    Add-Check 'Zayıflatma: Low araç geri yükleme noktası yoksa reddedilir (3), varsa çalışır (0)' ($r.Code -in 0, 3) "exit=$($r.Code)"
+
+    Test-SlimTool 'dism' 'Zayıflatma: DISM Engine ayrıcalıklarıyla çalışır' "$env:SystemRoot\System32\dism.exe /Online /Cleanup-Image /StartComponentCleanup" $privs 1800
+    Test-SlimTool 'hibernate-on' 'Zayıflatma: hazırda bekletme açılır' "$env:SystemRoot\System32\powercfg.exe /hibernate on" $privs
+    Test-SlimTool 'hibernate-off' 'Zayıflatma: hazırda bekletme kapanır' "$env:SystemRoot\System32\powercfg.exe /hibernate off" $privs
+
     # --- 7. Boşta performans bütçesi (temiz ortam) ---------------------------------------------------------------------
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Payload 'measure-idle.ps1') -TrayPath (Join-Path $install 'Simurg.Tray.exe') -Seconds 60 *>&1 |
         Set-Content -Encoding utf8 (Join-Path $Results 'idle.txt')
@@ -188,10 +271,11 @@ catch {
     Add-Check 'Beklenmeyen hata' $false $_.ToString()
 }
 finally {
-    $failed = @($script:checks | Where-Object { -not $_.Passed }).Count
+    $failed = @($script:checks | Where-Object { -not $_.Passed -and -not $_.Skipped }).Count
+    $skipped = @($script:checks | Where-Object { $_.Skipped }).Count
     $lines = @('# Simurg Sandbox doğrulaması', '', "Tarih: $(Get-Date -Format s)", "Windows: $([Environment]::OSVersion.VersionString)", "MSI: $($msi.Name)", '',
-        "Sonuç: $($script:checks.Count - $failed) / $($script:checks.Count) geçti", '', '| Sonuç | Denetim | Ayrıntı |', '|---|---|---|')
-    $lines += $script:checks | ForEach-Object { '| {0} | {1} | {2} |' -f ($(if ($_.Passed) { 'PASS' } else { 'FAIL' })), $_.Name, ($_.Detail -replace '\|', '/' -replace "`r?`n", ' ') }
+        "Sonuç: $($script:checks.Count - $failed - $skipped) geçti, $failed başarısız, $skipped atlandı (ortam desteklemiyor)", '', '| Sonuç | Denetim | Ayrıntı |', '|---|---|---|')
+    $lines += $script:checks | ForEach-Object { '| {0} | {1} | {2} |' -f ($(if ($_.Skipped) { 'SKIP' } elseif ($_.Passed) { 'PASS' } else { 'FAIL' })), $_.Name, ($_.Detail -replace '\|', '/' -replace "`r?`n", ' ') }
     $lines | Set-Content -Encoding utf8 (Join-Path $Results 'results.md')
     $script:checks | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $Results 'results.json')
     Set-Content -Encoding ascii (Join-Path $Results 'DONE') -Value $failed

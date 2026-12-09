@@ -22,19 +22,20 @@ powershell -ExecutionPolicy Bypass -File sandbox\verify\prepare.ps1 -Launch
 3. `sandbox\verify-out\results` klasörünü hazırlar. Sandbox buraya yazar.
 4. Mutlak yollarla `sandbox\verify-out\SsayCare.Verify.wsb` yazar. Sandbox'ın ağı kapalıdır.
 
-Sandbox açılınca `verify.ps1` kendiliğinden başlar ve yaklaşık 5 dakika sürer. Bittiğinde `results\DONE` dosyası
+Sandbox açılınca `verify.ps1` kendiliğinden başlar ve yaklaşık 10-35 dakika sürer (çoğu DISM). Bittiğinde `results\DONE` dosyası
 oluşur; içinde başarısız denetim sayısı yazar. Sandbox kapatılınca içindeki her şey silinir.
 
 ## Denetimler
 
 | Bölüm | Denetim |
 |---|---|
-| Kurulum | `msiexec /i` başarılı; servis LocalSystem, Program Files altında, gecikmeli otomatik başlatma; yalnızca 4 ayrıcalık; hata sonrası yeniden başlatma; kurulum dizinine standart kullanıcı yazamaz; Başlat menüsü kısayolu |
+| Kurulum | `msiexec /i` başarılı; servis LocalSystem, Program Files altında, gecikmeli otomatik başlatma; yalnızca 5 ayrıcalık; hata sonrası yeniden başlatma; kurulum dizinine standart kullanıcı yazamaz; Başlat menüsü kısayolu |
 | İstemci doğrulaması | Kurulu `scc.exe` kabul edilir. Kurulum dizini dışına kopyalanan `scc.exe` reddedilir ve ret nedeni Engine günlüğüne yazılır (ADR-0011) |
 | Raporlar | `health` (json), `monitoring.inventory` (json), `security.status` (html) |
 | Kullanıcı kapsamı | `RunMRU` değerleri eklenir → `privacy.traces.registry` uygulanır → silindiği görülür → `rollback` → değerler aynen geri gelir |
 | Makine kapsamı | `HKLM\SOFTWARE\Policies` değerleri kaydedilir → `privacy.policies.machine` → değişti → `rollback` → değerler uygulama öncesiyle aynı |
 | Hızlı temizlik | `scc quick-clean` |
+| Sistem zayıflatma | Safe araçlar gerçek Engine ile çalışır. Low araçlar geri yükleme noktası olmadığından reddedilir; DISM ve `powercfg` ayrıca Engine ile aynı ayrıcalık listesine sahip geçici bir servisten denenir. Yönetici olarak da başarısızsa `SKIP` (ortam desteklemiyor) |
 | Performans | Tray boşta 60 sn: < %0,5 CPU, < 60 MB private bytes (temiz ortam, ADR-0017) |
 | Kaldırma 1 | Servis, zamanlanmış görev, uygulama dosyaları silinir; `%ProgramData%\SsayCare` korunur |
 | Yeniden kurulum | Önceki geçmiş (journal) korunmuştur |
@@ -42,7 +43,7 @@ oluşur; içinde başarısız denetim sayısı yazar. Sandbox kapatılınca içi
 
 ## Sonuçlar
 
-- `results.md`: denetim tablosu (PASS/FAIL ve ayrıntı). `results.json` aynı veriyi makine için tutar.
+- `results.md`: denetim tablosu (PASS/FAIL/SKIP ve ayrıntı). `results.json` aynı veriyi makine için tutar.
 - `console.log`: tam konsol çıktısı.
 - `install-*.log`, `uninstall-*.log`: ayrıntılı MSI günlükleri.
 - `engine-logs-*`: Engine günlükleri.
@@ -52,6 +53,7 @@ oluşur; içinde başarısız denetim sayısı yazar. Sandbox kapatılınca içi
 ## Bilinen sınırlar
 
 - Sandbox'ta GPU ve pil yoktur. Envanter bu bölümleri boş ya da "bilinmiyor" gösterebilir.
-- Sistem Koruması Sandbox'ta kapalıdır. Geri yükleme noktası isteyen (Moderate+) eylemler bu betikte yoktur.
+- Sistem Koruması Sandbox'ta kapalıdır. Geri yükleme noktası isteyen (makine kapsamlı Low+ araçlar, Moderate+) eylemler burada uygulanamaz.
+- Sandbox'ta hazırda bekletme donanım desteği olmayabilir; o zaman `SKIP` görünür ve gerçek makinede elle denenmelidir.
 - MSI imzasızsa Engine yalnızca dizin denetimi yapar. İmzalı derlemede istemcinin Engine ile aynı imzacıya sahip olması
   ayrıca denetlenir. Bunu doğrulamak için imzalı bir sürüm MSI'ı gerekir.
