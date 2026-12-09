@@ -1,0 +1,64 @@
+name: verify-install
+
+# Uçtan uca kurulum doğrulaması (docs/SANDBOX-VERIFY.md), Windows Sandbox yerine GitHub'ın tek kullanımlık makinesinde.
+# windows-11-arm gerçek bir Windows 11 istemcisidir; windows-latest Windows Server'dır ve Simurg Server'ı desteklemez.
+# Kendiliğinden çalışmaz: elle ya da bir verify/** dalına göndererek başlatılır.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['verify/**']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build MSI
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Platform arm64 -SkipBundle
+      - name: Payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory payload | Out-Null
+          Get-ChildItem artifacts/installer/arm64 -Recurse -Filter 'Simurg-*.msi' | Copy-Item -Destination payload
+          Copy-Item sandbox/verify/verify.ps1, scripts/measure-idle.ps1 payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payload
+          path: payload
+          if-no-files-found: error
+          retention-days: 3
+
+  verify:
+    needs: build
+    runs-on: windows-11-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: payload
+          path: payload
+      - name: Verify
+        shell: cmd
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File payload\verify.ps1 -Payload "%CD%\payload" -SkipIdle
+      - name: Summary
+        if: always()
+        shell: pwsh
+        run: if (Test-Path C:\SsayCareResults\results.md) { Get-Content C:\SsayCareResults\results.md >> $env:GITHUB_STEP_SUMMARY }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: C:\SsayCareResults
+          retention-days: 14

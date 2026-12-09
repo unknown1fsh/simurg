@@ -25,6 +25,17 @@ powershell -ExecutionPolicy Bypass -File sandbox\verify\prepare.ps1 -Launch
 Sandbox açılınca `verify.ps1` kendiliğinden başlar ve yaklaşık 10-35 dakika sürer (çoğu DISM). Bittiğinde `results\DONE` dosyası
 oluşur; içinde başarısız denetim sayısı yazar. Sandbox kapatılınca içindeki her şey silinir.
 
+## Sandbox olmadan: GitHub Actions
+
+Sandbox açılamıyorsa aynı betik `.github/workflows/verify-install.yml` ile tek kullanımlık bir Windows 11 (ARM64)
+makinesinde çalışır. Bir `verify/**` dalına gönderince başlar (ana dala girdikten sonra elle de başlatılabilir):
+
+```powershell
+git push origin HEAD:refs/heads/verify/deneme
+```
+
+Sonuç tablosu çalıştırmanın özetinde, günlükler `results` çıktısındadır. Boşta performans ölçümü burada atlanır.
+
 ## Denetimler
 
 | Bölüm | Denetim |
